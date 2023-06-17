@@ -445,7 +445,7 @@ country_event = { #Willem Barrentz
 	title = "dutch_domination.EVTNAME7"
 	desc = "dutch_domination.EVTDESC7"
 	picture = COLONIZATION_eventPicture
-	
+		
 	trigger = {
 		OR = {
 			tag = NED
@@ -1153,19 +1153,20 @@ country_event = {
 	picture = COURT_eventPicture
 	
 	is_triggered_only = yes
-	#major = yes
-	#major_trigger = {
-	#	culture_group = germanic
-	#}
+	major = yes
+	major_trigger = {
+		tag = FROM
+	}
 	
 	trigger = {
 		
 	}
 	option = {
 		name = "dutch_domination.14.a"
-		ai_chance = { factor = 1
+		ai_chance = { 
+		factor = 1
 			modifier = {
-				factor = 0.01
+				factor = 0.1
 				NOT = {
 					num_of_free_diplomatic_relations = 1
 				}
@@ -1173,12 +1174,27 @@ country_event = {
 		}
 		create_guarantee = FROM
 		FROM = {
-			set_country_flag = bur_influence_succession
+			#set_country_flag = bur_influence_succession
+			add_opinion = {
+				who = ROOT
+				modifier = bur_promised_protection
+			}
 		}
 	}
 	option = {
 		name = "dutch_domination.14.b"
 		ai_chance = { factor = 1 }
+		add_prestige = -1
+	}
+	option = {
+		name = "dutch_domination.14.c"
+		ai_chance = { factor = 1 }
+		FROM = {
+			add_opinion = {
+				who = ROOT
+				modifier = bur_denied_protection
+			}
+		}		
 	}
 }
 
@@ -1198,6 +1214,42 @@ country_event = {
 		ai_chance = { 
 			factor = 1
 		}
+	}
+}
+
+country_event = {
+	id = dutch_domination.17
+	title = "dutch_domination.17.t"
+	desc = "dutch_domination.17.d"
+	picture = COURT_eventPicture
+	
+	major = yes
+	major_trigger = {
+		tag = GEL
+	}
+	is_triggered_only = yes
+		
+	option = { #accept
+		ai_chance = { 
+			factor = 4
+		}
+		name = "dutch_domination.17.a" #
+		FROM = { add_treasury = 300 }
+		add_treasury = -300 
+		add_casus_belli = {
+			type = cb_claim_throne
+			months = -1
+			target = GEL
+		}
+		add_truce_with = GEL
+	}
+	option = { #reject
+		ai_chance = { 
+			factor = 1
+		}
+		name = "dutch_domination.17.b" #
+		add_truce_with = GEL
+		#secondary effect
 	}
 }
 

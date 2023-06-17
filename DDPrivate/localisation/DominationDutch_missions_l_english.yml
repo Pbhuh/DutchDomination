@@ -4,7 +4,7 @@
  #Low Countries
  
  dom_ned_build_up_navy_title: "Build a Fleet"
- dom_ned_build_up_navy_desc: "Build a Fleet"
+ dom_ned_build_up_navy_desc: "For our nation to be successful we must make sure that we not only defend ourselves from Land, but also from Sea. A Fleet will help with this."
  
  dom_ned_kaasmarkten_title: "Cheese Markets"
  dom_ned_kaasmarkten_desc: "The Low Countries were able to exploit their lands to produce a lot of dairy. Because of our great connections to other parts of Europe, we can easily profit off this valuable trade and increase our income."
@@ -95,12 +95,12 @@
  dom_ned_fluyt_desc: "This Dutch sailing vessel from Hoorn is a dedicated cargo vessel. It is not built for conversion in wartime to a warship, but carries twice the cargo. This should give us a strong advantage against our enemies."
  
  dom_ned_control_of_the_state_title: "Control of the State"
- dom_ned_control_of_the_state_desc: "Control of the State"
+ dom_ned_control_of_the_state_desc: "It is time we expanded our reach over the state, we must stop our political rivals and improve our efficiency." #add admin bonuses, gov cap?
  
  dom_ned_orangist-statist_unknown1_title: "Branching Mission"
- dom_ned_orangist-statist_unknown1_desc: ""
+ dom_ned_orangist-statist_unknown1_desc: "Branching"
  dom_ned_orangist-statist_unknown2_title: "Branching Mission"
- dom_ned_orangist-statist_unknown2_desc: ""
+ dom_ned_orangist-statist_unknown2_desc: "Branching"
  
  dom_ned_dutch_polder_title: "Create Dutch Polders"
  dom_ned_dutch_polder_desc: "If we are to finish the Polders in Holland it will improve our knowledge of land reclamation. With plenty of lakes in our nation, we can drain them with sophisticated windmills, the land that is left can then be turned into new farmland. These so called Polders will greatly improve our production."
@@ -135,10 +135,10 @@
  dom_ned_gold_coast_desc: "Dutch Gold Coast"
  
  dom_ned_the_burgundians_title: "The Burgundians"
- dom_ned_the_burgundians_desc: "The Burgundians"
+ dom_ned_the_burgundians_desc: "For a long time, the low countries were fragmented. Now the Burgundians are expanding rapidly in our lands. We must decide how we interact with them."
  
  dom_ned_burgundian_netherlands_title: "Burgundian Netherlands"
- dom_ned_burgundian_netherlands_desc: "Burgundian Netherlands"
+ dom_ned_burgundian_netherlands_desc: "The Burgundian Netherlands are the term applied to the lands in the Low Countries, held by the Duke of Burgundy. Nowadays, especially in the southern parts of the Low Countries, the term Burgundian is applied to it's lavish culture and it's more generous spending opposed to the frugal North."
  
  dom_ned_mission_sub_unknown_title: "Branching Mission"
  dom_ned_mission_sub_unknown_desc: "Branching Mission"
@@ -147,13 +147,13 @@
  emp_ned_oceania_exploration_desc: "Oceania Exploration" 
 
  dom_ned_bur_utrecht_title: "Bishop of Utrecht"
- dom_ned_bur_utrecht_desc: "Bishop of Utrecht"
+ dom_ned_bur_utrecht_desc: "The Bishop of Utrecht is a powerful position, it we are to appoint our own Bishop, we will be able to sway the politics of the Bishopric."
  
  dom_ned_bur_duchy_of_gelre_title: "Duchy of Gelre"
- dom_ned_bur_duchy_of_gelre_desc: "Duchy of Gelre"
+ dom_ned_bur_duchy_of_gelre_desc: "The Duchy of Gelre was pawned off to us for 300,000 Rhenish Florins, when Arnold died, the duchy passed to us."
  
  dom_ned_bur_palace_of_coudenberg_title: "Palace of Coudenburg"
- dom_ned_bur_palace_of_coudenberg_desc: "Palace of Coudenburg"
+ dom_ned_bur_palace_of_coudenberg_desc: "The Palace of Coudenburg became the center of administration of all the Low Countries."
  
  #Religious Missions  
  
@@ -200,7 +200,7 @@
  gel_julich_union_title: "Union with Gullik"
  gel_julich_union_desc: "The Duchy of Jülich-Berg would be unified with the Duchy of Cleves, forming the United Duchy of Jülich-Berg-Cleves"
  gel_title_of_gelre_title: "Ducal Title"
- gel_title_of_gelre_desc: "We can pawn off the title of Duke of Gelre to a wealthy benefactor. In turn, we can get some much needed gold to fund our endevours."
+ gel_title_of_gelre_desc: "We can pawn off the title of Duke of Gelre to a wealthy benefactor. In turn, we can get some much needed gold¤ to fund our endevours."
  gel_guelders_wars_title: "Guelders Wars"
  gel_guelders_wars_desc: "We must make sure that no foreign power takes control of our duchy or even the low countries. We must fight them all off." 
  
@@ -222,11 +222,10 @@
  utr_conquer_liege_title: "Conquer Liège"
  utr_conquer_liege_desc: "The Bishop of Liège is weak. With the discovery of Burgundy meddling in it's election, we can weaken their claim and take control of the Bishopric ourselves."
  utr_ijssel_cities_title: "Hanseatic IJssel Cities"
- utr_ijssel_cities_desc: "Hanseatic IJssel Cities"
+ utr_ijssel_cities_desc: "The many Hanseatic IJssel Cities in the Low Countries are rich and influential. In our feudal land lie Zwolle, Deventer and Kampen. We can use them to increase our income."
 
  gel_if_complete_diplomatically: "\nIf we complete the mission with §YRoyal Marriages§!. We will gain the following reward:"
- gel_if_complete_50_dev: "\nIf we complete the mission with §Y50 Development Growth§!. We will gain the following reward:"
-
+ gel_if_complete_50_dev: "\nIf we complete the mission with §Y10 Development Growth§!. We will gain the following reward:"
  #mission effect tooltips
  ned_fluyt_option_tt: "Enables the decision: §MConstruct the Fluyt Ships§!. Which can further expand the trade capacity of the light ship"
  ned_waterlinie_option_tt: "Enables the decision: §MInundate the Dutch Waterlinie§!. Which can increase our nations defense against enemies." 
@@ -252,10 +251,14 @@
  ned_branch_sub_2_tt: "\nIf we pick to oppose Burgundy, we will get an option to liberate ourselves."
  side_with_burgundy_tt: "\nEvery country with the same choice gain:"
  side_with_burgundy_foe_tt: "\nEvery country with the opposite choice gain:"
+ alternatively_tt: "\nAlternatively:"
+ bur_conquered_gel_tt: "If we have §Yconquered§! or a subject owns §Y[99.GetName]§! and §Y[1742.GetName]§! we will gain:"
+ bur_alternative_gel_tt: "\nAlternatively, we can purchase a claim on the title to the Duchy of §Y[GEL.GetName]§!, giving us:"
+ ned_naval_hegemon_tt: "If we complete this mission, while being a §YNaval Hegemon§!, we instead gain:"
  
  fri_conquer_provinces_tt: "\nFor each seperate province we §Yconquer§! or our subject §Ycontrols§! we will get the following reward:"
  dutch_polders_development_tt: "Every coastal province owned by us in the low countries region gets 1 base production"
- 
+ title_gelre_tt: "§Y[BUR.GetName]§! or it's inheritor has at least §Y300§!¤"
 
  #pru_access_franconian_conquest_success_tt:0 "\nShould we accept the union with Ansbach in the '§YFranconian Hohenzollerns§!' event, we will have §Y5§! years to complete the following timed objective for the §YFranconian Conquest§! mission:\n\n§MSuccess§!:"
  #pru_access_franconian_conquest_failure_tt:0 "\n§RFailure§!:\nWe will lose our lands in §YUpper§! and §YLower Franconia§! and suffer the following:\nAggressive Expansion: §R+15§!"
@@ -272,21 +275,18 @@
  #mission tooltips
  round_the_cape_tt: "Reach [1460.GetName] with any ship"
  ned_shogun_tt: "The §YShogunate§! has at least §Y100§! opinion of us."
- NED_zilvervloot_tt: "Privateer a Treasure Fleet for more than §Y100§! Gold"
+ NED_zilvervloot_tt: "Privateer a Treasure Fleet for more than §Y100§!¤"
  #NED_zilvervloot_tt: "Privateer a Treasure Fleet from any §YIberian§! nation"
 
  #mission event insight
  
  ned_control_state_tt: "This event allows us access to different §Ymissions§! favoring §YOrangists§! or §YStatists§!"
  ned_establish_voc_at: "This event allows us to establish the @VOC §YVOC§! in the East Indies as our §YCommercial Enterprise§! subject."
- bur_subjectgold_accept_tt: "This event allows our §YOverlord§! to weigh our offer of gold. If they are to §Yaccept§!, we will:"
+ bur_subjectgold_accept_tt: "This event allows our §YOverlord§! to weigh our offer of gold¤. If they are to §Yaccept§!, we will:"
  bur_subjectgold_reject_tt: "\nAlternatively, if they §Yreject§! our offer they will:"
  bur_subject_coalition_tt: "This event will force our §YOverlord§! to decide on how to handle our unified front. If they are to accept our demands, §Y[HAI.GetName]§! and §Y[LUX.GetName]§! are released, alternatively, all subjects will gain liberty desire."
  ned_burgundians_tt: "This event allows us to choose how we interact with §Y[BUR.GetName]§!"
- alternatively_tt: "\nAlternatively:"
- bur_conquered_gel_tt: "If we have §Yconquered§! or a subject owns §Y[99.GetName]§! and §Y[1742.GetName]§! we will gain:"
- bur_alternative_gel_tt: "\nAlternatively, we can purchase a claim on the title to the Duchy of §Y[GEL.GetName]§!, giving us:"
- ned_naval_hegemon_tt: "If we complete this mission, while being a §YNaval Hegemon§!, we instead gain:"
+ gel_offer_gold_tt: "This event allows §Y[BUR.GetName]§! or it's Inheritor to give us some gold, resulting in:"
  
  
  #dynamic mission strings 
