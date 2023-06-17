@@ -1,0 +1,99 @@
+#Netherlands
+
+ned_leuven_faculty = {
+	advisor_pool = 1
+	advisor_cost = -0.1
+}
+ned_franeker_faculty = {
+	advisor_pool = 1
+	advisor_cost = -0.1
+}
+ned_harderwijk_faculty = {
+	advisor_pool = 1
+	advisor_cost = -0.1
+}
+
+ned_erasmus_protestant = {
+	global_heretic_missionary_strength = 0.05
+	monthly_fervor_increase = 1 
+	monthly_church_power = 0.02 
+	global_religious_conversion_resistance = -0.1
+}
+
+ned_erasmus_middle = {
+	religious_unity = 0.10
+	tolerance_heretic = 1
+}
+
+ned_erasmus_catholic = {
+	global_heretic_missionary_strength = 0.05
+	papal_influence = 0.5 
+	global_religious_conversion_resistance = 0.1
+}
+
+ned_doopsgezind = {
+	monthly_church_power = 0.02 
+	#
+}
+
+utr_legacy_of_pope = {
+	papal_influence = 1
+}
+
+utr_bishop_of_munster = {
+	papal_influence = 0.5
+}
+
+utr_bishop_of_liege = {
+	papal_influence = 0.5
+	num_accepted_cultures = 1
+}
+
+ned_statist_influences = {
+	republican_tradition = 0.5 
+	#statists_influence = 1 #dont know if exists
+	#statists = 1
+}
+
+ned_orangist_influences = {
+	prestige = 0.5
+	#orangists_influence = 1 #dont know if exists
+	#orangists = 1
+}
+
+ned_hagenpreken_modifier = {
+	global_heretic_missionary_strength = 0.05
+	missionaries = 1 
+}
+
+ned_religious_tolerance = {
+	religious_unity = 0.25	
+	global_religious_conversion_resistance = 0.1
+	tolerance_heretic = 1
+}
+
+ned_religious_persecution = {
+	global_religious_conversion_resistance = -0.2
+	missionaries = 1
+	tolerance_heretic = -1
+}
+
+ned_reunited_friesland = {
+	republican_tradition = 1
+	prestige = 1
+}
+
+ned_big_prosperous_burghers = {
+	burghers_loyalty_modifier = 0.05
+	nobles_loyalty_modifier = 0.05
+}
+
+gel_diplomatic_ties = {
+	heir_chance = 0.25
+	reduced_liberty_desire = 10
+}
+
+gel_expansion_goal = {
+ 	ae_impact = -0.1
+	core_creation = -0.1
+}
