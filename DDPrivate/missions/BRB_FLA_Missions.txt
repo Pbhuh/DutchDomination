@@ -1,0 +1,40 @@
+
+fla_slot4_branch = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = FLA
+			tag = BRB
+		}
+		always = no
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	fla_flemish_trade = {
+		icon = mission_dominate_home_trade_node
+		position = 1
+		
+		provinces_to_highlight = {
+			province_id = 1269
+		}
+		
+		trigger = {
+			1269 = { # English Channel
+				trade_share = {
+					country = ROOT
+					share = 15
+				}
+			}
+		}
+		effect = {
+			add_mercantilism = 2
+		}
+		ai_weight = {
+			factor = 500	#Tall
+		}
+	}
+	
+}

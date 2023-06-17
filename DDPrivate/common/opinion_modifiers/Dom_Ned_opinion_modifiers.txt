@@ -1,0 +1,19 @@
+sided_with_burgundy_friend = {
+	opinion = 10
+	yearly_decay = 0
+}
+
+sided_against_burgundy_friend = {
+	opinion = 10
+	yearly_decay = 0
+}
+
+sided_with_burgundy_foe = {
+	opinion = -10
+	yearly_decay = 0
+}
+
+sided_against_burgundy_foe = {
+	opinion = -10
+	yearly_decay = 0
+}

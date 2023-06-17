@@ -1,0 +1,86 @@
+
+HOL_ideas = {
+    start = {
+        navy_tradition = 1
+        naval_morale = 0.1
+    }
+    
+    bonus = {
+        naval_forcelimit_modifier = 0.50
+    }
+
+    trigger = {
+        tag = HOL
+    }
+    free = yes        #will be added at load.
+    
+    hol_swampy_land = {
+        defensiveness = 0.10
+        hostile_attrition = 1
+    }
+    hol_monding_rivieren = {
+         embargo_efficiency = 0.05
+         trade_efficiency = 0.05
+    }
+    hol_dutch_courage = {
+        land_morale = 0.1
+    }
+    hol_land_of_migrants = {
+        num_accepted_cultures = 1
+        promote_culture_cost = -0.25
+    }
+    hol_oostzeehandel = {
+         global_ship_cost = -0.1
+         merchants = 1
+    }
+    hol_amstelredam = {
+        inflation_reduction = 0.1
+        trade_efficiency = 0.05
+    }
+    hol_polders = {
+        development_cost = -0.1
+    }
+}
+
+#will update later
+VOC_ideas = {
+	start = {
+		global_prov_trade_power_modifier = 0.2
+		no_religion_penalty = yes
+	}
+	
+	bonus = {
+		global_trade_power = 0.15
+	}
+
+	trigger = {
+		tag = VOC
+	}
+	free = yes		#will be added at load.
+	
+	voc_joint_stock_company = {
+		inflation_reduction = 0.1
+	}
+	dutch_trading_spirit = {
+		merchants = 1
+		placed_merchant_power = 10
+	}
+	voc_east_india_monopolies = {
+		trade_efficiency = 0.1
+	}
+	instructie_voor_de_admiraliteiten = {
+		leader_naval_fire = 2
+		allowed_marine_fraction = 0.25
+	}
+	embrace_humanism = {
+		tolerance_heretic = 3
+	}
+	voc_right_to_wage_war = {
+		global_manpower_modifier = 0.1
+		global_sailors_modifier = 0.2
+	}
+	eic_colonial_exploitation = {
+		trade_company_investment_cost = -0.1
+		build_cost = -0.1
+	}
+}

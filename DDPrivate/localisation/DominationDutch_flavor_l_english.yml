@@ -1,0 +1,154 @@
+﻿l_english:
+ 
+ #############
+ # Modifiers #
+ #############
+ #CHO_belgian_chocolate: "Belgian Chocolate"
+ #desc_CHO_belgian_chocolate: "Belgian Chocolate"
+ #CHO_swiss_chocolate: "Swiss Chocolate"
+ #desc_CHO_swiss_chocolate: "Swiss Chocolate"
+ #CHO_estate_privilege_vassal: "Strong Ducal Vassal"
+ #desc_CHO_estate_privilege_vassal: "This vassal has been emboldened by the fact that it's given far more privileges."
+ ned_leuven_faculty:0 "Leuven Faculty"
+ desc_ned_leuven_faculty:0 "The glory of Leuven University attracts some of the sharpest minds to our realm"
+ ned_franeker_faculty:0 "Franeker Faculty"
+ desc_ned_franeker_faculty:0 "The glory of Franeker University attracts some of the sharpest minds to our realm"
+ ned_harderwijk_faculty:0 "Harderwijk Faculty"
+ desc_ned_harderwijk_faculty:0 "The glory of Harderwijk University attracts some of the sharpest minds to our realm"
+ efr_cirksena:0 "Cirksena Family"
+ desc_efr_cirksena:0 "The Cirksena's were an influental family of landholders who managed to secure control over most of our country"
+ fluyt_tradeship:0 "Fluytschepen"
+ desc_fluyt_tradeship:0 "The Dutch sailing vessel from Hoorn were a dedicated cargo vessel. It is not built for conversion in wartime to a warship, but carries twice the cargo."
+ ned_big_prosperous_burghers:0 "Prosperous Populace"
+ desc_ned_big_prosperous_burghers:0 "Prosperous Populace"
+ #
+ diplo_rep_neg_1: "Negative Reputation"
+ diplo_rep_neg_2: "Bad Reputation"
+ diplo_rep_neg_3: "Horrible Reputation"
+ diplo_rep_pos_1: "Positive Reputation"
+ diplo_rep_pos_2: "Good Reputation"
+ diplo_rep_pos_3: "Great Reputation"
+ #
+ 
+ fla_leiden_university_title: "Leuven University"
+ fla_leiden_university_desc: "Leuven University"
+ 
+ utr_bishop_of_munster: "Bishop of Münster"
+ utr_legacy_of_pope: "Legacy of Papacy"
+ utr_bishop_of_liege: "Bishop of Liège"
+ 
+ dutch_inundation: "Dutch Inundation"
+ experimental_warning_tt: "§REXPERIMENTAL ADDITION!§! \n\n"
+ ned_reunited_friesland: "Reunited Friesland"
+ 
+ ned_erasmus_middle: "Humanist Approach"
+ ned_erasmus_protestant: "Protestant Sympathies"
+ ned_erasmus_catholic: "Catholic Hardliner"
+ 
+ ned_statist_influences: "Statist Influences"
+ ned_orangist_influences: "Orangist Influences"
+ ned_doopsgezind: "The Doopsgezinden"
+ 
+ ned_hagenpreken_modifier: "The Hagenpreken Appeared"
+ ned_religious_persecution: "Religious Persecution"
+ ned_religious_tolerance: "Religious Tolerance"
+ 
+ gel_diplomatic_ties: "Diplamatic Ties"
+ gel_expansion_goal: "Expansive Aims"
+ 
+ ned_kaapstad: "Kaapstad Founded"
+ ned_seabeggars: "Legacy of the Seabeggars"
+ bur_subjects_pissed: "Subjects Annoyed"
+ ned_wish_for_liberty: "Wish for Liberty"
+ burgundian_successor: "Burgundian Successor"
+ 
+ #DECISIONS
+ #CHO_form_belgium_title: "@BEL Form the Belgian Nation"
+ #CHO_form_belgium_desc: "Without a unifying title, our realm is vulnerable to the depredations of our powerful neighbours. We have achieved a position of dominance in the former Roman province of Belgica and are now in a position to proclaim its restoration under our rule."
+ 
+ #Mercenaries
+ 
+ merc_arumer_zwarte_hoop: "Arumer Zwarte Hoop"
+ unlock_merc_arumer_zwarte_hoop_tt: "Unlock the mercenary company §YArumer Zwarte Hoop§! to recruit."
+ 
+ #Warnings?
+ 
+ overlord_doesnt_share_religion_tt: "Your §YOverlord: [Root.Overlord.GetName]§! doesn't have the same religion as you"
+ subject_conversion_blocked_tt: "Your §YOverlord: [Root.Overlord.GetName]§! can no longer forcefully change your §Yreligion§!"
+ warning_anabaptist_munster_tt: "§ROther nations will get a severe opinion penalty against you!§!"
+ schieringers_vetkopers_tt: "Weathered the troubles between the schieringers & vetkopers."
+ 
+ #Disasters
+ 
+ schieringers_vetkopers: "Schieringers and Vetkopers"
+ 
+ #Decision Requirements
+ 
+ waterlinie_inundation_require_tt: "Requires the completion of the mission"
+ dutch_fluyt_require_tt: "Requires the completion of the mission"
+ 
+ #Decisions
+ 
+ dutch_waterlinie_inundation_title: "Inundate the Dutch Waterlinie"
+ ned_fluyt_ship_title: "Construct the Fluyt Ships"
+ dutch_waterlinie_inundation_desc: "§REXPERIMENTAL ADDITION!§! \n\nInundation of the Waterlinie was a prime strategy by the Dutch Republic to avoid their heartland being invaded by foreign troops."
+ ned_fluyt_ship_desc: "§REXPERIMENTAL ADDITION!§! \n\nThe Dutch sailing vessel from Hoorn is a dedicated cargo vessel. It is not built for conversion in wartime to a warship, but carries twice the cargo."
+ dutch_revoke_waterlinie_inundation_title: "Revert the Inundation of the Waterlinie"
+ ned_revoke_fluyt_ship_title: "Revert the transformation of Fluytships"
+ #
+ #Holland Ideas
+ 
+ HOL_ideas:0 "Hollandic Ideas"
+ HOL_ideas_start:0 "Hollandic Traditions"
+ HOL_ideas_bonus:0 "Hollandic Ambition"
+ hol_polders:0 "Polders"
+ hol_polders_desc:0 "Holland is highly susceptible to flooding and in the unsettled weather of the 11th - 14th centuries there were multiple floods leading to the creation of the Zuiderzee and also salting the soil of coastal areas. We now have the technology to reclaim land allowing more productive agriculture."
+ hol_amstelredam:0 "Founding of Amstelredam"
+ hol_amstelredam_desc:0 "On the River Amstel a Dam was built which would soon grow to be one of the largest cities in the Low Countries. Many migrants would flock to this new city of Amsterdam"
+ hol_oostzeehandel:0 "Oostzeehandel"
+ hol_oostzeehandel_desc:0 "The Baltic Sea was of vital importance to Holland. With the Trade in the Baltics, the Hollanders were able to get the Wood they needed to build their ships and cities and the Grain they needed to feed the People and their Precious Cattle."
+ hol_land_of_migrants:0 "Het Land van Migranten"
+ hol_land_of_migrants_desc:0 "Holland has throughout history been a safehaven for many groups of people. These migrants brought with them many inventions and knowledge. They helped Holland become the most important Region of the Netherlands and would propel the Netherlands to become a World Power."
+ hol_swampy_land:0 "Marshes of Holland"
+ hol_swampy_land_desc:0 "Much of Holland was covered in marshes and large amounts of peatbog. The land was hostile to anyone not familiar with it's surrounding allowing the Count of Holland to easily ambush many of his enemies."
+ hol_monding_rivieren:0 "Rivierendelta"
+ hol_monding_rivieren_desc:0 "Holland was located at the mouth of the River Delta of the Rhine, Scheldt and Meuse. These rivers would at times change course and were excellent for Trading as they allowed the cities further up the river to be connected to the North Sea. By exploiting this strategic location we can become very powerful."
+ hol_dutch_courage:0 "Dutch Courage"
+ hol_dutch_courage_desc:0 "Foreign soldiers often remark on the bravery of our troops. Whether their bravery is caused by rations of gin as the foreigners believe, or by our superlative training regimen, it is not clear."
+ 
+ #Anabaptism
+ anabaptist: "Anabaptist"
+ anabaptist_religion_desc: "Anabaptism covers a wide range of more non-mainstream religious traditions inspired men such as Menno Simons. It found it's roots early on in the Protestant Reformation, but was rejected by many authorities as it questioned those. Leading to many emigrants and refugees, who propagated their believes. Sometimes violently, sometimes non-violently."
+ 
+ anabaptist_test_aspect: "Anabaptist Test Aspect"
+ desc_anabaptist_test_aspect: "Anabaptist Test Aspect"
+ 
+ #Reforms
+ peasants_chiefdom: "Peasant Dictatorship"
+ peasants_chiefdom_desc: "Peasant Dictators are Peasant Republics governed by a single ruler who managed to get hold of enough power to end democratic process. At least for a while. It could very well end in the current ruler taking full control and turning it in a monarchy."
+ PEASANT_CHIEFDOM: "Peasant Dictatorship"
+ 
+ #Renames
+ #BATAVIAN_REPUBLIC_NAME: "Batavian Republic" #rename of Revolutionary Netherlands
+ #HELVETIC_REPBULIC_NAME: ""
+ #KINGDOM_OF_HOLLAND_NAME: "Holland"
+ 
+ obj_convert_5_provinces_tooltip: "Convert §Y5§! Provinces"
+ 
+ #AREAS AND REGIONS
+ 
+ pacific_east_indies_region: "Pacific East Indies"
+ gulf_of_thailand_area: "Gulf of Thailand"
+ 
+ #Diplomatic Actions
+ influence_bishop_election: "Influence Bishop's Election"
+ influence_bishop_election_title: "Influence Bishop's Election"
+ influence_bishop_election_desc: "By spending some favors with the pope and the bishopric, we can influence the election of the next bishop."
+ influence_bishop_election_tooltip: "By spending some favors with the pope and the bishopric, we can influence the election of the next bishop."
+ influence_bishop_election_alert_tooltip: "Influence Bishop's Election"
+ 
+ #
+ sided_with_burgundy_friend: "Shared Burgundian Policy"
+ sided_against_burgundy_friend: "Shared Burgundian Policy"
+ sided_with_burgundy_foe: "Opposing Burgundian Policy"
+ sided_against_burgundy_foe: "Opposing Burgundian Policy"

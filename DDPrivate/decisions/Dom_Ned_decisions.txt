@@ -1,0 +1,129 @@
+country_decisions = {
+	
+	dutch_waterlinie_inundation = {
+		color = { 20 240 240 }
+		potential = {
+			OR = {
+				primary_culture = dutch
+				primary_culture = flemish
+				primary_culture = frisian
+			}
+			NOT = {
+				has_country_flag = dutch_waterlinie_decision
+			}
+		}
+		provinces_to_highlight = {
+			fort_level = 1 
+			owned_by = ROOT
+		}
+		allow = {
+			mission_completed = dom_ned_fixed_garrison_system_two
+		}
+	 	effect = {
+			every_owned_province = {
+				limit = {
+					fort_level = 1 
+				}
+				add_province_modifier = {
+					name = dutch_inundation
+					duration = -1
+				}
+			}
+			set_country_flag = dutch_waterlinie_decision
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				factor = 10
+				OR = {
+					war_with = FRA
+					war_with = ENG
+					war_with = SPA
+					war_with = HAB
+				}
+			}
+		}
+		ai_importance = 400
+	}
+	
+	ned_fluyt_ship = {
+		color = { 20 240 240 }
+		potential = {
+			OR = {
+				primary_culture = dutch
+				primary_culture = flemish
+				primary_culture = frisian
+			}
+			NOT = {				
+				has_country_flag = fluytship_dutch
+			}
+		}
+		provinces_to_highlight = {
+		}
+		allow = {
+			mission_completed = dom_ned_fluyt
+		}
+	 	effect = {
+			add_country_modifier = {
+				name = fluyt_tradeship
+				duration = -1
+			}
+			set_country_flag = fluytship_dutch
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_importance = 400
+	}
+	ned_revoke_fluyt_ship = {
+		color = { 20 240 240 }
+		potential = {
+			OR = {
+				primary_culture = dutch
+				primary_culture = flemish
+				primary_culture = frisian
+			}
+			has_country_flag = fluytship_dutch
+		}
+		provinces_to_highlight = {
+		}
+		allow = {
+		}
+	 	effect = {
+			add_treasury = -1000
+			remove_country_modifier = fluyt_tradeship
+			clr_country_flag = fluytship_dutch
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_importance = 400
+	}
+	dutch_revoke_waterlinie_inundation = {
+		color = { 20 240 240 }
+		potential = {
+			OR = {
+				primary_culture = dutch
+				primary_culture = flemish
+				primary_culture = frisian
+			}
+			has_country_flag = dutch_waterlinie_decision
+		}
+		provinces_to_highlight = {
+		}
+		allow = {
+		}
+	 	effect = {
+			every_owned_province = {
+				remove_province_modifier = dutch_inundation
+			}
+			clr_country_flag = dutch_waterlinie_decision
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_importance = 400
+	}
+	#remove dutch_inundation
+	#
+}
