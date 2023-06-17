@@ -23,10 +23,12 @@
  emp_ned_sea_beggars_desc: "The Sea Beggars or Watergeuzen took their name from the Geuzen, a confederation of nobles who asked the lady-protector of the netherlands to grant them more religious freedoms. Instead this lead to outright conflict. The Watergeuzen operated from the Sea and privateered against the Spanish. Originally sailing from the English Harbours, they gained fame by seizing the Town of Brielle."
  ned_sea_beggar_activity: "Trading Prowess of the Fluyt"
  #Provinces
- PROV1263:0 "Murman Sea"
- PROV1263_ADJ:0 "Murman"
- PROV1102:0 "Dina Arobi" #arab name alt. Cirne or Do-Cerne or Mascarenes 
- PROV4381:0 "Overijssel"
+ PROV1263: "Murman Sea"
+ PROV1263_ADJ: "Murman"
+ PROV1102: "Dina Arobi" #arab name alt. Cirne or Do-Cerne or Mascarenes 
+ PROV4381: "Overijssel"
+ 
+ south_west_pacific_region: "Tasman Sea" #Or Pacific Oceania
  
  HOL_ADJ: "Hollander" #Holland =/= Netherlands
  

@@ -1,7 +1,3 @@
-Towards the Spice
-multiple choice mission to locate a way east
-for each different path taken get a different reward
-
 northern route -
 rename Barentsz Sea to Barents sea, try and find earlier name for it
 get local tradepower in this area or improve relations with nearby nations
@@ -11,12 +7,23 @@ gain relations with Japan, if you are the first christian nation to reach make y
 else, gain trade power?
 ADD trust to japan or favors
 
-eastern route - 
-find mauritius, dodos event maybe
+- - - - - - - - 
+
+Watergeuzen Gov Reform tie in with mission
+
+- - - - - - - - 
+
+add development cost redux prov modifier + 1 buildingslot  in each province that fit the 25 dev + buildings
+
+- - - - - - - - 
+
+Spice Islands contact mission
 
 - - - - - - - - 
 
 
-Rework of provinces in the artic - more colonizable provinces, but with very very heavy growth penalties.
 
-	
+
+
+####Rework of provinces in the artic - more colonizable provinces, but with very very heavy growth penalties.
+

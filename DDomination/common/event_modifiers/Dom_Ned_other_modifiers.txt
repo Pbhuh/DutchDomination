@@ -18,6 +18,10 @@ fluyt_tradeship = {
 	global_ship_trade_power = 1.0
 }
 
+burgundian_successor = {
+	
+}
+
 
 #STANDARD
 

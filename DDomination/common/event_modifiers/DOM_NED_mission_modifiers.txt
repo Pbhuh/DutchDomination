@@ -97,3 +97,23 @@ gel_expansion_goal = {
  	ae_impact = -0.1
 	core_creation = -0.1
 }
+
+ned_kaapstad = {
+	range = 0.20
+	global_colonial_growth = 5
+}
+
+ned_seabeggars = {
+	allowed_marine_fraction = 0.1 
+	land_forcelimit = 3
+}
+
+bur_subjects_pissed = {
+	vassal_income = -0.1
+	reduced_liberty_desire = -10 
+}
+
+ned_wish_for_liberty = {
+	liberty_desire = 5
+	land_morale = 0.025
+}

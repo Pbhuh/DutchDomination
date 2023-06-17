@@ -56,94 +56,16 @@
  gel_diplomatic_ties: "Diplamatic Ties"
  gel_expansion_goal: "Expansive Aims"
  
+ ned_kaapstad: "Kaapstad Founded"
+ ned_seabeggars: "Legacy of the Seabeggars"
+ bur_subjects_pissed: "Subjects Annoyed"
+ ned_wish_for_liberty: "Wish for Liberty"
+ burgundian_successor: "Burgundian Successor"
+ ned_city_investments: "City Investments"
+ 
  #DECISIONS
  #CHO_form_belgium_title: "@BEL Form the Belgian Nation"
  #CHO_form_belgium_desc: "Without a unifying title, our realm is vulnerable to the depredations of our powerful neighbours. We have achieved a position of dominance in the former Roman province of Belgica and are now in a position to proclaim its restoration under our rule."
- 
- 
- ### ### ###
- #Events
- dutch_domination.EVTNAME1: "The United Netherlands?"
- dutch_domination.EVTOPTA1: "Unity all the lowlands"
- dutch_domination.EVTOPTB1: "Defend the North"
- dutch_domination.EVTDESC1: "With our recent success and expansion of our state, we must now choose whether we focus on securing a stable stable far enough away from our southern neighbours or expand across most of the lowlands and perhaps incur the wrath of our southern neighbour."
-
- dutch_domination.EVTNAME2: "Wisdom of Erasmus"
- dutch_domination.EVTOPTA2: "We must embrace more radical options in regards to how to save Christianity."
- dutch_domination.EVTOPTB2: "Erasmus knows best, we can't tolerate further degredation of our Faith."
- dutch_domination.EVTOPTC2: "Anyone who dares question the Church must be dealt with appropriately."
- dutch_domination.EVTOPTD2: "Erasmus is a fool, we must instead listen to the Anabaptist Preachers."
- dutch_domination.EVTDESC2: "Desiderius Erasmus Roterodamus, better known as Erasmus, was a humanist and the greatest scholar of the northern Renaissance, the first editor of the New Testament and also an important figure in patristics and classical literature who had great influence on theological debate during his life. As a man of the middle ground, his views made him a beacon for those who valued liberty more than orthodoxy. \n\n We must weigh his judgment and deal with our religious matters. With increasing tensions in Christianity, we must now choose what to do. Do we blindly follow the Church or take action to preserve the Faith."
- 
- dutch_domination.201.t: "Reevaluating our choices"
- dutch_domination.201.d: "With developments in our country, perhaps it's time we reevaluate the choices we made with regards to how we followed Erasmus advice."
- #dutch_domination.9.a: "Establish the Vereenigde Oostindische Compagnie"
- 
- dutch_domination.EVTNAME3: "Tolerance or Persecution"
- dutch_domination.EVTOPTA3: "We should strife for tolerance, free tought leads to more inventions."
- dutch_domination.EVTOPTB3: "We simply cannot allow wrong-thinkers in our new state. They must be dealt with."
- dutch_domination.EVTDESC4: "The Anabaptists began as an offshoot, but quickly gained ground in large parts of Europe and especially here in the Lowlands. A few influental figures have now risen up around this movement. Do we stand with the Charismatic but Radical Jan Matthys or we do instead throw in our lot with Menno Simons?"
- 
- 
- dutch_domination.EVTNAME4: "Anabaptist Struggles"
- dutch_domination.EVTOPTA4: "Join Jan Matthys and found a new Jerusalem."
- dutch_domination.EVTOPTB4: "Menno Simons is the right choice for us."
- 
- dutch_domination.EVTNAME5: "Anabaptist Preachers"
- dutch_domination.EVTOPTA5: "Fascinating."
- dutch_domination.EVTOPTB5: "Persecute"
- dutch_domination.EVTDESC3: "With our state coming into being further we must settle the debate around religion. Will we tolerate defiation from our Faith or should we persecute wrong-thinkers."
- dutch_domination.EVTDESC5: "It's come to our attention that a group of Preachers from Zürich have reached our nation and are preaching about rebaptizing oneselves. How shall we handle them?"
- 
- dutch_domination.EVTNAME7: "Willem Barentsz and Het Behouden Huys"
- dutch_domination.EVTDESC7: "After a few earlier attempts to find the Northeastern Passage to the Asia, Willem Barentsz reached Nova Zembla. Here he was forced to shelter for Winter. Sadly he didn't survive to return home."
- dutch_domination.EVTOPTA7: "We shall honor his memory." 
- 
- dutch_domination.EVTNAME701: "The Mascarenes"
- dutch_domination.EVTDESC701: "While sailing pass the Cape of Good Hope, our ships have stumbled upon a archepelago of islands. The Mascarenes feature a bunch of islands, but one in particular stands out. It seems to be inhabited by giant chickens!"
- dutch_domination.EVTOPTA701: "We should name this island in honor of our ruler" 
- 
- dutch_domination.EVTNAME8: "Power Struggles in the Republic"
- dutch_domination.EVTDESC8: "The Republic is suffering from internal power struggles between the Statists and Orangists, making it harder to push through reforms and truly become a functional great power that can rival anyone. If we are to make a bid for the future, we must decide between these two factions and settle this once and for all."
- dutch_domination.EVTOPTA8: "The Orangists are the ones who have liberated our nation from the tyranny of overlords." 
- dutch_domination.EVTOPTB8: "The Statists have kept peace and increased our Prosperity." 
- 
- dutch_domination.9.t: "Vereenigde Oostindische Compagnie"
- dutch_domination.9.d: "Vereenigde Oostindische Compagnie was formed in 1602. It was an independant state funded private company with a monopoly on the overseas trade in the East Indies. It was the first publicly traded company in the world."
- dutch_domination.9.a: "Establish the Vereenigde Oostindische Compagnie"
- dutch_domination.9.b: "We can administrate the East Indies ourselves"
- dutch_domination.9.c: "We will see how this company will fare..."
- 
- dom_ned_skieringers_vetkopers.EVTNAME1: "Skieringers en Fetkeapers"
- dom_ned_skieringers_vetkopers.EVTDESC1: "Since the economic downturn of the 14th Century, the Frisian lands have politically fragmented, where rich landowners have attempted to establish themselves as Nobles. This ultimately led to the Great Frisian War only a few decades ago, in which East Frisia became independant from the rest of Friesland and is now ruled by a local. \n Meanwhile, the troubles haven't ended and the factions are still at eachothers throat. If we are to restore peace and stability we must act."
- dom_ned_skieringers_vetkopers.EVTOPTA1: "We must deal with this." 
- 
- dom_ned_skieringers_vetkopers.EVTNAME2: "End of Turmoil"
- dom_ned_skieringers_vetkopers.EVTDESC2: "With the actions taken, the conflict has mostly settled down. It's time our nation recovered from this period of time and make decisions for the future."
- dom_ned_skieringers_vetkopers.EVTOPTA2: "By seeking a strong overlord, we can avoid factional tensions in the future." 
- dom_ned_skieringers_vetkopers.EVTOPTC2: "We must decide our own path from here on." 
- dom_ned_skieringers_vetkopers.EVTOPTB2: "We won't tolerate the foreign influence and must look to the city of Groningen for protection" 
- 
- dom_ned_skieringers_vetkopers.EVTNAME3: "Conflicts Flare Up"
- dom_ned_skieringers_vetkopers.EVTDESC3: "Once again the conflicts have appeared in the countryside. We must deal with this."
- dom_ned_skieringers_vetkopers.EVTOPTA3: "Side with the Skieringers." 
- dom_ned_skieringers_vetkopers.EVTOPTB3: "Side with the Vetkopers." 
- dom_ned_skieringers_vetkopers.EVTOPTC3: "This conflict has gone far too long, there are no sides to take." 
- 
- dom_ned_skieringers_vetkopers.EVTNAME4: "Donia-Wars"
- dom_ned_skieringers_vetkopers.EVTDESC4: "While the exact reasons for this conflict are uncertain, multiple different feuds between different chiefs and family feuds led to the three chiefs of the Harinxma family from Heeg, Sneek and IJlst, which can be referred to as the Schieringse party to fight their opponents, who were seven of their cousins, from the Donia family, sons of Sierck Harinxma at the Doniahuis in Oosterend. These were originally Schieringer, but sought their allies with the 'Vetkoperse' chieftains Gale Galama van Koudum, Jancko Douwema van Langweer and Doitse Albada van Jirnsum. The Donia War started in the southwest corner of Westergo and spread from there to the Zevenwouden."
- dom_ned_skieringers_vetkopers.EVTOPTA4: "Side with the the Harixma's" 
- dom_ned_skieringers_vetkopers.EVTOPTB4: "Side with the Donia's" 
- 
- dom_ned_skieringers_vetkopers.EVTNAME5: "Outside Help"
- dom_ned_skieringers_vetkopers.EVTDESC5: "The conflict has been raging for a long period now. The fields lay devastated thanks to the conflict. We cannot simply allow this to continue without reprocussions. Perhaps it's time to find help outside of Frisia, to deal with this conflict."
- dom_ned_skieringers_vetkopers.EVTOPTA5: "We must seek a capable ruler in the Holy Roman Empire to protect us." 
- dom_ned_skieringers_vetkopers.EVTOPTB5: "The city of Groningen will protect us instead." 
- dom_ned_skieringers_vetkopers.EVTOPTC5: "We have no need of outside forces." 
- 
- dom_ned_skieringers_vetkopers.7.t: "Ulrich Cirksena"
- dom_ned_skieringers_vetkopers.7.d: "Ulrich Cirksena was a son of Enno Cirksena, a chief of East Frisia."
- dom_ned_skieringers_vetkopers.7.a: "Pick Ulrich Cirksena"
  
  #Mercenaries
  
@@ -214,5 +136,20 @@
  
  obj_convert_5_provinces_tooltip: "Convert §Y5§! Provinces"
  
+ #AREAS AND REGIONS
+ 
+ pacific_east_indies_region: "Pacific East Indies"
+ gulf_of_thailand_area: "Gulf of Thailand"
+ 
+ #Diplomatic Actions
+ influence_bishop_election: "Influence Bishop's Election"
+ influence_bishop_election_title: "Influence Bishop's Election"
+ influence_bishop_election_desc: "By spending some favors with the pope and the bishopric, we can influence the election of the next bishop."
+ influence_bishop_election_tooltip: "By spending some favors with the pope and the bishopric, we can influence the election of the next bishop."
+ influence_bishop_election_alert_tooltip: "Influence Bishop's Election"
+ 
  #
- dutch_domination.9.a.tt: "§Y[Root.GetName]§! releases the §YVereenigde Oostindische Compagnie§! in §YEast Indies§!.\n§YThe VOC§! becomes a §YCommercial Enterprise§! subject of §Y[Root.GetName]§!."
+ sided_with_burgundy_friend: "Shared Burgundian Policy"
+ sided_against_burgundy_friend: "Shared Burgundian Policy"
+ sided_with_burgundy_foe: "Opposing Burgundian Policy"
+ sided_against_burgundy_foe: "Opposing Burgundian Policy"

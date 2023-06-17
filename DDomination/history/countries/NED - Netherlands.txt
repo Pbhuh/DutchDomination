@@ -22,6 +22,7 @@ capital = 4383 #Haag
 		leader = { name = "Willem van Oranje"	type = general	fire = 3	shock = 3	manuever = 4	siege = 1 }
 	}
 }
+1560.1.1 = { set_country_flag = ned_chose_protestant set_country_flag = ned_chose_small }
 
 1565.1.1 = { leader = {	name = "W. Bloys van Treslong"	type = admiral	fire = 3	shock = 2	manuever = 4	siege = 0	death_date = 1594.1.1 } }
 

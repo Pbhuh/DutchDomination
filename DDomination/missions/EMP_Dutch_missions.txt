@@ -96,18 +96,18 @@ emp_ned_slot1_branch = {
 		}
 		
 		effect = {
-			630 = {
-				if = {
-					limit = {
-						NOT = { is_permanent_claim = ROOT }
-						NOT = { is_core = ROOT }
-					}
-					add_permanent_claim = ROOT
-				}
-			}
+			#630 = {
+			#	if = {
+			#		limit = {
+			#			NOT = { is_permanent_claim = ROOT }
+			#			NOT = { is_core = ROOT }
+			#		}
+			#		add_permanent_claim = ROOT
+			#	}
+			#}
 			add_country_modifier = {
 				name = "ned_ceylon_mod"
-				duration = "5475"
+				duration = "9125"
 			}
 		}
 	}
@@ -161,9 +161,8 @@ emp_ned_slot1_branch = {
 					name = "ned_zeelandia_mod"
 					duration = "-1"
 				}
-				add_base_tax = 2
-				add_base_production = 2
-				add_base_manpower = 2
+				add_base_production = 1
+				add_base_manpower = 1
 			}
 		}
 	}
@@ -179,11 +178,39 @@ emp_ned_slot1_branch = {
 			has_discovered = ROOT
 		}
 		trigger = {
-			4182 = {
-				owned_by = ROOT
+			OR = {
+				4182 = {
+					owned_by = ROOT
+				}
+				#AND = {
+				custom_trigger_tooltip = {
+					tooltip = ned_shogun_tt
+					any_country = {
+						has_reform = shogunate
+						#ROOT = { 
+						#	owes_favors = { 
+						#	who = PREV
+						#	value = 75
+						#	}
+						#}
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
+					}
+				}
+			#}
 			}
 		}
 		effect = {
+			if = {
+				limit = {
+					NOT = {
+						owns = 4182
+					}
+				}
+			4182 = { cede_province = root }
+			}
 			1376 = {
 				add_trade_modifier = {
 					who = ROOT
@@ -233,6 +260,7 @@ emp_ned_slot2_indies_branch = {
 			}
 		}
 		
+		
 		trigger = {
 			trade_company_indonesia = {
 				has_discovered = ROOT
@@ -243,16 +271,25 @@ emp_ned_slot2_indies_branch = {
 			OR = {
 			indonesia_region = {
 				has_port = yes
+				is_city = yes
 				owned_by = ROOT
 			}
 			moluccas_region = {
 				has_port = yes
+				is_city = yes
 				owned_by = ROOT
 			}
 			}
 		}
 		effect = {
 			lanka_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			banten_area = {
 				limit = {
 					NOT = { is_permanent_claim = ROOT }
 					NOT = { is_core = ROOT }
@@ -285,6 +322,9 @@ emp_ned_slot2_indies_branch = {
 		effect = {
 			630 = {
 				rename_capital = "Batavia"
+				add_base_tax = 2
+				add_base_production = 2
+				add_base_manpower = 2
 			}
 			malacca_area = {
 				limit = {
@@ -313,6 +353,9 @@ emp_ned_slot2_indies_branch = {
 			}
 		}
 		effect = {
+			malacca_area = { #placeholder
+				add_base_production = 1
+			}
 			taiwan_area = {
 				limit = {
 					NOT = { is_permanent_claim = ROOT }
@@ -437,8 +480,8 @@ emp_ned_slot3_colonial_branch = {
 				
 		trigger = {
 			if = {
-				limit = { NOT = { 833 = { is_city = yes } } }
-				833 = { owned_by = ROOT is_city = yes }
+				limit = { NOT = { 1177 = { is_city = yes } } }
+				1177 = { owned_by = ROOT is_city = yes }
 			}
 			else = {
 				custom_trigger_tooltip = {
@@ -462,7 +505,33 @@ emp_ned_slot3_colonial_branch = {
 		}
 		
 		effect = {
-			add_treasury = 300
+			add_country_modifier = {
+				duration = 7300
+				name = ned_kaapstad
+			}
+			tooltip = {
+				1177 = { add_base_tax = 2 add_base_production = 2 add_base_manpower = 2 }
+			}
+			hidden_effect = {
+			if = {
+				limit = {
+					1177 = { country_or_non_sovereign_subject_holds = ROOT }
+				}
+				1177 = { add_base_tax = 2 add_base_production = 2 add_base_manpower = 2 }
+			}
+			else_if = {				
+				limit = {
+					1179 = { country_or_non_sovereign_subject_holds = ROOT }
+				}
+				1179 = { add_base_tax = 1 add_base_production = 1 add_base_manpower = 1 }
+			}
+			else_if = {				
+				limit = {
+					833 = { country_or_non_sovereign_subject_holds = ROOT }
+				}
+				833 = { add_base_tax = 1 add_base_production = 1 add_base_manpower = 1 }
+			}
+			}
 		}
 	}
 	
@@ -487,7 +556,12 @@ emp_ned_slot3_colonial_branch = {
 		}
 		
 		effect = {
-			add_treasury = 300
+			add_treasury = 250
+			#custom tooltip
+			trade_company_south_africa = {
+				limit = { country_or_non_sovereign_subject_holds = ROOT }
+				add_base_manpower = 1
+			}
 		}
 	}
 	
@@ -508,8 +582,12 @@ emp_ned_slot3_colonial_branch = {
 		}
 		
 		effect = {
-			create_admiral = {
-				tradition = 80
+			define_explorer = {
+				name = "Abel Tasman"
+				fire = 4
+				shock = 2
+				manuever = 5
+				siege = 0
 			}
 			set_country_flag = ned_nova_hollandia_flag
 		}
@@ -868,7 +946,7 @@ emp_ned_slot4_colony_branch = {
 	}
 	
 	cho_ned_discover_hudson_bay = {
-		icon = settle_north_america
+		icon = mission_advance_to_the_dnieper
 		required_missions = { emp_ned_charter_the_wic }
 		position = 10
 		completed_by = 1640.1.1
@@ -898,12 +976,10 @@ emp_ned_slot4_colony_branch = {
 				limit = {
 					is_random_new_world = yes
 				}
+				add_prestige = 15
 			}
 			else = {
-				add_country_modifier = {
-					name = "por_brazil_colonial"
-					duration = 5475
-				}
+				add_prestige = 15
 			}
 			
 		}
@@ -958,7 +1034,7 @@ emp_ned_slot4_colony_branch = {
 	}
 	
 	cho_ned_beaver_fur_trade = {
-		icon = settle_north_america
+		icon = mission_control_fur_trade
 		required_missions = { emp_ned_settle_north_america }
 		position = 12
 		completed_by = 1640.1.1
@@ -985,7 +1061,7 @@ emp_ned_slot4_colony_branch = {
 					who = ROOT
 					duration = 5475
 					power = 50
-					key = DUTCH_DEJIMA #TEMPORARY
+					key = NED_FURTRADE
 				}
 			}
 		}
@@ -1265,7 +1341,7 @@ emp_ned_slot5_colony_branch = {
 	
 	
 	emp_ned_explore_caribbean = {
-		icon = explore_caribbean
+		icon = mission_colonize_the_caribbean
 		required_missions = { emp_ned_charter_the_wic }
 		position = 10
 		completed_by = 1550.1.1
