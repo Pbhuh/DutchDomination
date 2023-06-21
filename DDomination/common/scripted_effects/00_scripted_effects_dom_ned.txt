@@ -1,0 +1,5 @@
+switch_missions_with = {
+	set_country_flag = mission_branch_$flag$_$option$
+	custom_tooltip = pol_impact_future_missions_tt
+	swap_non_generic_missions = yes
+}

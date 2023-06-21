@@ -1,0 +1,321 @@
+﻿l_english:
+ 
+ #################
+ #Low Countries
+ 
+ #Eco Missions
+ 
+ dom_ned_kaasmarkten_title: "Cheese Markets"
+ dom_ned_kaasmarkten_desc: "The Low Countries were able to exploit their lands to produce a lot of dairy. Because of our great connections to other parts of Europe, we can easily profit off this valuable trade and increase our income."
+ dom_ned_hanseatic_relations_title: "Hanseatic Relations"
+ dom_ned_hanseatic_relations_desc: "The Hollander-Wendic Wars, the conflict between the Vetkopers and Schieringers make the relations with the Hanseatic League tensious. Some cities in the Netherlands have interest in aligning ourselves further with them, while others feel that they are a rival to our trade."
+ 
+ dom_ned_cloth_industry_title: "Flemish Cloth"
+ dom_ned_cloth_industry_desc: "The region of flanders has been famous for it's cloth. We must invest into our most lucrative export and make sure we can continue making our region one of the richest in Europe."
+ dom_ned_english_wool_title: "English Wool"
+ dom_ned_english_wool_desc: "To secure the production of Flemish Cloth, we must also secure it's primary resource. The British Islands have tons of wool we have been using and we must make sure we can hold on to it."
+ dom_ned_moedernegotie_title: "Moedernegotie"
+ dom_ned_moedernegotie_desc: "The grain of the Baltic has traditionally been shipped west by our merchants, but there's still so many opportunities there for us to take advantage of. If we were to expand our presence in the Baltic markets, we could earn enough money to start thinking about funding an expedition to find even more places to do business."
+ dom_ned_zeemacht_title: "Zeemacht"
+ dom_ned_zeemacht_desc: "The Iberians constantly eye our trade and even our lands with clearly envious eyes. We must be ready to fend them off!"
+ dom_ned_new_amsterdam_title: "Settle New Amsterdam"
+ dom_ned_new_amsterdam_desc: "The Americas produce many lucrative goods which we would be foolish to ignore. It's vital that we establish a presence in the north, where we could perhaps found a city. This city could become a major world center of trade."
+ dom_ned_dutch_university_title: "[Root.GetUniNameNetherlands] University"
+ dom_ned_dutch_university_desc: "The Low Countries are home to many provinces each with a high degree of autonomy. Each province has wanted to emphasize eductation in it's own way. Honest discourse and intellectual freedom are the foundations upon which our universities rest. State support and promotion of our esteemed and open institutions of higher learning is sure to attract talented minds from across Europe."
+ 
+ 
+ #Naval Missions
+ 
+ dom_ned_build_up_navy_title: "Build a Fleet"
+ dom_ned_build_up_navy_desc: "For our nation to be successful we must make sure that we not only defend ourselves from Land, but also from Sea. A Fleet will help with this."
+ dom_ned_fluyt_title: "The Fluyt"
+ dom_ned_fluyt_desc: "This Dutch sailing vessel from Hoorn is a dedicated cargo vessel. It is not built for conversion in wartime to a warship, but carries twice the cargo. This should give us a strong advantage against our enemies."
+ 
+ #Conquest Missions
+ 
+ dom_ned_leo_belgicus_title: "Leo Belgicus"
+ dom_ned_leo_belgicus_desc: "The Lion of the Low Countries, Leo Belgicus, was a symbolic shape of all the counties and provinces of the Netherlands united as one. It is time we take this symbol to reality and take control over all the lands that rightfully belong to us."
+ dom_ned_leo_belgicus_fla_brb_title: "Leo Belgicus"
+ dom_ned_leo_belgicus_fla_brb_desc: "The Lion of the Low Countries, Leo Belgicus, was a symbolic shape of all the counties and provinces of the low countries united as one. It is time we take this symbol to reality and take control over all the lands that rightfully belong to us."
+ 
+ dom_ned_mission_unknown1_title: "Branching Mission"
+ dom_ned_mission_unknown1_desc: "Branching"
+ dom_ned_mission_unknown2_title: "Branching Mission"
+ dom_ned_mission_unknown2_desc: "Branching"
+ dom_ned_mission_unknown3_title: "Branching Mission"
+ dom_ned_mission_unknown3_desc: "Branching"
+ dom_dutch_mission_unknown4_title: "Branching Mission"
+ dom_dutch_mission_unknown4_desc: "Branching"
+ dom_dutch_mission_unknown5_title: "Branching Mission"
+ dom_dutch_mission_unknown5_desc: "Branching"
+ dom_dutch_mission_unknown6_title: "Branching Mission"
+ dom_dutch_mission_unknown6_desc: "Branching"
+ 
+ dom_ned_assert_dutch_sovereignty_title: "Assert Our Sovereignty"
+ dom_ned_assert_dutch_sovereignty_desc: "We cannot tolerate our wealth being siphoned off to line the pockets of some far-flung noble any longer. It is paramount that we gain full independence and the right to dictate our own future."
+ dom_ned_lowlands_one_title: "Expand into Lowlands"
+ dom_ned_lowlands_one_desc: "While for most the Lowlands for an obstacle as the people here are resistant to outsiders and the marshes make it dangerous to invade, this is our home. With the homeground advantage, we can take control over these lands for ourselves."
+ dom_ned_lowlands_two_small_title: "Secure the North"
+ dom_ned_lowlands_two_small_desc: "By securing the North, we can invest in development of all our lands and increase the defensiveness, while not overextending ourselves too much. This should greatly help to improve our economic situation."
+ dom_ned_lowlands_two_title: "Lowlands Reconquest"
+ dom_ned_lowlands_two_desc: "Yet more of our people are controlled by foreign masters. It is our duty to seek their freedom."
+ dom_ned_fixed_garrison_system_two_title: "Fixed Garrison System" #Inundation?
+ dom_ned_fixed_garrison_system_two_desc: "Our homelands are not large, which means it is all the more important to defend what we do have. We must establish a strong garrison system that can protect our beloved country."
+ dom_ned_fixed_garrison_system_title: "Fixed Garrison System"
+ dom_ned_fixed_garrison_system_desc: "Our homelands are not large, which means it is all the more important to defend what we do have. We must establish a strong garrison system that can protect our beloved country."
+ dom_ned_leo_belgicus_two_title: "Southern Buffer" ##Southern Buffer Barrier Traktaat
+ dom_ned_leo_belgicus_two_desc: "Southern Buffer - §RWIP§!"
+ 
+ #Subject Missions
+ 
+ dom_ned_groot_privilege_title: "Groot Privilege"
+ dom_ned_groot_privilege_desc: "On February 3, 1477, a meeting of the States General was urgently called to discuss the matter of the Burgundian Succession and Mary's Inheritance. The States were prepared to recognize Mary of Burgundy as monarch and to support her with financial resources, if certain rights were involved in return. All points were discussed and laid down by Mary in a feudal agreement, the Grand Privilege or Groot Privilege"
+ dom_ned_eedverbond_der_edelen_title: "Eedverbond der Edelen"
+ dom_ned_eedverbond_der_edelen_desc: "With the Protestant Reformation in full effect and conflicts on the rise, reformed and catholic nobles gathered into an alliance and begged the governoress of the low countries to be more humane towards the inhabitants. This alliance was known as the Eedverbond der Edelen. But in the end the Nobles would be remembered more as Beggars."
+ dom_ned_plakaat_van_verlatinghe_title: "Plakkaat van Verlatinghe"
+ dom_ned_plakaat_van_verlatinghe_desc: "The Plakkaat van Verlatinghe or Act of Abjuration was a Declaration of Independence by the provinces of the Netherlands against the then ruling king of Spain. It stated that it freed the provinces of the duties it had to the King and found him unfit to rule. - §RWIP§!"
+ dom_ned_the_burgundians_title: "The Burgundians"
+ dom_ned_the_burgundians_desc: "For a long time, the low countries were fragmented. Now the Burgundians are expanding rapidly in our lands. We must decide how we interact with them."
+ dom_ned_burgundian_netherlands_title: "Burgundian Netherlands"
+ dom_ned_burgundian_netherlands_desc: "The Burgundian Netherlands are the term applied to the lands in the Low Countries, held by the Duke of Burgundy. Nowadays, especially in the southern parts of the Low Countries, the term Burgundian is applied to it's lavish culture and it's more generous spending opposed to the frugal North. - §RWIP§!"
+ dom_ned_mission_sub_unknown_title: "Branching Mission"
+ dom_ned_mission_sub_unknown_desc: "Branching Mission"
+ 
+ plakaat_abjuration_tt: "§RWIP§! Spawn event allowing you to elect a monarch or become a republic"
+ 
+ #Exploration Missions
+ 
+ cho_ned_kaapstad_title: "Kaapstad"
+ cho_ned_kaapstad_desc: "Setting up a waystation near the Cape can be vital for our further travels to the East Indies."
+ cho_ned_beaver_fur_trade_title: "Beaver Fur Trade"
+ cho_ned_beaver_fur_trade_desc: "The Americas produce many lucrative goods which we would be foolish to ignore. We could perhaps engage in the beaver fur trade and seek some sort of accommodation with the natives."
+ cho_ned_discover_hudson_bay_title: "Discover the Hudson"
+ cho_ned_discover_hudson_bay_desc: "Henry Hudson was an English Explorer hired by the Dutch to explore a northern passage to the east. If we send him west, perhaps we can make a path to the East through the artic circle."
+ cho_ned_settle_suriname_title: "Settle Suriname"
+ cho_ned_settle_suriname_desc: "The Guianas make for a great place to start a South American Colony. With the dense Amazon seperating the Brazilian lands from here and the many rivers we can potentially defend it from other adversaries."
+ dom_ned_find_spice_islands_title: "Find the Spice Islands"
+ dom_ned_find_spice_islands_desc: "We must send our explorers across all the ends of the Earth to make sure we can find the lucrative Spice Islands and exploit them for our personal gain."
+ dom_ned_dutch_cartography_title: "Dutch Cartography"
+ dom_ned_dutch_cartography_desc: "The netherlands was famous for it's cartographers and explorers, Mercator, Ortelius and Frisius as example of famous Cartographers."
+ 
+ ned_found_a_path_spice_tt: "Find a path §YNorth§!, §YEast§! or §YWest§! to the Spice Islands"
+ 
+ dom_ned_groot_desseyn_title: "Groot Desseyn"
+ dom_ned_groot_desseyn_desc: "Groot Desseyn was a war plan by the Dutch State to cripple the Portuguese and Spanish in their colonial ambitions. By targetting all Portuguese colonies, they hoped to be able to make a lucrative profit. \n\n§RWarning§!: Completing this mission starts a §Ytimed§! objective\n"
+ dom_ned_sail_west_title: "Sail West"
+ dom_ned_sail_west_desc: "Sail West - Connection Mission - §RWIP§!"
+ dom_ned_round_the_cape_title: "Round the Cape"
+ dom_ned_round_the_cape_desc: "Round the Cape - Connection Missions basically - §RWIP§!"
+ dom_ned_brazilian_exp_title: "Brazilian Expansion"
+ dom_ned_brazilian_exp_desc: "Brazilian Expansion"
+ dom_ned_zilvervloot_title: "Capture the Zilvervloot"
+ dom_ned_zilvervloot_desc: "Capture the Zilvervloot"
+ dom_ned_siege_luanda_title: "Besiege Luanda"
+ dom_ned_siege_luanda_desc: "Besiege Luanda" 
+ dom_ned_gold_coast_title: "Dutch Gold Coast"
+ dom_ned_gold_coast_desc: "Dutch Gold Coast" 
+ emp_ned_oceania_exploration_title: "Oceania Exploration" 
+ emp_ned_oceania_exploration_desc: "Oceania Exploration" 
+ 
+ #Urbanization
+ 
+ dom_ned_further_urbanization_title: "Expand the Cities"
+ dom_ned_further_urbanization_desc: "Our towns are already prosperous and populous, but our neighbors' cities are rapidly growing. We must help our cities grow further, lest [Root.GetName] become a backwater."
+ dom_ned_commercial_infrastructure_title: "Chambers of Commerce"
+ dom_ned_commercial_infrastructure_desc: "Our warehouses are full to the brim, our merchants are earning money faster than they can spend it - to keep up with our growing economy, we must expand our nation's commercial infrastructure."
+ dom_ned_further_urbanization_1_title: "Expand the State"
+ dom_ned_further_urbanization_1_desc: "Our towns are already prosperous and populous, but our neighbors' cities are rapidly growing. We can help our cities grow or instead take up arms and expand our state at our Neighbors expense."
+ dom_ned_commercial_infrastructure_1_title: "Chambers of Commerce"
+ dom_ned_commercial_infrastructure_1_desc: "Our warehouses are full to the brim, our merchants are earning money faster than they can spend it - to keep up with our growing economy, we must expand our nation's commercial infrastructure."
+ dom_ned_further_urbanization_2_title: "Expand the Cities"
+ dom_ned_further_urbanization_2_desc: "Our towns are already prosperous and populous, but our neighbors' cities are rapidly growing. We must help our cities grow further, lest [Root.GetName] become a backwater."
+ dom_ned_commercial_infrastructure_2_title: "Chambers of Commerce"
+ dom_ned_commercial_infrastructure_2_desc: "Our warehouses are full to the brim, our merchants are earning money faster than they can spend it - to keep up with our growing economy, we must expand our nation's commercial infrastructure."
+ 
+ #Republic Missions
+ 
+ dom_ned_control_of_the_state_title: "Control of the State"
+ dom_ned_control_of_the_state_desc: "It is time we expanded our reach over the state, we must stop our political rivals and improve our efficiency." #add admin bonuses, gov cap?
+ 
+ dom_ned_orangist-statist_unknown1_title: "Branching Mission"
+ dom_ned_orangist-statist_unknown1_desc: "Branching"
+ dom_ned_orangist-statist_unknown2_title: "Branching Mission"
+ dom_ned_orangist-statist_unknown2_desc: "Branching"
+ 
+ dom_ned_dutch_polder_title: "Create Dutch Polders"
+ dom_ned_dutch_polder_desc: "If we are to finish the Polders in Holland it will improve our knowledge of land reclamation. With plenty of lakes in our nation, we can drain them with sophisticated windmills, the land that is left can then be turned into new farmland. These so called Polders will greatly improve our production."
+ ned_polder_bonus_tt: "\nThe §YMagnificent§! level of the §YDutch Polders§! will gain a complimentary modifier"
+ ned_25_25_tt: "\nGain §Y25§! Trust and Favors from every §YAlly§! with at least §G50§! opinion"
+ 
+ dom_ned_ties_in_germany_title: "Ties in Germany"
+ dom_ned_ties_in_germany_desc: "The modern Royal House originates from the German State of [NSA.GetName], they came in possession of lands around Breda and acquired the Principality of Orange. Leading to the dynasty of Orange-Nassau. - §RWIP§!"
+ dom_ned_eastern_business_title: "Eastern Business"
+ dom_ned_eastern_business_desc: "We have many connections to the East with the Rhine propagating trade, our nobles marrying theirs and the constant struggles with the Balance of Powers in Europe. - §RWIP§!"
+
+ #Burgundian Missions
+
+ dom_ned_bur_utrecht_title: "Bishop of Utrecht"
+ dom_ned_bur_utrecht_desc: "The Bishop of Utrecht is a powerful position, it we are to appoint our own Bishop, we will be able to sway the politics of the Bishopric."
+ 
+ dom_ned_bur_duchy_of_gelre_title: "Duchy of Gelre"
+ dom_ned_bur_duchy_of_gelre_desc: "The Duchy of Gelre was pawned off to us for 300,000 Rhenish Florins, when Arnold died, the duchy passed to us."
+ 
+ dom_ned_bur_palace_of_coudenberg_title: "Palace of Coudenburg"
+ dom_ned_bur_palace_of_coudenberg_desc: "The Palace of Coudenburg became the center of administration of all the Low Countries."
+ dom_ned_enable_construction_palace_tt: "Enables the construction of the §YPalace of Coudenberg§!"
+ 
+ #Religious Missions  
+ 
+ dom_ned_erasmus_starter_title: "Erasmus"
+ dom_ned_erasmus_starter_desc: "The philosopher Erasmus was one of the first individuals to ponder if the Church in Rome was perhaps wrong. While not rejecting the church, his ideas were influential in the thoughts of religion in the Low Countries."
+ 
+ dom_ned_doops2_unknown_title: "Branching Mission"
+ dom_ned_doops2_unknown_desc: "Branching"
+ dom_ned_mission_unknown2_title: "Branching Mission"
+ dom_ned_mission_unknown2_desc: "Branching"
+
+ dom_ned_hagenpreek_title: "Hagenpreek"
+ dom_ned_hagenpreek_desc: "The Hagenpreek were a practice of Preaching in a field in the beginning of the Reformation. These sermons will be a great way to propagate our faith to the people."
+ dom_ned_beeldenstorm_title: "Beeldenstorm"
+ dom_ned_beeldenstorm_desc: "It is time to undo ourselves of the lavish iconography of the catholics. We must burn and destroy these to be true believers."
+ ned_religious_unity_2_title: "Religious Unity"
+ ned_religious_unity_2_desc: "The time has come to find unity once more. These Religious struggles must end."
+ 
+ dom_ned_anabaptists_title: "The Anabaptists"
+ dom_ned_anabaptists_desc: "The Anabaptists were"
+ dom_ned_munster_title: "The City of Münster"
+ dom_ned_munster_desc: "With the Peasant War in full swing, we can now act and spread the ideals of our belief. The City of Münster lies in front of us, if we are to take control of it, we can create the foundations of a Religious Empire."
+ dom_ned_war_against_the_world_title: "War against the World"
+ dom_ned_war_against_the_world_desc: "The sinners must all bow down to our new Religious Empire. New Jerusalem shall be the foundation of our new empire and from there, we will take control of the World."
+ dom_ned_menno_simons_title: "Menno Simons"
+ dom_ned_menno_simons_desc: "Menno Simons was a religious leader who came to believe in the Anabaptist Cause. He rejected the Violence shown in Münster, which was not scriptual and instead focused on baptism by repetance and seperation from this world."
+ dom_ned_settle_the_world_title: "Settle the World"
+ dom_ned_settle_the_world_desc: "Many around us question our beliefs, perhaps it is time we spread out around the world and found a new place to call home, avoiding the bloodshed from the past."
+ #dom_ned_anabaptists_desc: "The Anabaptists"
+ #dom_ned_anabaptists_title: "The Anabaptists"
+ #dom_ned_anabaptists_desc: "The Anabaptists"
+ 
+ dom_ned_council_of_trent_title: "Council of Trent"
+ dom_ned_council_of_trent_desc: "Concilium Tridentinum, held in Trent, were gatherings of the Church Leaders to discuss how to handle the Protestant Reformation. By taking a stance, we can push our political agenda on this council."
+ dom_ned_strengthen_unity_title: "Strengthen Unity"
+ dom_ned_strengthen_unity_desc: "Strengthen Unity"
+ 
+ #Unique Missions
+ 
+ gel_dynastic_ties_title: "Dynastic Ties"
+ gel_dynastic_ties_desc: "Our nation has a history of marriage ties with nearby feudal states. We must once more rely on these ties if we are to succeed in staying independant."
+ gel_kleefland_title: "Matter of Kleefland"
+ gel_kleefland_desc: "The Duchy of Cleves has a dynastic history with our State. Nobody would question our expansion into the lands of Cleves"
+ gel_julich_union_title: "Union with Gullik"
+ gel_julich_union_desc: "The Duchy of Jülich-Berg would be unified with the Duchy of Cleves, forming the United Duchy of Jülich-Berg-Cleves"
+ gel_title_of_gelre_title: "Ducal Title"
+ gel_title_of_gelre_desc: "We can pawn off the title of Duke of Gelre to a wealthy benefactor. In turn, we can get some much needed gold¤ to fund our endevours."
+ gel_guelders_wars_title: "Guelders Wars"
+ gel_guelders_wars_desc: "We must make sure that no foreign power takes control of our duchy or even the low countries. We must fight them all off." 
+ 
+ fri_schieringers_vetkopers_title: "Schieringers and Vetkopers"
+ fri_schieringers_vetkopers_desc: "The Frisian lands have politically fragmented, local landowners began expressing themselves as minor nobility and aligned themselves with the skieringers, while more rural peasantry is instead in support of the Vetkeapers. The factions are at eachothers throat. If we are to restore peace and stability we must act."
+ fri_frisian_hero_title: "[Root.GetFrisianHeroName]"
+ fri_frisian_hero_desc: "[Root.GetFrisianHeroDesc]"
+ fri_aftermath_title: "Civil War Aftermath"
+ fri_aftermath_desc: "The Frisian Civil war has left our lands devastated, but now we must go onwards to a brighter future."
+ fri_reclaim_frisian_lands_title: "Reclaim Frisian Lands"
+ fri_reclaim_frisian_lands_desc: "The Frisian Lands were historically far more widespread, by expanding into them once more we can reclaim our lost lands."
+ 
+ utr_papal_control_title: "Utrechtian Papacy"
+ utr_papal_control_desc: "Pope Hadrianus, or Adrian, was a Dutch Pope who was elected at the end of the 15th Century."
+ utr_reclaim_north_east_title: "Reclaim the Northeast"
+ utr_reclaim_north_east_desc: "We have a papal duty to reassert our dominance over the lands to the Northeast of ours."
+ utr_expand_into_munster_title: "Bishopric of Münster"
+ utr_expand_into_munster_desc: "The Bishopric of Münster is claiming dominion over lands that we control. We must show them what happens when you question our state."
+ utr_conquer_liege_title: "Conquer Liège"
+ utr_conquer_liege_desc: "The Bishop of Liège is weak. With the discovery of Burgundy meddling in it's election, we can weaken their claim and take control of the Bishopric ourselves."
+ utr_ijssel_cities_title: "Hanseatic IJssel Cities"
+ utr_ijssel_cities_desc: "The many Hanseatic IJssel Cities in the Low Countries are rich and influential. In our feudal land lie Zwolle, Deventer and Kampen. We can use them to increase our income."
+
+ gel_if_complete_diplomatically: "\nIf we complete the mission with §YRoyal Marriages§!. We will gain the following reward:"
+ gel_if_complete_50_dev: "\nIf we complete the mission with §Y10 Development Growth§!. We will gain the following reward:"
+ 
+ #mission effect tooltips
+ ned_fluyt_option_tt: "Enables the decision: §MConstruct the Fluyt Ships§!. Which can further expand the trade capacity of the light ship"
+ ned_waterlinie_option_tt: "Enables the decision: §MInundate the Dutch Waterlinie§!. Which can increase our nations defense against enemies." 
+ ned_choose_persecution_tt: "\nIf we have chosen §Mpersecution§! of heretics, we will also gain the following reward:"
+ ned_barentszzee_passed_tt: "\nIf we complete the mission while §Y[1263.GetName]§! has been charted by us, we will also gain the following reward:"
+ ned_capehorn_passed_tt: "\nIf we complete the mission while §Y[1539.GetName]§! has been charted by us, we will also gain the following reward:"
+ ned_mauritius_passed_tt: "\nIf we complete the mission while §Y[1102.GetName]§! has been charted by us, we will also gain the following reward:"
+ ned_if_we_rivaled_tt: "\nIf we have §Y[HSA.GetName]§! rivaled, we will also gain the following reward:"
+ ned_subject_of_tt: "\nIf we are a subject of §Y[BUR.GetName]§!, the following will happen:"
+ every_neighbour_province_claimed: "Gain a claim on all neighbouring provinces in the Low Countries. Currently this would claim:"
+ ned_if_choose_small_netherlands_1_tt: "\nIf we choose to only reclaim the §YNorthern Netherlands§! this mission will lead us to focus on the §Yeconomy§! there."
+ ned_if_choose_big_netherlands_1_tt: "\nIf we choose to only reclaim all of the §YLow Countries§! this mission will lead us to focus to unify and compete with other nations around us."
+ ned_if_choose_small_netherlands_1_tt: "\nIf we choose to only reclaim the §YNorthern Netherlands§! this mission will lead us to focus on strengthening our Northern §YDefense§!."
+ ned_if_choose_big_netherlands_1_tt: "\nIf we choose to only reclaim all of the §YLow Countries§! this mission will lead us to focus to unifying the Low Countries."
+ ned_if_choose_religion_tt: "\nDependent on the religious decisions we make, these missions will reflect our stance."
+ ned_align_emperor_tt: "\nIf we have §Maligned§! ourselves with §Y[Emperor.GetName]§!, we will also gain the following reward:"
+ ned_align_overlord_tt: "\nIf we have §Maligned§! ourselves with §Y[Overlord.GetName]§!, we will also gain the following reward:"
+ ned_orangists_netherlands_tt: "\nIf we go down the §YOrangist§! Path, we will be able to gain a Hereditary Stadholder Government Reform"
+ ned_statists_netherlands_tt: "\nIf we go down the §YStatists§! Path, we will be able to gain a Republican Government Reform"
+ NED_FURTRADE: "Fur Trade"
+ ned_branch_sub_tt: "\nIf we pick to side with §Y[BUR.GetName]§!, we will get an option to establish ourselves as the home base of the §Y[BUR.GetAdjective]s§!."
+ ned_branch_sub_2_tt: "\nIf we pick to decide to oppose §Y[BUR.GetName]§!, we will get an option to gain §Yindependence§!."
+ side_with_burgundy_tt: "\nEvery country with the same choice gain:"
+ side_with_burgundy_foe_tt: "\nEvery country with the opposite choice gain:"
+ alternatively_tt: "\nAlternatively:"
+ bur_conquered_gel_tt: "If we have §Yconquered§! or a subject owns §Y[99.GetName]§! and §Y[1742.GetName]§! we will gain:"
+ bur_alternative_gel_tt: "\nAlternatively, we can purchase a claim on the title to the Duchy of §Y[GEL.GetName]§!, giving us:"
+ ned_naval_hegemon_tt: "If we complete this mission, while being a §YNaval Hegemon§!, we instead gain:"
+ 
+ fri_conquer_provinces_tt: "\nFor each seperate province we §Yconquer§! or our subject §Ycontrols§! we will get the following reward:"
+ dutch_polders_development_tt: "Every coastal province owned by us in the low countries region gets 1 base production"
+ title_gelre_tt: "§Y[BUR.GetName]§! or it's inheritor has at least §Y300§!¤"
+ 
+ bur_state_reform_tt: "Gain access to the §YBurgundian State§! Tier 1 Reform."
+ sub_becomes_senior_tt: "Make §Y[THIS.GetName]§! a Senior Partner"
+ 
+ #fra_if_choose_to_break_habsburg_ring_by_conquering_swaths_of_the_germanic_provinces_tt:0 "If we choose to conquer the §YHoly Roman Empire§! this mission will lead us to conquer large portions of §YNorth§! & §YSouth Germany§!"
+ #pru_access_franconian_conquest_success_tt:0 "\nShould we accept the union with Ansbach in the '§YFranconian Hohenzollerns§!' event, we will have §Y5§! years to complete the following timed objective for the §YFranconian Conquest§! mission:\n\n§MSuccess§!:"
+ #pru_access_franconian_conquest_failure_tt:0 "\n§RFailure§!:\nWe will lose our lands in §YUpper§! and §YLower Franconia§! and suffer the following:\nAggressive Expansion: §R+15§!"
+
+ dom_ned_desseyn_success_tt: "\nShould we accept this mission, we will have §Y5§! years to complete the following timed objective for the §YGroot Desseynt§! mission:\n\n§MSuccess§!:"
+ dom_ned_desseyn_failure_tt: "§RFailure§!:\nWe will lose our admiral §YPiet Hein§! and suffer the following:\nAggressive Expansion: §R+15§!"
+ ned_brazilconquer_tt: "Take control over §Y5§! provinces in the §YBrazilian§! Colonial Region owned by any §YIberian§! Culture Group nation."
+ 
+ #Powerprojection
+ ned_desseyn_powerp_brazil: "Victory in Brazil"
+ ned_desseyn_powerp_luanda: "Victory in Luanda"
+ ned_desseyn_powerp_gold_coast: "Victory on the Gold Coast"
+ 
+ #mission tooltips
+ round_the_cape_tt: "Reach [1460.GetName] with any ship"
+ ned_shogun_tt: "The §YShogunate§! has at least §Y100§! opinion of us."
+ NED_zilvervloot_tt: "Privateer a Treasure Fleet for more than §Y100§!¤"
+ #NED_zilvervloot_tt: "Privateer a Treasure Fleet from any §YIberian§! nation"
+
+ #mission event insight
+ ned_control_state_tt: "This event allows us access to different §Ymissions§! favoring §YOrangists§! or §YStatists§!"
+ ned_establish_voc_at: "This event allows us to establish the @VOC §YVOC§! in the East Indies as our §YCommercial Enterprise§! subject."
+ bur_subjectgold_accept_tt: "This event allows our §YOverlord§! to weigh our offer of gold. If they are to §Yaccept§!, we will:"
+ bur_subjectgold_reject_tt: "\nAlternatively, if they §Yreject§! our offer they will:"
+ bur_subject_coalition_tt: "This event will force our §YOverlord§! to decide on how to handle our unified front. If they are to accept our demands, §Y[HAI.GetName]§! and §Y[LUX.GetName]§! are released, alternatively, all subjects will gain liberty desire."
+ ned_burgundians_tt: "This event allows us to choose how we interact with §Y[BUR.GetName]§!."
+ gel_offer_gold_tt: "This event allows §Y[BUR.GetName]§! or it's Inheritor to give us some gold, resulting in:"
+ 
+ #dynamic mission strings 
+ string_leuven: "Leuven"
+ string_leiden: "Leiden"
+ string_franeker: "Franeker"
+ string_harderwijk: "Harderwijk"
+ TOOLTIP_CUSTOM_UNIVERSITY: "[Root.GetUniNameNetherlandsPROV]: Owned by [Root.GetName]"
+ string_brabant: "Brabant"
+ string_den_haag: "Den Haag"
+ string_fryslan: "Fryslân"
+ string_gelre: "Gelre"
+ string_grutte_pier: "Grutte Pier"
+ string_cirksena: "The Cirksena's"
+ string_grutte_pier_desc: "Grutte Pier or Pier Gerlofs Donia was a freedom fighter, rebel, pirate famous for defending the Frisian Freedom. With the Arumer Swarte Heap he managed to fight off and control large chunks of Friesland against the Habsburg overlords."
+ string_cirksena_desc: "The Cirksena Family was a large landowning family in East Frisia which managed to slowly unify most of the territory through marriages and diplomacy. Their efforts led to them becoming counts in the territory and their dynasty would last till it died and and the territory passed to the rulers of Brandenburg."
+ 
+ #
+ fri_westfriesland_title: "Westfriesland"
+ fri_westfriesland_desc: "The lands of Westfriesland have been taken over by the Hollanders for a few centuries now. It is time to return the Frisian Freedom to Westfriesland."
+ 

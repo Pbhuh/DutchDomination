@@ -1,0 +1,202 @@
+
+#Swedish Relations / Baltic Diplomacy Gothenburg/Dutch/Trade increase
+#Bakker-Schut
+
+dom_ned_uncat_1_group = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = FLA
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = BRB
+			tag = EFR
+			tag = GRN 
+		}
+		always = no
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_ned_1 = {
+		icon = mission_hanseatic_city
+		required_missions = { }
+		position = 16
+		#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
+		
+		trigger = {
+			
+		}
+		effect = {
+			#add_explorer
+			if = {
+				limit = {
+					NOT = { advisor_exists = 887 }
+				}			
+				define_advisor = {
+					type = navigator
+					name = "Mercator"
+					culture = flemish
+					discount = yes
+					skill = 2
+					#location = 92 #Brabant
+				}
+			}
+			define_explorer = {
+				name = "Willem Barentsz"
+				fire = 4
+				shock = 2
+				manuever = 5
+			}
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	dom_ned_2 = {
+		icon = settle_north_america
+		required_missions = {  }
+		position = 12
+		completed_by = 1640.1.1
+		
+		provinces_to_highlight = {
+		
+			#has_discovered = ROOT
+			#NOT = { owned_by = ROOT }
+		}
+		
+		trigger = {
+			#if = {
+			#	limit = {
+			#		is_random_new_world = yes
+			#	}
+			#}
+			#else = {
+			#	new_york_area = {
+			#		type = all
+			#		has_discovered = ROOT
+			#	}
+			#}
+		}
+		
+		effect = {
+			
+		}
+	}
+	
+	cho_ned_3 = {
+		icon = settle_north_america
+		required_missions = {  }
+		position = 17
+		completed_by = 1640.1.1
+		
+		provinces_to_highlight = {
+			area = new_york_area
+			has_discovered = ROOT
+			NOT = { owned_by = ROOT }
+		}
+		
+		trigger = {
+			if = {
+				limit = {
+					is_random_new_world = yes
+				}
+			}
+			else = {
+				new_york_area = {
+					type = all
+					has_discovered = ROOT
+				}
+			}
+		}
+		
+		effect = {
+			
+		}
+	}
+	
+	emp_ned_4 = {
+		icon = settle_north_america
+		required_missions = {  }
+		position = 18
+		completed_by = 1640.1.1
+		
+		provinces_to_highlight = {
+			area = new_york_area
+			has_discovered = ROOT
+			NOT = { owned_by = ROOT }
+		}
+		
+		trigger = {
+			if = {
+				limit = {
+					is_random_new_world = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = cas_carib_rnw
+					any_owned_province = {
+						continent = new_world
+					}
+				}
+			}
+			else_if = {
+				limit = { NOT = { 965 = { is_city = yes } } }
+				965 = { owned_by = ROOT is_city = yes }
+			}
+			else = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 5
+					colonial_region = colonial_eastern_america
+					is_city = yes
+				}
+			}
+		}
+		
+		effect = {
+			add_country_modifier = {
+				name = "por_brazil_colonial"
+				duration = 5475
+			}
+		}
+	}
+	
+	cho_ned_5 = {
+		icon = settle_north_america
+		required_missions = {  }
+		position = 19
+		completed_by = 1640.1.1
+		
+		trigger = {
+			#any_ally = { 
+				# OR = {
+			#	culture_group = iroquoian
+			#	has_divert_trade = yes #???
+				# }
+			#}
+			OR = {
+				any_owned_province = { colonial_region = colonial_eastern_america trade_goods = fur }
+				any_ally = { 
+					culture_group = iroquoian
+					any_owned_province = { trade_goods = fur }
+				}
+			}
+		}
+		
+		effect = {
+			1500 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = 5475
+					power = 25
+					key = NED_FURTRADE
+				}
+			}
+		}
+	}
+}
