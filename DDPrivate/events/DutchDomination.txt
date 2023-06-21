@@ -1,0 +1,1285 @@
+namespace = dutch_domination
+#normal_or_historical_nations = yes
+#https://imgur.com/a/pmEhA
+#mission_selector
+country_event = {
+	id = dutch_domination.1
+	title = "dutch_domination.EVTNAME1"
+	desc = "dutch_domination.EVTDESC1"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		
+	}
+	
+	option = {
+		name = "dutch_domination.EVTOPTA1" # Enact
+		ai_chance = { factor = 1 }
+		set_country_flag = ned_chose_large
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes
+		holland_area = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}
+		north_brabant_area = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}
+		frisia_area = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}		
+		flanders_area = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}
+		brabant_area = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}			
+	}
+	option = {
+		name = "dutch_domination.EVTOPTB1" # Refuse to enact
+		ai_chance = { factor = 3 }
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_small
+		swap_non_generic_missions = yes
+		holland_area = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}
+		north_brabant_area = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}
+		frisia_area = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}
+	}
+}
+
+#mission_selector
+country_event = {
+	id = dutch_domination.2
+	title = "dutch_domination.EVTNAME2"
+	desc = "dutch_domination.EVTDESC2"
+	picture = ADVISOR_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		
+	}
+	
+	option = {
+		name = "dutch_domination.EVTOPTA2" #Erasmus doesn't go far enough - Protestant choices
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 25
+				OR = {
+					tag = GEL
+					tag = HOL
+					tag = FLA
+					tag = BRB
+					tag = FRI
+					tag = EFR
+				}
+			}
+		}
+		set_country_flag = ned_chose_protestant
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes 
+		add_country_modifier = {
+			name = "ned_erasmus_protestant"
+			duration = 18250
+		}
+		#add_country_modifier 
+	}
+	option = {
+		name = "dutch_domination.EVTOPTB2" #We should adhere to erasmus his words and reform catholicism
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 25
+				OR = {
+					tag = HOL
+					tag = FLA
+					tag = BRB
+					tag = GRN #catholic town
+					tag = UTR #bishopric should be catholic
+				}
+			}
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_catholic #tolerant?
+		swap_non_generic_missions = yes
+		add_country_modifier = {
+			name = "ned_erasmus_middle"
+			duration = 18250
+		}
+		#add_country_modifier 
+	}
+	option = {
+		name = "dutch_domination.EVTOPTC2" #Heretics are wrong
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 25
+				tag = UTR #bishopric should be catholic
+			}
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_catholic
+		swap_non_generic_missions = yes
+		add_country_modifier = {
+			name = "ned_erasmus_catholic"
+			duration = 18250
+		}
+		#add_country_modifier 
+	}
+	option = {
+		name = "dutch_domination.EVTOPTD2"
+		ai_chance = { 
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = {
+					OR = {
+					#Menno Simons was a frisian, Emden was home to anabaptists, everyone else should really avoid this.
+					tag = EFR
+					tag = FRI
+					}
+				}
+			}
+		}
+		trigger = {
+			has_country_flag = anabaptists_have_appeared
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_doopgsgezind
+		swap_non_generic_missions = yes
+		add_country_modifier = {
+			name = "ned_doopsgezind"
+			duration = 18250
+		}
+		change_religion = anabaptist
+		capital_scope = {
+			change_religion = anabaptist
+		}
+		#add_country_modifier 
+	}
+}
+
+
+#mission_selector fixer
+country_event = {
+	id = dutch_domination.201
+	title = "dutch_domination.201.t"
+	desc = "dutch_domination.201.d"
+	picture = ADVISOR_eventPicture
+	
+	mean_time_to_happen = {
+		days = 1
+	}
+	
+	trigger = {
+		OR = {
+			AND = {
+				has_country_flag = ned_chose_catholic
+				NOT = {
+					religion = catholic
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = "dutch_domination.EVTOPTA2" #Erasmus doesn't go far enough - Protestant choices
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 25
+				OR = {
+					tag = GEL
+					tag = HOL
+					tag = FLA
+					tag = BRB
+					tag = FRI
+					tag = EFR
+					NOT = { religion = catholic }
+				}
+			}
+		}
+		set_country_flag = ned_chose_protestant
+		clr_country_flag = ned_chose_catholic
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes
+	}
+	option = {
+		name = "dutch_domination.EVTOPTB2" #We should adhere to erasmus his words and reform catholicism
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 25
+				OR = {
+					tag = HOL
+					tag = FLA
+					tag = BRB
+					tag = GRN #catholic town
+					tag = UTR #bishopric should be catholic
+				}
+			}
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_catholic #tolerant?
+		clr_country_flag = ned_chose_protestant
+		swap_non_generic_missions = yes
+	}
+	option = {
+		name = "dutch_domination.EVTOPTC2" #Heretics are wrong
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 25
+				tag = UTR #bishopric should be catholic
+			}
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_catholic
+		clr_country_flag = ned_chose_protestant
+		swap_non_generic_missions = yes
+	}
+	option = {
+		name = "dutch_domination.EVTOPTD2"
+		ai_chance = { 
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = {
+					OR = {
+					#Menno Simons was a frisian, Emden was home to anabaptists, everyone else should really avoid this.
+					tag = EFR
+					tag = FRI
+					religion = anabaptist
+					}
+				}
+			}
+		}
+		trigger = {
+			has_country_flag = anabaptists_have_appeared
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_doopgsgezind
+		clr_country_flag = ned_chose_protestant
+		clr_country_flag = ned_chose_catholic
+		swap_non_generic_missions = yes
+		change_religion = anabaptist
+		capital_scope = {
+			change_religion = anabaptist
+		}
+	}
+}
+
+#mission_selector
+country_event = {
+	id = dutch_domination.3
+	title = "dutch_domination.EVTNAME3"
+	desc = "dutch_domination.EVTDESC3"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		
+	}
+	
+	option = {
+		name = "dutch_domination.EVTOPTA3" #
+		custom_tooltip = pol_impact_future_missions_tt 
+		set_country_flag = ned_chose_tolerance
+		swap_non_generic_missions = yes 
+		#add_country_modifier 
+	}
+	option = {
+		name = "dutch_domination.EVTOPTB3" #
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_persecution
+		swap_non_generic_missions = yes
+		#add_country_modifier 
+	}
+}
+
+#mission_selector
+country_event = {
+	id = dutch_domination.4
+	title = "dutch_domination.EVTNAME4"
+	desc = "dutch_domination.EVTDESC4"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		
+	}
+	
+	option = {
+		name = "dutch_domination.EVTOPTA4" #
+		custom_tooltip = pol_impact_future_missions_tt 
+		set_country_flag = doopsgezind_militant
+		swap_non_generic_missions = yes
+		86 = { add_permanent_claim = ROOT }
+		#add_country_modifier
+	}
+	option = {
+		name = "dutch_domination.EVTOPTB4" #
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = doopsgezind_pacifist
+		swap_non_generic_missions = yes
+		#add_country_modifier 
+	}
+}
+
+#Anabaptists in the lowlands
+country_event = {
+	id = dutch_domination.5
+	title = "dutch_domination.EVTNAME5"
+	desc = "dutch_domination.EVTDESC5"
+	picture = COURT_eventPicture
+	
+	trigger = {
+		current_age = age_of_reformation
+		is_year = 1520
+		NOT = {
+			has_country_flag = dutch_dom5_happened
+		}
+	}
+	
+	mean_time_to_happen = {
+		months = 12
+	}
+	
+	immediate = {
+		set_country_flag = dutch_dom5_happened
+	}
+	
+	option = { #accept
+		ai_chance = { 
+			factor = 1
+		}
+		name = "dutch_domination.EVTOPTA5" #
+		custom_tooltip = pol_impact_future_missions_tt 
+		set_country_flag = anabaptists_have_appeared
+	}
+	option = { #reject
+		ai_chance = { 
+			factor = 3
+		}
+		name = "dutch_domination.EVTOPTB5" #
+		custom_tooltip = pol_impact_future_missions_tt
+	}
+}
+
+#country_event = {
+#	id = dutch_domination.6
+#	title = "dutch_domination.EVTNAME6"
+#	desc = "dutch_domination.EVTDESC6"
+#	picture = COURT_eventPicture
+#	
+#	trigger = {
+#		current_age = age_of_reformation
+#		is_year = 1520
+#		always = no
+#	}
+#	
+#	mean_time_to_happen = {
+#		months = 12
+#	}
+#	
+#	option = { #accept
+#		name = "dutch_domination.EVTOPTA6" #
+#		change_government =	theocracy
+#	}
+#	option = { #reject
+#		name = "dutch__d"
+#	}
+#	option = { #reject
+#		name = "dutch_domination.EVTOPTB6" #
+#		random_war_enemy_country = {
+#			random_owned_province = {
+#				limit = {
+#					has_port = yes  	
+#					NOT = {
+#					border_distance = {
+#						who = ROOT
+#						distance = 100
+#					} 
+#					}
+#				}
+#				marine_infantry = ROOT
+#				marine_infantry = ROOT
+#				marine_infantry = ROOT
+#			}
+#		}
+#		random_owned_province = {
+#			limit = { has_port = yes }
+#			light_ship = ROOT
+#		}
+#	}
+#	option = {
+#		name = "dutch_dutch_dutch"
+#		unlock_merc_company = {
+#			merc_company = merc_arumer_zwarte_hoop
+#			free_merc = yes
+#		}
+#	}
+#}
+
+
+country_event = { #Willem Barrentz
+	id = dutch_domination.7
+	title = "dutch_domination.EVTNAME7"
+	desc = "dutch_domination.EVTDESC7"
+	picture = COLONIZATION_eventPicture
+		
+	trigger = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = FLA
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = BRB
+			tag = EFR
+			tag = GRN
+		}
+		1263 = {
+			OR = {
+				 light_ships_in_province = ROOT
+				 heavy_ships_in_province = ROOT
+				 galleys_in_province = ROOT
+				 transports_in_province = ROOT
+			}
+		}
+		NOT = {
+			has_country_flag = flag_passed_nova_zembla
+		}
+	}
+	
+	option = { #close
+		name = "dutch_domination.EVTOPTA7"
+		ai_chance = { 
+			factor = 1
+		}
+		if = {
+			limit = { mission_completed = dom_ned_dutch_cartography }
+			kill_leader = {
+				type = "Willem Barentsz"
+			}
+			create_explorer = {
+				tradition = 100
+			}
+		}
+		hidden_effect = {
+			set_country_flag = flag_passed_nova_zembla
+		}
+	}
+}
+
+country_event = { #Mauritius
+	id = dutch_domination.701
+	title = "dutch_domination.EVTNAME701"
+	desc = "dutch_domination.EVTDESC701"
+	picture = COLONIZATION_eventPicture
+	
+	trigger = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = FLA
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = BRB
+			tag = EFR
+			tag = GRN
+		}
+		OR = {
+		1454 = {
+			OR = {
+				 light_ships_in_province = ROOT
+				 heavy_ships_in_province = ROOT
+				 galleys_in_province = ROOT
+				 transports_in_province = ROOT
+			}
+		}
+		1455 = {
+			OR = {
+				 light_ships_in_province = ROOT
+				 heavy_ships_in_province = ROOT
+				 galleys_in_province = ROOT
+				 transports_in_province = ROOT
+			}
+		}
+		}
+		not = {
+			has_country_flag = flag_passed_mauritius
+		}
+	}
+	
+	option = { #close
+		name = "dutch_domination.EVTOPTA701"
+		ai_chance = { 
+			factor = 1
+		}
+		#maybe tie it with the dodo event
+		hidden_effect = {
+			set_country_flag = flag_passed_mauritius
+		}
+	}
+}
+
+country_event = { #Kaap Hoorn
+	id = dutch_domination.702
+	title = "dutch_domination.EVTNAME702"
+	desc = "dutch_domination.EVTDESC702"
+	picture = COLONIZATION_eventPicture
+	
+	fire_only_once = yes
+	
+	trigger = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = FLA
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = BRB
+			tag = EFR
+			tag = GRN
+		}
+		OR = {
+		1539 = {
+			OR = {
+				 light_ships_in_province = ROOT
+				 heavy_ships_in_province = ROOT
+				 galleys_in_province = ROOT
+				 transports_in_province = ROOT
+			}
+		}		
+		1595 = {
+			OR = {
+				 light_ships_in_province = ROOT
+				 heavy_ships_in_province = ROOT
+				 galleys_in_province = ROOT
+				 transports_in_province = ROOT
+			}
+		}
+		}
+	}
+	
+	option = { #close
+		name = "dutch_domination.EVTOPTA702"
+		ai_chance = { 
+			factor = 1
+		}
+		hidden_effect = {
+			set_country_flag = flag_passed_kaap_horn
+		}
+	}
+}
+
+country_event = { #The Cape
+	id = dutch_domination.703
+	title = "dutch_domination.EVTNAME703"
+	desc = "dutch_domination.EVTDESC703"
+	picture = COLONIZATION_eventPicture
+	
+	fire_only_once = yes
+	
+	trigger = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = FLA
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = BRB
+			tag = EFR
+			tag = GRN
+		}
+		1460 = {
+			OR = {
+				 light_ships_in_province = ROOT
+				 heavy_ships_in_province = ROOT
+				 galleys_in_province = ROOT
+				 transports_in_province = ROOT
+			}
+		}
+	}
+	
+	option = { #close
+		name = "dutch_domination.EVTOPTA703"
+		ai_chance = { 
+			factor = 1
+		}
+		#maybe tie it with the dodo event
+		hidden_effect = {
+			set_country_flag = flag_passed_kaap_horn
+		}
+	}
+}
+
+country_event = {
+	id = dutch_domination.8
+	title = "dutch_domination.EVTNAME8"
+	desc = "dutch_domination.EVTDESC8"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		tag = NED
+	}
+		
+	option = {
+		name = "dutch_domination.EVTOPTA8" #
+		ai_chance = { 
+			factor = 1
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_orangist_path
+		swap_non_generic_missions = yes
+	}
+	option = {
+		name = "dutch_domination.EVTOPTB8" #
+		ai_chance = { 
+			factor = 1
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_statist_path
+		swap_non_generic_missions = yes
+	}
+}
+
+# The VOC copy of East india company
+country_event = {
+	id = dutch_domination.9
+	title = dutch_domination.9.t
+	desc = dutch_domination.9.d
+	picture = MERCHANTS_ARGUING_eventPicture
+	is_triggered_only = yes
+	
+	#Establish this VOC
+	option = {
+		name = dutch_domination.9.a
+		custom_tooltip = dutch_domination.9.a.tt
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+					region = moluccas_region
+					region = indonesia_region
+					}
+				}
+				add_core = VOC
+				if = {
+					limit = { is_core = ROOT }
+					remove_core = ROOT
+				}
+			}
+			release = VOC
+			create_subject = {
+				subject_type = commercial_enterprise
+				who = VOC
+			}
+			VOC = {
+				change_government = republic
+				add_government_reform = trade_company_government
+				change_religion = ROOT
+				change_primary_culture = ROOT
+				define_ruler = {
+					name = "Heren XVIII"
+					adm = 3
+					dip = 3
+					mil = 3
+					#regent = yes
+				}
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+				add_treasury = 200
+				set_prestige_to_zero = yes
+				add_republican_tradition = 100
+			}
+		}
+		moluccas_region = {
+			limit = {
+				NOT = { is_core = VOC }
+				NOT = { is_permanent_claim = VOC }
+			}
+			add_permanent_claim = VOC
+		}
+		indonesia_region = {
+			limit = {
+				NOT = { is_core = VOC }
+				NOT = { is_permanent_claim = VOC }
+			}
+			add_permanent_claim = VOC
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+	
+	#We do not need such enterprise on foreign ground
+	option = {
+		name = dutch_domination.9.b
+		moluccas_region = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		indonesia_region = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	#Play as the East India Company
+	option = {
+		name = dutch_domination.9.c
+		trigger = {
+			ai = no
+		}
+		custom_tooltip = dutch_domination.9.a.tt
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+					region = moluccas_region
+					region = indonesia_region
+					}
+				}
+				add_core = VOC
+				if = {
+					limit = { is_core = ROOT }
+					remove_core = ROOT
+				}
+			}
+			release = VOC
+			create_subject = {
+				subject_type = commercial_enterprise
+				who = VOC
+			}
+			VOC = {
+				change_government = republic
+				add_government_reform = trade_company_government
+				change_religion = ROOT
+				change_primary_culture = ROOT
+				define_ruler = {
+					name = "Heren XVIII"
+					adm = 3
+					dip = 3
+					mil = 3
+					#regent = yes
+				}
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+				add_treasury = 200
+				set_prestige_to_zero = yes
+				add_republican_tradition = 100
+			}
+		}
+		moluccas_region = {
+			limit = {
+				NOT = { is_core = VOC }
+				NOT = { is_permanent_claim = VOC }
+			}
+			add_permanent_claim = VOC
+		}
+		indonesia_region = {
+			limit = {
+				NOT = { is_core = VOC }
+				NOT = { is_permanent_claim = VOC }
+			}
+			add_permanent_claim = VOC
+		}
+		switch_tag = VOC
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = dutch_domination.10
+	title = dutch_domination.10.t
+	desc = dutch_domination.10.d
+	picture = BAD_WITH_MONARCH_eventPicture
+	fire_only_once = yes 
+	trigger = {
+		had_country_flag = {
+			flag = dom_ned_desseyn_challenge
+			days = 1825
+		}
+	}
+	
+	mean_time_to_happen = { days = 1 } 
+	
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = dom_ned_desseyn_challenge
+			complete_mission = dom_ned_gold_coast
+			complete_mission = dom_ned_brazilian_exp
+			complete_mission = dom_ned_siege_luanda
+		}
+	}
+	
+	option = {
+		name = dutch_domination.10.a 
+		custom_tooltip = gain_15_ae_n_s_germany_tt #fix later
+		hidden_effect = {
+			every_country = {
+				limit = { 
+					culture_group = iberian
+				}
+				add_aggressive_expansion = {
+					who = ROOT 
+					value = 15
+					apply_calc = no 
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = dutch_domination.11
+	title = "dutch_domination.11.t"
+	desc = "dutch_domination.11.d"
+	picture = COURT_eventPicture
+	
+	major = yes
+	major_trigger = { #not fully working
+		OR = {
+			is_subject_of = root
+			tag = HOL
+			tag = FLA
+			tag = BRB
+		}
+	}
+	is_triggered_only = yes
+		
+	option = { #accept
+		ai_chance = { 
+			factor = 4
+		}
+		name = "dutch_domination.11.a" #
+		add_treasury = 500
+		FROM = { 
+			add_treasury = -500
+			add_favors = {
+				who = root
+				amount = 25
+			}
+			add_trust = {
+				who = root
+				value = 25
+				mutual = yes
+			}
+		}
+	}
+	option = { #reject
+		ai_chance = { 
+			factor = 1
+		}
+		name = "dutch_domination.11.b" #
+		add_country_modifier = {
+			name = bur_subjects_pissed
+			duration = 7300
+		}
+	}
+}
+
+country_event = {
+	id = dutch_domination.12
+	title = "dutch_domination.12.t"
+	desc = "dutch_domination.12.d"
+	picture = COURT_eventPicture
+	
+	major = yes
+	major_trigger = { #not fully working
+		OR = {
+			is_subject_of = root
+			tag = HOL
+			tag = FLA
+			tag = BRB
+		}
+	}
+	is_triggered_only = yes
+		
+	option = { #accept
+		ai_chance = { 
+			factor = 4
+		}
+		name = "dutch_domination.12.a" #
+		if = {
+			limit = {
+				any_owned_province = {
+					is_core = LUX	
+				}
+			}
+			release = LUX
+			create_union = LUX
+		}
+		if = {
+			limit = {
+				any_owned_province = {
+					is_core = HAI	
+				}
+			}
+			release = HAI
+			create_union = HAI
+		}
+	}
+	option = { #reject
+		ai_chance = { 
+			factor = 1
+		}
+		name = "dutch_domination.12.b" #
+		#get fucked
+	}
+}
+
+country_event = {
+	id = dutch_domination.13
+	title = "dutch_domination.13.t"
+	desc = "dutch_domination.13.desc"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	#major = yes
+	#major_trigger = {
+	#	is_neighbor_of = BUR
+	#}
+	
+	trigger = {
+		
+	}
+	
+	option = {
+		name = "dutch_domination.13.a" # Enact
+		trigger = { 
+			NOT = {
+				is_subject_of = BUR
+			}
+		}
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					tag = FRI
+					tag = EFR
+				}
+			}
+		}
+		set_country_flag = ned_join_burgundy
+		BUR = { 
+			country_event = { 
+				id = dutch_domination.14
+				days = 30
+				random = 15
+			}
+		}
+		#custom_tooltip = side_with_burgundy_tt
+		#tooltip = {
+		##every_country
+		#	reverse_add_opinion = {
+		#		who = ROOT
+		#		modifier = sided_against_burgundy_friend
+		#	}
+		#}
+		#custom_tooltip = side_with_burgundy_foe_tt
+		#tooltip = {
+		##every_country
+		#	reverse_add_opinion = {
+		#		who = ROOT
+		#		modifier = sided_with_burgundy_foe
+		#	}
+		#}
+		#custom_tooltip = pol_impact_future_missions_tt 
+		#swap_non_generic_missions = yes
+		
+	}
+	option = {
+		name = "dutch_domination.13.b" # Refuse to enact
+		trigger = { 
+			NOT = {
+				is_subject_of = BUR
+			}
+		}
+		ai_chance = { 
+			factor = 1 
+		}
+		set_country_flag = ned_reject_burgundy
+		#custom_tooltip = side_with_burgundy_tt
+		#tooltip = {
+		##every_country
+		#	reverse_add_opinion = {
+		#		who = ROOT
+		#		modifier = sided_against_burgundy_friend
+		#	}
+		#}
+		#custom_tooltip = side_with_burgundy_foe_tt
+		#tooltip = {
+		##every_country
+		#	reverse_add_opinion = {
+		#		who = ROOT
+		#		modifier = sided_with_burgundy_foe
+		#	}
+		#}
+		#custom_tooltip = pol_impact_future_missions_tt
+		#swap_non_generic_missions = yes
+	}
+	option = {
+		name = "dutch_domination.13.c" #join
+		trigger = {
+			is_subject_of = BUR
+		}
+		ai_chance = { factor = 1 }
+		set_country_flag = ned_join_burgundy
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes
+	}
+	option = {
+		name = "dutch_domination.13.d" #Seek liberty
+		trigger = {
+			is_subject_of = BUR
+		}
+		ai_chance = { factor = 1 }
+		set_country_flag = ned_reject_burgundy
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes
+		add_country_modifier = {
+			name = ned_wish_for_liberty
+			duration = 9125
+		}
+	}
+}
+
+
+country_event = {
+	id = dutch_domination.131
+	title = "dutch_domination.131.t"
+	desc = "dutch_domination.131.desc"
+	picture = COURT_eventPicture
+	
+	hidden = yes
+	
+	is_triggered_only = yes
+	#major = yes
+	#major_trigger = {
+	#	is_neighbor_of = BUR
+	#}
+	
+	trigger = {
+		
+	}
+	
+	immediate = {
+		if = { limit = { has_country_flag = ned_reject_burgundy  } 
+		every_country = {
+			limit = { has_country_flag = ned_reject_burgundy  }
+			add_opinion = {
+				who = ROOT
+				modifier = sided_with_burgundy_foe
+			}
+		}
+		every_country = {
+			limit = { has_country_flag = ned_join_burgundy }
+			add_opinion = {
+				who = ROOT
+				modifier = sided_with_burgundy_friend
+			}
+		}
+		}
+		if = { limit = { has_country_flag = ned_join_burgundy }
+		every_country = {
+			limit = { has_country_flag = ned_join_burgundy }
+			add_opinion = {
+				who = ROOT
+				modifier = sided_against_burgundy_friend
+			}
+		}
+		every_country = {
+			limit = { has_country_flag = ned_join_burgundy }
+			add_opinion = {
+				who = ROOT
+				modifier = sided_against_burgundy_foe
+			}
+		}
+		}
+	}
+	
+	option = {
+		name = "dutch_domination.131.a"
+		ai_chance = { factor = 1 }
+	}
+}
+
+
+country_event = {
+	id = dutch_domination.14
+	title = "dutch_domination.14.t"
+	desc = "dutch_domination.14.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		tag = FROM
+	}
+	
+	trigger = {
+		
+	}
+	option = {
+		name = "dutch_domination.14.a"
+		ai_chance = { 
+		factor = 1
+			modifier = {
+				factor = 0.1
+				NOT = {
+					num_of_free_diplomatic_relations = 1
+				}
+			}
+		}
+		create_guarantee = FROM
+		FROM = {
+			#set_country_flag = bur_influence_succession
+			add_opinion = {
+				who = ROOT
+				modifier = bur_promised_protection
+			}
+		}
+	}
+	option = {
+		name = "dutch_domination.14.b"
+		ai_chance = { factor = 1 }
+		add_prestige = -1
+	}
+	option = {
+		name = "dutch_domination.14.c"
+		ai_chance = { factor = 1 }
+		FROM = {
+			add_opinion = {
+				who = ROOT
+				modifier = bur_denied_protection
+			}
+		}		
+	}
+}
+
+country_event = {
+	id = dutch_domination.16
+	title = "dutch_domination.16.t"
+	desc = "dutch_domination.16.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+	}
+		
+	option = {
+		name = "dutch_domination.16.a" #
+		ai_chance = { 
+			factor = 1
+		}
+	}
+}
+
+country_event = {
+	id = dutch_domination.17
+	title = "dutch_domination.17.t"
+	desc = "dutch_domination.17.d"
+	picture = COURT_eventPicture
+	
+	major = yes
+	major_trigger = {
+		tag = GEL
+	}
+	is_triggered_only = yes
+		
+	option = { #accept
+		ai_chance = { 
+			factor = 4
+		}
+		name = "dutch_domination.17.a" #
+		FROM = { add_treasury = 300 }
+		add_treasury = -300 
+		add_casus_belli = {
+			type = cb_claim_throne
+			months = -1
+			target = GEL
+		}
+		add_truce_with = GEL
+	}
+	option = { #reject
+		ai_chance = { 
+			factor = 1
+		}
+		name = "dutch_domination.17.b" #
+		add_truce_with = GEL
+		#secondary effect
+	}
+}
+
+country_event = {
+	id = dutch_domination.99
+	title = "dutch_domination.99.t"
+	desc = "dutch_domination.99.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		always = no
+	}
+	option = {
+		name = "dutch_domination.99.a"
+		ai_chance = { factor = 1 }
+		BUR = {
+			country_event = { 
+				id = dutch_domination.12
+			}
+		}
+	}
+	option = {
+		name = "dutch_domination.99.b"
+		ai_chance = { factor = 1 }
+		BUR = {
+			country_event = { 
+				id = dutch_domination.14
+			}
+		}
+	}
+}

@@ -1,0 +1,22 @@
+#Mission Mercs
+merc_arumer_zwarte_hoop = {
+    regiments_per_development = 0.02
+    home_province = 4382 # Groningen
+    cost_modifier = 0.25
+	sprites = { dlc028_ned_sprite_pack dlc042_ned_sprite_pack westerngfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		#BUGGED ATM
+		has_unlocked_merc_company = {
+			merc_company = merc_arumer_zwarte_hoop
+		}
+		#has_unlocked_merc_company = {
+		#	merc_company = merc_frisian_free_company_special
+		#}
+	}
+    modifier = {
+        reserves_organisation = 0.05
+		land_morale = 0.1
+		movement_speed = 0.25
+	}
+}

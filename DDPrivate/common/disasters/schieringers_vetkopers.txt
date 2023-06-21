@@ -1,0 +1,68 @@
+schieringers_vetkopers = {
+	potential = {
+		OR = {
+			tag = FRI
+			tag = EFR
+			tag = GRN
+		}
+		NOT = { has_country_flag = had_schieringers_vetkopers }
+	}
+	
+	can_start = {
+		is_year = 1444
+		NOT = {
+			current_age = age_of_reformation
+		}
+	}
+	
+	
+	can_stop = {
+		always = no
+	}
+		
+	
+	
+	progress = {
+		modifier = {
+			factor = 100
+			NOT = { stability = 2 }
+		}
+	}
+	
+	
+	
+	can_end = {
+		OR = {
+			AND = {
+				tag = EFR
+				stability = 2
+			}		
+			stability = 3	
+			is_subject = yes
+		}
+		NOT = { num_of_rebel_controlled_provinces = 1 }
+		#NOT = {
+		#	average_unrest = 1
+		#}
+	}
+	
+
+	modifier = {
+		global_unrest = 10
+		global_monthly_devastation = 0.25
+	}	
+	
+	
+	on_start = dom_ned_skieringers_vetkopers.1
+	on_end = dom_ned_skieringers_vetkopers.2
+	
+	on_monthly = {
+		events = {
+		}
+		random_events = { 
+			120 = 0
+			1 = dom_ned_skieringers_vetkopers.3 #Conflict flares up
+		}
+	}
+}
+
