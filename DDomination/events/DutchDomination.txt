@@ -1235,7 +1235,7 @@ country_event = {
 	
 	trigger = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 			tag = BUR
 		}
 	}
@@ -1341,6 +1341,27 @@ country_event = {
 			option = statist
 		}
 		clr_country_flag = choose_branch_republic
+	}
+}
+
+country_event = {
+	id = dutch_domination.98
+	title = "dutch_domination.99.t"
+	desc = "dutch_domination.99.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	hidden =  yes
+	
+	immediate = {
+		BUR = { exile_ruler_as = { name = bur_ned_exiled_ruler } exile_heir_as = bur_ned_exiled_heir } #exile_consort_as = bur_ned_exiled_consort  }
+		set_ruler = bur_ned_exiled_ruler
+		set_heir = bur_ned_exiled_heir
+	}
+	
+	option = {
+		name = "dutch_domination.99.a"
+		ai_chance = { factor = 1 }
 	}
 }
 

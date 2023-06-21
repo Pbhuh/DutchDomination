@@ -47,6 +47,7 @@ VOC_ideas = {
 	start = {
 		global_prov_trade_power_modifier = 0.2
 		no_religion_penalty = yes
+		has_voc_indiamen = yes
 	}
 	
 	bonus = {
