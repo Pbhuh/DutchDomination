@@ -289,8 +289,14 @@ dom_ned_reconquest_1_branching_big = {
 		}
 		
 		effect = {
-			add_adm_power = 100
-			add_years_of_income = 1
+			add_country_modifier = {
+				name = "ned_leo_belgicus"
+				duration = -1
+			}
+			add_power_projection = {	
+				type = ned_leo_belgicus
+				amount = 25
+			}
 		}
 	}
 
@@ -1569,7 +1575,7 @@ dom_ned_gelre_friend_1_group = {
 			}
 		}
 		ai_weight = {
-			factor = 500	#Historical mission
+			factor = 50000	#Historical mission
 		}
 	}
 	
@@ -1720,7 +1726,7 @@ dom_ned_gelre_2_group = {
 				num_of_royal_marriages = 2
 				grown_by_development = 10
 			}
-			legitimacy_equivalent = 100
+			legitimacy_equivalent = 95
 		}
 		effect = {
 			custom_tooltip = gel_if_complete_diplomatically
