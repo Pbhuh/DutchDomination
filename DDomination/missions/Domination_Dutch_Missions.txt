@@ -1439,9 +1439,9 @@ domination_dutch_slot_3_branching_chose_bur = {
 			if = { 
 				limit = { is_subject_of = BUR }
 				hidden_effect = {
-				grant_independence = yes
 				country_event = {
 					id = dutch_domination.98
+					days = 1
 				}
 				#BUR = { exile_ruler_as = { name = bur_ned_exiled_ruler } exile_heir_as = bur_ned_exiled_heir } #exile_consort_as = bur_ned_exiled_consort  }
 				#set_ruler = bur_ned_exiled_ruler
@@ -1449,8 +1449,10 @@ domination_dutch_slot_3_branching_chose_bur = {
 				#Event now handles it
 				}
 				custom_tooltip = sub_becomes_senior_tt
-				create_union = BUR
-				add_government_reform = burgundian_state_reform
+				tooltip = {
+					create_union = BUR
+					add_government_reform = burgundian_state_reform
+				}
 			}
 			else_if = {
 				limit = {
@@ -1478,7 +1480,7 @@ domination_dutch_slot_3_branching_chose_bur = {
 	}
 }
 
-dom_ned_gelre_1_group = {
+dom_ned_gelre_friend_1_group = {
 	slot = 2
 	generic = no
 	ai = yes
@@ -1488,6 +1490,8 @@ dom_ned_gelre_1_group = {
 			was_tag = GEL
 		}
 		has_country_flag = dom_ned_modded_missions
+		has_country_flag = mission_branch_bur_friend
+		NOT = { has_country_flag = mission_branch_bur_foe }
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -1512,6 +1516,10 @@ dom_ned_gelre_1_group = {
 			}
 		}
 		effect = {
+			#tooltip = {
+			#	add_mil_power = 100
+			#	add_legitimacy = 10
+			#}
 			if = {
 				limit = { treasury = 500 } #placeholder
 				add_mil_power = 100
@@ -1532,6 +1540,7 @@ dom_ned_gelre_1_group = {
 				}
 				add_treasury = 300
 			}
+			hidden_effect = {
 			if = { limit = { BUR = { exists = yes is_subject = no treasury = 300 } } 
 				BUR = {
 					country_event_with_insight = {
@@ -1557,6 +1566,7 @@ dom_ned_gelre_1_group = {
 				}
 			}
 			}
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -1566,6 +1576,103 @@ dom_ned_gelre_1_group = {
 	gel_guelders_wars = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
 		icon = assert_our_sovereignty
 		required_missions = { gel_title_of_gelre }
+		position = 3
+		#completed_by = 1568.5.23 #look up groot_privilege
+		
+		trigger = {		
+			OR = {
+				war_with = BUR 
+				war_with = SPA
+				war_with = HAB
+			}
+		}
+		effect = {
+			unlock_merc_company = {
+				merc_company = merc_arumer_zwarte_hoop
+				free_merc = yes
+			}
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+}
+
+dom_ned_gelre_fight_1_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = GEL
+			was_tag = GEL
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { has_country_flag = mission_branch_bur_friend }
+		has_country_flag = mission_branch_bur_foe
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+		
+	gel_guelders_wars = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
+		icon = assert_our_sovereignty
+		required_missions = { dom_ned_the_burgundians }
+		position = 3
+		#completed_by = 1568.5.23 #look up groot_privilege
+		
+		trigger = {		
+			OR = {
+				war_with = BUR 
+				war_with = SPA
+				war_with = HAB
+			}
+		}
+		effect = {
+			unlock_merc_company = {
+				merc_company = merc_arumer_zwarte_hoop
+				free_merc = yes
+			}
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+}
+
+dom_ned_gelre_1_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = GEL
+			was_tag = GEL
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { has_country_flag = mission_branch_bur_friend }
+		NOT = { has_country_flag = mission_branch_bur_foe }
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	gel_mission_unknown = {
+		icon = mission_unknown_mission  
+		required_missions = { dom_ned_the_burgundians } 
+		position = 2
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = selectable_mission_trigger_tt
+				always = no
+			}
+		}
+		effect = { 		
+			custom_tooltip = gel_if_branching_tt
+		}
+	}
+	
+	gel_guelders_wars = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
+		icon = assert_our_sovereignty
+		required_missions = { gel_mission_unknown }
 		position = 3
 		#completed_by = 1568.5.23 #look up groot_privilege
 		

@@ -19,9 +19,12 @@ fluyt_tradeship = {
 }
 
 burgundian_successor = {
-	#custom_tooltip = burgundy_state_reform_tt
+	reduced_liberty_desire = 33
 }
 
+voc_ships_allowed = {
+	has_voc_indiamen = yes
+}
 
 #STANDARD
 

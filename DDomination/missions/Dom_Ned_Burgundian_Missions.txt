@@ -539,6 +539,7 @@ dom_ned_emp_burgundy_2 = {
 			LIE = {
 				dynasty = ROOT
 				guaranteed_by = ROOT
+				exists = yes
 			}
 			}
 		}
@@ -592,6 +593,7 @@ dom_ned_emp_burgundy_2 = {
 			UTR = {
 				dynasty = ROOT
 				guaranteed_by = ROOT
+				exists = yes
 			}
 			}
 		}
@@ -714,7 +716,13 @@ dom_ned_emp_burgundy_3 = {
 				country_or_non_sovereign_subject_holds = ROOT
 			}
 			}
-			treasury = 500
+			AND = {
+				treasury = 300
+				NOT = {
+					num_of_loans = 1
+				}
+				GEL = { exists = yes } 
+			}
 			#LIE = {
 			#	dynasty = ROOT
 			#	guaranteed_by = ROOT
@@ -726,19 +734,28 @@ dom_ned_emp_burgundy_3 = {
 			custom_tooltip = bur_conquered_gel_tt
 			tooltip = {
 				add_prestige = 15
+				add_mil_power = 50
 			}
 			custom_tooltip = bur_alternative_gel_tt
 			tooltip = {
-				add_treasury = -500
+				GEL = {
+					country_event_with_insight = {
+					id = dutch_domination.18
+					insight_tooltip = bur_gel_offer_gold_tt
+					}
+				}
+				add_treasury = -300
 				add_casus_belli = {
 					target = GEL
 					type = cb_claim_throne
 					months = -1
 				}
-				add_truce_with = GEL
+				GEL = {
+					complete_mission = gel_title_of_gelre
+					add_treasury = 300
+				}
 			}
 			hidden_effect = {
-			
 			if = {
 				limit = { 
 				99 = {
@@ -749,24 +766,15 @@ dom_ned_emp_burgundy_3 = {
 				} 
 				}
 				add_prestige = 15
+				add_mil_power = 50
 			}
-			else = {
-				add_treasury = -500
-				add_casus_belli = {
-					target = GEL
-					type = cb_claim_throne
-					months = -1
+			else = {		
+				GEL = {
+					country_event = {
+						id = dutch_domination.18
+					}
 				}
-				add_truce_with = GEL
-				#add event later
 			}
-			#frisia_area = {
-			#	limit = {
-			#		NOT = { is_core = ROOT }
-			#		NOT = { is_permanent_claim = ROOT }
-			#	}
-			#	add_permanent_claim = ROOT
-			#}
 			}
 		}
 		ai_weight = {

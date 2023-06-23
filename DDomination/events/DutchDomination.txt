@@ -3,7 +3,7 @@ namespace = dutch_domination
 #https://imgur.com/a/pmEhA
 #mission_selector
 
-country_event = {
+country_event = { #conquest missions selection
 	id = dutch_domination.1
 	title = "dutch_domination.EVTNAME1"
 	desc = "dutch_domination.EVTDESC1"
@@ -64,7 +64,7 @@ country_event = {
 }
 
 #mission_selector
-country_event = {
+country_event = { #religion missions selection
 	id = dutch_domination.2
 	title = "dutch_domination.EVTNAME2"
 	desc = "dutch_domination.EVTDESC2"
@@ -177,7 +177,7 @@ country_event = {
 }
 
 #mission_selector fixer
-country_event = {
+country_event = { #fix religion missions
 	id = dutch_domination.201
 	title = "dutch_domination.201.t"
 	desc = "dutch_domination.201.d"
@@ -286,7 +286,7 @@ country_event = {
 }
 
 #mission_selector
-country_event = {
+country_event = { #religious
 	id = dutch_domination.3
 	title = "dutch_domination.EVTNAME3"
 	desc = "dutch_domination.EVTDESC3"
@@ -315,7 +315,7 @@ country_event = {
 }
 
 #mission_selector
-country_event = {
+country_event = { #anabaptist
 	id = dutch_domination.4
 	title = "dutch_domination.EVTNAME4"
 	desc = "dutch_domination.EVTDESC4"
@@ -353,7 +353,7 @@ country_event = {
 	
 	trigger = {
 		current_age = age_of_reformation
-		is_year = 1520
+		is_year = 1500
 		NOT = {
 			has_country_flag = dutch_dom5_happened
 		}
@@ -438,6 +438,8 @@ country_event = {
 #		}
 #	}
 #}
+
+#Exploration
 
 country_event = { #Willem Barrentz
 	id = dutch_domination.7
@@ -636,7 +638,7 @@ country_event = { #The Cape
 	}
 }
 
-country_event = {
+country_event = { #Statist/Republican missions
 	id = dutch_domination.8
 	title = "dutch_domination.EVTNAME8"
 	desc = "dutch_domination.EVTDESC8"
@@ -869,7 +871,7 @@ country_event = {
 #	}
 #}
 
-country_event = {
+country_event = { #groot privilege
 	id = dutch_domination.11
 	title = "dutch_domination.11.t"
 	desc = "dutch_domination.11.d"
@@ -921,7 +923,7 @@ country_event = {
 	}
 }
 
-country_event = {
+country_event = { #The Eedverbond Mission
 	id = dutch_domination.12
 	title = "dutch_domination.12.t"
 	desc = "dutch_domination.12.d"
@@ -971,7 +973,7 @@ country_event = {
 	}
 }
 
-country_event = {
+country_event = { #The Burgundians Missions
 	id = dutch_domination.13
 	title = "dutch_domination.13.t"
 	desc = "dutch_domination.13.desc"
@@ -1013,6 +1015,14 @@ country_event = {
 			}
 		}
 		if = {
+			limit = {
+				tag = GEL
+			}
+			set_country_flag = mission_branch_bur_friend
+			custom_tooltip = pol_impact_future_missions_tt
+			swap_non_generic_missions = yes
+		}
+		if = {
 			limit = { OR = { tag = FLA tag = HOL tag = BRB } }
 			swap_non_generic_missions = yes
 		}
@@ -1028,6 +1038,14 @@ country_event = {
 			factor = 1 
 		}
 		set_country_flag = ned_reject_burgundy
+		if = {
+			limit = {
+				tag = GEL
+			}
+			set_country_flag = mission_branch_bur_foe
+			custom_tooltip = pol_impact_future_missions_tt
+			swap_non_generic_missions = yes
+		}
 		if = {
 			limit = { OR = { tag = FLA tag = HOL tag = BRB } }
 			swap_non_generic_missions = yes
@@ -1059,7 +1077,7 @@ country_event = {
 	}
 }
 
-country_event = {
+country_event = { #opinion adder
 	id = dutch_domination.131
 	title = "dutch_domination.131.t"
 	desc = "dutch_domination.131.desc"
@@ -1118,7 +1136,7 @@ country_event = {
 	}
 }
 
-country_event = {
+country_event = { #create guarantees
 	id = dutch_domination.14
 	title = "dutch_domination.14.t"
 	desc = "dutch_domination.14.d"
@@ -1170,7 +1188,7 @@ country_event = {
 	}
 }
 
-country_event = {
+country_event = { ##
 	id = dutch_domination.16
 	title = "dutch_domination.16.t"
 	desc = "dutch_domination.16.d"
@@ -1189,7 +1207,7 @@ country_event = {
 	}
 }
 
-country_event = {
+country_event = { #Burgundy> Gelre Claim Throne
 	id = dutch_domination.17
 	title = "dutch_domination.17.t"
 	desc = "dutch_domination.17.d"
@@ -1208,12 +1226,16 @@ country_event = {
 		name = "dutch_domination.17.a" #
 		FROM = { add_treasury = 300 }
 		add_treasury = -300 
+		#add_truce_with = GEL
 		add_casus_belli = {
-			type = cb_claim_throne
+			type = cb_restore_personal_union #cb_restore_personal_union
 			months = -1
 			target = GEL
 		}
-		add_truce_with = GEL
+		custom_tooltip = burgundy_warning_mission_tt
+		hidden_effect = {
+		complete_mission = dom_ned_bur_duchy_of_gelre
+		}
 	}
 	option = { #reject
 		ai_chance = { 
@@ -1221,6 +1243,47 @@ country_event = {
 		}
 		name = "dutch_domination.17.b" #
 		add_truce_with = GEL
+		#secondary effect
+	}
+} 
+ 
+country_event = { #Gelre > Burgundy Claim Throne
+	id = dutch_domination.18
+	title = "dutch_domination.18.t"
+	desc = "dutch_domination.17.Gelre_Desc"
+	picture = COURT_eventPicture
+	
+	major = yes
+	major_trigger = {
+		tag = BUR
+	}
+	is_triggered_only = yes
+		
+	option = { #accept
+		ai_chance = { 
+			factor = 4
+		}
+		name = "dutch_domination.18.a" #
+		add_treasury = 300
+		FROM = { 
+			add_treasury = -300 
+			add_casus_belli = {
+				type = cb_restore_personal_union #cb_restore_personal_union
+				months = -1
+				target = GEL
+			}
+		}
+		custom_tooltip = gelre_warning_mission_tt
+		hidden_effect = {
+			complete_mission = gel_title_of_gelre
+		}
+	}
+	option = { #reject
+		ai_chance = { 
+			factor = 1
+		}
+		name = "dutch_domination.18.b" #
+		add_truce_with = BUR
 		#secondary effect
 	}
 }
@@ -1354,9 +1417,16 @@ country_event = {
 	hidden =  yes
 	
 	immediate = {
+		grant_independence = yes
 		BUR = { exile_ruler_as = { name = bur_ned_exiled_ruler } exile_heir_as = bur_ned_exiled_heir } #exile_consort_as = bur_ned_exiled_consort  }
 		set_ruler = bur_ned_exiled_ruler
 		set_heir = bur_ned_exiled_heir
+		create_union = BUR
+		add_government_reform = burgundian_state_reform
+		add_country_modifier = { 
+			name = burgundian_successor
+			duration = 3650
+		}
 	}
 	
 	option = {

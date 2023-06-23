@@ -211,6 +211,9 @@
  gel_title_of_gelre_desc: "We can pawn off the title of Duke of Gelre to a wealthy benefactor. In turn, we can get some much needed gold¤ to fund our endevours."
  gel_guelders_wars_title: "Guelders Wars"
  gel_guelders_wars_desc: "We must make sure that no foreign power takes control of our duchy or even the low countries. We must fight them all off." 
+ gel_mission_unknown_title: "Branching Mission"
+ gel_mission_unknown_desc: "Branching Mission"
+ gel_if_branching_tt: "If we choose to side with §Y[BUR.GetName]§!, we gain different missions than if we §Roppose§! them."
  
  fri_schieringers_vetkopers_title: "Schieringers and Vetkopers"
  fri_schieringers_vetkopers_desc: "The Frisian lands have politically fragmented, local landowners began expressing themselves as minor nobility and aligned themselves with the skieringers, while more rural peasantry is instead in support of the Vetkeapers. The factions are at eachothers throat. If we are to restore peace and stability we must act."
@@ -381,7 +384,7 @@
  title_gelre_tt: "§Y[BUR.GetName]§! or it's inheritor has at least §Y300§!¤"
  
  bur_state_reform_tt: "Gain access to the §YBurgundian State§! Tier 1 Reform."
- sub_becomes_senior_tt: "Make current §Ytag§! a Senior Partner"
+ sub_becomes_senior_tt: "Make §Y[Root.GetName]§! a Senior Partner"
  
  #fra_if_choose_to_break_habsburg_ring_by_conquering_swaths_of_the_germanic_provinces_tt:0 "If we choose to conquer the §YHoly Roman Empire§! this mission will lead us to conquer large portions of §YNorth§! & §YSouth Germany§!"
  #pru_access_franconian_conquest_success_tt:0 "\nShould we accept the union with Ansbach in the '§YFranconian Hohenzollerns§!' event, we will have §Y5§! years to complete the following timed objective for the §YFranconian Conquest§! mission:\n\n§MSuccess§!:"
@@ -405,11 +408,12 @@
  #mission event insight
  ned_control_state_tt: "This event allows us access to different §Ymissions§! favoring §YOrangists§! or §YStatists§!"
  ned_establish_voc_at: "This event allows us to establish the @VOC §YVOC§! in the East Indies as our §YCommercial Enterprise§! subject."
- bur_subjectgold_accept_tt: "This event allows our §YOverlord§! to weigh our offer of gold. If they are to §Yaccept§!, we will:"
+ bur_subjectgold_accept_tt: "This event allows our §YOverlord§! to weigh our offer of Ducats. If they are to §Yaccept§!, we will:"
  bur_subjectgold_reject_tt: "\nAlternatively, if they §Yreject§! our offer they will:"
  bur_subject_coalition_tt: "This event will force our §YOverlord§! to decide on how to handle our unified front. If they are to accept our demands, §Y[HAI.GetName]§! and §Y[LUX.GetName]§! are released, alternatively, all subjects will gain liberty desire."
  ned_burgundians_tt: "This event allows us to choose how we interact with §Y[BUR.GetName]§!."
- gel_offer_gold_tt: "This event allows §Y[BUR.GetName]§! or it's Inheritor to give us some gold, resulting in:"
+ gel_offer_gold_tt: "This event allows §Y[BUR.GetName]§! or it's Inheritor to give us some Ducats, resulting in:"
+ bur_gel_offer_gold_tt: "This event allows §Y[GEL.GetName]§! to take our offer of Ducats in return for a claim to their throne, resulting in:"
  
  #dynamic mission strings 
  string_leuven: "Leuven"

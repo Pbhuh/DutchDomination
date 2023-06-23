@@ -266,6 +266,10 @@ dom_ned_slot2_indies_branch = {
 				}
 				add_permanent_claim = ROOT
 			}
+			add_country_modifier = {
+				name = voc_ships_allowed
+				duration = -1
+			}
 		}
 	}
 	
