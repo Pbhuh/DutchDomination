@@ -12,6 +12,7 @@ dom_ned_united_republic_slot_5_branch = {
 		has_dlc = "Emperor"
 		tag = NED
 		is_part_of_hre = no
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -88,7 +89,12 @@ dom_ned_religious_slot_5 = {
 			tag = BRB
 			tag = EFR
 			tag = GRN
+			tag = VOC
+			tag = IJS
+			tag = HAI
+			tag = LUX
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -131,16 +137,9 @@ dom_ned_religious_slot_5_branch_unknown = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = FLA
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = BRB
-			tag = EFR
-			tag = GRN
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		NOT = { has_country_flag = ned_chose_catholic }
 		NOT = { has_country_flag = ned_chose_protestant }
@@ -201,16 +200,9 @@ dom_ned_religious_slot_5_branch_protestant = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = FLA
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = BRB
-			tag = EFR
-			tag = GRN
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_protestant
 	}
@@ -357,16 +349,9 @@ dom_ned_religious_slot_5_branch_catholic = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = FLA
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = BRB
-			tag = EFR
-			tag = GRN
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_catholic
 	}
@@ -404,7 +389,7 @@ dom_ned_religious_slot_5_branch_catholic = {
 		}
 	}
 	
-	ned_religious_unity = {
+	dom_ned_religious_unity = {
 		icon = mission_hands_praying
 		required_missions = { dom_ned_strengthen_unity }
 		position = 9
@@ -469,16 +454,9 @@ dom_ned_religious_slot_5_branch_doopsgezinden = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = FLA
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = BRB
-			tag = EFR
-			tag = GRN
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_doopgsgezind
 	}
@@ -506,16 +484,9 @@ dom_ned_religious_slot_5_branch_doopsgezinden_unknown = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = FLA
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = BRB
-			tag = EFR
-			tag = GRN
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_doopgsgezind
 		NOT = { has_country_flag = doopsgezind_militant }
@@ -562,16 +533,9 @@ dom_ned_religious_slot_5_branch_doopsgezinden_conquer = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = FLA
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = BRB
-			tag = EFR
-			tag = GRN
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = doopsgezind_militant
 	}
@@ -636,16 +600,9 @@ dom_ned_religious_slot_5_branch_doopsgezinden_pacifist = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = FLA
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = BRB
-			tag = EFR
-			tag = GRN
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = doopsgezind_pacifist
 	}

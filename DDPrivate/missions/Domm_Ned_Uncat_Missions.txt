@@ -30,39 +30,7 @@ dom_ned_uncat_1_group = {
 		#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
 		
 		trigger = {
-			num_of_explorers = 1
-			OR = {
-				has_discovered = 492
-				overlord = {
-					has_discovered = 492
-				}
-				492 = {
-					sea_zone = { has_discovered = ROOT } 
-				}
-				any_owned_province = {
-					OR = {
-						continent = north_america
-						continent = south_america
-						continent = new_world
-					}
-				}
-			}
-			OR = {
-				has_discovered = 1177
-				overlord = {
-					has_discovered = 1177
-				}
-				1177 = {
-					sea_zone = { has_discovered = ROOT } 
-				}
-				any_owned_province = {
-					OR = {
-						continent = north_america
-						continent = south_america
-						continent = new_world
-					}
-				}
-			}
+			
 		}
 		effect = {
 			#add_explorer

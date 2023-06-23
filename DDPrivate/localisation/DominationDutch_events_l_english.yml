@@ -2,6 +2,12 @@
   
  ### ### ###
  #Events
+ 
+ dutch_domination.20.t: "Dutch Domination"
+ dutch_domination.20.d: "Welcome to the §GDutch Domination§! Mod \n\n This is still a new mod and as I see it, still in §RBeta§!, if you find any bugs you can post them in the mod page description. If you have any other feedback feel free to post it there as well. The next upcoming changes will be some bugfixes while I continue to work on expanding the Colonial/Exploration Missions. I also like to mention there is a secret feature in the mod, once discovered I will flesh it out more."
+ dutch_domination.20.a: "Use Modded Missions"
+ dutch_domination.20.b: "Use Vanilla Missions"
+ 
  dutch_domination.EVTNAME1: "The United Netherlands?"
  dutch_domination.EVTOPTA1: "Unity all the lowlands"
  dutch_domination.EVTOPTB1: "Defend the North"
@@ -83,10 +89,17 @@
  dutch_domination.16.d: "We have successfully influenced the election of a bishop of our family in a nearby state." #[FROM.GetName] 
  dutch_domination.16.a: "Perfect"
  
- dutch_domination.17.t: "[GEL.GetName] offers us a Deal"
+ dutch_domination.17.t: "[From.GetName] offers us a Deal"
  dutch_domination.17.d: "[GEL.GetName] has led us know they are struggling with money, we can offer them some gold in return for them to pawn off the title of the Duke of [GEL.GetName]"
  dutch_domination.17.a: "This is a great deal"
  dutch_domination.17.b: "We have no need for [GEL.GetName]"
+ burgundy_warning_mission_tt: "§RWarning:§! This will complete the mission §YDuchy of Gelre§! without rewards."
+ 
+ dutch_domination.18.t: "[From.GetName] offers us a Deal"
+ dutch_domination.17.Gelre_Desc: "[BUR.GetName] is swimming in Ducats. They have offered us some of this, in return they want us to give them a claim to the Throne of Gelre."
+ dutch_domination.18.a: "This is a great deal"
+ dutch_domination.18.b: "We have no need for their Ducats."
+ gelre_warning_mission_tt: "§RWarning:§! This will complete the mission §YDucal Title§! without rewards."
  
  dom_ned_skieringers_vetkopers.EVTNAME1: "Skieringers en Fetkeapers"
  dom_ned_skieringers_vetkopers.EVTDESC1: "Since the economic downturn of the 14th Century, the Frisian lands have politically fragmented, where rich landowners have attempted to establish themselves as Nobles. This ultimately led to the Great Frisian War only a few decades ago, in which East Frisia became independant from the rest of Friesland and is now ruled by a local. \n Meanwhile, the troubles haven't ended and the factions are still at eachothers throat. If we are to restore peace and stability we must act."
