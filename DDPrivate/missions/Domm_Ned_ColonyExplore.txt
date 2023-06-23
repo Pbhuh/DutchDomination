@@ -12,6 +12,7 @@ dom_ned_slot1_branch = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC
 		}
 		has_country_flag = dom_ned_modded_missions
+		always = no
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -176,6 +177,7 @@ dom_ned_slot2_indies_branch = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
 		has_country_flag = dom_ned_modded_missions
+		always = no
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -388,6 +390,7 @@ dom_ned_slot3_colonial_branch = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
 		has_country_flag = dom_ned_modded_missions
+		always = no
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -536,6 +539,7 @@ dom_ned_slot4_colony_branch = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
 		has_country_flag = dom_ned_modded_missions
+		always = no
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -710,6 +714,7 @@ dom_ned_slot5_colony_branch = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
 		has_country_flag = dom_ned_modded_missions
+		always = no
 		NOT = { map_setup = map_setup_random }
 		is_random_new_world = no
 	}
