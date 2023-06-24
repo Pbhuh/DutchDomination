@@ -1,77 +1,6 @@
 
 #NEEDS TO BE first
 
-dom_ned_united_republic_slot_5_branch = {
-	slot = 5
-	generic = no
-	ai = yes
-	potential_on_load = {
-		has_dlc = "Emperor"
-	}
-	potential = {
-		has_dlc = "Emperor"
-		tag = NED
-		is_part_of_hre = no
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-	}
-	has_country_shield = yes
-	
-	dom_ned_ties_in_germany = {
-		icon = strengthen_the_vroedschappen
-		required_missions = { }
-		position = 3
-		#completed_by
-		
-		trigger = {
-			OR = {
-				any_country = {
-					is_part_of_hre = yes
-					OR = {
-						AND = {
-							government = monarchy
-							dynasty = ROOT
-						}
-					}
-				}
-				emperor = { 
-					trust = { who = ROOT value = 90 } 
-				}
-				has_reform = dutch_republic
-			}
-			#something with either relations with emperor or friendship with protestants or dynastic ties like with nassau
-		}
-		effect = {
-			add_prestige = 50
-			#filler
-			#diplomatic relations
-			#probably a branch mission
-		}
-	}
-	
-	dom_ned_eastern_business = {
-		icon = strengthen_the_vroedschappen
-		required_missions = { dom_ned_ties_in_germany }
-		position = 4
-		#completed_by
-		
-		#maybe better as a branch mission
-		
-		trigger = {
-			owns_or_non_sovereign_subject_of = 2973 #Ownership of Lingen
-			owns_or_non_sovereign_subject_of = 83 #Nassau
-			
-			#retake claims
-			#make money in germany
-			#
-		}
-		effect = {
-			#diplomatic relations
-			add_mil_power = 100
-		}
-	}
-}
-
 #Real religious stuff
 
 dom_ned_religious_slot_5 = {
@@ -102,7 +31,7 @@ dom_ned_religious_slot_5 = {
 	dom_ned_erasmus_starter = {
 		icon = mission_luther_theses
 		required_missions = { }
-		position = 6
+		position = 1
 		completed_by = 1500.1.1
 		
 		trigger = {
@@ -151,7 +80,7 @@ dom_ned_religious_slot_5_branch_unknown = {
 	dom_dutch_mission_unknown4 = {
 		icon = mission_unknown_mission  
 		required_missions = { dom_ned_erasmus_starter } 
-		position = 7
+		position = 2
 		trigger = {
 			custom_trigger_tooltip = {
 				tooltip = selectable_mission_trigger_tt
@@ -166,7 +95,7 @@ dom_ned_religious_slot_5_branch_unknown = {
 	dom_dutch_mission_unknown5 = {
 		icon = mission_unknown_mission  
 		required_missions = { dom_dutch_mission_unknown4 } 
-		position = 8
+		position = 3
 		trigger = {
 			custom_trigger_tooltip = {
 				tooltip = selectable_mission_trigger_tt
@@ -181,7 +110,7 @@ dom_ned_religious_slot_5_branch_unknown = {
 	dom_dutch_mission_unknown6 = {
 		icon = mission_unknown_mission  
 		required_missions = { dom_dutch_mission_unknown5 } 
-		position = 9
+		position = 4
 		trigger = {
 			custom_trigger_tooltip = {
 				tooltip = selectable_mission_trigger_tt
@@ -212,7 +141,7 @@ dom_ned_religious_slot_5_branch_protestant = {
 	dom_ned_hagenpreek = {
 		icon = mission_bridge_the_heresy
 		required_missions = { dom_ned_erasmus_starter } 
-		position = 7
+		position = 2
 		trigger = {
 			#num_of_owned_provinces_with religion = protestant religion = hussite religion = reformed
 			OR = {
@@ -245,7 +174,7 @@ dom_ned_religious_slot_5_branch_protestant = {
 	dom_ned_beeldenstorm = {
 		icon = mission_rb_control_state_religion  
 		required_missions = { dom_ned_hagenpreek } 
-		position = 8
+		position = 3
 		trigger = {
 			OR = {
 				any_owned_province = {
@@ -280,7 +209,7 @@ dom_ned_religious_slot_5_branch_protestant = {
 	ned_religious_unity_2 = {
 		icon = mission_hands_praying
 		required_missions = { dom_ned_beeldenstorm }
-		position = 9
+		position = 4
 		
 		trigger = {
 			OR = {
@@ -360,7 +289,7 @@ dom_ned_religious_slot_5_branch_catholic = {
 	dom_ned_council_of_trent = {
 		icon = mission_religious
 		required_missions = { dom_ned_erasmus_starter }
-		position = 7
+		position = 2
 		
 		trigger = {
 			OR = {
@@ -377,7 +306,7 @@ dom_ned_religious_slot_5_branch_catholic = {
 	dom_ned_strengthen_unity = { #placeholder
 		icon = catholic_volunteers  #icon broke
 		required_missions = { dom_ned_council_of_trent } 
-		position = 8
+		position = 3
 		trigger = {
 			religious_unity = 0.90
 		}
@@ -392,7 +321,7 @@ dom_ned_religious_slot_5_branch_catholic = {
 	dom_ned_religious_unity = {
 		icon = mission_hands_praying
 		required_missions = { dom_ned_strengthen_unity }
-		position = 9
+		position = 4
 		
 		trigger = {
 			OR = {
@@ -466,11 +395,15 @@ dom_ned_religious_slot_5_branch_doopsgezinden = {
 	dom_ned_anabaptists = {
 		icon = mission_luther_theses
 		required_missions = { dom_ned_erasmus_starter } 
-		position = 7
-		trigger = {
-			#spread the truth
+		position = 2
+		trigger = {			
+			num_of_owned_provinces_with = {
+				value = 3
+				religion = anabaptist
+			}
 		}
 		effect = { 
+			add_adm_power = 100
 			country_event = {
 				id = dutch_domination.4
 			}
@@ -497,7 +430,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_unknown = {
 	dom_ned_doops2_unknown = {
 		icon = mission_unknown_mission  
 		required_missions = { dom_ned_anabaptists } 
-		position = 8
+		position = 3
 		trigger = {
 			custom_trigger_tooltip = {
 				tooltip = selectable_mission_trigger_tt
@@ -512,7 +445,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_unknown = {
 	dom_ned_doops3_unknown = {
 		icon = mission_unknown_mission
 		required_missions = { dom_ned_doops2_unknown }
-		position = 9
+		position = 4
 		
 		trigger = {
 			custom_trigger_tooltip = {
@@ -544,7 +477,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_conquer = {
 	dom_ned_munster = {
 		icon = mission_rb_control_state_religion  
 		required_missions = { dom_ned_anabaptists } 
-		position = 8
+		position = 3
 		
 		provinces_to_highlight = {
 			province_id = 86
@@ -581,7 +514,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_conquer = {
 	dom_ned_war_against_the_world = {
 		icon = Mission_hands_praying
 		required_missions = { dom_ned_munster }
-		position = 9
+		position = 4
 		
 		trigger = {
 			army_size = 100
@@ -611,7 +544,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_pacifist = {
 	dom_ned_menno_simons = {
 		icon = mission_rb_control_state_religion  
 		required_missions = { dom_ned_anabaptists } 
-		position = 8
+		position = 3
 		
 		provinces_to_highlight = {
 			province_id = 86
@@ -640,7 +573,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_pacifist = {
 	dom_ned_settle_the_world = {
 		icon = Mission_hands_praying
 		required_missions = { dom_ned_menno_simons }
-		position = 9
+		position = 4
 		
 		trigger = {
 			any_trade_node = {

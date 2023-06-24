@@ -1301,6 +1301,7 @@ country_event = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 			tag = BUR
 		}
+		not = { has_country_flag = dom_ned_modded_missions }
 	}
 		
 	option = { #accept

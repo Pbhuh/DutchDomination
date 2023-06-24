@@ -11,109 +11,78 @@ dom_ned_exploration_start_1_group = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_dutch_cartography = {
-		icon = mission_hanseatic_city
-		required_missions = { }
-		position = 8
-		completed_by = 1550.1.1 #around 1500-1600, with Mercator, Genna Frisius, Ortellius
-		
-		trigger = {
-			num_of_explorers = 1
-			OR = {
-				has_discovered = 492
-				overlord = {
-					has_discovered = 492
-				}
-				492 = {
-					sea_zone = { has_discovered = ROOT } 
-				}
-				any_owned_province = {
-					OR = {
-						continent = north_america
-						continent = south_america
-						continent = new_world
-					}
-				}
-			}
-			OR = {
-				has_discovered = 1177
-				overlord = {
-					has_discovered = 1177
-				}
-				1177 = {
-					sea_zone = { has_discovered = ROOT } 
-				}
-				any_owned_province = {
-					OR = {
-						continent = north_america
-						continent = south_america
-						continent = new_world
-					}
-				}
-			}
-		}
-		effect = {
-			#add_explorer
-			if = {
-				limit = {
-					NOT = { advisor_exists = 887 }
-				}			
-				define_advisor = {
-					type = navigator
-					name = "Mercator"
-					culture = flemish
-					discount = yes
-					skill = 2
-					#location = 92 #Brabant
-				}
-			}
-			define_explorer = {
-				name = "Willem Barentsz"
-				fire = 4
-				shock = 2
-				manuever = 5
-			}
-		}
-		ai_weight = {
-			factor = 500	#Historical mission
-		}
-	}
+	#dom_ned_dutch_cartography = {
+	#	icon = mission_hanseatic_city
+	#	required_missions = { }
+	#	position = 8
+	#	completed_by = 1550.1.1 #around 1500-1600, with Mercator, Genna Frisius, Ortellius
+	#	
+	#	trigger = {
+	#		num_of_explorers = 1
+	#		OR = {
+	#			has_discovered = 492
+	#			overlord = {
+	#				has_discovered = 492
+	#			}
+	#			492 = {
+	#				sea_zone = { has_discovered = ROOT } 
+	#			}
+	#			any_owned_province = {
+	#				OR = {
+	#					continent = north_america
+	#					continent = south_america
+	#					continent = new_world
+	#				}
+	#			}
+	#		}
+	#		OR = {
+	#			has_discovered = 1177
+	#			overlord = {
+	#				has_discovered = 1177
+	#			}
+	#			1177 = {
+	#				sea_zone = { has_discovered = ROOT } 
+	#			}
+	#			any_owned_province = {
+	#				OR = {
+	#					continent = north_america
+	#					continent = south_america
+	#					continent = new_world
+	#				}
+	#			}
+	#		}
+	#	}
+	#	effect = {
+	#		#add_explorer
+	#		if = {
+	#			limit = {
+	#				NOT = { advisor_exists = 887 }
+	#			}			
+	#			define_advisor = {
+	#				type = navigator
+	#				name = "Mercator"
+	#				culture = flemish
+	#				discount = yes
+	#				skill = 2
+	#				#location = 92 #Brabant
+	#			}
+	#		}
+	#		define_explorer = {
+	#			name = "Willem Barentsz"
+	#			fire = 4
+	#			shock = 2
+	#			manuever = 5
+	#		}
+	#	}
+	#	ai_weight = {
+	#		factor = 500	#Historical mission
+	#	}
+	#}
 	
-	dom_ned_sail_west = {
-		icon = mission_look_west
-		required_missions = { dom_ned_dutch_cartography }
-		position = 13
-		completed_by = 1640.1.1
-		
-		provinces_to_highlight = {
-		
-			#has_discovered = ROOT
-			#NOT = { owned_by = ROOT }
-		}
-		
-		trigger = {
-			#if = {
-			#	limit = {
-			#		is_random_new_world = yes
-			#	}
-			#}
-			#else = {
-			#	new_york_area = {
-			#		type = all
-			#		has_discovered = ROOT
-			#	}
-			#}
-		}
-		
-		effect = {
-			
-		}
-	}
-	
-	cho_ned_discover_hudson_bay = {
+	cho_ned_discover_hudson_bay = { #sail west
 		icon = mission_advance_to_the_dnieper
-		required_missions = { dom_ned_sail_west }
-		position = 14
+		required_missions = { }
+		position = 13
 		completed_by = 1640.1.1
 		
 		provinces_to_highlight = {
@@ -137,11 +106,29 @@ dom_ned_exploration_start_1_group = {
 		}
 		
 		effect = {
-			
+			add_prestige = 10
+			custom_tooltip = ned_hudson_bay_passed_tt
+			tooltip = {
+				1485 = { change_province_name = "Hudson Straits" }
+				1487 = { change_province_name = "Western Hudson Bay" }
+				1488 = { change_province_name = "Eastern Hudson Bay" }
+				add_prestige = 15
+			}
+			hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = flag_passed_hudson_bay
+				}
+				1485 = { change_province_name = "Hudson Straits" }
+				1487 = { change_province_name = "Western Hudson Bay" }
+				1488 = { change_province_name = "Eastern Hudson Bay" }
+				add_prestige = 15
+			}
+			}
 		}
 	}
 	
-	emp_ned_settle_north_america = {
+	dom_ned_settle_north_america = {
 		icon = settle_north_america
 		required_missions = { cho_ned_discover_hudson_bay }
 		position = 15
@@ -188,7 +175,7 @@ dom_ned_exploration_start_1_group = {
 	
 	cho_ned_beaver_fur_trade = {
 		icon = mission_control_fur_trade
-		required_missions = { emp_ned_settle_north_america }
+		required_missions = { dom_ned_settle_north_america }
 		position = 16
 		completed_by = 1640.1.1
 		
@@ -236,7 +223,7 @@ dom_ned_exploration_start_2_group = {
 	
 	dom_ned_round_the_cape = {
 		icon = mission_look_west
-		required_missions = { dom_ned_dutch_cartography }
+		required_missions = { }
 		position = 9
 		#completed_by = around 1592 Barentz tries to find the Northeast route
 		
@@ -280,7 +267,6 @@ dom_ned_exploration_start_2_group = {
 				province_id = 1179
 			}
 			NOT = { owned_by = ROOT }
-			NOT = { is_city = yes }
 			has_discovered = ROOT
 		}
 				
@@ -341,7 +327,7 @@ dom_ned_exploration_start_2_group = {
 		}
 	}
 	
-	emp_ned_colonize_the_cape = {
+	dom_ned_colonize_the_cape = {
 		icon = colonize_the_cape
 		required_missions = { cho_ned_kaapstad }
 		position = 11
@@ -362,13 +348,18 @@ dom_ned_exploration_start_2_group = {
 		}
 		
 		effect = {
-			add_treasury = 300
+			add_treasury = 250
+			#custom tooltip
+			trade_company_south_africa = {
+				limit = { country_or_non_sovereign_subject_holds = ROOT }
+				add_base_manpower = 1
+			}
 		}
 	}
 	
-	emp_ned_explore_caribbean = {
+	dom_ned_explore_caribbean = {
 		icon = mission_colonize_the_caribbean # mission_caribbean_cn #explore_caribbean
-		required_missions = { dom_ned_sail_west }
+		required_missions = { cho_ned_discover_hudson_bay }
 		position = 14
 		completed_by = 1550.1.1
 		
@@ -406,7 +397,7 @@ dom_ned_exploration_start_2_group = {
 		
 	cho_ned_settle_suriname = {
 		icon = explore_caribbean
-		required_missions = { emp_ned_charter_the_wic }
+		required_missions = { dom_ned_charter_the_wic }
 		position = 15
 		completed_by = 1660.1.1
 		
@@ -528,7 +519,7 @@ dom_ned_exploration_start_3_group = {
 	
 	dom_ned_find_spice_islands = { #Route to the Spice Islands
 		icon = mission_look_west
-		required_missions = { dom_ned_dutch_cartography }
+		required_missions = { }
 		position = 9
 		#completed_by = around 1592 Barentz tries to find the Northeast route
 		
@@ -601,26 +592,19 @@ dom_ned_exploration_start_3_group = {
 		}
 	}
 	
-	emp_ned_discover_australia = {
+	dom_ned_discover_new_holland = {
 		icon = colonize_australia
-		required_missions = { dom_ned_find_spice_islands }
-		position = 10
+		required_missions = { dom_ned_charter_the_voc }
+		position = 11
 		completed_by = 1660.1.1
 		
 		trigger = {
-			#custom_trigger_tooltip = {
-			#	tooltip = ned_spice_australia.tooltip
-				colonial_australia = {
-					has_discovered = ROOT
-				}
-			#}
+			colonial_australia = {
+				has_discovered = ROOT
+			}
 		}
 		
 		effect = {
-			#create_admiral = {
-			#	tradition = 80
-			#} 
-			#better reward
 			set_country_flag = ned_nova_hollandia_flag
 			define_explorer = {
 				name = "Abel Tasman"
@@ -634,7 +618,7 @@ dom_ned_exploration_start_3_group = {
 	
 	emp_ned_oceania_exploration = {
 		icon = colonize_australia
-		required_missions = { emp_ned_discover_australia }
+		required_missions = { dom_ned_discover_new_holland }
 		position = 11
 		completed_by = 1660.1.1
 		
@@ -667,9 +651,9 @@ dom_ned_exploration_start_3_group = {
 		}
 	}
 	
-	emp_ned_charter_the_wic = {
+	dom_ned_charter_the_wic = {
 		icon = charter_the_wic
-		required_missions = { dom_ned_sail_west }
+		required_missions = { cho_ned_discover_hudson_bay }
 		position = 14
 		completed_by = 1621.6.3
 		
@@ -731,7 +715,7 @@ dom_ned_exploration_start_3_group = {
 	
 	dom_ned_groot_desseyn = {
 		icon = mission_the_triangle_trade
-		required_missions = { emp_ned_charter_the_wic }
+		required_missions = { dom_ned_charter_the_wic }
 		position = 14
 		completed_by = 1623.6.3
 		
@@ -848,11 +832,11 @@ dom_ned_exploration_start_4_group = {
 	}
 	has_country_shield = yes
 	
-	emp_ned_charter_the_voc = {
+	dom_ned_charter_the_voc = {
 		icon = mission_trade_company_region_abroad
-		required_missions = { dom_ned_find_spice_islands }
+		required_missions = { dom_ned_find_spice_islands}
 		position = 10
-		#completed_by = 1602.3.20 # historical date of its establishment
+		completed_by = 1602.3.20 # historical date of its establishment
 		
 		provinces_to_highlight = {
 			OR = {
@@ -860,6 +844,7 @@ dom_ned_exploration_start_4_group = {
 				region = indonesia_region
 			}
 		}
+		
 		
 		trigger = {
 			trade_company_indonesia = {
@@ -903,11 +888,11 @@ dom_ned_exploration_start_4_group = {
 		}
 	}
 	
-	emp_ned_found_batavia = {
+	dom_ned_found_batavia = {
 		icon = found_batavia
-		required_missions = { emp_ned_charter_the_voc }
+		required_missions = { dom_ned_charter_the_voc }
 		position = 11
-		completed_by = 1619.1.1
+		completed_by = 1660.1.1
 		
 		provinces_to_highlight = {
 			province_id = 630
@@ -933,12 +918,16 @@ dom_ned_exploration_start_4_group = {
 				}
 				add_permanent_claim = ROOT
 			}
+			add_country_modifier = {
+				name = voc_ships_allowed
+				duration = -1
+			}
 		}
 	}
 	
-	emp_ned_conquer_malacca = {
+	dom_ned_conquer_malacca = {
 		icon = conquer_malacca
-		required_missions = { emp_ned_found_batavia }
+		required_missions = { dom_ned_found_batavia }
 		position = 12
 		completed_by = 1665.1.1
 		
@@ -966,9 +955,9 @@ dom_ned_exploration_start_4_group = {
 		}
 	}
 	
-	emp_ned_indonesia_cot = {
+	dom_ned_indonesia_cot = {
 		icon = indonesian_trade
-		required_missions = { emp_ned_conquer_malacca }
+		required_missions = { dom_ned_conquer_malacca }
 		position = 13
 		
 		provinces_to_highlight = {
@@ -990,9 +979,9 @@ dom_ned_exploration_start_4_group = {
 		}
 	}
 	
-	emp_ned_dutch_east_indies = {
+	dom_ned_dutch_east_indies = {
 		icon = dutch_east_indies
-		required_missions = { emp_ned_indonesia_cot }
+		required_missions = { dom_ned_indonesia_cot }
 		position = 14
 		
 		provinces_to_highlight = {
@@ -1039,7 +1028,7 @@ dom_ned_exploration_start_4_group = {
 	
 	dom_ned_zilvervloot = {
 		icon = mission_establish_high_seas_navy
-		required_missions = { emp_ned_charter_the_wic }
+		required_missions = { dom_ned_charter_the_wic }
 		position = 15
 		completed_by = 1623.6.3
 				
@@ -1107,9 +1096,9 @@ dom_ned_exploration_start_5_group = {
 	}
 	has_country_shield = yes
 	
-	emp_ned_seize_ceylon = {
+	dom_ned_seize_ceylon = {
 		icon = seize_ceylon
-		required_missions = { emp_ned_charter_the_voc }
+		required_missions = { dom_ned_charter_the_voc }
 		position = 11
 		completed_by = 1640.1.1
 		
@@ -1144,9 +1133,9 @@ dom_ned_exploration_start_5_group = {
 	}
 	
 	
-	emp_ned_control_coromandel_trade = {
+	dom_ned_control_coromandel_trade = {
 		icon = control_coromandel
-		required_missions = { emp_ned_seize_ceylon }
+		required_missions = { dom_ned_seize_ceylon }
 		position = 12
 		completed_by = 1665.1.1 # arbitrary
 		
@@ -1164,9 +1153,9 @@ dom_ned_exploration_start_5_group = {
 		}
 	}
 	
-	emp_ned_dutch_formosa = {
+	dom_ned_dutch_formosa = {
 		icon = dutch_formosa
-		required_missions = { emp_ned_conquer_malacca }
+		required_missions = { dom_ned_conquer_malacca }
 		position = 13
 
 		provinces_to_highlight = {
@@ -1192,16 +1181,15 @@ dom_ned_exploration_start_5_group = {
 					name = "ned_zeelandia_mod"
 					duration = "-1"
 				}
-				add_base_tax = 2
-				add_base_production = 2
-				add_base_manpower = 2
+				add_base_production = 1
+				add_base_manpower = 1
 			}
 		}
 	}
 	
-	emp_ned_secure_dejima = {
+	dom_ned_secure_dejima = {
 		icon = secure_dejima
-		required_missions = { emp_ned_dutch_formosa }
+		required_missions = { dom_ned_dutch_formosa }
 		position = 14
 		
 		provinces_to_highlight = {
