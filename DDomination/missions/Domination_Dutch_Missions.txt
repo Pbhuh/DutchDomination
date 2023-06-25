@@ -1281,32 +1281,30 @@ domination_dutch_slot_3_branching_reject_bur = {
 		
 		trigger = {
 			if = {
-				limit = { is_subject = yes }
-				if = {
-					limit = { is_subject_of = BUR }
-					OR = {
-						AND = {
-							BUR = {
-								owes_favors = { 
-									who = ROOT
-									value = 100
-								}
+				limit = { is_subject_of = BUR has_dlc = "The Cossacks" has_dlc = "Leviathan"  }
+				OR = {
+					AND = {
+						BUR = {
+							owes_favors = { 
+								who = ROOT
+								value = 100
 							}
-							trust = { who = BUR value = 75 }
 						}
-						army_strength = {
-							who = BUR
-							value = 0.75
-						}
+						trust = { who = BUR value = 75 }
+					}
+					army_strength = {
+						who = BUR
+						value = 0.75
 					}
 				}
-				else = {
-					NOT = {
-						OVERLORD = {							
-							army_strength = {
-								who = ROOT
-								value = 1.50
-							}
+			}
+			else_if = {
+				limit = { is_subject = yes }
+				NOT = {
+					OVERLORD = {							
+						army_strength = {
+							who = ROOT
+							value = 1.50
 						}
 					}
 				}
@@ -1828,7 +1826,7 @@ dom_ned_gelre_2_group = {
 			#add_country_modifier = { chance to inherit, chance of heir? } 
 			#if = { 
 			#	limit = { is_subject = yes } 
-			#	add_manpower = 5000
+			#	add_manpower = 5
 			#}
 			#else = {
 			#	add_prestige = 25
