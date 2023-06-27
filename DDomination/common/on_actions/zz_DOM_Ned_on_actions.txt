@@ -2,16 +2,6 @@
 
 # country
 on_startup = {	
-	#if = {
-	#	limit = {
-	#		OR = {
-	#			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = BUR tag = VOC
-	#		}
-	#	}
-	#	country_event = {
-	#		id = dutch_domination.20
-	#	}
-	#}
 	if = {
 		limit = {
 			current_age = age_of_discovery
@@ -111,6 +101,12 @@ on_startup = {
 			NOT = { is_year = 1445 } 
 		}
 		country_event = { id = flavor_fra.206 }
+	}
+	if = {
+		limit = { 
+			NOT = { is_year = 1445 }
+		}
+		country_event = { id = dutch_domination.20 }
 	}
 	if = {
 		limit = {
@@ -215,16 +211,20 @@ on_country_released = {
 	THIS = {
 		country_event = {
 			id = dutch_domination.20
+			days = 1
 		}
 	}
 	ROOT = {
 		country_event = {
 			id = dutch_domination.20
+			days = 1
 		}
 	}
-	events = {
-		dutch_domination.20
-	}
+	#FROM = {
+	#	country_event = {
+	#		id = dutch_domination.20
+	#	}
+	#}
 }
 
 # ROOT = New vassal, FROM = Overlord
@@ -257,16 +257,20 @@ on_create_vassal = {
 	THIS = {
 		country_event = {
 			id = dutch_domination.20
+			days = 1
 		}
 	}
 	ROOT = {
 		country_event = {
 			id = dutch_domination.20
+			days = 1
 		}
 	}
-	events = {
-		dutch_domination.20
-	}
+	#FROM = {
+	#	country_event = {
+	#		id = dutch_domination.20
+	#	}
+	#}
 }
 
 on_country_creation = {
@@ -292,17 +296,13 @@ on_country_creation = {
 	THIS = {
 		country_event = {
 			id = dutch_domination.20
+			days = 1
 		}
 	}
 	ROOT = {
 		country_event = {
 			id = dutch_domination.20
-		}
+			days = 1
 	}
-	events = {
-		dutch_domination.20
-	}
-	events = {
-		dutch_domination.20
 	}
 }
