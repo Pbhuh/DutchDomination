@@ -157,7 +157,7 @@ country_event = {
 			manuever = 2
 			siege = 2
 		}
-		add_manpower = 2000
+		add_manpower = 2
 		add_stability = -1
 	}
 }

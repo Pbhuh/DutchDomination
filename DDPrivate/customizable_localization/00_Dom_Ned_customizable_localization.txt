@@ -191,3 +191,20 @@ defined_text = {
         }
     }
 }
+
+defined_text = {
+    name = GetFrisianHeroDesc
+
+    text = {
+        localisation_key = string_grutte_pier_desc
+        trigger = {
+           NOT = { tag = EFR }
+        }
+    }
+    text = {
+        localisation_key = string_cirksena_desc
+        trigger = {
+           tag = EFR
+        }
+    }
+}

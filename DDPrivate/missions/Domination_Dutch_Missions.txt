@@ -4,16 +4,9 @@ dom_ned_reconquest_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = EFR
-			tag = GRN
-			tag = FLA
-			tag = BRB
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = VOC tag = HAI tag = LUX
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { has_country_flag = EFR_join_germany }
 		NOT = { map_setup = map_setup_random }
 	}
@@ -43,9 +36,9 @@ dom_ned_reconquest_group = {
 			#add_republican_tradition = 25
 			custom_tooltip = every_neighbour_province_claimed
 			#hidden_effect = {
-			every_owned_province = {
+			#every_owned_province = {
 				every_neighbor_province = { limit = { NOT = { owned_by = ROOT } region = low_countries_region } add_permanent_claim = ROOT }
-			}
+			#}
 			#}
 		}
 		ai_weight = {
@@ -148,13 +141,20 @@ dom_ned_reconquest_1_branching_big = {
 			tag = FRI
 			tag = EFR
 			tag = GRN
+			tag = IJS
+			tag = HAI
+			tag = LUX
+			tag = VOC
 		}
 		NOT = {
 			was_tag = BRB
 			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
 		}
 		NOT = { map_setup = map_setup_random }
-		has_country_flag = ned_chose_large
+		has_country_flag = dom_ned_modded_missions
+		has_country_flag = mission_branch_conquest_large
 		NOT = { has_country_flag = EFR_join_germany }
 	}
 	has_country_shield = yes
@@ -283,14 +283,20 @@ dom_ned_reconquest_1_branching_big = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
 			}
-			1743 = { owns_or_non_sovereign_subject_of = ROOT }
-			88 = { owns_or_non_sovereign_subject_of = ROOT }
+			1743 = { country_or_non_sovereign_subject_holds = ROOT }
+			88 = { country_or_non_sovereign_subject_holds = ROOT }
 			#87 = { owned_by = ROOT }
 		}
 		
 		effect = {
-			add_adm_power = 100
-			add_years_of_income = 1
+			add_country_modifier = {
+				name = "ned_leo_belgicus"
+				duration = -1
+			}
+			add_power_projection = {	
+				type = ned_leo_belgicus
+				amount = 25
+			}
 		}
 	}
 
@@ -309,13 +315,18 @@ dom_ned_reconquest_1_branching_small = {
 			tag = FRI
 			tag = EFR
 			tag = GRN
+			tag = IJS
+			tag = VOC
 		}
 		NOT = {
 			was_tag = BRB
 			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
 		}
+		has_country_flag = dom_ned_modded_missions
+		has_country_flag = mission_branch_conquest_small
 		NOT = { map_setup = map_setup_random }
-		has_country_flag = ned_chose_small
 		NOT = { has_country_flag = EFR_join_germany }
 	}
 	has_country_shield = yes
@@ -555,14 +566,19 @@ domination_dutch_slot_1_branching_big_small = {
 			tag = FRI
 			tag = EFR
 			tag = GRN
+			tag = IJS
+			tag = VOC
 		}
 		NOT = {
 			was_tag = BRB
 			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
-		NOT = { has_country_flag = ned_chose_small }
-		NOT = { has_country_flag = ned_chose_large }
+		NOT = { has_country_flag = mission_branch_conquest_small }
+		NOT = { has_country_flag = mission_branch_conquest_large }
 		NOT = { has_country_flag = EFR_join_germany }
 	}
 	has_country_shield = yes
@@ -731,7 +747,7 @@ domination_dutch_slot_1_branching_big_small = {
 	}
 }
 
-fla_reconquest_group = {
+dom_ned_fla_reconquest_group = {
 	slot = 1
 	generic = no
 	ai = yes
@@ -739,19 +755,24 @@ fla_reconquest_group = {
 		OR = {
 			tag = FLA
 			tag = BRB
+			tag = HAI
+			tag = LUX
 			AND = {
 				tag = NED
 				OR = {
 					was_tag = FLA
 					was_tag = BRB
+					was_tag = HAI
+					was_tag = LUX
 				}
 			}
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
 
-	fla_lowlands_two = {
+	dom_fla_lowlands_two = {
 		icon = mission_cannons_firing
 		required_missions = { dom_ned_lowlands_one }
 		position = 3
@@ -763,7 +784,7 @@ fla_reconquest_group = {
 				province_id = 88		
 				province_id = 87
 			}
-			NOT = { owns_or_non_sovereign_subject_of = ROOT }
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
 		}
 		
 		trigger = {
@@ -803,7 +824,7 @@ fla_reconquest_group = {
 	
 	dom_ned_leo_belgicus_fla_brb = {
 		icon = mission_cannons_firing
-		required_missions = { fla_lowlands_two }
+		required_missions = { dom_fla_lowlands_two }
 		position = 5
 		
 		provinces_to_highlight = {
@@ -843,16 +864,9 @@ dom_ned_slot2_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = EFR
-			tag = GRN
-			tag = BRB
-			tag = FLA
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -898,6 +912,11 @@ dom_ned_slot2_group = {
 				id = dutch_domination.13
 				insight_tooltip = ned_burgundians_tt
 			}
+			if = {
+				limit = { is_subject = yes }
+				custom_tooltip = ned_branch_sub_tt
+				custom_tooltip = ned_branch_sub_2_tt
+			}
 			hidden_effect = {
 			country_event = {
 				id = dutch_domination.131
@@ -920,10 +939,15 @@ dom_ned_subject_1_group = {
 			tag = HOL
 			tag = FLA
 			tag = BRB
+			tag = HAI
+			tag = LUX
 			was_tag = HOL
 			was_tag = FLA
 			was_tag = BRB
+			was_tag = HAI
+			was_tag = LUX
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -935,60 +959,58 @@ dom_ned_subject_1_group = {
 		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {
-			OR = {
-				AND = {
+			if = {
+				limit = { is_subject = yes }
 					if = { 
-						limit = { FLA = { ai = yes } }
+						limit = { NOT = { tag = FLA } }
 					OR = {
-					FLA = {
-						is_subject = yes 
-						has_opinion = {
-							who = ROOT
-							value = 150
+						FLA = {
+							is_subject = yes 
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+						}
+						FLA = {
+							exists = no
+						}
 						}
 					}
-					FLA = {
-						exists = no
-					}
-					}
-					}
 					if = { 
-						limit = { BRB = { ai = yes } }
-					OR = {
-					BRB = {
-						is_subject = yes 
-						has_opinion = {
-							who = ROOT
-							value = 150
+						limit = { NOT = { tag = BRB } }
+						OR = {
+						BRB = {
+							is_subject = yes 
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+						}
+						BRB = {
+							exists = no
+						}
 						}
 					}
-					BRB = {
-						exists = no
-					}
-					}
-					}
 					if = { 
-						limit = { HOL = { ai = yes } }
-					
-					OR = {
-					HOL = {
-						is_subject = yes 
-						has_opinion = {
-							who = ROOT
-							value = 150
+						limit = { NOT = { tag = HOL } }
+						OR = {
+						HOL = {
+							is_subject = yes 
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
 						}
-					}
-					HOL = {
-						exists = no
-					}
-					}
+						HOL = {
+							exists = no
+						}
+						}
 					}
 				}
-				AND = {
-					is_subject = no
-					power_projection = 100
+				else = {
+					power_projection = 90
+					legitimacy_equivalent = 100
 				}
-			}
 		}
 		effect = {
 			add_dip_power = 100
@@ -1002,9 +1024,10 @@ dom_ned_subject_1_group = {
 			}
 			}
 			}
-			custom_tooltip = pol_alternatively_tt
+			custom_tooltip = mission_alternatively_tt
 				tooltip = {
-					if = { limit = { FLA = { exists = yes ai = yes } } 
+					if = { limit = { NOT = { tag = FLA }  } 
+					if = { limit = { FLA = { exists = yes }  } 
 						add_casus_belli = {
 							target = FLA
 							type = cb_claim_throne
@@ -1016,7 +1039,9 @@ dom_ned_subject_1_group = {
 						add_permanent_claim = 90
 						add_permanent_claim = 4769
 					}
-					if = { limit = { BRB = { exists = yes ai = yes } } 
+					}
+					if = { limit = { NOT = { tag = BRB }  } 
+					if = { limit = { BRB = { exists = yes }  } 
 						add_casus_belli = {
 							target = BRB
 							type = cb_claim_throne
@@ -1029,7 +1054,9 @@ dom_ned_subject_1_group = {
 						add_permanent_claim = 1744
 						add_permanent_claim = 4770
 					}
-					if = { limit = { HOL = { exists = yes ai = yes } } 
+					}
+					if = { limit = { NOT = { tag = HOL } }
+					if = { limit = { HOL = { exists = yes } } 
 						add_casus_belli = {
 							target = HOL
 							type = cb_claim_throne
@@ -1037,16 +1064,17 @@ dom_ned_subject_1_group = {
 						}
 					}
 					else = {
-						add_permanent_claim = 92
-						add_permanent_claim = 95
-						add_permanent_claim = 1744
-						add_permanent_claim = 4770
+						add_permanent_claim = 96
+						add_permanent_claim = 4383
+						add_permanent_claim = 97
+					}
 					}
 				}
 			hidden_effect = {
 			if = {
 				limit = { is_subject = no }
-					if = { limit = { FLA = { exists = yes ai = yes } } 
+					if = { limit = { NOT = { tag = FLA }  } 
+					if = { limit = { FLA = { exists = yes }  } 
 						add_casus_belli = {
 							target = FLA
 							type = cb_claim_throne
@@ -1058,7 +1086,9 @@ dom_ned_subject_1_group = {
 						add_permanent_claim = 90
 						add_permanent_claim = 4769
 					}
-					if = { limit = { BRB = { exists = yes ai = yes } } 
+					}
+					if = { limit = { NOT = { tag = BRB }  }
+					if = { limit = { BRB = { exists = yes } } 
 						add_casus_belli = {
 							target = BRB
 							type = cb_claim_throne
@@ -1071,7 +1101,9 @@ dom_ned_subject_1_group = {
 						add_permanent_claim = 1744
 						add_permanent_claim = 4770
 					}
-					if = { limit = { HOL = { exists = yes ai = yes } } 
+					}
+					if = { limit = { NOT = { tag = HOL }  }
+					if = { limit = { HOL = { exists = yes }  } 
 						add_casus_belli = {
 							target = HOL
 							type = cb_claim_throne
@@ -1079,10 +1111,10 @@ dom_ned_subject_1_group = {
 						}
 					}
 					else = {
-						add_permanent_claim = 92
-						add_permanent_claim = 95
-						add_permanent_claim = 1744
-						add_permanent_claim = 4770
+						add_permanent_claim = 96
+						add_permanent_claim = 4383
+						add_permanent_claim = 97
+					}
 					}
 				}
 			}
@@ -1102,10 +1134,15 @@ dom_ned_subject_2_group = {
 			tag = HOL
 			tag = FLA
 			tag = BRB
+			tag = HAI
+			tag = LUX
 			was_tag = HOL
 			was_tag = FLA
 			was_tag = BRB
+			was_tag = HAI
+			was_tag = LUX
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -1117,15 +1154,15 @@ dom_ned_subject_2_group = {
 		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {
-			treasury = 500
-			OR = {
-				AND = {
-					#is_subject_of = BUR
-					is_subject = yes
-					overlord = { is_at_war = yes num_of_loans = 1 }
-					#BUR = { is_at_war = yes num_of_loans = 1 }
-				}
-				is_subject = no
+			if = {
+				limit = { is_subject = yes }
+				treasury = 300
+				NOT = { num_of_loans = 1 }
+				overlord = { is_at_war = yes num_of_loans = 1 }
+			}
+			else = {
+				treasury = 300
+				NOT = { num_of_loans = 1 }
 			}
 		}
 		effect = {
@@ -1140,9 +1177,9 @@ dom_ned_subject_2_group = {
 				}
 				}
 				tooltip = {
-				add_treasury = -500 
+				add_treasury = -300 
 				overlord = {
-					add_treasury = 500
+					add_treasury = 300
 				}
 				add_favors = {
 						who = OVERLORD
@@ -1180,10 +1217,15 @@ domination_dutch_slot_3_branching_unknown = {
 			tag = HOL
 			tag = FLA
 			tag = BRB
+			tag = HAI
+			tag = LUX
 			was_tag = HOL
 			was_tag = FLA
 			was_tag = BRB
+			was_tag = HAI
+			was_tag = LUX
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		NOT = { has_country_flag = ned_reject_burgundy }
 		NOT = { has_country_flag = ned_join_burgundy }
@@ -1216,10 +1258,15 @@ domination_dutch_slot_3_branching_reject_bur = {
 			tag = HOL
 			tag = FLA
 			tag = BRB
+			tag = HAI
+			tag = LUX
 			was_tag = HOL
 			was_tag = FLA
 			was_tag = BRB
+			was_tag = HAI
+			was_tag = LUX
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		NOT = { has_country_flag = ned_join_burgundy }
 		has_country_flag = ned_reject_burgundy
@@ -1233,51 +1280,63 @@ domination_dutch_slot_3_branching_reject_bur = {
 		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {
-			OR = {
-				AND = {
-					is_subject = yes
+			if = {
+				limit = { is_subject_of = BUR has_dlc = "The Cossacks" has_dlc = "Leviathan"  }
+				OR = {
+					AND = {
+						BUR = {
+							owes_favors = { 
+								who = ROOT
+								value = 100
+							}
+						}
+						trust = { who = BUR value = 75 }
+					}
 					army_strength = {
 						who = BUR
 						value = 0.75
 					}
 				}
-				AND = {
-					is_subject = yes
-					owes_favors = { 
-						who = BUR
-						value = 100
+			}
+			else_if = {
+				limit = { is_subject = yes }
+				NOT = {
+					OVERLORD = {							
+						army_strength = {
+							who = ROOT
+							value = 1.50
+						}
 					}
-					trust = { who = BUR value = 75 }
 				}
-				AND = {
-					is_subject = no
-					army_size = 20
-					legitimacy = 90
-					prestige = 25
-				}
+			}
+			else = {
+				army_size = 20
+				legitimacy_equivalent = 90
+				prestige = 25
 			}
 		}
 		effect = {
 			add_manpower = 5
 			custom_tooltip = ned_subject_of_tt #dom_ned_bur_liberty_tt
-			tooltip = { 
-				tooltip = {					
-					grant_independence = yes
-				}
+			tooltip = {					
+				grant_independence = yes
 			}
-			custom_tooltip = alternatively_tt
+			custom_tooltip = plakaat_abjuration_tt
+			custom_tooltip = mission_alternatively_tt
 			tooltip = {
 				add_mil_power = 250
 			}
 			hidden_effect = { 
 			
 			if = { 
-				limit = { is_subject = yes } 
+				limit = { is_subject_of = BUR } 
 				if = {
 					limit = {
-						owes_favors = { 
-							who = BUR
-							value = 100
+						BUR = {
+							owes_favors = { 
+								who = ROOT
+								value = 100
+							}
 						}
 						trust = { who = BUR value = 75 }
 					}
@@ -1301,6 +1360,20 @@ domination_dutch_slot_3_branching_reject_bur = {
 					grant_independence = yes
 				}
 			}
+			else_if = {
+				limit = {
+					is_subject = yes
+					NOT = {
+						OVERLORD = {							
+							army_strength = {
+								who = ROOT
+								value = 1.50
+							}
+						}
+					}
+				}
+				grant_independence = yes
+			}
 			else = {
 				add_mil_power = 250
 			}
@@ -1321,10 +1394,15 @@ domination_dutch_slot_3_branching_chose_bur = {
 			tag = HOL
 			tag = FLA
 			tag = BRB
+			tag = HAI
+			tag = LUX
 			was_tag = HOL
 			was_tag = FLA
 			was_tag = BRB
+			was_tag = HAI
+			was_tag = LUX
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		NOT = { has_country_flag = ned_reject_burgundy }
 		has_country_flag = ned_join_burgundy
@@ -1338,39 +1416,67 @@ domination_dutch_slot_3_branching_chose_bur = {
 		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {
-			OR = {
-			AND = {
-			total_development = BUR
-			is_subject_of = BUR
+			if = {
+				limit = { is_subject_of = BUR }
+				OR = {
+					AND = {
+						total_development = BUR
+						is_subject_of = BUR
+					}
+					AND = {
+						BUR = {
+							owes_favors = { 
+								who = ROOT
+								value = 100
+							}
+						}
+						trust = { who = BUR value = 75 }
+					}
+				}
 			}
-			AND = {
-				BUR = { exists = no }
+			#
+			else = {
 				total_development = 150
-			}
 			}
 		}
 		effect = {
-			add_country_modifier = {
-				name = burgundian_successor
-				duration = -1
-			}
 			if = { 
 				limit = { is_subject_of = BUR }
-				grant_independence = yes
-				BUR = { exile_ruler_as = { name = bur_ned_exiled_ruler } exile_heir_as = bur_ned_exiled_heir } #exile_consort_as = bur_ned_exiled_consort  }
-				create_union = BUR
-				set_ruler = bur_ned_exiled_ruler
-				set_heir = bur_ned_exiled_heir
-				add_government_reform = burgundian_state_reform
+				hidden_effect = {
+				country_event = {
+					id = dutch_domination.98
+					days = 1
+				}
+				#BUR = { exile_ruler_as = { name = bur_ned_exiled_ruler } exile_heir_as = bur_ned_exiled_heir } #exile_consort_as = bur_ned_exiled_consort  }
+				#set_ruler = bur_ned_exiled_ruler
+				#set_heir = bur_ned_exiled_heir
+				#Event now handles it
+				}
+				custom_tooltip = sub_becomes_senior_tt
+				tooltip = {
+					create_union = BUR
+					add_government_reform = burgundian_state_reform
+				}
 			}
 			else_if = {
 				limit = {
 				is_subject = yes
 				}
 				grant_independence = yes
+				custom_tooltip = bur_state_reform_tt
 			}
-			#palace of coudenberg
-			#set_consort = bur_ned_exiled_consort
+			else = {
+				add_adm_power = 100
+				custom_tooltip = bur_state_reform_tt
+			}
+			custom_tooltip = dom_ned_enable_construction_palace_tt
+			hidden_effect = {
+				92 = { 
+					add_great_project = {
+						type = palace_of_coudenberg
+					}
+				}
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -1378,7 +1484,7 @@ domination_dutch_slot_3_branching_chose_bur = {
 	}
 }
 
-dom_ned_gelre_1_group = {
+dom_ned_gelre_friend_1_group = {
 	slot = 2
 	generic = no
 	ai = yes
@@ -1387,6 +1493,9 @@ dom_ned_gelre_1_group = {
 			tag = GEL
 			was_tag = GEL
 		}
+		has_country_flag = dom_ned_modded_missions
+		has_country_flag = mission_branch_bur_friend
+		NOT = { has_country_flag = mission_branch_bur_foe }
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -1411,6 +1520,10 @@ dom_ned_gelre_1_group = {
 			}
 		}
 		effect = {
+			#tooltip = {
+			#	add_mil_power = 100
+			#	add_legitimacy = 10
+			#}
 			if = {
 				limit = { treasury = 500 } #placeholder
 				add_mil_power = 100
@@ -1431,6 +1544,7 @@ dom_ned_gelre_1_group = {
 				}
 				add_treasury = 300
 			}
+			hidden_effect = {
 			if = { limit = { BUR = { exists = yes is_subject = no treasury = 300 } } 
 				BUR = {
 					country_event_with_insight = {
@@ -1456,15 +1570,113 @@ dom_ned_gelre_1_group = {
 				}
 			}
 			}
+			}
 		}
 		ai_weight = {
-			factor = 500	#Historical mission
+			factor = 50000	#Historical mission
 		}
 	}
 	
 	gel_guelders_wars = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
 		icon = assert_our_sovereignty
 		required_missions = { gel_title_of_gelre }
+		position = 3
+		#completed_by = 1568.5.23 #look up groot_privilege
+		
+		trigger = {		
+			OR = {
+				war_with = BUR 
+				war_with = SPA
+				war_with = HAB
+			}
+		}
+		effect = {
+			unlock_merc_company = {
+				merc_company = merc_arumer_zwarte_hoop
+				free_merc = yes
+			}
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+}
+
+dom_ned_gelre_fight_1_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = GEL
+			was_tag = GEL
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { has_country_flag = mission_branch_bur_friend }
+		has_country_flag = mission_branch_bur_foe
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+		
+	gel_guelders_wars_1 = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
+		icon = assert_our_sovereignty
+		required_missions = { dom_ned_the_burgundians }
+		position = 3
+		#completed_by = 1568.5.23 #look up groot_privilege
+		
+		trigger = {		
+			OR = {
+				war_with = BUR 
+				war_with = SPA
+				war_with = HAB
+			}
+		}
+		effect = {
+			unlock_merc_company = {
+				merc_company = merc_arumer_zwarte_hoop
+				free_merc = yes
+			}
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+}
+
+dom_ned_gelre_1_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = GEL
+			was_tag = GEL
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { has_country_flag = mission_branch_bur_friend }
+		NOT = { has_country_flag = mission_branch_bur_foe }
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	gel_mission_unknown = {
+		icon = mission_unknown_mission  
+		required_missions = { dom_ned_the_burgundians } 
+		position = 2
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = selectable_mission_trigger_tt
+				always = no
+			}
+		}
+		effect = { 		
+			custom_tooltip = gel_if_branching_tt
+		}
+	}
+	
+	gel_guelders_wars_unknown = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
+		icon = assert_our_sovereignty
+		required_missions = { gel_mission_unknown }
 		position = 3
 		#completed_by = 1568.5.23 #look up groot_privilege
 		
@@ -1497,6 +1709,7 @@ dom_ned_gelre_2_group = {
 			was_tag = GEL
 		}
 		NOT = { map_setup = map_setup_random }
+		has_country_flag = dom_ned_modded_missions
 	}
 	has_country_shield = yes
 	
@@ -1511,7 +1724,7 @@ dom_ned_gelre_2_group = {
 				num_of_royal_marriages = 2
 				grown_by_development = 10
 			}
-			legitimacy = 100
+			legitimacy_equivalent = 95
 		}
 		effect = {
 			custom_tooltip = gel_if_complete_diplomatically
@@ -1531,6 +1744,7 @@ dom_ned_gelre_2_group = {
 				add_permanent_claim = 2975
 				add_country_modifier = {
 					name = gel_expansion_goal
+					duration = 7300
 				}
 			}
 			hidden_effect = {
@@ -1612,12 +1826,17 @@ dom_ned_gelre_2_group = {
 			#add_country_modifier = { chance to inherit, chance of heir? } 
 			#if = { 
 			#	limit = { is_subject = yes } 
-			#	add_manpower = 5000
+			#	add_manpower = 5
 			#}
 			#else = {
 			#	add_prestige = 25
 			#	add_legitimacy = 25
 			#}			
+			add_prestige = 25
+			add_country_modifier = {
+				name = gel_grand_dynasty
+				duration = 7300
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -1638,6 +1857,7 @@ dom_ned_frisian_1_group = {
 			was_tag = EFR
 			was_tag = GRN
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -1712,6 +1932,7 @@ dom_ned_frisian_2_group = {
 			was_tag = EFR
 			was_tag = GRN
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -1729,21 +1950,22 @@ dom_ned_frisian_2_group = {
 					devastation = 25
 				}
 			}
+			OR = {
 			NOT = {
 				has_disaster = schieringers_vetkopers
 			}
 			if = {
 				limit = { tag = EFR }
-				estate_loyalty = { #probably peasants in the future
+				estate_loyalty = {
 					estate = estate_burghers
 					loyalty = 50
 				}
 			}
 			else = {
-				estate_loyalty = { #probably peasants in the future
-					estate = estate_burghers
-					loyalty = 60
+				NOT = {
+					has_estate_privilege = estate_peasants_frisian_freedom
 				}
+			}
 			}
 		}
 		effect = {
@@ -1818,7 +2040,7 @@ dom_ned_frisian_2_group = {
 				country_event = {
 					id = flavor_efr.1
 				}
-			custom_tooltip = pol_alternatively_tt
+			custom_tooltip = mission_alternatively_tt
 			}
 			if = {
 				limit = {
@@ -1831,7 +2053,7 @@ dom_ned_frisian_2_group = {
 						value = 25
 					}
 				}
-			custom_tooltip = pol_alternatively_tt
+			custom_tooltip = mission_alternatively_tt
 			}
 			tooltip = {
 				add_country_modifier = {
@@ -1910,6 +2132,7 @@ dom_ned_utrecht_1_group = {
 			tag = UTR
 			was_tag = UTR
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -1919,19 +2142,34 @@ dom_ned_utrecht_1_group = {
 		required_missions = { }
 		position = 2
 		
+		provinces_to_highlight = {
+			OR = {
+				province_id = 4381
+				is_capital_of = UTR
+			}
+		}
+		
 		trigger = {
 			4381 = {
-				unrest = 0
-				development = 10
+				NOT = {
+					unrest = 1
+				}
+			}
+			4381 = {
+				development = 12
 			}
 			HSA = {
+				OR = {
 				has_opinion = {
 					who = UTR
 					value = 50
 				}
+				exists = no
+				}
 			}
 		}
 		effect = {
+			add_dip_power = 25
 			4381 = {
 				center_of_trade = 1
 			}
@@ -1954,6 +2192,7 @@ dom_ned_utrecht_1_group = {
 				name = utr_legacy_of_pope
 				duration = -1
 			}
+			add_prestige = 10
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -1970,6 +2209,7 @@ dom_ned_utrecht_2_group = {
 			tag = UTR
 			was_tag = UTR
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -2025,10 +2265,15 @@ dom_ned_utrecht_2_group = {
 		}
 		
 		trigger = {
+			OR = {
 			#potentially add a diplomatic means
-			owns_or_non_sovereign_subject_of = 56
-			owns_or_non_sovereign_subject_of = 2973
-			owns_or_non_sovereign_subject_of = 86
+				AND = {
+					owns_or_non_sovereign_subject_of = 56
+					owns_or_non_sovereign_subject_of = 2973
+					owns_or_non_sovereign_subject_of = 86
+				}
+				overlord_of = MUN 
+			}
 		}
 		effect = {
 			add_country_modifier = {
@@ -2053,7 +2298,7 @@ dom_ned_utrecht_2_group = {
 	}
 	
 	utr_conquer_liege = { 
-		icon = mission_alliances
+		icon = mission_cannons_firing
 		required_missions = { utr_expand_into_munster }
 		position = 3
 		#completed_by =
@@ -2067,8 +2312,13 @@ dom_ned_utrecht_2_group = {
 		}
 		
 		trigger = {
-			owns_or_non_sovereign_subject_of = 93
-			owns_or_non_sovereign_subject_of = 2974
+			OR = {
+				AND ={
+				owns_or_non_sovereign_subject_of = 93
+				owns_or_non_sovereign_subject_of = 2974
+				}
+				overlord_of = LIE
+			}
 		}
 		effect = {
 			add_country_modifier = {
@@ -2096,14 +2346,19 @@ dom_ned_big_small_slot2_group = {
 			tag = FRI
 			tag = EFR
 			tag = GRN
+			tag = IJS
+			tag = VOC
 		}
 		NOT = {
 			was_tag = BRB
 			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
-		NOT = { has_country_flag = ned_chose_small }
-		NOT = { has_country_flag = ned_chose_large }
+		NOT = { has_country_flag = mission_branch_conquest_small }
+		NOT = { has_country_flag = mission_branch_conquest_large }
 		NOT = { has_country_flag = EFR_join_germany }
 	}
 	has_country_shield = yes
@@ -2225,13 +2480,18 @@ dom_ned_big_slot2_group = {
 			tag = FRI
 			tag = EFR
 			tag = GRN
+			tag = IJS
+			tag = VOC
 		}
 		NOT = {
 			was_tag = BRB
 			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
-		has_country_flag = ned_chose_large
+		has_country_flag = mission_branch_conquest_large
 		NOT = { has_country_flag = EFR_join_germany }
 	}
 	has_country_shield = yes
@@ -2322,13 +2582,18 @@ dom_ned_small_slot2_group = {
 			tag = FRI
 			tag = EFR
 			tag = GRN
+			tag = IJS
+			tag = VOC
 		}
 		NOT = {
 			was_tag = BRB
 			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
 		}
 		NOT = { map_setup = map_setup_random }
-		has_country_flag = ned_chose_small
+		has_country_flag = dom_ned_modded_missions
+		has_country_flag = mission_branch_conquest_small
 		NOT = { has_country_flag = EFR_join_germany }
 	}
 	has_country_shield = yes
@@ -2445,16 +2710,26 @@ dom_ned_brb_fla_slot2_group = {
 		OR = {
 			tag = FLA
 			tag = BRB
-			was_tag = FLA
-			was_tag = BRB
+			tag = HAI
+			tag = LUX
+			AND = {
+				tag = NED
+				OR = {
+					was_tag = FLA
+					was_tag = BRB
+					was_tag = HAI
+					was_tag = LUX
+				}
+			}
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
 	
-	fla_further_urbanization = {
+	dom_fla_further_urbanization = {
 		icon = mission_early_game_buildings
-		required_missions = { fla_lowlands_two }
+		required_missions = { dom_fla_lowlands_two }
 		position = 4
 		
 		provinces_to_highlight = {
@@ -2482,9 +2757,9 @@ dom_ned_brb_fla_slot2_group = {
 		}
 	}
 	
-	fla_commercial_infrastructure = {
+	dom_fla_commercial_infrastructure = {
 		icon = mission_hanseatic_city
-		required_missions = { fla_further_urbanization }
+		required_missions = { dom_fla_further_urbanization }
 		position = 5
 		
 		provinces_to_highlight = {
@@ -2569,11 +2844,16 @@ dom_ned_economy_group = {
 			tag = FRI
 			tag = EFR
 			tag = GRN
+			tag = IJS
+			tag = VOC
 		}
 		NOT = {
 			was_tag = BRB
 			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -2672,7 +2952,7 @@ dom_ned_economy_group = {
 		}
 	}
 	
-	emp_ned_baltic_bulk_trades = {
+	dom_ned_moedernegotie = {
 		icon = support_the_bulk_trades
 		required_missions = { dom_ned_hanseatic_relations }
 		position = 3
@@ -2690,8 +2970,24 @@ dom_ned_economy_group = {
 			}
 		}
 		effect = {
-			add_treasury = 250
 			#add_power_projection = 10
+			custom_tooltip = moedernegotie_tt
+			if = {
+				limit = {
+					num_of_centers_of_trade = 1
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_treasury = 100
+				add_center_of_trade_level = 1
+			}
+			custom_tooltip = mission_alternatively_tt
+			tooltip = {
+				add_treasury = 350
+			}
+			hidden_effect = {
 			if = {
 				limit = { 
 					any_owned_province = {
@@ -2704,18 +3000,18 @@ dom_ned_economy_group = {
 					}
 					add_center_of_trade_level = 1
 				}
+				add_treasury = 100
 			}
 			else = {
-				capital_scope = {
-					add_center_of_trade_level = 1
-				}
+				add_treasury = 350
+			}
 			}
 		}
 	}
 	
-	emp_ned_leiden_university = {
+	dom_ned_dutch_university = {
 		icon = leiden_university
-		required_missions = { emp_ned_baltic_bulk_trades }
+		required_missions = { dom_ned_moedernegotie }
 		position = 4
 		completed_by = 1575.1.1
 		provinces_to_highlight = {
@@ -2842,11 +3138,21 @@ dom_ned_slot2_ned_fla_branch = {
 	potential = {
 		has_dlc = "Emperor"
 		OR = {
-			tag = BRB
 			tag = FLA
-			was_tag = BRB
-			was_tag = FLA
+			tag = BRB
+			tag = HAI
+			tag = LUX
+			AND = {
+				tag = NED
+				OR = {
+					was_tag = FLA
+					was_tag = BRB
+					was_tag = HAI
+					was_tag = LUX
+				}
+			}
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -2879,7 +3185,7 @@ dom_ned_slot2_ned_fla_branch = {
 			#	}
 			#}
 			add_mercantilism = 2
-			45 = {
+			1269 = {
 				add_trade_modifier = {
 					who = ROOT
 					duration = 9125
@@ -2963,7 +3269,7 @@ dom_ned_slot2_ned_fla_branch = {
 		}
 	}
 	
-	fla_leiden_university = { #leuven University
+	fla_leuven_university = { #leuven University
 		icon = leiden_university
 		required_missions = { dom_ned_english_wool }
 		position = 3
@@ -2997,9 +3303,9 @@ dom_ned_slot2_ned_fla_branch = {
 		}
 	}
 	
-	fla_european_networks = {
+	dom_fla_european_networks = {
 		icon = mission_alliances
-		required_missions = { fla_leiden_university }
+		required_missions = { fla_leuven_university }
 		position = 4
 				
 		trigger = {
@@ -3039,16 +3345,9 @@ dom_ned_naval_branch = {
 	potential = {
 		has_dlc = "Emperor"
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = FLA
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = BRB
-			tag = EFR
-			tag = GRN
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -3102,7 +3401,7 @@ dom_ned_naval_branch = {
 		}
 	}
 	
-	emp_ned_sea_beggars = {
+	dom_ned_sea_beggars = {
 		icon = mission_pirate_fleet
 		required_missions = { dom_ned_fluyt }
 		position = 7
@@ -3162,9 +3461,9 @@ dom_ned_naval_branch = {
 		}
 	}
 	
-	emp_ned_challenge_spanish_power = {
+	dom_ned_zeemacht = {
 		icon = challenge_spanish_power
-		required_missions = { emp_ned_sea_beggars }
+		required_missions = { dom_ned_sea_beggars }
 		position = 8
 		
 		trigger = {
@@ -3186,6 +3485,13 @@ dom_ned_naval_branch = {
 			}
 			}
 			custom_tooltip = ned_naval_hegemon_tt
+			if = {
+				limit = {
+					is_hegemon_of_type = naval_hegemon
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
 				add_country_modifier = {
 					name = ned_security_on_and_from_the_sea
@@ -3206,7 +3512,7 @@ dom_ned_naval_branch = {
 				else = {
 					add_country_modifier = {
 						name = ned_security_on_and_from_the_sea
-						duration = -1
+						duration = 5475
 					}
 				}
 			}
@@ -3220,16 +3526,9 @@ dom_ned_exploration_start_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = FLA
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = BRB
-			tag = EFR
-			tag = GRN
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -3320,16 +3619,37 @@ dom_ned_exploration_start_group = {
 		effect = {
 			add_prestige = 10
 			custom_tooltip = ned_barentszzee_passed_tt
+			if = {
+				limit = {
+					has_country_flag = flag_passed_nova_zembla
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
 				1263 = { change_province_name = "Barentszzee" }
 				add_prestige = 5
 			}
 			custom_tooltip = ned_mauritius_passed_tt
+			if = {
+				limit = {
+					has_country_flag = flag_passed_mauritius
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
 				1102 = { change_province_name = "Mauritius" }
 				add_prestige = 5
 			}
 			custom_tooltip = ned_capehorn_passed_tt
+			if = {
+				limit = {
+					has_country_flag = flag_passed_tierra_del_fuego
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
 				1593 = { change_province_name = "Kaap Hoorn" }
 				add_prestige = 5
@@ -3374,11 +3694,12 @@ dom_ned_united_republic_slot_1_branch = {
 	potential = {
 		has_dlc = "Emperor"
 		tag = NED
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
 	
-	emp_ned_strengthen_the_vroedschappen = {
+	dom_ned_strengthen_the_vroedschappen = {
 		icon = strengthen_the_vroedschappen
 		required_missions = { }
 		position = 6
@@ -3501,7 +3822,7 @@ dom_ned_united_republic_slot_1_branch = {
 	
 	dom_ned_dutch_polder = {
 		icon = mission_advance_to_the_dnieper
-		required_missions = { emp_ned_strengthen_the_vroedschappen }
+		required_missions = { dom_ned_strengthen_the_vroedschappen }
 		position = 6
 		#completed_by
 		
@@ -3573,11 +3894,12 @@ dom_ned_united_republic_slot_2_branch = {
 	potential = {
 		has_dlc = "Emperor"
 		tag = NED
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
 	
-	emp_ned_merge_the_stadtholders = {
+	dom_ned_maurician_reforms = {
 		icon = consolidate_the_stadholders
 		required_missions = { }
 		position = 6
@@ -3649,7 +3971,7 @@ dom_ned_united_republic_slot_2_branch = {
 	
 	dom_ned_control_of_the_state = {
 		icon = mission_war_for_the_crown
-		required_missions = { emp_ned_strengthen_the_vroedschappen emp_ned_merge_the_stadtholders }
+		required_missions = { dom_ned_strengthen_the_vroedschappen dom_ned_maurician_reforms }
 		position = 7
 		completed_by = 1580.1.1
 		
@@ -3752,7 +4074,7 @@ dom_ned_united_republic_slot_2_branch = {
 		}
 	}
 	
-	emp_ned_the_glorious_revolution = {
+	dom_ned_the_glorious_revolution = {
 		icon = the_glorious_revolution
 		required_missions = { dom_ned_control_of_the_state }
 		position = 8
@@ -3842,9 +4164,10 @@ dom_ned_statists-orangist_branch_slot_2_branch = {
 	potential = {
 		has_dlc = "Emperor"
 		tag = NED
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
-		NOT = { has_country_flag = ned_orangist_path }
-		NOT = { has_country_flag = ned_statist_path }
+		NOT = { has_country_flag = mission_branch_republic_orangist }
+		NOT = { has_country_flag = mission_branch_republic_statist }
 	}
 	has_country_shield = yes
 	
@@ -3891,9 +4214,10 @@ dom_ned_statists_branch_slot_2_branch = {
 	potential = {
 		has_dlc = "Emperor"
 		tag = NED
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
-		NOT = { has_country_flag = ned_orangist_path }
-		has_country_flag = ned_statist_path
+		NOT = { has_country_flag = mission_branch_republic_orangist }
+		has_country_flag = mission_branch_republic_statist
 	}
 	has_country_shield = yes
 	
@@ -3913,7 +4237,7 @@ dom_ned_statists_branch_slot_2_branch = {
 		}
 	}
 	
-	emp_ned_the_true_freedom = {
+	dom_ned_the_true_freedom = {
 		icon = the_true_freedom
 		required_missions = { dom_ned_statist_republic }
 		position = 9
@@ -3972,9 +4296,10 @@ dom_ned_orangist_branch_slot_2_branch = {
 	potential = {
 		has_dlc = "Emperor"
 		tag = NED
+		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
-		has_country_flag = ned_orangist_path
-		NOT = { has_country_flag = ned_statist_path }
+		has_country_flag = mission_branch_republic_orangist
+		NOT = { has_country_flag = mission_branch_republic_statist }
 	}
 	has_country_shield = yes
 	
@@ -3998,7 +4323,7 @@ dom_ned_orangist_branch_slot_2_branch = {
 		}
 	}
 	
-	emp_ned_je_maintiendrai = {
+	dom_ned_je_maintiendrai = {
 		icon = je_maintiendrai
 		required_missions = { dom_ned_orangist_dynasty }
 		position = 9

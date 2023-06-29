@@ -8,7 +8,10 @@ influence_bishop_election = {
     
     # Determines when the action is visible
     is_visible = {
-        tag = BUR #Only for Burgundy for now
+		OR = {
+        tag = BUR
+		tag = UTR #will expand this to others soon
+		}
 		FROM = {
 			government = theocracy
 			government_rank = 1
@@ -28,13 +31,13 @@ influence_bishop_election = {
 		FROM = {
 			has_opinion = {
 				who = ROOT
-				value = 100
+				value = 50
 			}
 		}
 		FROM = {			
 			owes_favors = { 
 				who = ROOT
-				value = 50
+				value = 25
 			}
 		}
 		papal_influence = 25
@@ -47,8 +50,14 @@ influence_bishop_election = {
 			who = FROM
 			amount = -50
 		}
+		if = { limit = { ROOT = { tag = BUR }  }
+			FROM = { set_country_flag = bur_influenced_election }
+		}
+		if = { limit = { ROOT = { tag = UTR } }
+			FROM = { set_country_flag = utr_influenced_election }
+		}
 		FROM = {
-			set_country_flag = bur_influenced_election
+			kill_heir = {}
 		}
     }
     

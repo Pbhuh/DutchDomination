@@ -117,3 +117,15 @@ ned_wish_for_liberty = {
 	liberty_desire = 5
 	land_morale = 0.025
 }
+
+ned_leo_belgicus = { 
+	num_accepted_cultures = 1
+	global_manpower_modifier = 0.10
+	land_morale = 0.05
+}
+
+gel_grand_dynasty = {
+	legitimacy = 0.1
+	diplomatic_reputation = 1
+	reasons_to_elect = 10
+}
