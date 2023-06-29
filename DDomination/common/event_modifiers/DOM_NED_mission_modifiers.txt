@@ -123,3 +123,9 @@ ned_leo_belgicus = {
 	global_manpower_modifier = 0.10
 	land_morale = 0.05
 }
+
+gel_grand_dynasty = {
+	legitimacy = 0.1
+	diplomatic_reputation = 1
+	reasons_to_elect = 10
+}

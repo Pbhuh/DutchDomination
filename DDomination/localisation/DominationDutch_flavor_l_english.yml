@@ -178,3 +178,7 @@
  
  #OTHER
  NOT_PEASANT_REPUBLIC: "Peasant Republics cannot become a Free City"
+ 
+ #Estate privileges
+ estate_peasants_frisian_freedom: "Frisian Freedom"
+ estate_peasants_frisian_freedom_desc: "The Frisian Freedom or in Frisian, Fryske Frijheid, was a system of heavy autonomy in the region of Friesland in the middle ages, in which peasants were not constrained by feudalism and had the their own economic interest in mind. There were local elections in which Chieftains would be elected who represented them in the Upstalbeam"

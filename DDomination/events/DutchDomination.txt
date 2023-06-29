@@ -1188,10 +1188,28 @@ country_event = { #create guarantees
 	}
 }
 
-country_event = { ##
+country_event = { #Bur election
 	id = dutch_domination.16
 	title = "dutch_domination.16.t"
 	desc = "dutch_domination.16.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+	}
+		
+	option = {
+		name = "dutch_domination.16.a" #
+		ai_chance = { 
+			factor = 1
+		}
+	}
+}
+country_event = { #Utr election
+	id = dutch_domination.161
+	title = "dutch_domination.16.t"
+	desc = "dutch_domination.161.d"
 	picture = COURT_eventPicture
 	
 	is_triggered_only = yes

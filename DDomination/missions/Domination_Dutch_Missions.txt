@@ -36,9 +36,9 @@ dom_ned_reconquest_group = {
 			#add_republican_tradition = 25
 			custom_tooltip = every_neighbour_province_claimed
 			#hidden_effect = {
-			every_owned_province = {
+			#every_owned_province = {
 				every_neighbor_province = { limit = { NOT = { owned_by = ROOT } region = low_countries_region } add_permanent_claim = ROOT }
-			}
+			#}
 			#}
 		}
 		ai_weight = {
@@ -1024,7 +1024,7 @@ dom_ned_subject_1_group = {
 			}
 			}
 			}
-			custom_tooltip = pol_alternatively_tt
+			custom_tooltip = mission_alternatively_tt
 				tooltip = {
 					if = { limit = { NOT = { tag = FLA }  } 
 					if = { limit = { FLA = { exists = yes }  } 
@@ -1322,7 +1322,7 @@ domination_dutch_slot_3_branching_reject_bur = {
 				grant_independence = yes
 			}
 			custom_tooltip = plakaat_abjuration_tt
-			custom_tooltip = alternatively_tt
+			custom_tooltip = mission_alternatively_tt
 			tooltip = {
 				add_mil_power = 250
 			}
@@ -1618,7 +1618,7 @@ dom_ned_gelre_fight_1_group = {
 	}
 	has_country_shield = yes
 		
-	gel_guelders_wars = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
+	gel_guelders_wars_1 = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
 		icon = assert_our_sovereignty
 		required_missions = { dom_ned_the_burgundians }
 		position = 3
@@ -1674,7 +1674,7 @@ dom_ned_gelre_1_group = {
 		}
 	}
 	
-	gel_guelders_wars = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
+	gel_guelders_wars_unknown = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
 		icon = assert_our_sovereignty
 		required_missions = { gel_mission_unknown }
 		position = 3
@@ -1832,6 +1832,11 @@ dom_ned_gelre_2_group = {
 			#	add_prestige = 25
 			#	add_legitimacy = 25
 			#}			
+			add_prestige = 25
+			add_country_modifier = {
+				name = gel_grand_dynasty
+				duration = 7300
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -1945,21 +1950,22 @@ dom_ned_frisian_2_group = {
 					devastation = 25
 				}
 			}
+			OR = {
 			NOT = {
 				has_disaster = schieringers_vetkopers
 			}
 			if = {
 				limit = { tag = EFR }
-				estate_loyalty = { #probably peasants in the future
+				estate_loyalty = {
 					estate = estate_burghers
 					loyalty = 50
 				}
 			}
 			else = {
-				estate_loyalty = { #probably peasants in the future
-					estate = estate_burghers
-					loyalty = 60
+				NOT = {
+					has_estate_privilege = estate_peasants_frisian_freedom
 				}
+			}
 			}
 		}
 		effect = {
@@ -2034,7 +2040,7 @@ dom_ned_frisian_2_group = {
 				country_event = {
 					id = flavor_efr.1
 				}
-			custom_tooltip = pol_alternatively_tt
+			custom_tooltip = mission_alternatively_tt
 			}
 			if = {
 				limit = {
@@ -2047,7 +2053,7 @@ dom_ned_frisian_2_group = {
 						value = 25
 					}
 				}
-			custom_tooltip = pol_alternatively_tt
+			custom_tooltip = mission_alternatively_tt
 			}
 			tooltip = {
 				add_country_modifier = {
@@ -2136,19 +2142,34 @@ dom_ned_utrecht_1_group = {
 		required_missions = { }
 		position = 2
 		
+		provinces_to_highlight = {
+			OR = {
+				province_id = 4381
+				is_capital_of = UTR
+			}
+		}
+		
 		trigger = {
 			4381 = {
-				unrest = 0
-				development = 10
+				NOT = {
+					unrest = 1
+				}
+			}
+			4381 = {
+				development = 12
 			}
 			HSA = {
+				OR = {
 				has_opinion = {
 					who = UTR
 					value = 50
 				}
+				exists = no
+				}
 			}
 		}
 		effect = {
+			add_dip_power = 25
 			4381 = {
 				center_of_trade = 1
 			}
@@ -2171,6 +2192,7 @@ dom_ned_utrecht_1_group = {
 				name = utr_legacy_of_pope
 				duration = -1
 			}
+			add_prestige = 10
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -2243,10 +2265,15 @@ dom_ned_utrecht_2_group = {
 		}
 		
 		trigger = {
+			OR = {
 			#potentially add a diplomatic means
-			owns_or_non_sovereign_subject_of = 56
-			owns_or_non_sovereign_subject_of = 2973
-			owns_or_non_sovereign_subject_of = 86
+				AND = {
+					owns_or_non_sovereign_subject_of = 56
+					owns_or_non_sovereign_subject_of = 2973
+					owns_or_non_sovereign_subject_of = 86
+				}
+				overlord_of = MUN 
+			}
 		}
 		effect = {
 			add_country_modifier = {
@@ -2271,7 +2298,7 @@ dom_ned_utrecht_2_group = {
 	}
 	
 	utr_conquer_liege = { 
-		icon = mission_alliances
+		icon = mission_cannons_firing
 		required_missions = { utr_expand_into_munster }
 		position = 3
 		#completed_by =
@@ -2285,8 +2312,13 @@ dom_ned_utrecht_2_group = {
 		}
 		
 		trigger = {
-			owns_or_non_sovereign_subject_of = 93
-			owns_or_non_sovereign_subject_of = 2974
+			OR = {
+				AND ={
+				owns_or_non_sovereign_subject_of = 93
+				owns_or_non_sovereign_subject_of = 2974
+				}
+				overlord_of = LIE
+			}
 		}
 		effect = {
 			add_country_modifier = {
@@ -2938,8 +2970,24 @@ dom_ned_economy_group = {
 			}
 		}
 		effect = {
-			add_treasury = 250
 			#add_power_projection = 10
+			custom_tooltip = moedernegotie_tt
+			if = {
+				limit = {
+					num_of_centers_of_trade = 1
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_treasury = 100
+				add_center_of_trade_level = 1
+			}
+			custom_tooltip = mission_alternatively_tt
+			tooltip = {
+				add_treasury = 350
+			}
+			hidden_effect = {
 			if = {
 				limit = { 
 					any_owned_province = {
@@ -2952,11 +3000,11 @@ dom_ned_economy_group = {
 					}
 					add_center_of_trade_level = 1
 				}
+				add_treasury = 100
 			}
 			else = {
-				capital_scope = {
-					add_center_of_trade_level = 1
-				}
+				add_treasury = 350
+			}
 			}
 		}
 	}
@@ -3437,6 +3485,13 @@ dom_ned_naval_branch = {
 			}
 			}
 			custom_tooltip = ned_naval_hegemon_tt
+			if = {
+				limit = {
+					is_hegemon_of_type = naval_hegemon
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
 				add_country_modifier = {
 					name = ned_security_on_and_from_the_sea
@@ -3457,7 +3512,7 @@ dom_ned_naval_branch = {
 				else = {
 					add_country_modifier = {
 						name = ned_security_on_and_from_the_sea
-						duration = -1
+						duration = 5475
 					}
 				}
 			}
@@ -3564,16 +3619,37 @@ dom_ned_exploration_start_group = {
 		effect = {
 			add_prestige = 10
 			custom_tooltip = ned_barentszzee_passed_tt
+			if = {
+				limit = {
+					has_country_flag = flag_passed_nova_zembla
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
 				1263 = { change_province_name = "Barentszzee" }
 				add_prestige = 5
 			}
 			custom_tooltip = ned_mauritius_passed_tt
+			if = {
+				limit = {
+					has_country_flag = flag_passed_mauritius
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
 				1102 = { change_province_name = "Mauritius" }
 				add_prestige = 5
 			}
 			custom_tooltip = ned_capehorn_passed_tt
+			if = {
+				limit = {
+					has_country_flag = flag_passed_tierra_del_fuego
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
 				1593 = { change_province_name = "Kaap Hoorn" }
 				add_prestige = 5

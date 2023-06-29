@@ -47,6 +47,14 @@
  dutch_domination.EVTDESC701: "While sailing pass the Cape of Good Hope, our ships have stumbled upon a archepelago of islands. The Mascarenes feature a bunch of islands, but one in particular stands out. It seems to be inhabited by giant chickens!"
  dutch_domination.EVTOPTA701: "We should name this island in honor of our ruler" 
  
+ dutch_domination.EVTNAME702: "Kaap Hoorn"
+ dutch_domination.EVTDESC702: "Our expedition to the southern ends of the American continent have seemingly made us reach the furthest southern point. This cape was historically reached by Willem Corneliszoon Schouten, who would name it after his hometown of Hoorn."
+ dutch_domination.EVTOPTA702: "We shall name it Kaap Hoorn" 
+ 
+ dutch_domination.EVTNAME703: "Cape of Good Hope"
+ dutch_domination.EVTDESC703: "Our ships have reached the famous Cape of Good Hope. Our spies tell us that this cape is the furthest end of the African Continent and from here on the oceans themselves change."
+ dutch_domination.EVTOPTA703: "We must travel onwards towards the East Indies." 
+ 
  dutch_domination.EVTNAME8: "Power Struggles in the Republic"
  dutch_domination.EVTDESC8: "The Republic is suffering from internal power struggles between the Statists and Orangists, making it harder to push through reforms and truly become a functional great power that can rival anyone. If we are to make a bid for the future, we must decide between these two factions and settle this once and for all."
  dutch_domination.EVTOPTA8: "The Orangists are the ones who have liberated our nation from the tyranny of overlords." 
@@ -85,9 +93,10 @@
  dutch_domination.14.b: "Make vague promises"
  dutch_domination.14.c: "Ignore their plea"
  
- dutch_domination.16.t: "Our Influence Grows "
+ dutch_domination.16.t: "[Root.GetAdjective] Influence Grows"
  dutch_domination.16.d: "We have successfully influenced the election of a bishop of our family in a nearby state." #[FROM.GetName] 
  dutch_domination.16.a: "Perfect"
+ dutch_domination.161.d: "We have successfully influenced the election of our ruler in the nearby Theocracy."
  
  dutch_domination.17.t: "[From.GetName] offers us a Deal"
  dutch_domination.17.d: "[GEL.GetName] has led us know they are struggling with money, we can offer them some gold in return for them to pawn off the title of the Duke of [GEL.GetName]"
@@ -135,3 +144,4 @@
  dutch_domination.9.a.tt: "§Y[Root.GetName]§! releases the §YVereenigde Oostindische Compagnie§! in §YEast Indies§!.\n§YThe VOC§! becomes a §YCommercial Enterprise§! subject of §Y[Root.GetName]§!."
  
  theocracy.1.bur: "A Burgundian seems like the most appropriate"
+ theocracy.1.utr: "The Bishop of Utrecht makes a strong candidate"

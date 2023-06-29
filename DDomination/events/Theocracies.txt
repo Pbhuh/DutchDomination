@@ -221,10 +221,152 @@ country_event = {
 			
 		}
 	}
-
+option = {
+		name = theocracy.1.bur		# A Noble of House de Bourgogne
+		trigger = {
+			has_country_flag = bur_influenced_election
+		}
+		ai_chance = { 
+			factor = 100
+			modifier = {
+				factor = 0
+				NOT = {
+					has_opinion = {
+						who = BUR
+						value = 50
+					}
+				}
+			}
+		}
+		if = {
+			limit = { has_government_attribute = can_see_theocratic_heir_stats }
+			if = {
+				limit = {
+					has_global_modifier_value = {
+						which = female_advisor_chance
+						value = 1
+					}
+				}
+				define_heir = {
+					age = 35
+					female = yes
+					dynasty = "de Bourgogne"
+					culture = burgundian
+					religion = ROOT
+				}
+			}
+			else = {
+				define_heir = {
+					age = 35
+					dynasty = "de Bourgogne"
+					culture = burgundian
+					religion = ROOT
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					has_global_modifier_value = {
+						which = female_advisor_chance
+						value = 1
+					}
+				}
+				define_heir = {
+					age = 35
+					female = yes
+					hidden = yes
+					dynasty = "de Bourgogne"
+					culture = burgundian
+					religion = ROOT
+				}
+			}
+			else = {
+				define_heir = {
+					age = 35
+					hidden = yes
+					dynasty = "de Bourgogne"
+					culture = burgundian
+					religion = ROOT
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_government_attribute = theocratic_monarchy_mechanic
+			}
+			custom_tooltip = monarchistic_direction_tt
+			set_heir_flag = monarchistic_heir
+			change_statists_vs_orangists = 0.15
+		}
+		BUR = { country_event = {
+			id = dutch_domination.16
+		}
+		}
+	}
+	option = {
+		name = theocracy.1.utr		# Ruler of Utrecht
+		trigger = {
+			has_country_flag = utr_influenced_election
+		}
+		ai_chance = { 
+			factor = 100
+			modifier = {
+				factor = 0
+				NOT = {
+					has_opinion = {
+						who = UTR
+						value = 50
+					}
+				}
+			}
+		}
+		hidden_effect = {
+		UTR = {
+			save_event_target_as = utrecht_event_target
+		}
+		}
+		#	set_saved_name = {
+		#		key = utrecht_ruler
+		#		type = simple
+		#		name = "Ruler of Utrecht"
+		#	}
+		#}
+		if = {
+			limit = { has_government_attribute = can_see_theocratic_heir_stats }
+			define_heir = {
+				dynasty = event_target:utrecht_event_target
+				culture = event_target:utrecht_event_target
+				religion = event_target:utrecht_event_target
+				claim = 100
+			}
+		}
+		else = {
+			define_heir = {
+				name = UTR
+				dynasty = event_target:utrecht_event_target
+				culture = event_target:utrecht_event_target
+				religion = event_target:utrecht_event_target
+				hidden = yes
+				claim = 100
+			}
+		}
+		if = {
+			limit = {
+				has_government_attribute = theocratic_monarchy_mechanic
+			}
+			custom_tooltip = monarchistic_direction_tt
+			set_heir_flag = monarchistic_heir
+			change_statists_vs_orangists = 0.15
+		}
+		UTR = { country_event = {
+			id = dutch_domination.161
+		}
+		}
+	}
 	option = {
 		name = theocracy.1.a		# A Local Noble
-		trigger = { NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = bur_influenced_election } } }
+		trigger = { NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = bur_influenced_election has_country_flag = utr_influenced_election } } }
 		if = {
 			limit = {
 				has_estate = estate_nobles
@@ -393,7 +535,7 @@ country_event = {
 	option = {
 		name = theocracy.1.b		# A Foreign Noble
 		trigger = {
-			NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = bur_influenced_election } }
+			NOT = { has_country_flag = KOL_secondogeniture_of_BAV }
 			any_neighbor_country = {
 				government = monarchy
 				has_regency = no
@@ -525,7 +667,7 @@ country_event = {
 	}
 	option = {
 		name = theocracy.1.c		# A Merchant's Son
-		trigger = { NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = bur_influenced_election } } }
+		trigger = { NOT = { has_country_flag = KOL_secondogeniture_of_BAV } }
 		if = {
 			limit = {
 				has_estate = estate_burghers
@@ -674,7 +816,7 @@ country_event = {
 	}
 	option = {
 		name = theocracy.1.e		# A Talented Theologian
-		trigger = { NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = bur_influenced_election }} }
+		trigger = { NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = utr_influenced_election } } }
 		if = {
 			limit = {
 				has_estate = estate_church
@@ -830,7 +972,7 @@ country_event = {
 	option = {
 		name = theocracy.1.f		# A Local Preacher
 		trigger = {
-			NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = bur_influenced_election } }
+			NOT = { has_country_flag = KOL_secondogeniture_of_BAV }
 			NOT = {
 				religion_group = muslim
 			}
@@ -1002,7 +1144,7 @@ country_event = {
 	option = {
 		name = theocracy.1.d		# A Papal Protege
 		trigger = {
-			NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = bur_influenced_election } }
+			NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = bur_influenced_election has_country_flag = utr_influenced_election } }
 			religion = catholic
 		}
 		if = {
@@ -1150,7 +1292,7 @@ country_event = {
 	option = {
 		name = theocracy.1.g		# A Local Imam Khatib
 		trigger = {
-			NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = bur_influenced_election } }
+			NOT = { has_country_flag = KOL_secondogeniture_of_BAV }
 			religion_group = muslim
 		}
 		set_country_flag = theo_imam_khatib_flag # USED IN DEVOTION.TXT
@@ -1230,7 +1372,7 @@ country_event = {
 	option = {
 		name = theocracy.1.h		# An Influential Reformer
 		trigger = {
-			NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = bur_influenced_election } }
+			NOT = { has_country_flag = KOL_secondogeniture_of_BAV }
 			OR = {
 				religion = reformed
 				religion = protestant
@@ -1388,7 +1530,7 @@ country_event = {
 	option = {
 		name = theocracy.1.j		# Let the Lottery decide!
 		trigger = {
-			NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = bur_influenced_election } }
+			NOT = { has_country_flag = KOL_secondogeniture_of_BAV }
 		}
 		random_list = {
 			1 = {
@@ -1766,77 +1908,6 @@ country_event = {
 		add_devotion = 5
 		clr_country_flag = in_theocracy_heir_selection
 		custom_tooltip = theocracy.1.tt
-	}
-	option = {
-		name = theocracy.1.bur		# A Noble of House de Bourgogne
-		trigger = {
-			has_country_flag = bur_influenced_election
-		}
-		if = {
-			limit = { has_government_attribute = can_see_theocratic_heir_stats }
-			if = {
-				limit = {
-					has_global_modifier_value = {
-						which = female_advisor_chance
-						value = 1
-					}
-				}
-				define_heir = {
-					age = 35
-					female = yes
-					dynasty = "de Bourgogne"
-					culture = burgundian
-					religion = ROOT
-				}
-			}
-			else = {
-				define_heir = {
-					age = 35
-					dynasty = "de Bourgogne"
-					culture = burgundian
-					religion = ROOT
-				}
-			}
-		}
-		else = {
-			if = {
-				limit = {
-					has_global_modifier_value = {
-						which = female_advisor_chance
-						value = 1
-					}
-				}
-				define_heir = {
-					age = 35
-					female = yes
-					hidden = yes
-					dynasty = "de Bourgogne"
-					culture = burgundian
-					religion = ROOT
-				}
-			}
-			else = {
-				define_heir = {
-					age = 35
-					hidden = yes
-					dynasty = "de Bourgogne"
-					culture = burgundian
-					religion = ROOT
-				}
-			}
-		}
-		if = {
-			limit = {
-				has_government_attribute = theocratic_monarchy_mechanic
-			}
-			custom_tooltip = monarchistic_direction_tt
-			set_heir_flag = monarchistic_heir
-			change_statists_vs_orangists = 0.15
-		}
-		BUR = { country_event = {
-			id = dutch_domination.16
-		}
-		}
 	}
 }
 
