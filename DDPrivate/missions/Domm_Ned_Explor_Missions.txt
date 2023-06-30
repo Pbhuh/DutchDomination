@@ -174,7 +174,7 @@ dom_ned_exploration_start_1_group = {
 	}
 	
 	cho_ned_beaver_fur_trade = {
-		icon = mission_control_fur_trade
+		icon = mission_control_fur_trade #mission_iroquois_the_great_peacemaker
 		required_missions = { dom_ned_settle_north_america }
 		position = 16
 		completed_by = 1640.1.1
@@ -221,39 +221,7 @@ dom_ned_exploration_start_2_group = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_round_the_cape = {
-		icon = mission_look_west
-		required_missions = { }
-		position = 9
-		#completed_by = around 1592 Barentz tries to find the Northeast route
 		
-		provinces_to_highlight = {
-			area = spice_islands_area
-			has_discovered = ROOT
-		}
-		trigger = {
-			OR = {
-				1177 = { colonysize = 1 }
-				
-			}
-			custom_trigger_tooltip = {
-				tooltip = round_the_cape_tt
-				OR = {
-					has_country_flag = flag_passed_the_cape
-					1539 = {
-						OR = {
-							light_ships_in_province = ROOT
-							heavy_ships_in_province = ROOT
-							galleys_in_province = ROOT
-							transports_in_province = ROOT
-						}
-					}
-				}
-			}
-		}
-	}
-	
-	
 	cho_ned_kaapstad = {
 		icon = colonize_the_cape
 		required_missions = { dom_ned_round_the_cape }
@@ -517,7 +485,7 @@ dom_ned_exploration_start_3_group = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_find_spice_islands = { #Route to the Spice Islands
+	dom_ned_round_the_cape = {
 		icon = mission_look_west
 		required_missions = { }
 		position = 9
@@ -527,7 +495,25 @@ dom_ned_exploration_start_3_group = {
 			area = spice_islands_area
 			has_discovered = ROOT
 		}
-		trigger = {		
+		trigger = {
+			OR = {
+				1177 = { colonysize = 1 }
+				
+			}
+			custom_trigger_tooltip = {
+				tooltip = round_the_cape_tt
+				OR = {
+					has_country_flag = flag_passed_the_cape
+					1539 = {
+						OR = {
+							light_ships_in_province = ROOT
+							heavy_ships_in_province = ROOT
+							galleys_in_province = ROOT
+							transports_in_province = ROOT
+						}
+					}
+				}
+			}
 			custom_trigger_tooltip = {
 				tooltip = ned_found_a_path_spice_tt
 				OR = {
@@ -587,9 +573,6 @@ dom_ned_exploration_start_3_group = {
 			}
 			}
 		}
-		ai_weight = {
-			factor = 500	#Historical mission
-		}
 	}
 	
 	dom_ned_discover_new_holland = {
@@ -616,8 +599,8 @@ dom_ned_exploration_start_3_group = {
 		}
 	}
 	
-	emp_ned_oceania_exploration = {
-		icon = colonize_australia
+	dom_ned_oceania_exploration = {
+		icon = mission_oceania_dev_capital #mission_rb_conquer_wales
 		required_missions = { dom_ned_discover_new_holland }
 		position = 11
 		completed_by = 1660.1.1
@@ -834,7 +817,7 @@ dom_ned_exploration_start_4_group = {
 	
 	dom_ned_charter_the_voc = {
 		icon = mission_trade_company_region_abroad
-		required_missions = { dom_ned_find_spice_islands}
+		required_missions = { dom_ned_round_the_cape }
 		position = 10
 		completed_by = 1602.3.20 # historical date of its establishment
 		

@@ -219,6 +219,12 @@
  gel_mission_unknown_title: "Branching Mission"
  gel_mission_unknown_desc: "Branching Mission"
  gel_if_branching_tt: "If we choose to side with §Y[BUR.GetName]§!, we gain different missions than if we §Roppose§! them."
+ gel_secure_the_trade_title: "Secure the Trade"
+ gel_secure_the_trade_desc: "It's time for us to take control of the trade in the Low Countries. All bases are belong to us."
+ gel_nijmegen_title: "Nijmegen"
+ gel_nijmegen_desc: "The City of Nijmegen, the oldest in the Netherlands, has been in our possession for centuries. It's history as a roman settlement and imperial residency in the time of the Frankish Empire gives us great legitimacy."
+ gel_imperial_ambitions_title: "Imperial Ambitions"
+ gel_imperial_ambitions_desc: "It is time for us to proclaim the greatness of Gelre."
  
  fri_schieringers_vetkopers_title: "Schieringers and Vetkopers"
  fri_schieringers_vetkopers_desc: "The Frisian lands have politically fragmented, local landowners began expressing themselves as minor nobility and aligned themselves with the skieringers, while more rural peasantry is instead in support of the Vetkeapers. The factions are at eachothers throat. If we are to restore peace and stability we must act."
@@ -230,8 +236,14 @@
  fri_reclaim_frisian_lands_desc: "The Frisian Lands were historically far more widespread, by expanding into them once more we can reclaim our lost lands."
  fri_magna_frisia_title: "Magna Frisia"
  fri_magna_frisia_desc: "Magna Frisia"
- fri_trade_or_privateer_title: "Trade Or Privateer"
- fri_trade_or_privateer_desc: "Trade Or Privateer"
+ fri_lady_of_stavoren_title: "Lady of Stavoren"
+ fri_lady_of_stavoren_desc: "Het Vrouwtje van Stavoren is a folktale in Friesland about the hubris of a rich merchant's widow who owned more ships than any other merchant and with the day was getting richer, but she was never satisfied, thus sent her shipper to get her the most precious thing in the world. After searching for long, he returned with a ship full of grain, which she was disgusted by, ordering the man to drop it in the harbor. To this day it's explained that the prosperous town of Stavoren lost it's status to this story."
+ fri_sack_of_medemblik_title: "Sack of Medemblik"
+ fri_sack_of_medemblik_desc: "In the final conflict between the Hollanders and Frisians during the Guelders Wars, Grutte Pier wanted revenge for the burning of his birth village. He set his eyes on Medemblik and after gathering some troops, landed there and burned the town to the ground."
+ efr_emden_title: "Port of Emden"
+ efr_emden_desc: "The Port of Emden offers us a ton of posibilities. If we manage to upgrade the port, we can easily push our trade advantage."
+ grn_imperial_city_title: "Imperial City"
+ grn_imperial_city_desc: "Our city has always acted on it's own. It's time we demand recognition from the Emperor of our Free City Status."
  
  MAGNA_FRISIA: "Magna Frisia"
  MAGNA_FRISIA_ADJ: "Frisian"
@@ -250,6 +262,27 @@
 
  gel_if_complete_diplomatically: "\nIf we complete the mission with §YRoyal Marriages§!. We will gain the following reward:"
  gel_if_complete_50_dev: "\nIf we complete the mission with §Y10 Development Growth§!. We will gain the following reward:"
+ 
+ hol_factional_twisten_title: "Hollandse Twisten"
+ hol_factional_twisten_desc: "After the last independant Count of Holland (William the IV) died, the county's succession was uncertain. Thanks to a costly spending habit of the count, the cities were owed a lot. Meanwhile the inheritance was a geopolitical struggle between powers, ultimately, his sister would inherit the county, after which she would marry the duke of bavaria."
+ hol_straubing_heritage_title: "Straubing Heritage"
+ hol_straubing_heritage_desc: "While the Straubing Lineage may have died out, we must claim it's inheritance for ourselves, it's our destiny."
+ hol_king_of_germany_title: "King of Germany"
+ hol_king_of_germany_desc: "It is time for our county to elevate ourselves to a kingdom. In 1248 our ruler managed to gain the title of King of Germany. We must once more convince the German Princes that we are the most trustworthy to become the Imperial Leader."
+ 
+ brb_hertog_jan_title: "Hertog Jan"
+ brb_hertog_jan_desc: "Duke John I of Brabant or better known as Hertog Jan is a famous Brabantian Ruler who defeated the Gelre and conquered Limburg. It is time to honour him and once more defeat Gelre."
+ brb_nederlotharingen_title: "Nederlotharingen"
+ brb_nederlotharingen_desc: "While we may not exercise our primacy over the wayward vassals, The Duchy of Nederlotharingen is rightfully in our possession. It is time we taught these rebels who their ruler is."
+ brb_united_lotharingia_title: "Unite Lotharingia"
+ brb_united_lotharingia_desc: "It is time to unify both Lotharingia's together."
+ 
+ fla_gulden_sporen_title: "Gulden Sporen"
+ fla_gulden_sporen_desc: "The gulden sporen refer to the guldensporenslag in which the French were soundly defeated by a peasant army of flemish citizens."
+ fla_county_of_burgundy_title: "Free County of Burgundy"
+ fla_county_of_burgundy_desc: "It's time to reclaim our inheritance. We must retake the Free County."
+ fla_kingdom_of_france_title: "Kingdom of France"
+ fla_kingdom_of_france_desc: "It is time to claim our destiny and proclaim ourselves King of France"
  
  #renames of vanilla
  dom_ned_sea_beggars_title: "Sea Beggars"

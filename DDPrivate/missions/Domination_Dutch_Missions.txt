@@ -2043,26 +2043,10 @@ dom_ned_exploration_start_group = {
 		
 		trigger = {
 			#OR = {
-				#has_building = university
+				#
 			#}
-			OR = {
-				has_discovered = 492
-				overlord = {
-					has_discovered = 492
-				}
-				492 = {
-					sea_zone = { has_discovered = ROOT } 
-				}
-			}
-			OR = {
-				has_discovered = 1177
-				overlord = {
-					has_discovered = 1177
-				}
-				1177 = {
-					sea_zone = { has_discovered = ROOT } 
-				}
-			}
+			has_idea_group = humanist_ideas 
+			navigator = 3
 		}
 		effect = {
 			#add_explorer
