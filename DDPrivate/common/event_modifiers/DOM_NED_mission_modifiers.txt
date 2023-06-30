@@ -123,6 +123,10 @@ ned_leo_belgicus = {
 	global_manpower_modifier = 0.10
 	land_morale = 0.05
 }
+fri_magna_frisia_mod = { 
+	global_manpower_modifier = 0.10
+	land_morale = 0.05
+}
 
 gel_grand_dynasty = {
 	legitimacy = 0.1

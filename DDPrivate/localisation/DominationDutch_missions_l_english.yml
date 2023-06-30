@@ -228,6 +228,14 @@
  fri_aftermath_desc: "The Frisian Civil war has left our lands devastated, but now we must go onwards to a brighter future."
  fri_reclaim_frisian_lands_title: "Reclaim Frisian Lands"
  fri_reclaim_frisian_lands_desc: "The Frisian Lands were historically far more widespread, by expanding into them once more we can reclaim our lost lands."
+ fri_magna_frisia_title: "Magna Frisia"
+ fri_magna_frisia_desc: "Magna Frisia"
+ fri_trade_or_privateer_title: "Trade Or Privateer"
+ fri_trade_or_privateer_desc: "Trade Or Privateer"
+ 
+ MAGNA_FRISIA: "Magna Frisia"
+ MAGNA_FRISIA_ADJ: "Frisian"
+ 
  
  utr_papal_control_title: "Utrechtian Papacy"
  utr_papal_control_desc: "Pope Hadrianus, or Adrian, was a Dutch Pope who was elected at the end of the 15th Century."

@@ -829,47 +829,47 @@ country_event = {
 	}
 }
 
-#country_event = {
-#	id = dutch_domination.10
-#	title = dutch_domination.10.t
-#	desc = dutch_domination.10.d
-#	picture = BAD_WITH_MONARCH_eventPicture
-#	fire_only_once = yes 
-#	trigger = {
-#		had_country_flag = {
-#			flag = dom_ned_desseyn_challenge
-#			days = 1825
-#		}
-#	}
-#	
-#	mean_time_to_happen = { days = 1 } 
-#	
-#	immediate = {
-#		hidden_effect = {
-#			clr_country_flag = dom_ned_desseyn_challenge
-#			complete_mission = dom_ned_gold_coast
-#			complete_mission = dom_ned_brazilian_exp
-#			complete_mission = dom_ned_siege_luanda
-#		}
-#	}
-#	
-#	option = {
-#		name = dutch_domination.10.a 
-#		custom_tooltip = gain_15_ae_n_s_germany_tt #fix later
-#		hidden_effect = {
-#			every_country = {
-#				limit = { 
-#					culture_group = iberian
-#				}
-#				add_aggressive_expansion = {
-#					who = ROOT 
-#					value = 15
-#					apply_calc = no 
-#				}
-#			}
-#		}
-#	}
-#}
+country_event = {
+	id = dutch_domination.10
+	title = dutch_domination.10.t
+	desc = dutch_domination.10.d
+	picture = BAD_WITH_MONARCH_eventPicture
+	fire_only_once = yes 
+	trigger = {
+		had_country_flag = {
+			flag = dom_ned_desseyn_challenge
+			days = 1825
+		}
+	}
+	
+	mean_time_to_happen = { days = 1 } 
+	
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = dom_ned_desseyn_challenge
+			complete_mission = dom_ned_gold_coast
+			complete_mission = dom_ned_brazilian_exp
+			complete_mission = dom_ned_siege_luanda
+		}
+	}
+	
+	option = {
+		name = dutch_domination.10.a 
+		custom_tooltip = gain_15_ae_n_s_germany_tt #fix later
+		hidden_effect = {
+			every_country = {
+				limit = { 
+					culture_group = iberian
+				}
+				add_aggressive_expansion = {
+					who = ROOT 
+					value = 15
+					apply_calc = no 
+				}
+			}
+		}
+	}
+}
 
 country_event = { #groot privilege
 	id = dutch_domination.11
