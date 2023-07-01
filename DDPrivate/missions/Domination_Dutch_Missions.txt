@@ -1420,8 +1420,11 @@ dom_ned_economy_group = {
 		}
 		effect = {
 			add_dip_power = 100
-			#
-			custom_tooltip = ned_if_we_rivaled_tt
+			trigger_mission_award_tooltip = {
+				tooltip = ned_if_we_rivaled_tt
+				trigger = is_rival
+				triggervalue = HSA
+			}
 			tooltip = {
 			add_casus_belli = {
 				target = HSA
@@ -1651,14 +1654,14 @@ dom_ned_economy_group = {
 	has_country_shield = yes
 	
 	dom_ned_nordic_lumber = {
-		icon = support_the_bulk_trades
+		icon = mission_conquer_norway
 		required_missions = { dom_ned_hanseatic_relations }
 		position = 7
 		completed_by = 1550.1.1
 		
-		provinces_to_highlight = {
-			province_id = 45
-		}
+		#provinces_to_highlight = {
+		#	province_id = 1975
+		#}
 		trigger = {
 			1975 = {
 				trade_share = {
@@ -1672,13 +1675,15 @@ dom_ned_economy_group = {
 			}
 		}
 		effect = {
-			#add_country_modifier = 
-			#ship_building
+			add_country_modifier = {
+				name = ned_nordic_lumber
+				duration = 7300
+			}
 		}
 	}
 	
 	dom_ned_the_swedes = {
-		icon = support_the_bulk_trades
+		icon = mission_swedish_independence
 		required_missions = { dom_ned_nordic_lumber }
 		position = 8
 		completed_by = 1550.1.1
@@ -1687,22 +1692,54 @@ dom_ned_economy_group = {
 			is_capital_of = SWE 
 		}
 		trigger = {
-			OR = {
-			alliance_with = SWE
-			is_rival = SWE
+			if = { limit = { SWE = { exists = YES } }
+				OR = {
+					AND = {
+						alliance_with = SWE				
+						4163 = {
+							owned_by = SWE
+						}
+					}
+					AND = {
+						is_rival = SWE
+						SWE = { 
+							great_power_rank = 7
+						}
+					}
+				}
+			}
+			else = {
+				any_country = {
+					culture_group = scandinavian
+					great_power_rank = 7
+				}
 			}
 		}
 		effect = {
+			trigger_mission_award_tooltip = {
+				tooltip = ned_swedes_tt
+				trigger = alliance_with
+				triggervalue = SWE
+			}
 			tooltip = {
 				4163 = {
-					change_province_name = "GÃ¶teborg"
+					change_province_name = "Göteborg"
 					change_culture = dutch
 					add_base_production = 2
 				}
+				add_country_modifier = {
+					name = ned_nordic_lumber
+					duration = -1
+				}
+			}
+			trigger_mission_award_tooltip = {
+				tooltip = ned_swedes_alt_tt
+				trigger = is_rival
+				triggervalue = SWE
 			}
 			tooltip = {
 				add_power_projection = {
-					type = ned_desseyn_powerp_brazil
+					type = mission_rewards_power_projection
 					amount = 10
 				}
 			}	
@@ -1712,18 +1749,22 @@ dom_ned_economy_group = {
 						alliance_with = SWE
 					}
 					4163 = {
-						change_province_name = "GÃ¶teborg"
+						change_province_name = "Göteborg"
 						change_culture = dutch
 						add_base_production = 2
-					}					
+					}
+					add_country_modifier = {
+						name = ned_nordic_lumber
+						duration = -1
+					}
 				}
 				if = {
 					limit = {
 						is_rival = SWE
 					}
 					add_power_projection = {
-						type = ned_desseyn_powerp_brazil
-						amount = 10
+						type = mission_rewards_power_projection
+						amount = 25
 					}
 				}
 			}
@@ -2155,7 +2196,7 @@ dom_ned_exploration_start_group = {
 	has_country_shield = yes
 	
 	dom_ned_dutch_cartography = {
-		icon = mission_hanseatic_city
+		icon = mission_sail_to_the_east_indies
 		required_missions = { dom_ned_hanseatic_relations }
 		position = 7
 		#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
@@ -2164,8 +2205,8 @@ dom_ned_exploration_start_group = {
 			#OR = {
 				#
 			#}
-			has_idea_group = humanist_ideas 
-			navigator = 3
+			has_idea = quest_for_the_new_world
+			navigator = 2
 		}
 		effect = {
 			#add_explorer
@@ -2301,13 +2342,13 @@ dom_ned_exploration_flabrb_start_group = {
 	has_country_shield = yes
 	
 	dom_ned_brbfla_cartography = {
-		icon = mission_hanseatic_city
+		icon = mission_sail_to_the_east_indies
 		required_missions = { dom_ned_english_wool }
 		position = 7
 		
 		trigger = {
-			has_idea_group = humanist_ideas 
-			navigator = 3
+			has_idea = quest_for_the_new_world
+			navigator = 2
 		}
 		effect = {
 			if = {

@@ -485,15 +485,7 @@ country_event = { #Willem Barrentz
 		
 	trigger = {
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = FLA
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = BRB
-			tag = EFR
-			tag = GRN
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
 		1263 = {
 			OR = {
@@ -1339,6 +1331,35 @@ country_event = { #Gelre > Burgundy Claim Throne
 		name = "dutch_domination.18.b" #
 		add_truce_with = BUR
 		#secondary effect
+	}
+}
+
+country_event = { #conquest missions selection
+	id = dutch_domination.19
+	title = "dutch_domination.19.t"
+	desc = "dutch_domination.19.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		
+	}
+	
+	option = {
+		name = "dutch_domination.19.a" # Enact
+		ai_chance = { factor = 1 }
+		set_country_flag = mission_branch_america_usa
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes
+		northeast_america_region = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}
+		southeast_america_region = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}
 	}
 }
 

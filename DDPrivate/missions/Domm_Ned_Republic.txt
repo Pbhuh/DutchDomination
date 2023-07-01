@@ -502,7 +502,7 @@ dom_ned_united_republic_slot_2_branch = {
 	}
 	
 	dom_ned_defeat_the_jacobites = {
-		icon = the_glorious_revolution
+		icon = mission_rb_rein_in_the_highland_clans
 		required_missions = { dom_ned_the_glorious_revolution }
 		position = 22
 		completed_by = 1689.1.1
@@ -936,7 +936,7 @@ dom_ned_united_republic_slot_3_branch = {
 	}
 	
 	dom_ned_early_industrialization = {
-		icon = strengthen_the_vroedschappen
+		icon = mission_rb_build_furnaces
 		required_missions = { dom_ned_eastern_business }
 		position = 21
 		#completed_by

@@ -139,3 +139,15 @@ hol_straubing_heritage_mod = {
 	diplomatic_reputation = 1
 	reasons_to_elect = 10
 }
+
+ned_nordic_lumber = {
+	flagship_cost = -0.1 
+	heavy_ship_cost = -0.1
+	global_ship_recruit_speed = -0.1
+}
+
+ned_sugar_enterprise = {
+	monthly_favor_modifier = 0.1 
+	unjustified_demands = -0.1
+	#reduced_stab_impacts = yes 
+}
