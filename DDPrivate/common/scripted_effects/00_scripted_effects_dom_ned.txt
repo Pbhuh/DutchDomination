@@ -4,62 +4,6 @@ switch_missions_with = {
 	swap_non_generic_missions = yes
 }
 
-seperate_rewards_effect_with_flag = {
-	if = {
-		limit = { has_country_flag = $flag$ }
-		custom_tooltip = BONUS_REWARD_YES
-	}
-	else = {
-		custom_tooltip = BONUS_REWARD_NO
-	}
-}
-
-seperate_rewards_effect_wflag_plus = {
-	if = {
-		limit = { has_country_flag = $flag$ }
-		custom_tooltip = BONUS_REWARD_YES
-	}
-	else = {
-		custom_tooltip = BONUS_REWARD_NO
-	}
-	tooltip = {
-		[[showtooltip]
-			add_prestige = 5
-		]
-	}
-	#hidden_effect = {
-		#if = {
-		#	limit = { has_country_flag = $flag$ }
-		#	[[effect]
-		#		$effect$
-		#	]
-		#}
-	#}
-}
-
-seperate_rewards_effect_wflag = {
-	if = {
-		limit = { has_country_flag = $flag$ }
-		custom_tooltip = BONUS_REWARD_YES
-	}
-	else = {
-		custom_tooltip = BONUS_REWARD_NO
-	}
-	tooltip = {
-		[[showtooltip]
-			add_prestige = 5
-		]
-	}
-	#hidden_effect = {
-		if = {
-			limit = { has_country_flag = $flag$ }
-			[[showtooltip]
-				add_prestige = 5
-			]
-		}
-	#}
-}
-
 seperate_rewards_effect_weffect = {
 	if = {
 		limit = { has_country_flag = $flag$ }

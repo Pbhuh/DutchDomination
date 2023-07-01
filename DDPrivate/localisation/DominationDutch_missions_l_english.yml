@@ -85,16 +85,16 @@
  
  #Exploration Missions
  
- cho_ned_kaapstad_title: "Kaapstad"
- cho_ned_kaapstad_desc: "Setting up a waystation near the Cape can be vital for our further travels to the East Indies."
- cho_ned_beaver_fur_trade_title: "Beaver Fur Trade"
- cho_ned_beaver_fur_trade_desc: "The Americas produce many lucrative goods which we would be foolish to ignore. We could perhaps engage in the beaver fur trade and seek some sort of accommodation with the natives."
- cho_ned_discover_hudson_bay_title: "Discover the Hudson"
- cho_ned_discover_hudson_bay_desc: "Henry Hudson was an English Explorer hired by the Dutch to explore a northern passage to the east. If we send him west, perhaps we can make a path to the East through the artic circle."
- cho_ned_settle_suriname_title: "Settle Suriname"
- cho_ned_settle_suriname_desc: "The Guianas make for a great place to start a South American Colony. With the dense Amazon seperating the Brazilian lands from here and the many rivers we can potentially defend it from other adversaries."
- dom_ned_find_spice_islands_title: "Find the Spice Islands"
- dom_ned_find_spice_islands_desc: "We must send our explorers across all the ends of the Earth to make sure we can find the lucrative Spice Islands and exploit them for our personal gain."
+ dom_ned_kaapstad_title: "Kaapstad"
+ dom_ned_kaapstad_desc: "The Cape of Good Hope is an important waypoint on the route to the East Indies. Establishing a station there and offering a safe harbor for our ships in the midst of the long voyage east is a prudent choice."
+ dom_ned_beaver_fur_trade_title: "Beaver Fur Trade"
+ dom_ned_beaver_fur_trade_desc: "The Americas produce many lucrative goods which we would be foolish to ignore. We could perhaps engage in the beaver fur trade and seek some sort of accommodation with the natives."
+ dom_ned_discover_hudson_bay_title: "Discover the Hudson"
+ dom_ned_discover_hudson_bay_desc: "Henry Hudson was an English Explorer hired by the Dutch to explore a northern passage to the east. If we send him west, perhaps we can make a path to the East through the artic circle."
+ dom_ned_settle_suriname_title: "Settle Suriname"
+ dom_ned_settle_suriname_desc: "The Guianas make for a great place to start a South American Colony. With the dense Amazon seperating the Brazilian lands from here and the many rivers we can potentially defend it from other adversaries."
+ #dom_ned_find_spice_islands_title: "Find the Spice Islands"
+ #dom_ned_find_spice_islands_desc: "We must send our explorers across all the ends of the Earth to make sure we can find the lucrative Spice Islands and exploit them for our personal gain."
  dom_ned_dutch_cartography_title: "Dutch Cartography"
  dom_ned_dutch_cartography_desc: "The netherlands was famous for it's cartographers and explorers, Mercator, Ortelius and Frisius as example of famous Cartographers."
  
@@ -147,10 +147,23 @@
  ned_polder_bonus_tt: "\nThe §YMagnificent§! level of the §YDutch Polders§! will gain a complimentary modifier"
  ned_25_25_tt: "\nGain §Y25§! Trust and Favors from every §YAlly§! with at least §G50§! opinion"
  
- dom_ned_ties_in_germany_title: "Ties in Germany"
- dom_ned_ties_in_germany_desc: "The modern Royal House originates from the German State of [NSA.GetName], they came in possession of lands around Breda and acquired the Principality of Orange. Leading to the dynasty of Orange-Nassau. - §RWIP§!"
+ dom_ned_defeat_the_jacobites_title: "Defeat the Jacobites"
+ dom_ned_defeat_the_jacobites_desc: "Defeat the Jacobites"
+
+ dom_ned_league_of_augsburg_title: "League of Augsburg"
+ dom_ned_league_of_augsburg_desc: "League of Augsburg"
+
+ dom_ned_ties_in_germany_title: "Van Duitsen Bloed"
+ dom_ned_ties_in_germany_desc: "'Wilhelmus van Nassouwe ben ik, van Duitsen Bloed' \nThe first line of the Anthem of the Netherlands. The father of the state, being of the German Royal Family of Nassau. It is time we once more claim this German Heritage."
+ #dom_ned_ties_in_germany_desc: "The modern Royal House originates from the German State of [NSA.GetName], they came in possession of lands around Breda and acquired the Principality of Orange. Leading to the dynasty of Orange-Nassau. - §RWIP§!"
  dom_ned_eastern_business_title: "Eastern Business"
  dom_ned_eastern_business_desc: "We have many connections to the East with the Rhine propagating trade, our nobles marrying theirs and the constant struggles with the Balance of Powers in Europe. - §RWIP§!"
+
+ dom_ned_early_industrialization_title: "Early Industrialization"
+ dom_ned_early_industrialization_desc: "With our vast supply of coal from the rhineland, we can easily power our furnaces and factories. This will surely help our industry."
+
+ dom_ned_form_dutch_republic_title: "Form the Netherlands"
+ dom_ned_form_dutch_republic_desc: "Form the Netherlands"
 
  #Burgundian Missions
 
@@ -313,9 +326,10 @@
  dom_ned_charter_the_voc_title: "Charter the VOC"
  dom_ned_charter_the_voc_desc: "Consortiums of merchants such as the Heren XVII are keen to expand their portfolios and invest in overseas trade. If we supported the establishment of some sort of East India Company, the profits could be immense!"
  dom_ned_colonize_the_cape_title: "Colonize the Cape"
- dom_ned_colonize_the_cape_desc: "The Cape of Good Hope is an important waypoint on the route to the East Indies. Establishing a station there and offering a safe harbor for our ships in the midst of the long voyage east is a prudent choice."
- dom_ned_discover_australia_title: "Land in New Holland"
- dom_ned_discover_australia_desc: "Our contacts in the Indies speak of a land to their south, full of strange creatures like giant rats with pouches, and a beaver with the beak of a duck. Even if the lands aren't rich in resources, this is something we have to see for ourselves."
+ dom_ned_colonize_the_cape_desc: "With the completion of our waystation at the Cape of Good Hope, we have improved our trade dramatically, now we stand in front of a new continent, with few settlements, but enough land to exploit. It's time we take control of this land for ourselves."
+ dom_ned_discover_new_holland_title: "Land in New Holland"
+ dom_ned_discover_new_holland_desc: "Our contacts in the Indies speak of a land to their south, full of strange creatures like giant rats with pouches, and a beaver with the beak of a duck. Meanwhile, some of our ships have been blown off course and report similar stories. Even if the lands aren't rich in resources, this is something we have to see for ourselves."
+ 
  dom_ned_charter_the_wic_title: "Charter the WIC"
  dom_ned_charter_the_wic_desc: "The East Indies aren't the only source of fabulous riches abroad. There's more money to be made in the Transatlantic trades, which we could have if the government was willing to support a few key merchants..."
  dom_ned_explore_caribbean_title: "Explore Caribbean"

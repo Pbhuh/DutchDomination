@@ -1495,8 +1495,24 @@ dom_ned_economy_group = {
 			}
 		}
 		effect = {
-			add_treasury = 250
 			#add_power_projection = 10
+			custom_tooltip = moedernegotie_tt
+			if = {
+				limit = {
+					num_of_centers_of_trade = 1
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_treasury = 100
+				add_center_of_trade_level = 1
+			}
+			custom_tooltip = mission_alternatively_tt
+			tooltip = {
+				add_treasury = 350
+			}
+			hidden_effect = {
 			if = {
 				limit = { 
 					any_owned_province = {
@@ -1509,11 +1525,11 @@ dom_ned_economy_group = {
 					}
 					add_center_of_trade_level = 1
 				}
+				add_treasury = 100
 			}
 			else = {
-				capital_scope = {
-					add_center_of_trade_level = 1
-				}
+				add_treasury = 350
+			}
 			}
 		}
 	}
@@ -1994,6 +2010,13 @@ dom_ned_naval_branch = {
 			}
 			}
 			custom_tooltip = ned_naval_hegemon_tt
+			if = {
+				limit = {
+					is_hegemon_of_type = naval_hegemon
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
 				add_country_modifier = {
 					name = ned_security_on_and_from_the_sea
@@ -2014,7 +2037,7 @@ dom_ned_naval_branch = {
 				else = {
 					add_country_modifier = {
 						name = ned_security_on_and_from_the_sea
-						duration = -1
+						duration = 5475
 					}
 				}
 			}
