@@ -133,3 +133,9 @@ gel_grand_dynasty = {
 	diplomatic_reputation = 1
 	reasons_to_elect = 10
 }
+
+hol_straubing_heritage_mod = {
+	legitimacy = 0.1
+	diplomatic_reputation = 1
+	reasons_to_elect = 10
+}

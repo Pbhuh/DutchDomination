@@ -13,6 +13,7 @@ base_production = 6
 trade_goods = cloth
 base_manpower = 3
 add_core = PIC
+add_core = ARS
 discovered_by = eastern
 discovered_by = western
 discovered_by = muslim

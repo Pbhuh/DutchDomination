@@ -1306,6 +1306,161 @@ country_event = { #Gelre > Burgundy Claim Throne
 	}
 }
 
+country_event = { #Holland Straubing
+	id = dutch_domination.21
+	title = "dutch_domination.21.t"
+	desc = "dutch_domination.21.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+		
+	option = { #accept
+		ai_chance = {
+			factor = 1
+		}
+		name = "dutch_domination.21.a" #
+		add_prestige = 10
+	}
+	option = { #become straubing
+		ai_chance = { 
+			factor = 0
+		}
+		name = "dutch_domination.21.b" #
+		change_tag = SBV
+		change_primary_culture = bavarian
+		#add_accepted_culture = dutch
+		
+		if = {
+			limit = {
+				2956 = {
+				NOT = { is_core = ROOT }
+				}
+			}
+			2956 = {
+				add_core = ROOT
+			}
+		}
+		if = {
+			limit = {
+				91 = {
+					owned_by = ROOT NOT = { is_core = ROOT }
+				}
+			}
+			91 = {
+				add_core = ROOT
+			}
+		}
+		if = {
+			limit = {
+				1743 = {
+					owned_by = ROOT NOT = { is_core = ROOT }
+				}
+			}
+			1743 = {
+				add_core = ROOT
+			}
+		}
+		lower_bavaria_area = {
+			limit = { owned_by = ROOT NOT = { is_core = ROOT } }
+			add_core = ROOT			
+		}
+		upper_bavaria_area = {
+			limit = { owned_by = ROOT NOT = { is_core = ROOT } }
+			add_core = ROOT
+		}
+		east_bavaria_area = {
+			limit = { owned_by = ROOT NOT = { is_core = ROOT } }
+			add_core = ROOT
+		}
+		on_change_tag_effect = yes
+		restore_country_name = yes
+		swap_non_generic_missions = yes
+		if = {
+			limit = {
+				has_custom_ideas = no
+			}
+			country_event = { id = ideagroups.1 } #Swap Ideas
+		}
+		if = {
+			limit = { 2956 = { owned_by = ROOT } }
+			set_capital = 2956
+		}
+	}
+}
+
+country_event = { #Plakkaat van Verlatinghe
+	id = dutch_domination.22
+	title = "dutch_domination.22.t"
+	desc = "dutch_domination.22.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+		
+	
+	option = {
+		name = "dutch_domination.22.a" #Republic
+		ai_chance = { factor = 1 }
+		if = {
+			limit = { NOT = { government = republic } }
+			change_government = republic
+		}
+	}
+	option = {
+		name = "dutch_domination.22.b" #Monarchy
+		ai_chance = { factor = 1 }
+		if = {
+			limit = { NOT = { government = monarchy } }
+			change_government = monarchy
+		}
+		if = {
+			limit = { any_ally = { government = monarchy } }
+			random_ally = {
+				save_event_target_as = dynasty_found
+			}
+			define_ruler = {
+				dynasty = event_target:dynasty_found
+				claim = 95
+			}
+		}
+		else_if = {
+			limit = {				
+				any_neighbor_country = {
+					reverse_has_opinion = {
+						who = ROOT
+						value = 50
+					}
+					government = monarchy
+				}
+			}
+			random_neighbor_country = {
+				limit = {
+					reverse_has_opinion = {
+						who = ROOT
+						value = 50
+					}
+					government = monarchy
+				}
+				save_event_target_as = dynasty_found
+			}
+			define_ruler = {
+				dynasty = event_target:dynasty_found
+				claim = 95
+			}
+		}
+		else = {
+			define_ruler = {
+				dynasty = event_target:dynasty_found
+				claim = 95
+			}
+		}
+		#set_legacy_government = administrative_monarchy
+	}
+	option = {
+		name = "flavor_hol.EVTOPTD3502" #Keep current government
+		ai_chance = { factor = 0 }
+	}
+}
+
 country_event = {
 	id = dutch_domination.20
 	title = "dutch_domination.20.t"
@@ -1341,8 +1496,8 @@ country_event = {
 }
 
 country_event = {
-	id = dutch_domination.21
-	title = "dutch_domination.21.t"
+	id = dutch_domination.70
+	title = "dutch_domination.70.t"
 	desc = {
 		desc = dutch_domination.EVTDESC1
 		trigger = {

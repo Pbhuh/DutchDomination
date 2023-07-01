@@ -533,44 +533,41 @@ dom_ned_exploration_start_3_group = {
 			has_discovered = 650
 		}
 		effect = {
-			add_prestige = 10
-			custom_tooltip = ned_barentszzee_passed_tt
+			trigger_mission_award_tooltip = {
+				tooltip = ned_barentszzee_passed_tt
+				trigger = has_country_flag
+				triggervalue = flag_passed_nova_zembla
+			}
 			tooltip = {
+				add_prestige = 5
 				1263 = { change_province_name = "Barentszzee" }
-				add_prestige = 5
-			}
-			custom_tooltip = ned_mauritius_passed_tt
-			tooltip = {
-				1102 = { change_province_name = "Mauritius" }
-				add_prestige = 5
-			}
-			custom_tooltip = ned_capehorn_passed_tt
-			tooltip = {
-				1593 = { change_province_name = "Kaap Hoorn" }
-				add_prestige = 5
 			}
 			hidden_effect = {
-			if = {
-				limit = {
-					has_country_flag = flag_passed_nova_zembla
+				if = { 
+					limit = { 
+						has_country_flag = flag_passed_nova_zembla
+					}
+					add_prestige = 5
+					1263 = { change_province_name = "Barentszzee" }
 				}
-				1263 = { change_province_name = "Barentszzee" }
-				add_prestige = 5
 			}
-			if = {
-				limit = {
-					has_country_flag = flag_passed_kaap_horn
-				}
-				1593 = { change_province_name = "Kaap Hoorn" }
-				add_prestige = 5
+			trigger_mission_award_effect = {
+				tooltip = ned_mauritius_passed_tt
+				flag = flag_passed_nova_zembla
+				simpleeffect = add_prestige
+				value = 5
+				province = 1102
+				provinceeffect = change_province_name
+				value2 = "Mauritius"
 			}
-			if = {
-				limit = {
-					has_country_flag = flag_passed_mauritius
-				}
-				1102 = { change_province_name = "Mauritius" }
-				add_prestige = 5
-			}
+			trigger_mission_award_effect = {
+				tooltip = ned_capehorn_passed_tt
+				flag = flag_passed_nova_zembla
+				simpleeffect = add_prestige
+				value = 5
+				province = 1593
+				provinceeffect = change_province_name
+				value2 = "Kaap_Hoorn"
 			}
 		}
 	}

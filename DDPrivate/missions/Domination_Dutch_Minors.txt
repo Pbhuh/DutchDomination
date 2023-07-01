@@ -82,11 +82,16 @@ dom_ned_subject_1_group = {
 			tag = BRB
 			tag = HAI
 			tag = LUX
-			was_tag = HOL
-			was_tag = FLA
-			was_tag = BRB
-			was_tag = HAI
-			was_tag = LUX
+			AND = {
+				tag = NED
+				OR = {
+					was_tag = HOL
+					was_tag = FLA
+					was_tag = BRB
+					was_tag = HAI
+					was_tag = LUX
+				}
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -277,11 +282,16 @@ dom_ned_subject_2_group = {
 			tag = BRB
 			tag = HAI
 			tag = LUX
-			was_tag = HOL
-			was_tag = FLA
-			was_tag = BRB
-			was_tag = HAI
-			was_tag = LUX
+			AND = {
+				tag = NED
+				OR = {
+					was_tag = HOL
+					was_tag = FLA
+					was_tag = BRB
+					was_tag = HAI
+					was_tag = LUX
+				}
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -360,11 +370,16 @@ domination_dutch_slot_3_branching_unknown = {
 			tag = BRB
 			tag = HAI
 			tag = LUX
-			was_tag = HOL
-			was_tag = FLA
-			was_tag = BRB
-			was_tag = HAI
-			was_tag = LUX
+			AND = {
+				tag = NED
+				OR = {
+					was_tag = HOL
+					was_tag = FLA
+					was_tag = BRB
+					was_tag = HAI
+					was_tag = LUX
+				}
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -401,11 +416,16 @@ domination_dutch_slot_3_branching_reject_bur = {
 			tag = BRB
 			tag = HAI
 			tag = LUX
-			was_tag = HOL
-			was_tag = FLA
-			was_tag = BRB
-			was_tag = HAI
-			was_tag = LUX
+			AND = {
+				tag = NED
+				OR = {
+					was_tag = HOL
+					was_tag = FLA
+					was_tag = BRB
+					was_tag = HAI
+					was_tag = LUX
+				}
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -467,7 +487,10 @@ domination_dutch_slot_3_branching_reject_bur = {
 			custom_tooltip = plakaat_abjuration_tt
 			custom_tooltip = alternatively_tt
 			tooltip = {
-				add_mil_power = 250
+				add_mil_power = 250				
+				country_event = {
+					id = dutch_domination.22
+				}
 			}
 			hidden_effect = { 
 			
@@ -502,6 +525,9 @@ domination_dutch_slot_3_branching_reject_bur = {
 					}
 					grant_independence = yes
 				}
+				country_event = {
+					id = dutch_domination.22
+				}
 			}
 			else_if = {
 				limit = {
@@ -516,6 +542,10 @@ domination_dutch_slot_3_branching_reject_bur = {
 					}
 				}
 				grant_independence = yes
+				#country_event_with_insight = {
+				country_event = {
+					id = dutch_domination.22
+				}
 			}
 			else = {
 				add_mil_power = 250
@@ -539,11 +569,16 @@ domination_dutch_slot_3_branching_chose_bur = {
 			tag = BRB
 			tag = HAI
 			tag = LUX
-			was_tag = HOL
-			was_tag = FLA
-			was_tag = BRB
-			was_tag = HAI
-			was_tag = LUX
+			AND = {
+				tag = NED
+				OR = {
+					was_tag = HOL
+					was_tag = FLA
+					was_tag = BRB
+					was_tag = HAI
+					was_tag = LUX
+				}
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -634,7 +669,10 @@ dom_ned_gelre_friend_1_group = {
 	potential = {
 		OR = {
 			tag = GEL
-			was_tag = GEL
+			AND = {
+				tag = NED
+				was_tag = GEL
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		has_country_flag = mission_branch_bur_friend
@@ -849,7 +887,10 @@ dom_ned_gelre_2_group = {
 	potential = {
 		OR = {
 			tag = GEL
-			was_tag = GEL
+			AND = {
+				tag = NED
+				was_tag = GEL
+			}
 		}
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = dom_ned_modded_missions
@@ -1017,7 +1058,10 @@ dom_ned_gelre_3_group = {
 	potential = {
 		OR = {
 			tag = GEL
-			was_tag = GEL
+			AND = {
+				tag = NED
+				was_tag = GEL
+			}
 		}
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = dom_ned_modded_missions
@@ -1099,9 +1143,14 @@ dom_ned_frisian_1_group = {
 			tag = FRI
 			tag = EFR
 			tag = GRN
-			was_tag = FRI
-			was_tag = EFR
-			was_tag = GRN
+			AND = {
+				tag = NED
+				OR = {
+					was_tag = FRI
+					was_tag = EFR
+					was_tag = GRN
+				}
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1176,9 +1225,14 @@ dom_ned_frisian_2_group = {
 			tag = FRI
 			tag = EFR
 			tag = GRN
-			was_tag = FRI
-			was_tag = EFR
-			was_tag = GRN
+			AND = {
+				tag = NED
+				OR = {
+					was_tag = FRI
+					was_tag = EFR
+					was_tag = GRN
+				}
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1422,7 +1476,10 @@ dom_ned_friesland_group = {
 	potential = {
 		OR = {
 			tag = FRI
-			was_tag = FRI
+			AND = {
+				tag = NED
+				was_tag = FRI
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1508,7 +1565,10 @@ dom_ned_groningen_group = {
 	potential = {
 		OR = {
 			tag = GRN
-			was_tag = GRN
+			AND = {
+				tag = NED
+				was_tag = GRN
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1540,7 +1600,10 @@ dom_ned_efr_group = {
 	potential = {
 		OR = {
 			tag = EFR
-			was_tag = EFR
+			AND = {
+				tag = NED
+				was_tag = EFR
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1553,10 +1616,12 @@ dom_ned_efr_group = {
 		position = 1
 		#completed_by = 1568.5.23 #look up groot_privilege
 		
-		trigger = {			
+		trigger = {
+			1931 = {
 			OR = {
 			has_building = shipyard
 			has_building = dock
+			}
 			}
 		}
 		effect = {
@@ -1575,7 +1640,10 @@ dom_ned_utrecht_1_group = {
 	potential = {
 		OR = {
 			tag = UTR
-			was_tag = UTR
+			AND = {
+				tag = NED
+				was_tag = UTR
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1609,7 +1677,10 @@ dom_ned_utrecht_2_group = {
 	potential = {
 		OR = {
 			tag = UTR
-			was_tag = UTR
+			AND = {
+				tag = NED
+				was_tag = UTR
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1725,7 +1796,6 @@ dom_ned_utrecht_2_group = {
 	}
 }
 
-
 dom_ned_utrecht_3_group = {
 	slot = 4
 	generic = no
@@ -1733,7 +1803,10 @@ dom_ned_utrecht_3_group = {
 	potential = {
 		OR = {
 			tag = UTR
-			was_tag = UTR
+			AND = {
+				tag = NED
+				was_tag = UTR
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1774,9 +1847,8 @@ dom_ned_utrecht_3_group = {
 		
 		trigger = {
 			98 = {
-				has_building = church
+				has_building = temple
 				development = 16
-				
 			}
 		}
 		effect = {
@@ -1797,7 +1869,10 @@ dom_ned_holland_1_group = {
 	potential = {
 		OR = {
 			tag = HOL
-			was_tag = HOL
+			AND = {
+				tag = NED
+				was_tag = HOL
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1823,9 +1898,52 @@ dom_ned_holland_1_group = {
 			NOT = {
 				average_autonomy = 10
 			}
+			stability = 1
 		}
 		effect = {
-			
+			if = {
+				limit = {
+					91 = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+					}
+				}
+				91 = {
+				add_permanent_claim = ROOT
+				}
+			}
+			if = {
+				limit = {
+					1743 = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+					}
+				}
+				1743 = {
+				add_permanent_claim = ROOT
+				}
+			}
+			lower_bavaria_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			upper_bavaria_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			east_bavaria_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -1852,25 +1970,28 @@ dom_ned_holland_1_group = {
 		}
 		
 		trigger = {	
-			owns_or_non_sovereign_subject_of = 91
-			owns_or_non_sovereign_subject_of = 1743
-			lower_bavaria_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			upper_bavaria_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			east_bavaria_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				OR = {
+					area = lower_bavaria_area
+					area = upper_bavaria_area
+					area = east_bavaria_area
+					province_id = 91
+					province_id = 1743
+				}
 			}
 		}
 		effect = {
 			add_prestige = 25
+			add_country_modifier = {
+				name = hol_straubing_heritage_mod
+				duration = 7300
+			}
 			#event option to reclaim straubing?
-			
+			country_event_with_insight = {
+				id = dutch_domination.21
+				insight_tooltip = hol_straubing_tt
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -1887,6 +2008,11 @@ dom_ned_holland_1_group = {
 			is_emperor = yes
 		}
 		effect = {
+			#modify duration instead, will look later into code
+			add_country_modifier = {
+				name = hol_straubing_heritage_mod
+				duration = -1
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -1901,7 +2027,10 @@ dom_ned_brabant_1_group = {
 	potential = {
 		OR = {
 			tag = BRB
-			was_tag = BRB
+			AND = {
+				tag = NED
+				was_tag = BRB
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1967,19 +2096,27 @@ dom_ned_brabant_1_group = {
 				}
 				add_permanent_claim = ROOT
 			}
-			85 = {
+			if = {
 				limit = {
+					85 = {
 					NOT = { is_permanent_claim = ROOT }
 					NOT = { is_core = ROOT }
+					}
 				}
+				85 = {
 				add_permanent_claim = ROOT
+				}
 			}
-			2975 = {
+			if = {
 				limit = {
+					2975 = {
 					NOT = { is_permanent_claim = ROOT }
 					NOT = { is_core = ROOT }
+					}
 				}
+				2975 = {
 				add_permanent_claim = ROOT
+				}
 			}
 		}
 		ai_weight = {
@@ -2085,7 +2222,10 @@ dom_ned_flanders_1_group = {
 	potential = {
 		OR = {
 			tag = FLA
-			was_tag = FLA
+			AND = {
+				tag = NED
+				was_tag = FLA
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -2111,23 +2251,55 @@ dom_ned_flanders_1_group = {
 					owns_or_non_sovereign_subject_of = 88
 					owns_or_non_sovereign_subject_of = 1866
 				}
-				sieged_by = FRA
+				any_owned_province = {
+					sieged_by = FRA
+				}
 			}
 		}
 		effect = {
-			193 = {
+			if = {
 				limit = {
+					181 = {
 					NOT = { is_permanent_claim = ROOT }
 					NOT = { is_core = ROOT }
+					}
 				}
+				181 = {
 				add_permanent_claim = ROOT
+				}
 			}
-			4764 = {
+			if = {
 				limit = {
+					191 = {
 					NOT = { is_permanent_claim = ROOT }
 					NOT = { is_core = ROOT }
+					}
 				}
+				191 = {
 				add_permanent_claim = ROOT
+				}
+			}
+			if = {
+				limit = {
+					193 = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+					}
+				}
+				193 = {
+				add_permanent_claim = ROOT
+				}
+			}
+			if = {
+				limit = {
+					4764 = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+					}
+				}
+				4764 = {
+				add_permanent_claim = ROOT
+				}
 			}
 			if ={
 				limit = { sieged_by = FRA }
@@ -2164,6 +2336,13 @@ dom_ned_flanders_1_group = {
 		effect = {
 			add_prestige = 50
 			#fix later
+			france_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission

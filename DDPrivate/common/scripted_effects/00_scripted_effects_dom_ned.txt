@@ -3,3 +3,120 @@ switch_missions_with = {
 	custom_tooltip = pol_impact_future_missions_tt
 	swap_non_generic_missions = yes
 }
+
+seperate_rewards_effect_with_flag = {
+	if = {
+		limit = { has_country_flag = $flag$ }
+		custom_tooltip = BONUS_REWARD_YES
+	}
+	else = {
+		custom_tooltip = BONUS_REWARD_NO
+	}
+}
+
+seperate_rewards_effect_wflag_plus = {
+	if = {
+		limit = { has_country_flag = $flag$ }
+		custom_tooltip = BONUS_REWARD_YES
+	}
+	else = {
+		custom_tooltip = BONUS_REWARD_NO
+	}
+	tooltip = {
+		[[showtooltip]
+			add_prestige = 5
+		]
+	}
+	#hidden_effect = {
+		#if = {
+		#	limit = { has_country_flag = $flag$ }
+		#	[[effect]
+		#		$effect$
+		#	]
+		#}
+	#}
+}
+
+seperate_rewards_effect_wflag = {
+	if = {
+		limit = { has_country_flag = $flag$ }
+		custom_tooltip = BONUS_REWARD_YES
+	}
+	else = {
+		custom_tooltip = BONUS_REWARD_NO
+	}
+	tooltip = {
+		[[showtooltip]
+			add_prestige = 5
+		]
+	}
+	#hidden_effect = {
+		if = {
+			limit = { has_country_flag = $flag$ }
+			[[showtooltip]
+				add_prestige = 5
+			]
+		}
+	#}
+}
+
+seperate_rewards_effect_weffect = {
+	if = {
+		limit = { has_country_flag = $flag$ }
+		custom_tooltip = BONUS_REWARD_YES
+	}
+	else = {
+		custom_tooltip = BONUS_REWARD_NO
+	}
+	tooltip = {
+		[[effect]
+			$effect$=$value$]
+	}
+	#hidden_effect = {
+		if = {
+			limit = { has_country_flag = $flag$ }
+			[[effect]
+				$effect$=$value$]
+		}
+	#}
+}
+
+trigger_mission_award_effect = {
+	custom_tooltip = $tooltip$
+	if = {
+		limit = { has_country_flag = $flag$ }
+		custom_tooltip = BONUS_REWARD_YES
+	}
+	else = {
+		custom_tooltip = BONUS_REWARD_NO
+	}
+	tooltip = {
+		[[simpleeffect]
+			$simpleeffect$=$value$]
+		[[province]
+			$province$={$provinceeffect$=$value2$}]
+	}
+	#hidden_effect = {
+		if = {
+			limit = { has_country_flag = $flag$ }
+		[[simpleeffect]
+			$simpleeffect$=$value$]
+		[[province]
+			$province$={$provinceeffect$=$value2$}]
+		}
+	#}
+}
+
+trigger_mission_award_tooltip = {
+	custom_tooltip = $tooltip$
+	if = {
+		limit = { 
+		[[trigger]
+			$trigger$=$triggervalue$] 
+		}
+		custom_tooltip = BONUS_REWARD_YES
+	}
+	else = {
+		custom_tooltip = BONUS_REWARD_NO
+	}
+}

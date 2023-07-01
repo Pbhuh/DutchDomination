@@ -8,6 +8,8 @@
  TEC_ADJ: "Tecklenburger"
  ZCH: "Zürich"
  ZCH_ADJ: "Züricher"
+ SBV: "Straubing"
+ SBV_ADJ: "Straubinger"
  
  #LOW COUNTRIES
  ARS: "Artois"
@@ -26,3 +28,5 @@
  IJS_ADJ: "Overijsseler"
  VOC: "Vereenigde Oostindische Compagnie"
  VOC_ADJ: "Vereenigde Oostindische Compagnie"
+ ZEE: "Zeeland"
+ ZEE_ADJ: "Zeelandic"
