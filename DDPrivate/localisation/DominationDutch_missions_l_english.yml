@@ -89,14 +89,16 @@
  dom_ned_kaapstad_desc: "The Cape of Good Hope is an important waypoint on the route to the East Indies. Establishing a station there and offering a safe harbor for our ships in the midst of the long voyage east is a prudent choice."
  dom_ned_beaver_fur_trade_title: "Beaver Fur Trade"
  dom_ned_beaver_fur_trade_desc: "The Americas produce many lucrative goods which we would be foolish to ignore. We could perhaps engage in the beaver fur trade and seek some sort of accommodation with the natives."
- dom_ned_discover_hudson_bay_title: "Discover the Hudson"
+ dom_ned_discover_hudson_bay_title: "Northwest Passage"
  dom_ned_discover_hudson_bay_desc: "Henry Hudson was an English Explorer hired by the Dutch to explore a northern passage to the east. If we send him west, perhaps we can make a path to the East through the artic circle."
  dom_ned_settle_suriname_title: "Settle Suriname"
  dom_ned_settle_suriname_desc: "The Guianas make for a great place to start a South American Colony. With the dense Amazon seperating the Brazilian lands from here and the many rivers we can potentially defend it from other adversaries."
  #dom_ned_find_spice_islands_title: "Find the Spice Islands"
  #dom_ned_find_spice_islands_desc: "We must send our explorers across all the ends of the Earth to make sure we can find the lucrative Spice Islands and exploit them for our personal gain."
  dom_ned_dutch_cartography_title: "Dutch Cartography"
- dom_ned_dutch_cartography_desc: "The netherlands was famous for it's cartographers and explorers, Mercator, Ortelius and Frisius as example of famous Cartographers."
+ dom_ned_dutch_cartography_desc: "The Netherlands were famous for it's cartographers and explorers, Mercator, Ortelius and Frisius as example of famous Cartographers."
+ dom_ned_brbfla_cartography_title: "Flemish Cartography"
+ dom_ned_brbfla_cartography_desc: "The Low Countries were famous for it's cartographers and explorers, Mercator, Ortelius and Frisius as example of famous Cartographers."
  
  ned_found_a_path_spice_tt: "Find a path §YNorth§!, §YEast§! or §YWest§! to the Spice Islands"
  

@@ -4,3 +4,9 @@ ned_city_investments = {
 	allowed_num_of_buildings = 1 
 	local_development_cost = -0.1
 }
+
+colonial_inhibitor = {
+	local_colonial_growth = -100
+	local_colony_cost_modifier = -100
+}
+

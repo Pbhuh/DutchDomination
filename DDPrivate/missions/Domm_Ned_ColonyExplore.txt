@@ -10,226 +10,7 @@ dom_ned_exploration_start_1_group = {
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
-		
-	dom_ned_discover_hudson_bay = { #sail west
-		icon = mission_advance_to_the_dnieper
-		required_missions = { }
-		position = 13
-		completed_by = 1640.1.1
-		
-		provinces_to_highlight = {
-			area = new_york_area
-			has_discovered = ROOT
-			NOT = { owned_by = ROOT }
-		}
-		
-		trigger = {
-			if = {
-				limit = {
-					is_random_new_world = yes
-				}
-			}
-			else = {
-				new_york_area = {
-					type = all
-					has_discovered = ROOT
-				}
-			}
-		}
-		
-		effect = {
-			if = {
-				limit = {
-					is_random_new_world = yes
-				}
-				add_prestige = 15
-			}
-			else = {
-			add_prestige = 10
-			trigger_mission_award_tooltip = {
-				tooltip = ned_hudson_bay_passed_tt
-				trigger = has_country_flag
-				triggervalue = flag_passed_hudson_bay
-			}
-			tooltip = {
-				add_prestige = 10
-				1485 = { change_province_name = "Hudson Straits" }
-				1487 = { change_province_name = "Western Hudson Bay" }
-				1488 = { change_province_name = "Eastern Hudson Bay" }
-			}
-			hidden_effect = {
-				if = { 
-					limit = { 
-						has_country_flag = flag_passed_hudson_bay
-					}
-					add_prestige = 10
-					1485 = { change_province_name = "Hudson Straits" }
-					1487 = { change_province_name = "Western Hudson Bay" }
-					1488 = { change_province_name = "Eastern Hudson Bay" }
-				}
-			}
-			}
-		}
-	}
 	
-	dom_ned_new_amsterdam = {
-		icon = settle_north_america
-		required_missions = { cho_ned_discover_hudson_bay }
-		position = 15
-		completed_by = 1640.1.1
-		
-		provinces_to_highlight = {
-			area = new_york_area
-			has_discovered = ROOT
-			NOT = { owned_by = ROOT }
-		}
-		
-		trigger = {
-			if = {
-				limit = {
-					is_random_new_world = yes
-				}
-				custom_trigger_tooltip = {
-					tooltip = cas_carib_rnw
-					any_owned_province = {
-						continent = new_world
-					}
-				}
-			}
-			else_if = {
-				limit = {
-					965 = {
-						owner = { OR = { 
-							culture_group = eastern_algonquian 
-							culture_group = iroquoian 
-							culture_group = muskogean 
-							culture_group = central_algonquian 
-						} }
-					}
-				}
-				OR = {
-				965 = {
-					owner = { 
-						owes_favors = {
-							who = ROOT
-							value = 50
-						}
-					}
-				}
-				has_treasury = 500
-				}
-			}
-			else_if = {
-				limit = { NOT = { 965 = { is_city = yes } } }
-				965 = { owned_by = ROOT is_city = yes }
-			}
-			else = {
-				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-					value = 5
-					colonial_region = colonial_eastern_america
-					is_city = yes
-				}
-			}
-		}
-		
-		effect = {
-			if = { 
-				limit = {
-					965 = {
-						owner = {
-							OR = {
-								culture_group = eastern_algonquian 
-								culture_group = iroquoian 
-								culture_group = muskogean 
-								culture_group = central_algonquian 
-							}
-							owes_favors = {
-								who = ROOT
-								value = 50
-							}
-						}
-					}
-				}
-				#remove favors
-				965 = { 
-					owner = { cede_province = ROOT }
-				}
-			}
-			if = {
-				limit = {
-					965 = {
-						owner = {
-							OR = {
-								culture_group = eastern_algonquian 
-								culture_group = iroquoian 
-								culture_group = muskogean 
-								culture_group = central_algonquian 
-							}
-						}
-					}
-					treasury = 500
-				}
-				add_treasury = -500
-				965 = { 
-					owner = { cede_province = ROOT }
-				}
-			}
-			add_country_modifier = {
-				name = "por_brazil_colonial"
-				duration = 5475
-			}
-		}
-	}
-	
-	dom_ned_beaver_fur_trade = {
-		icon = mission_control_fur_trade #mission_iroquois_the_great_peacemaker
-		required_missions = { dom_ned_settle_north_america }
-		position = 16
-		completed_by = 1640.1.1
-		
-		trigger = {
-			#any_ally = { 
-				# OR = {
-			#	culture_group = iroquoian
-			#	has_divert_trade = yes #???
-				# }
-			#}
-			OR = {
-				any_owned_province = { colonial_region = colonial_eastern_america trade_goods = fur }
-				any_ally = { 
-					culture_group = iroquoian
-					any_owned_province = { trade_goods = fur }
-				}
-			}
-		}
-		
-		effect = {
-			1500 = {
-				add_trade_modifier = {
-					who = ROOT
-					duration = 5475
-					power = 25
-					key = NED_FURTRADE
-				}
-			}
-		}
-	}
-}
-
-dom_ned_exploration_start_2_group = {
-	slot = 2
-	generic = no
-	ai = yes
-	potential = {
-		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-	}
-	has_country_shield = yes
-	
-		
 	dom_ned_kaapstad = {
 		icon = colonize_the_cape
 		required_missions = { dom_ned_round_the_cape }
@@ -305,7 +86,7 @@ dom_ned_exploration_start_2_group = {
 	
 	dom_ned_colonize_the_cape = {
 		icon = colonize_the_cape
-		required_missions = { cho_ned_kaapstad }
+		required_missions = { dom_ned_kaapstad }
 		position = 11
 		completed_by = 1652.1.1
 		
@@ -333,55 +114,16 @@ dom_ned_exploration_start_2_group = {
 		}
 	}
 	
-	dom_ned_explore_caribbean = {
-		icon = mission_colonize_the_caribbean # mission_caribbean_cn #explore_caribbean
-		required_missions = { cho_ned_discover_hudson_bay }
-		position = 14
-		completed_by = 1550.1.1
+	dom_ned_discover_hudson_bay = { #sail west
+		icon = mission_advance_to_the_dnieper
+		required_missions = { }
+		position = 13
+		completed_by = 1640.1.1
 		
 		provinces_to_highlight = {
-			colonial_region = colonial_the_carribean
-		}
-		
-		trigger = {
-			if = {
-				limit = {
-					is_random_new_world = yes
-				}
-				custom_trigger_tooltip = {
-					tooltip = ned_discovered_new_world
-					new_world = {
-						owned_by = ROOT is_city = yes
-					}
-				}
-			}
-			else = {
-				colonial_the_carribean = {
-					owned_by = ROOT is_city = yes
-				}
-			}
-		}
-		
-		effect = {
-			add_prestige = 15
-			add_country_modifier = {
-				name = "the_unknown_frontier"
-				duration = 5475
-			}
-		}
-	}
-		
-	dom_ned_settle_suriname = {
-		icon = explore_caribbean
-		required_missions = { dom_ned_charter_the_wic }
-		position = 15
-		completed_by = 1660.1.1
-		
-		provinces_to_highlight = {
-			area = suriname_area
-			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+			area = new_york_area
 			has_discovered = ROOT
-			
+			NOT = { owned_by = ROOT }
 		}
 		
 		trigger = {
@@ -389,99 +131,196 @@ dom_ned_exploration_start_2_group = {
 				limit = {
 					is_random_new_world = yes
 				}
-				custom_trigger_tooltip = {
-					tooltip = ned_discovered_new_world
-					new_world = {
-						has_discovered = ROOT
-					}
-				}
 			}
 			else = {
-				suriname_area = {
-					owned_by = ROOT is_city = yes
+				new_york_area = {
+					type = all
+					has_discovered = ROOT
 				}
 			}
 		}
 		
 		effect = {
-			add_prestige = 15
-			#sugar?
+			if = {
+				limit = {
+					is_random_new_world = yes
+				}
+				add_prestige = 15
+			}
+			else = {
+			add_prestige = 10
+			trigger_mission_award_tooltip = {
+				tooltip = ned_hudson_bay_passed_tt
+				trigger = has_country_flag
+				triggervalue = flag_passed_hudson_bay
+			}
+			tooltip = {
+				add_prestige = 10
+				1485 = { change_province_name = "Hudson Straits" }
+				1487 = { change_province_name = "Western Hudson Bay" }
+				1488 = { change_province_name = "Eastern Hudson Bay" }
+			}
+			hidden_effect = {
+				if = { 
+					limit = { 
+						has_country_flag = flag_passed_hudson_bay
+					}
+					add_prestige = 10
+					1485 = { change_province_name = "Hudson Straits" }
+					1487 = { change_province_name = "Western Hudson Bay" }
+					1488 = { change_province_name = "Eastern Hudson Bay" }
+				}
+			}
+			}
 		}
 	}
 	
-	dom_ned_brazilian_exp = {
-		icon = colonize_brazil
-		required_missions = { dom_ned_groot_desseyn }
-		position = 16
-		completed_by = 1650.1.1
+	dom_ned_new_amsterdam = {
+		icon = settle_north_america
+		required_missions = { dom_ned_discover_hudson_bay }
+		position = 15
+		completed_by = 1640.1.1
 		
 		provinces_to_highlight = {
-			colonial_region = colonial_brazil
-			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+			area = new_york_area
 			has_discovered = ROOT
+			NOT = { owned_by = ROOT }
 		}
 		
 		trigger = {
-			#custom_trigger_tooltip = {
-			#tooltip = miss_discover_brazil
-			#	colonial_brazil = {
-			#		has_discovered = ROOT
-			#	}
-			#}
-			#custom_trigger_tooltip = {
-			#	tooltip = miss_colonize_brazil
-			#	num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-			#		value = 1
-			#		colonial_region = colonial_brazil
-			#		is_city = yes
-			#	}
-			#}
-			OR = {
-			custom_trigger_tooltip = {
-				tooltip = ned_brazilconquer_tt
-				any_war_enemy_country = {
-					culture_group = iberian 
-					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-						colonial_region = colonial_brazil
-						value = 5
-						controlled_by = root
+			if = {
+				limit = {
+					is_random_new_world = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = cas_carib_rnw
+					any_owned_province = {
+						continent = new_world
 					}
 				}
 			}
+			else_if = {
+				limit = {
+					965 = {
+						owner = { OR = { 
+							culture_group = eastern_algonquian 
+							culture_group = iroquoian 
+							culture_group = muskogean 
+							culture_group = central_algonquian 
+						} }
+					}
+				}
+				OR = {
+				965 = {
+					owner = { 
+						owes_favors = {
+							who = ROOT
+							value = 50
+						}
+					}
+				}
+				treasury = 500
+				}
+			}
+			else_if = {
+				limit = { NOT = { 965 = { is_city = yes } } }
+				965 = { owned_by = ROOT is_city = yes }
+			}
+			else = {
 				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-					colonial_region = colonial_brazil
-					value = 10
+					value = 5
+					colonial_region = colonial_eastern_america
 					is_city = yes
 				}
 			}
 		}
 		
 		effect = {
-			#placeholder code
-			random_war_enemy_country = {
-				limit = { culture_group = iberian } 
-				random_owned_province = {
-					limit = { colonial_region = colonial_brazil }
-					cede_province = root
+			if = { 
+				limit = {
+					965 = {
+						owner = {
+							OR = {
+								culture_group = eastern_algonquian 
+								culture_group = iroquoian 
+								culture_group = muskogean 
+								culture_group = central_algonquian 
+							}
+							owes_favors = {
+								who = ROOT
+								value = 50
+							}
+						}
+					}
+				}
+				#remove favors
+				965 = { 
+					owner = { cede_province = ROOT }
 				}
 			}
-			#
-			add_power_projection = {
-				type = ned_desseyn_powerp_brazil
-				amount = 10
+			if = {
+				limit = {
+					965 = {
+						owner = {
+							OR = {
+								culture_group = eastern_algonquian 
+								culture_group = iroquoian 
+								culture_group = muskogean 
+								culture_group = central_algonquian 
+							}
+						}
+					}
+					treasury = 500
+				}
+				add_treasury = -500
+				965 = { 
+					owner = { cede_province = ROOT }
+				}
 			}
 			add_country_modifier = {
-				name = "ned_brazil_mod"
+				name = "por_brazil_colonial"
 				duration = 5475
 			}
-			add_prestige = 25
-			clr_country_flag = dom_ned_desseyn_challenge
+		}
+	}
+	
+	dom_ned_beaver_fur_trade = {
+		icon = mission_control_fur_trade #mission_iroquois_the_great_peacemaker
+		required_missions = { dom_ned_new_amsterdam }
+		position = 16
+		completed_by = 1640.1.1
+		
+		trigger = {
+			#any_ally = { 
+				# OR = {
+			#	culture_group = iroquoian
+			#	has_divert_trade = yes #???
+				# }
+			#}
+			OR = {
+				any_owned_province = { colonial_region = colonial_eastern_america trade_goods = fur }
+				any_ally = { 
+					culture_group = iroquoian
+					any_owned_province = { trade_goods = fur }
+				}
+			}
+		}
+		
+		effect = {
+			1500 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = 5475
+					power = 25
+					key = NED_FURTRADE
+				}
+			}
 		}
 	}
 }
 
-dom_ned_exploration_start_3_group = {
-	slot = 3
+dom_ned_exploration_start_2_group = {
+	slot = 2
 	generic = no
 	ai = yes
 	potential = {
@@ -568,14 +407,23 @@ dom_ned_exploration_start_3_group = {
 				provinceeffect = change_province_name
 				value2 = "Mauritius"
 			}
-			trigger_mission_award_effect = {
+			trigger_mission_award_tooltip = {
 				tooltip = ned_capehorn_passed_tt
-				flag = flag_passed_kaap_horn
-				simpleeffect = add_prestige
-				value = 5
-				province = 1593
-				provinceeffect = change_province_name
-				value2 = "Kaap_Hoorn"
+				trigger = has_country_flag
+				triggervalue = flag_passed_kaap_horn
+			}
+			tooltip = {
+				add_prestige = 5
+				1593 = { change_province_name = "Kaap Hoorn" }
+			}
+			hidden_effect = {
+				if = { 
+					limit = { 
+						has_country_flag = ned_capehorn_passed_tt
+					}
+					add_prestige = 5
+					1593 = { change_province_name = "Kaap Hoorn" }
+				}
 			}
 		}
 	}
@@ -639,9 +487,258 @@ dom_ned_exploration_start_3_group = {
 		}
 	}
 	
+	dom_ned_explore_caribbean = {
+		icon = mission_colonize_the_caribbean # mission_caribbean_cn #explore_caribbean
+		required_missions = { dom_ned_discover_hudson_bay }
+		position = 14
+		completed_by = 1550.1.1
+		
+		provinces_to_highlight = {
+			colonial_region = colonial_the_carribean
+		}
+		
+		trigger = {
+			if = {
+				limit = {
+					is_random_new_world = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = ned_discovered_new_world
+					new_world = {
+						owned_by = ROOT is_city = yes
+					}
+				}
+			}
+			else = {
+				colonial_the_carribean = {
+					owned_by = ROOT is_city = yes
+				}
+			}
+		}
+		
+		effect = {
+			add_prestige = 15
+			add_country_modifier = {
+				name = "the_unknown_frontier"
+				duration = 5475
+			}
+		}
+	}
+		
+	dom_ned_settle_suriname = {
+		icon = explore_caribbean
+		required_missions = { dom_ned_charter_the_wic }
+		position = 15
+		completed_by = 1660.1.1
+		
+		provinces_to_highlight = {
+			area = suriname_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+			has_discovered = ROOT
+			
+		}
+		
+		trigger = {
+			if = {
+				limit = {
+					is_random_new_world = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = ned_discovered_new_world
+					new_world = {
+						has_discovered = ROOT
+					}
+				}
+			}
+			else = {
+				suriname_area = {
+					owned_by = ROOT is_city = yes
+				}
+			}
+		}
+		
+		effect = {
+			add_prestige = 15
+			#sugar?
+		}
+	}
+	
+	dom_ned_brazilian_exp = {
+		icon = colonize_brazil
+		required_missions = { dom_ned_groot_desseyn }
+		position = 17
+		completed_by = 1650.1.1
+		
+		provinces_to_highlight = {
+			colonial_region = colonial_brazil
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+			has_discovered = ROOT
+		}
+		
+		trigger = {
+			#custom_trigger_tooltip = {
+			#tooltip = miss_discover_brazil
+			#	colonial_brazil = {
+			#		has_discovered = ROOT
+			#	}
+			#}
+			#custom_trigger_tooltip = {
+			#	tooltip = miss_colonize_brazil
+			#	num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+			#		value = 1
+			#		colonial_region = colonial_brazil
+			#		is_city = yes
+			#	}
+			#}
+			OR = {
+			custom_trigger_tooltip = {
+				tooltip = ned_brazilconquer_tt
+				any_war_enemy_country = {
+					culture_group = iberian 
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						colonial_region = colonial_brazil
+						value = 5
+						controlled_by = root
+					}
+				}
+			}
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					colonial_region = colonial_brazil
+					value = 10
+					is_city = yes
+				}
+			}
+		}
+		
+		effect = {
+			#placeholder code
+			random_war_enemy_country = {
+				limit = { culture_group = iberian } 
+				random_owned_province = {
+					limit = { colonial_region = colonial_brazil }
+					cede_province = root
+				}
+			}
+			#
+			add_power_projection = {
+				type = ned_desseyn_powerp_brazil
+				amount = 10
+			}
+			add_country_modifier = {
+				name = "ned_brazil_mod"
+				duration = 5475
+			}
+			add_prestige = 25
+			clr_country_flag = dom_ned_desseyn_challenge
+		}
+	}
+}
+
+dom_ned_exploration_start_3_group = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_ned_dutch_formosa = {
+		icon = dutch_formosa
+		required_missions = { dom_ned_charter_the_voc }
+		position = 11
+
+		provinces_to_highlight = {
+			area = taiwan_area
+			NOT = { owned_by = ROOT }
+			has_discovered = ROOT
+		}
+		
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ned_taiwan.tooltip
+				taiwan_area = {
+					type = all
+					owned_by = ROOT
+					is_city = yes
+				}
+			}
+		}
+		
+		effect = {
+			taiwan_area = {
+				add_province_modifier = {
+					name = "ned_zeelandia_mod"
+					duration = "-1"
+				}
+				add_base_production = 1
+				add_base_manpower = 1
+			}
+		}
+	}
+	
+	dom_ned_secure_dejima = {
+		icon = secure_dejima
+		required_missions = { dom_ned_dutch_formosa }
+		position = 12
+		
+		provinces_to_highlight = {
+			province_id = 4182
+			NOT = { owned_by = ROOT }
+			has_discovered = ROOT
+		}
+		trigger = {
+			OR = {
+				4182 = {
+					owned_by = ROOT
+				}
+				#AND = {
+				custom_trigger_tooltip = {
+					tooltip = ned_shogun_tt
+					any_country = {
+						has_reform = shogunate
+						#ROOT = { 
+						#	owes_favors = { 
+						#	who = PREV
+						#	value = 75
+						#	}
+						#}
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
+					}
+				}
+			#}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						owns = 4182
+					}
+				}
+			4182 = { cede_province = root }
+			}
+			1376 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = 5475
+					power = 50
+					key = DUTCH_DEJIMA
+				}
+			}
+		}
+	}
+	
 	dom_ned_charter_the_wic = {
 		icon = charter_the_wic
-		required_missions = { cho_ned_discover_hudson_bay }
+		required_missions = { dom_ned_discover_hudson_bay }
 		position = 14
 		completed_by = 1621.6.3
 		
@@ -704,7 +801,7 @@ dom_ned_exploration_start_3_group = {
 	dom_ned_groot_desseyn = {
 		icon = mission_the_triangle_trade
 		required_missions = { dom_ned_charter_the_wic }
-		position = 14
+		position = 16
 		completed_by = 1623.6.3
 		
 		provinces_to_highlight = {
@@ -774,7 +871,7 @@ dom_ned_exploration_start_3_group = {
 	dom_ned_siege_luanda = {
 		icon = mission_guns_of_urban
 		required_missions = { dom_ned_groot_desseyn }
-		position = 15
+		position = 17
 		completed_by = 1623.1.1
 		
 		provinces_to_highlight = {
@@ -1045,7 +1142,7 @@ dom_ned_exploration_start_4_group = {
 	dom_ned_gold_coast = {
 		icon = mission_african_gold
 		required_missions = { dom_ned_groot_desseyn }
-		position = 16
+		position = 17
 		completed_by = 1623.1.1
 		
 		provinces_to_highlight = {
@@ -1139,95 +1236,5 @@ dom_ned_exploration_start_5_group = {
 		effect = {
 			add_mercantilism = 2
 		}
-	}
-	
-	dom_ned_dutch_formosa = {
-		icon = dutch_formosa
-		required_missions = { dom_ned_conquer_malacca }
-		position = 13
-
-		provinces_to_highlight = {
-			area = taiwan_area
-			NOT = { owned_by = ROOT }
-			has_discovered = ROOT
-		}
-		
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = ned_taiwan.tooltip
-				taiwan_area = {
-					type = all
-					owned_by = ROOT
-					is_city = yes
-				}
-			}
-		}
-		
-		effect = {
-			taiwan_area = {
-				add_province_modifier = {
-					name = "ned_zeelandia_mod"
-					duration = "-1"
-				}
-				add_base_production = 1
-				add_base_manpower = 1
-			}
-		}
-	}
-	
-	dom_ned_secure_dejima = {
-		icon = secure_dejima
-		required_missions = { dom_ned_dutch_formosa }
-		position = 14
-		
-		provinces_to_highlight = {
-			province_id = 4182
-			NOT = { owned_by = ROOT }
-			has_discovered = ROOT
-		}
-		trigger = {
-			OR = {
-				4182 = {
-					owned_by = ROOT
-				}
-				#AND = {
-				custom_trigger_tooltip = {
-					tooltip = ned_shogun_tt
-					any_country = {
-						has_reform = shogunate
-						#ROOT = { 
-						#	owes_favors = { 
-						#	who = PREV
-						#	value = 75
-						#	}
-						#}
-						has_opinion = {
-							who = ROOT
-							value = 100
-						}
-					}
-				}
-			#}
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					NOT = {
-						owns = 4182
-					}
-				}
-			4182 = { cede_province = root }
-			}
-			1376 = {
-				add_trade_modifier = {
-					who = ROOT
-					duration = 5475
-					power = 50
-					key = DUTCH_DEJIMA
-				}
-			}
-		}
-	}
-	
+	}	
 }

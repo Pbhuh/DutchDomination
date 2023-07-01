@@ -44,7 +44,25 @@ country_event = { #conquest missions selection
 	}
 	option = {
 		name = "dutch_domination.EVTOPTB1" # Refuse to enact
-		ai_chance = { factor = 3 }
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 10 #making the AI proactively defensive
+				NOT = {
+					is_great_power = yes
+				}
+				any_province = {
+					low_countries_region = {
+						OR = {
+							owned_by = FRA
+							owned_by = SPA
+							owned_by = CAS
+							owned_by = HAB
+						}
+					}
+				}
+			}
+		}
 		set_country_flag = mission_branch_conquest_small
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes
@@ -184,7 +202,7 @@ country_event = { #fix religion missions
 	picture = ADVISOR_eventPicture
 	
 	mean_time_to_happen = {
-		days = 1
+		days = 365
 	}
 	
 	trigger = {
@@ -195,6 +213,24 @@ country_event = { #fix religion missions
 					religion = catholic
 				}
 			}
+			AND = {
+				has_country_flag = ned_chose_protestant
+				NOT = {
+					OR = {
+						religion = protestant
+						religion = reformed
+					}
+				}
+			}
+			AND = {
+				has_country_flag = ned_chose_doopgsgezind
+				NOT = {
+					religion = anabaptist
+				}
+			}
+		}
+		NOT = {
+			current_age = age_of_discovery
 		}
 	}
 	
@@ -1482,6 +1518,7 @@ country_event = {
 		}
 		name = "dutch_domination.20.a" #
 		set_country_flag = dom_ned_modded_missions
+		set_country_flag = update_minors_flavor_320701
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes
 	}
@@ -1492,6 +1529,7 @@ country_event = {
 		name = "dutch_domination.20.b" #
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes
+		set_country_flag = update_minors_flavor_320701
 	}
 }
 

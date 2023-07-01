@@ -26,6 +26,9 @@
  PROV1263_ADJ: "Murman"
  PROV1102: "Dina Arobi" #arab name alt. Cirne or Do-Cerne or Mascarenes 
  PROV4381: "Overijssel"
+ PROV1488: "Eastern Wînipekw"
+ PROV1487: "Western Wînipekw"
+ PROV1485: "Mistaken Strait"
  
  south_west_pacific_region: "Tasman Sea" #Or Pacific Oceania
  

@@ -261,6 +261,9 @@ dom_ned_reconquest_1_branching_big = {
 				duration = 7300
 			}
 		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
 	}
 	
 	dom_ned_leo_belgicus = {
@@ -297,6 +300,9 @@ dom_ned_reconquest_1_branching_big = {
 				type = ned_leo_belgicus
 				amount = 25
 			}
+		}
+		ai_weight = {
+			factor = 300 #heavy priority for Border Gore purposes
 		}
 	}
 
@@ -456,6 +462,9 @@ dom_ned_reconquest_1_branching_small = {
 			#}
 			#can now inundate for a while to gain extra defensiveness + attrition
 		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
 	}
 	
 	dom_ned_leo_belgicus_two = { #Southern Buffer Barrier Traktaat
@@ -548,6 +557,9 @@ dom_ned_reconquest_1_branching_small = {
 		
 		effect = {
 			add_dip_power = 250 #placeholder
+		}
+		ai_weight = {
+			factor = 300 #heavy priority for Border Gore purposes
 		}
 	}
 
@@ -681,48 +693,6 @@ domination_dutch_slot_1_branching_big_small = {
 				tooltip = selectable_mission_trigger_tt
 				always = no
 			}
-			#development_in_provinces = {
-			#	area = lithuania_area
-			#	value = 50 
-			#}
-			#development_in_provinces = {
-			#	area = smolensk_area 
-			#	value = 50 
-			#}
-			#lithuania_area = {
-			#	type = all 
-			#	country_or_non_sovereign_subject_holds = ROOT 
-			#}
-			#smolensk_area = {
-			#	type = all 
-			#	country_or_non_sovereign_subject_holds = ROOT 
-			#}
-			#if = {
-			#	limit = {
-			#		LIT = { is_subject_of = ROOT }
-			#	}
-			#	LIT = {
-			#		is_in_deficit = no 
-			#		NOT = { num_of_loans = 1 }
-			#	}
-			#}
-			#272 = { 
-			#	country_or_non_sovereign_subject_holds = ROOT 
-			#	num_of_buildings_in_province = 4 
-			#}
-			#is_elector = yes 
-			#has_global_modifier_value = {
-			#	which = diplomatic_reputation 
-			#	value = 6 
-			#}
-			#legitimacy_equivalent = 95 
-			#OR = {
-			#	is_emperor = yes 
-			#	emperor = {
-			#		NOT = { army_size = ROOT }
-			#		NOT = { total_development = ROOT }
-			#	}
-			#}
 		}
 		effect = { 
 			custom_tooltip = ned_if_choose_small_netherlands_1_tt
@@ -1490,8 +1460,12 @@ dom_ned_economy_group = {
 			45 = {
 				trade_share = {
 					country = ROOT
-					share = 20
+					share = 15
 				}
+			}
+			trading_part = {
+				trade_goods = grain
+				value = 0.05
 			}
 		}
 		effect = {
@@ -1506,6 +1480,11 @@ dom_ned_economy_group = {
 			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
 				add_treasury = 100
+			}
+			random_owned_province = {
+				limit = {
+					OR = { province_has_center_of_trade_of_level = 1 province_has_center_of_trade_of_level = 2   }
+				}
 				add_center_of_trade_level = 1
 			}
 			custom_tooltip = mission_alternatively_tt
@@ -1514,20 +1493,11 @@ dom_ned_economy_group = {
 			}
 			hidden_effect = {
 			if = {
-				limit = { 
-					any_owned_province = {
-						OR = { province_has_center_of_trade_of_level = 1 province_has_center_of_trade_of_level = 2   }
+				limit = {
+					NOT = { 
+					num_of_centers_of_trade = 1
 					}
 				}
-				random_owned_province = {
-					limit = {
-						OR = { province_has_center_of_trade_of_level = 1 province_has_center_of_trade_of_level = 2   }
-					}
-					add_center_of_trade_level = 1
-				}
-				add_treasury = 100
-			}
-			else = {
 				add_treasury = 350
 			}
 			}
@@ -1653,6 +1623,114 @@ dom_ned_economy_group = {
 	}
 }
 
+dom_ned_economy_group = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = EFR
+			tag = GRN
+			tag = IJS
+			tag = VOC
+		}
+		NOT = {
+			was_tag = BRB
+			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_ned_nordic_lumber = {
+		icon = support_the_bulk_trades
+		required_missions = { dom_ned_hanseatic_relations }
+		position = 7
+		completed_by = 1550.1.1
+		
+		provinces_to_highlight = {
+			province_id = 45
+		}
+		trigger = {
+			1975 = {
+				trade_share = {
+					country = ROOT
+					share = 15
+				}
+			}
+			trading_part = {
+				trade_goods = naval_supplies
+				value = 0.03
+			}
+		}
+		effect = {
+			#add_country_modifier = 
+			#ship_building
+		}
+	}
+	
+	dom_ned_the_swedes = {
+		icon = support_the_bulk_trades
+		required_missions = { dom_ned_nordic_lumber }
+		position = 8
+		completed_by = 1550.1.1
+		
+		provinces_to_highlight = {
+			is_capital_of = SWE 
+		}
+		trigger = {
+			OR = {
+			alliance_with = SWE
+			is_rival = SWE
+			}
+		}
+		effect = {
+			tooltip = {
+				4163 = {
+					change_province_name = "Göteborg"
+					change_culture = dutch
+					add_base_production = 2
+				}
+			}
+			tooltip = {
+				add_power_projection = {
+					type = ned_desseyn_powerp_brazil
+					amount = 10
+				}
+			}	
+			hidden_effect = {
+				if = {
+					limit = {
+						alliance_with = SWE
+					}
+					4163 = {
+						change_province_name = "Göteborg"
+						change_culture = dutch
+						add_base_production = 2
+					}					
+				}
+				if = {
+					limit = {
+						is_rival = SWE
+					}
+					add_power_projection = {
+						type = ned_desseyn_powerp_brazil
+						amount = 10
+					}
+				}
+			}
+		}
+	}
+}
+
 dom_ned_slot2_ned_fla_branch = {
 	slot = 3
 	generic = no
@@ -1766,30 +1844,44 @@ dom_ned_slot2_ned_fla_branch = {
 			1269 = { # English Channel
 				trade_share = {
 					country = ROOT
-					share = 15
+					share = 10
 				}
+			}
+			trading_part = {
+				trade_goods = wool
+				value = 0.01
 			}
 		}
 		effect = {
-			add_treasury = 250
-			#add_power_projection = 10
 			if = {
-				limit = { 
-					any_owned_province = {
-						OR = { province_has_center_of_trade_of_level = 1 province_has_center_of_trade_of_level = 2   }
-					}
+				limit = {
+					num_of_centers_of_trade = 1
 				}
-				random_owned_province = {
-					limit = {
-						OR = { province_has_center_of_trade_of_level = 1 province_has_center_of_trade_of_level = 2   }
-					}
-					add_center_of_trade_level = 1
-				}
+				custom_tooltip = BONUS_REWARD_YES
 			}
-			else = {
-				capital_scope = {
-					add_center_of_trade_level = 1
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_treasury = 100
+			}
+			random_owned_province = {
+				limit = {
+					OR = { province_has_center_of_trade_of_level = 1 province_has_center_of_trade_of_level = 2   }
 				}
+				add_center_of_trade_level = 1
+			}
+			custom_tooltip = mission_alternatively_tt
+			tooltip = {
+				add_treasury = 350
+			}
+			hidden_effect = {
+			if = {
+				limit = {
+					NOT = { 
+					num_of_centers_of_trade = 1
+					}
+				}
+				add_treasury = 350
+			}
 			}
 		}
 	}
@@ -1861,7 +1953,7 @@ dom_ned_slot2_ned_fla_branch = {
 }
 
 dom_ned_naval_branch = {
-	slot = 4
+	slot = 5
 	generic = no
 	ai = yes
 	potential_on_load = {
@@ -2053,6 +2145,10 @@ dom_ned_exploration_start_group = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = IJS tag = HAI tag = LUX tag = VOC
 		}
+		NOT = {
+			was_tag = BRB
+			was_tag = FLA
+		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2206,7 +2302,7 @@ dom_ned_exploration_flabrb_start_group = {
 	
 	dom_ned_brbfla_cartography = {
 		icon = mission_hanseatic_city
-		required_missions = { dom_ned_hanseatic_relations }
+		required_missions = { dom_ned_english_wool }
 		position = 7
 		
 		trigger = {

@@ -212,17 +212,22 @@ dom_ned_religious_slot_5_branch_protestant = {
 		position = 4
 		
 		trigger = {
-			OR = {
-				AND = {
-					has_country_flag = ned_chose_persecution
-					all_owned_province = {
-						OR = {
-						religion = protestant
-						religion = hussite
-						religion = reformed
-						religion = anglican
-						}
+			if = { 
+				limit = {
+					has_country_flag = ned_chose_persecution					
+				}
+				all_owned_province = {
+					OR = {
+					religion = protestant
+					religion = hussite
+					religion = reformed
+					religion = anglican
 					}
+				}
+			}
+			if = { 
+				limit = {
+					has_country_flag = ned_chose_persecution					
 				}
 				AND = {
 					has_country_flag = ned_chose_tolerance
@@ -232,23 +237,23 @@ dom_ned_religious_slot_5_branch_protestant = {
 		}
 		
 		effect = {
-			custom_tooltip = ned_choose_persecution_tt
-			tooltip = {				
-					add_adm_power = 100
-					add_country_modifier = {
-						name = ned_religious_persecution
-						duration = 7300
-					}
-			}
-			custom_tooltip = pol_alternatively_tt
-			tooltip = {				
-					add_stability = 1
-					add_country_modifier = {
-						name = ned_religious_tolerance
-						duration = 7300
-					}
-			}
-			hidden_effect = {
+			#custom_tooltip = ned_choose_persecution_tt
+			#tooltip = {				
+			#		add_adm_power = 100
+			#		add_country_modifier = {
+			#			name = ned_religious_persecution
+			#			duration = 7300
+			#		}
+			#}
+			#custom_tooltip = pol_alternatively_tt
+			#tooltip = {				
+			#		add_stability = 1
+			#		add_country_modifier = {
+			#			name = ned_religious_tolerance
+			#			duration = 7300
+			#		}
+			#}
+			#hidden_effect = {
 				if = {
 					limit = { has_country_flag = ned_chose_persecution }
 					add_adm_power = 100
@@ -265,7 +270,7 @@ dom_ned_religious_slot_5_branch_protestant = {
 						duration = 7300
 					}
 				}
-			}
+			#}
 		}
 	}
 }
