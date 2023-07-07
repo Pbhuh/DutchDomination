@@ -1234,6 +1234,7 @@ country_event = { #Bur election
 		}
 	}
 }
+
 country_event = { #Utr election
 	id = dutch_domination.161
 	title = "dutch_domination.16.t"

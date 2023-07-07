@@ -9,3 +9,9 @@ colonial_inhibitor = {
 	local_colonial_growth = -100
 	local_colony_cost_modifier = -100
 }
+
+frisians_satisfied = {
+	min_local_autonomy = -10 
+	local_development_cost = -0.05
+	#local_years_of_nationalism = 5
+}

@@ -16,10 +16,10 @@ capital = "Sodankylä" #Uncertain if this existed at that point.
 discovered_by = eastern
 discovered_by = western
 
-1444.1.1 = {
-	add_siberian_construction = 1
-	culture = sapmi
-}
+#1444.1.1 = {
+	#add_siberian_construction = 1
+	#culture = sapmi
+#}
 1527.6.1 = { religion = protestant}
 1598.8.1 = { controller = PLC } # Sigismund tries to reconquer his crown
 1599.7.15 = { controller = SWE } # Duke Karl get it back

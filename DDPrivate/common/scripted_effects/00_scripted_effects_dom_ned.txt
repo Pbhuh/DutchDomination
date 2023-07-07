@@ -52,7 +52,9 @@ trigger_mission_award_effect = {
 }
 
 trigger_mission_award_tooltip = {
-	custom_tooltip = $tooltip$
+	[[tooltip]
+		custom_tooltip = $tooltip$
+	]
 	if = {
 		limit = { 
 		[[trigger]

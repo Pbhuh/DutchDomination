@@ -576,8 +576,10 @@ republic = {
 				parliamentary_republic_reform
 				absolute_shogunate_reform
 				japanese_divine_empire
-				peasants_chiefdom
 				land_christian_sun_reform
+				#
+				hansa_free_city_reform
+				peasants_chiefdom
 			}
 		}
 		republican_virtues = {

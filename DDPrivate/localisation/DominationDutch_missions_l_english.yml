@@ -128,9 +128,9 @@
  dom_ned_round_the_cape_title: "Round the Cape"
  dom_ned_round_the_cape_desc: "Round the Cape - Connection Missions basically - §RWIP§!"
  dom_ned_brazilian_exp_title: "Brazilian Expansion"
- dom_ned_brazilian_exp_desc: "Brazilian Expansion"
+ dom_ned_brazilian_exp_desc: "In 1630, the Dutch would establish the colony of Dutch Brazil or New Holland. A part of the colonies were conquered from the Portuguese, who they had been at war with through the Dutch-Spanish War."
  dom_ned_zilvervloot_title: "Capture the Zilvervloot"
- dom_ned_zilvervloot_desc: "Capture the Zilvervloot"
+ dom_ned_zilvervloot_desc: "The Spanish Treasure fleets are filled to the brim with precious silver. With Piet Heyn's cunning, we should be well adapted to seize the Treasure Fleets for ourselves."
  dom_ned_siege_luanda_title: "Besiege Luanda"
  dom_ned_siege_luanda_desc: "Besiege Luanda" 
  dom_ned_gold_coast_title: "Dutch Gold Coast"
@@ -169,10 +169,10 @@
  ned_25_25_tt: "\nGain §Y25§! Trust and Favors from every §YAlly§! with at least §G50§! opinion"
  
  dom_ned_defeat_the_jacobites_title: "Defeat the Jacobites"
- dom_ned_defeat_the_jacobites_desc: "Defeat the Jacobites"
+ dom_ned_defeat_the_jacobites_desc: "Defeat the Jacobites - §RWIP§!"
 
  dom_ned_league_of_augsburg_title: "League of Augsburg"
- dom_ned_league_of_augsburg_desc: "League of Augsburg"
+ dom_ned_league_of_augsburg_desc: "League of Augsburg - §RWIP§!"
 
  dom_ned_ties_in_germany_title: "Van Duitsen Bloed"
  dom_ned_ties_in_germany_desc: "'Wilhelmus van Nassouwe ben ik, van Duitsen Bloed' \nThe first line of the Anthem of the Netherlands. The father of the state, being of the German Royal Family of Nassau. It is time we once more claim this German Heritage."
@@ -180,7 +180,7 @@
  dom_ned_eastern_business_title: "Eastern Business"
  dom_ned_eastern_business_desc: "We have many connections to the East with the Rhine propagating trade, our nobles marrying theirs and the constant struggles with the Balance of Powers in Europe. - §RWIP§!"
 
- dom_ned_early_industrialization_title: "Early Industrialization"
+ dom_ned_early_industrialization_title: "Early Industry"
  dom_ned_early_industrialization_desc: "With our vast supply of coal from the rhineland, we can easily power our furnaces and factories. This will surely help our industry."
 
  dom_ned_form_dutch_republic_title: "Form the Netherlands"
@@ -270,6 +270,7 @@
  fri_reclaim_frisian_lands_desc: "The Frisian Lands were historically far more widespread, by expanding into them once more we can reclaim our lost lands."
  fri_magna_frisia_title: "Magna Frisia"
  fri_magna_frisia_desc: "Magna Frisia"
+ impact_dutch_formable_tt: "§RThis reward will prevent us from forming§! §Y[NED.GetName]§!"
  fri_lady_of_stavoren_title: "Lady of Stavoren"
  fri_lady_of_stavoren_desc: "Het Vrouwtje van Stavoren is a folktale in Friesland about the hubris of a rich merchant's widow who owned more ships than any other merchant and with the day was getting richer, but she was never satisfied, thus sent her shipper to get her the most precious thing in the world. After searching for long, he returned with a ship full of grain, which she was disgusted by, ordering the man to drop it in the harbor. To this day it's explained that the prosperous town of Stavoren lost it's status to this story."
  fri_sack_of_medemblik_title: "Sack of Medemblik"

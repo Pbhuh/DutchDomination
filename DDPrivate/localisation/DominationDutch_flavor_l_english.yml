@@ -154,6 +154,9 @@
  peasants_chiefdom: "Peasant Dictatorship"
  peasants_chiefdom_desc: "Peasant Dictators are Peasant Republics governed by a single ruler who managed to get hold of enough power to end democratic process. At least for a while. It could very well end in the current ruler taking full control and turning it in a monarchy."
  PEASANT_CHIEFDOM: "Peasant Dictatorship"
+ hansa_free_city_reform: "Hanseatic Free City"
+ hansa_free_city_reform_desc: "A Free Imperial City with special rights and privileges granted by the Emperor, with the ability to form a new trade league."
+ 
  
  #Renames
  #BATAVIAN_REPUBLIC_NAME: "Batavian Republic" #rename of Revolutionary Netherlands

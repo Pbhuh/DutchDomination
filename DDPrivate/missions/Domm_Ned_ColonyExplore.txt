@@ -171,7 +171,17 @@ dom_ned_exploration_start_1_group = {
 		completed_by = 1640.1.1
 		
 		provinces_to_highlight = {
-			area = new_york_area
+			if = { 
+				limit = { 
+				965 = { 
+					NOT = { is_city = yes }
+				}
+				}
+				province_id = 965
+			}
+			else = {
+				colonial_region = colonial_eastern_america
+			}
 			has_discovered = ROOT
 			NOT = { owned_by = ROOT }
 		}
@@ -211,12 +221,12 @@ dom_ned_exploration_start_1_group = {
 						}
 					}
 					treasury = 500
-					965 = { owned_by = ROOT is_city = yes }
+					965 = { country_or_non_sovereign_subject_holds = ROOT is_city = yes }
 				}
 			}
 			else_if = {
-				limit = { NOT = { 965 = { is_city = yes } } }
-				965 = { owned_by = ROOT is_city = yes }
+				limit = { OR = { NOT = { 965 = { is_city = yes } } 965 = { country_or_non_sovereign_subject_holds = ROOT } } }
+				965 = { country_or_non_sovereign_subject_holds = ROOT }
 			}
 			else = {
 				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
@@ -684,8 +694,20 @@ dom_ned_exploration_start_2_group = {
 		}
 		
 		effect = {
-			add_prestige = 15
-			#sugar?
+			random_owned_province = {
+				limit = {
+					area = suriname_area
+				}
+				add_base_production = 3
+				if = {
+					limit = {
+						NOT = {
+							trade_goods = sugar
+						}
+					}
+					change_trade_goods = sugar
+				}
+			}
 		}
 	}
 	

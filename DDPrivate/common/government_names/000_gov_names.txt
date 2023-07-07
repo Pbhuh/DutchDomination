@@ -19,3 +19,24 @@ peasant_chiefdom = {
 		has_reform = peasants_chiefdom
 	}
 }
+
+
+hansa_free_city = {
+	rank = {
+		1 = FREE_CITY
+	}
+
+	ruler_male = {
+		1 = BURGMEISTER
+	}
+
+	ruler_female = {
+		1 = BURGMEISTER_fem
+	}
+
+	trigger = {
+		has_reform = hansa_free_city_reform
+		culture_group = germanic
+	}
+}
+
