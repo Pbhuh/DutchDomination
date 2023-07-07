@@ -1621,6 +1621,16 @@ dom_ned_economy_4_group = {
 		}
 		effect = {
 			#add_power_projection = 10
+			if = {
+				limit = { 
+					capital_scope = {
+						province_has_center_of_trade_of_level = 1
+					}
+				}
+				add_center_of_trade_level = 1
+				add_treasury = 100				
+			}
+			else = {
 			custom_tooltip = moedernegotie_tt
 			if = {
 				limit = {
@@ -1634,7 +1644,7 @@ dom_ned_economy_4_group = {
 			}
 			random_owned_province = {
 				limit = {
-					OR = { province_has_center_of_trade_of_level = 1 province_has_center_of_trade_of_level = 2   }
+					province_has_center_of_trade_of_level = 1
 				}
 				add_center_of_trade_level = 1
 			}
@@ -1652,6 +1662,54 @@ dom_ned_economy_4_group = {
 				add_treasury = 350
 			}
 			}
+			}
+		}
+	}
+	
+	dom_ned_raid_medway = {
+		icon = mission_pirate_fleet
+		required_missions = { dom_ned_sea_beggars }
+		position = 8
+		completed_by = 1667.6.1
+		
+		trigger = { #check for war or something
+			253 = {
+				num_of_units_in_province = {
+					who = ROOT
+					type = marines
+					amount = 1
+				}
+			}
+			#any_war_enemy_country = {
+			#	any_owned_province = {
+			#		has_port = yes
+			#		is_controlled_by = ROOT
+			#	}
+			#}
+		}
+		effect = {
+			#add_country_modifier = {
+			#name = 
+			#duration = -1
+			#}
+		}
+	}
+	
+	dom_ned_five_admiralities = {
+		icon = challenge_spanish_power
+		required_missions = { dom_ned_zeemacht }
+		position = 9
+		
+		trigger = {
+			grand_shipyard = 5
+		}
+		effect = {
+			#add_country_modifier = {
+			#name = 
+			#duration = 7300
+			#}
+			
+			#max_flagships = 4
 		}
 	}
 }
@@ -1811,44 +1869,10 @@ dom_ned_slot2_ned_fla_branch = {
 		}
 	}
 	
-	fla_leuven_university = { #leuven University
-		icon = leiden_university
-		required_missions = { dom_ned_english_wool }
-		position = 7
-		completed_by = 1575.1.1
-		provinces_to_highlight = {
-			province_id = 92
-		}
-		
-		trigger = {
-			OR = {
-				philosopher = 3
-				natural_scientist = 3
-				artist = 3
-				theologian = 3
-				master_of_mint = 3
-			}
-			custom_trigger_tooltip = {
-				tooltip = TOOLTIP_CUSTOM_UNIVERSITY
-				primary_culture = flemish
-				owns = 92
-			}
-		}
-		effect = {
-			add_country_modifier = {
-				name = "ned_leuven_faculty"
-				duration = 7300
-			}
-			92 = {
-				add_building = university
-			}
-		}
-	}
-	
 	dom_fla_european_networks = {
 		icon = mission_alliances
-		required_missions = { fla_leuven_university }
-		position = 8
+		required_missions = { dom_ned_english_wool }
+		position = 7
 				
 		trigger = {
 			calc_true_if = {
@@ -2060,9 +2084,22 @@ dom_ned_naval_branch = {
 			}
 		}
 	}
+	
+	dom_ned_zeven_provincien = {
+		icon = challenge_spanish_power
+		required_missions = { dom_ned_zeemacht }
+		position = 9
+		
+		trigger = {
+			has_flagship = yes
+		}
+		effect = {
+			add_navy_tradition = 15
+		}
+	}
 }
 
-dom_ned_economy_2_group = {
+dom_ned_economy_1_group = {
 	slot = 1
 	generic = no
 	ai = yes
@@ -2446,7 +2483,34 @@ dom_ned_economy_2_group = {
 	#}
 }
 
-dom_ned_exploration_flabrb_start_group = {
+dom_ned_economy_1_flabrb_group = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = FLA
+			tag = BRB
+			tag = HAI
+			tag = LUX
+			AND = {
+				tag = NED
+				OR = {
+					was_tag = FLA
+					was_tag = BRB
+					was_tag = HAI
+					was_tag = LUX
+				}
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+}
+
+dom_ned_economy_2_flabrb_group = {
 	slot = 2
 	generic = no
 	ai = yes
@@ -2471,9 +2535,43 @@ dom_ned_exploration_flabrb_start_group = {
 	}
 	has_country_shield = yes
 	
+	fla_leuven_university = { #leuven University
+		icon = leiden_university
+		required_missions = { dom_ned_cloth_industry }
+		position = 6
+		completed_by = 1575.1.1
+		provinces_to_highlight = {
+			province_id = 92
+		}
+		
+		trigger = {
+			OR = {
+				philosopher = 3
+				natural_scientist = 3
+				artist = 3
+				theologian = 3
+				master_of_mint = 3
+			}
+			custom_trigger_tooltip = {
+				tooltip = TOOLTIP_CUSTOM_UNIVERSITY
+				primary_culture = flemish
+				owns = 92
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = "ned_leuven_faculty"
+				duration = 7300
+			}
+			92 = {
+				add_building = university
+			}
+		}
+	}
+	
 	dom_ned_brbfla_cartography = {
 		icon = mission_sail_to_the_east_indies
-		required_missions = { dom_ned_english_wool }
+		required_missions = { fla_leuven_university }
 		position = 7
 		
 		trigger = {

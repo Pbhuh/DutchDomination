@@ -53,11 +53,12 @@ dom_ned_uncat_1_group = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
+		always = no
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
 	
-	dom_ned_2 = {
+	dom_ned_test1 = {
 		icon = mission_hanseatic_city
 		required_missions = { }
 		position = 19
@@ -95,7 +96,7 @@ dom_ned_uncat_1_group = {
 			factor = 500	#Historical mission
 		}
 	}
-	dom_ned_2 = {
+	dom_ned_test2 = {
 		icon = mission_hanseatic_city
 		required_missions = { }
 		position = 20

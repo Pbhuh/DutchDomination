@@ -501,10 +501,12 @@ dom_ned_religious_slot_5_branch_doopsgezinden_conquer = {
 				cede_province = ROOT
 				rename_capital = "New Jerusalem"
 			}
+			set_capital = 86
+			change_government = theocracy
 			custom_tooltip = warning_anabaptist_munster_tt
 			add_country_modifier = {
 				name = diplo_rep_neg_3
-				duration = 7300
+				duration = -1
 			}
 			every_neighbor_country = {
 				limit = {
@@ -520,17 +522,17 @@ dom_ned_religious_slot_5_branch_doopsgezinden_conquer = {
 		}
 	}
 	dom_ned_war_against_the_world = {
-		icon = Mission_hands_praying
+		icon = mission_hands_praying
 		required_missions = { dom_ned_munster }
 		position = 4
 		
 		trigger = {
 			army_size = 100
-			religious_unity = 95
+			religious_unity = 0.95
 		}
 		
 		effect = {
-			#grant access to // war_against_the_world_doctrine_reform  // war_against_the_world_government
+			add_government_reform =	new_jerusalem_reform
 		}
 	}
 }

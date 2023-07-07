@@ -93,7 +93,15 @@ dom_ned_subject_1_group = {
 					was_tag = BRB
 					was_tag = HAI
 					was_tag = LUX
+					AND = {
+						was_tag = GEL 
+						has_country_flag = gel_subject_of_burgundians
+					}
 				}
+			}
+			AND = {
+				tag = GEL 
+				has_country_flag = gel_subject_of_burgundians
 			}
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -293,7 +301,15 @@ dom_ned_subject_2_group = {
 					was_tag = BRB
 					was_tag = HAI
 					was_tag = LUX
+					AND = {
+						was_tag = GEL 
+						has_country_flag = gel_subject_of_burgundians
+					}
 				}
+			}
+			AND = {
+				tag = GEL 
+				has_country_flag = gel_subject_of_burgundians
 			}
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -678,6 +694,7 @@ dom_ned_gelre_friend_1_group = {
 		has_country_flag = dom_ned_modded_missions
 		has_country_flag = mission_branch_bur_friend
 		NOT = { has_country_flag = mission_branch_bur_foe }
+		NOT = { has_country_flag = gel_subject_of_burgundians }
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -759,39 +776,62 @@ dom_ned_gelre_friend_1_group = {
 		}
 	}
 	
-	gel_guelders_wars = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
+	gel_fate_of_gelre = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
 		icon = mission_conquer_50_development
 		required_missions = { gel_title_of_gelre }
 		position = 3
 		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {		
-			#OR = {
-			#	war_with = BUR 
-			#	war_with = SPA
-			#	war_with = HAB
-			#}
-			if = {
-				limit = { BUR = { exists = yes is_subject = no } }
-				BUR = {
-					any_rival_country = {
-						alliance_with = GEL
-					}
-				}
-			}
-			if = {
-				limit = { BUR = { exists = yes is_subject = no } }
-				BUR = {
-					any_rival_country = {
-						alliance_with = GEL
-					}
-				}
+			OR = {
+				is_subject_of = BUR
+				is_subject_of = SPA
+				is_subject_of = HAB
+				army_size = 25
 			}
 		}
 		effect = {
-			unlock_merc_company = {
-				merc_company = merc_arumer_zwarte_hoop
-				free_merc = yes
+			#if war = 
+			trigger_mission_award_tooltip = {
+				trigger = army_size
+				triggervalue = 25
+			}
+			tooltip = {
+				unlock_merc_company = {
+					merc_company = merc_arumer_zwarte_hoop
+					free_merc = yes
+				}
+			}
+			custom_tooltip = mission_alternatively_tt
+			tooltip = {
+				set_country_flag = gel_subject_of_burgundians
+				custom_tooltip = pol_impact_future_missions_tt 
+				swap_non_generic_missions = yes
+			}
+			hidden_effect = {
+			if = {
+				limit = {
+					army_size = 25
+				}
+				unlock_merc_company = {
+					merc_company = merc_arumer_zwarte_hoop
+					free_merc = yes
+				}
+			}
+			#if subject
+			if = {
+				limit = {
+					OR = {
+						is_subject_of = BUR
+						is_subject_of = SPA
+						is_subject_of = HAB
+					}
+				}
+				set_country_flag = gel_subject_of_burgundians
+				custom_tooltip = pol_impact_future_missions_tt 
+				swap_non_generic_missions = yes
+			}
+			#reset missions
 			}
 		}
 		ai_weight = {
@@ -812,21 +852,58 @@ dom_ned_gelre_fight_1_group = {
 		has_country_flag = dom_ned_modded_missions
 		NOT = { has_country_flag = mission_branch_bur_friend }
 		has_country_flag = mission_branch_bur_foe
+		NOT = { has_country_flag = gel_subject_of_burgundians }
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
 		
-	gel_guelders_wars_1 = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
-		icon = assert_our_sovereignty
+	gel_guelders_wars = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
+		icon = mission_conquer_50_development
 		required_missions = { dom_ned_the_burgundians }
 		position = 3
 		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {		
+			#OR = {
+			#	war_with = BUR 
+			#	war_with = SPA
+			#	war_with = HAB
+			#}
 			OR = {
-				war_with = BUR 
-				war_with = SPA
-				war_with = HAB
+			if = {
+				limit = { BUR = { exists = yes is_subject = no } }
+				BUR = {
+					any_rival_country = {
+						alliance_with = GEL
+					}
+				}
+			}
+			#else = {
+				#any_country = { 
+				#	limit = {
+				#		num_of_owned_provinces_with = { 
+				#			region = low_countries_region 
+				#			value = 8 
+				#		} 
+				#		NOT = { OR = { primary_culture = dutch primary_culture = frisian primary_culture = flemish } }
+				#	}
+			else_if = {
+				limit = { SPA = { exists = yes is_subject = no } }				
+				SPA = {
+					any_rival_country = {
+						alliance_with = GEL
+					}
+				}
+			}
+			else_if = {
+				limit = { HAB = { exists = yes is_subject = no } }				
+				HAB = {
+					any_rival_country = {
+						alliance_with = GEL
+					}
+				}
+			}
+			army_size = 25
 			}
 		}
 		effect = {
@@ -853,6 +930,7 @@ dom_ned_gelre_1_group = {
 		has_country_flag = dom_ned_modded_missions
 		NOT = { has_country_flag = mission_branch_bur_friend }
 		NOT = { has_country_flag = mission_branch_bur_foe }
+		NOT = { has_country_flag = gel_subject_of_burgundians }
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -879,10 +957,9 @@ dom_ned_gelre_1_group = {
 		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {		
-			OR = {
-				war_with = BUR 
-				war_with = SPA
-				war_with = HAB
+			custom_trigger_tooltip = {
+				tooltip = selectable_mission_trigger_tt
+				always = no
 			}
 		}
 		effect = {
@@ -911,6 +988,7 @@ dom_ned_gelre_2_group = {
 		}
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = dom_ned_modded_missions
+		NOT = { has_country_flag = gel_subject_of_burgundians } #temporary
 	}
 	has_country_shield = yes
 	
@@ -923,12 +1001,16 @@ dom_ned_gelre_2_group = {
 		trigger = {
 			OR = {
 				num_of_royal_marriages = 2
-				grown_by_development = 10
+				grown_by_development = 15
 			}
 			legitimacy_equivalent = 95
 		}
 		effect = {
-			custom_tooltip = gel_if_complete_diplomatically
+			trigger_mission_award_tooltip = {
+				tooltip = gel_if_complete_diplomatically
+				trigger = num_of_royal_marriages
+				triggervalue = 2
+			}
 			tooltip = {
 				add_casus_belli = {
 					target = KLE
@@ -939,8 +1021,12 @@ dom_ned_gelre_2_group = {
 					name = gel_diplomatic_ties
 					duration = 7300
 				}
+			}			
+			trigger_mission_award_tooltip = {
+				tooltip = gel_if_complete_50_dev
+				trigger = grown_by_development
+				triggervalue = 15
 			}
-			custom_tooltip = gel_if_complete_50_dev
 			tooltip = {
 				add_permanent_claim = 2975
 				add_country_modifier = {
@@ -955,7 +1041,7 @@ dom_ned_gelre_2_group = {
 						duration = 7300
 					}
 				}
-				if = { limit = { grown_by_development = 50 }
+				if = { limit = { grown_by_development = 15 }
 					add_country_modifier = {
 						name = gel_expansion_goal
 						duration = 7300
@@ -1141,6 +1227,10 @@ dom_ned_gelre_3_group = {
 		required_missions = { gel_secure_the_trade }
 		position = 3
 		
+		provinces_to_highlight = {
+			province_id = 99
+		}
+		
 		trigger = {
 			99 = {
 				development = 20
@@ -1211,60 +1301,56 @@ dom_ned_frisian_1_group = {
 				triggervalue = 97
 			}
 			tooltip = {
-				97 = { change_culture = frisian add_base_tax = 1 add_base_manpower = 1 add_base_production = 1 }
+				97 = { change_culture = frisian add_base_manpower = 1 }
 			}
 			trigger_mission_award_tooltip = {
 				trigger = owns_or_non_sovereign_subject_of
 				triggervalue = 55
 			}
 			tooltip = {
-				55 = { change_culture = frisian 
-				add_base_tax = 1 add_base_manpower = 1 add_base_production = 1 }
+				55 = { change_culture = frisian add_base_manpower = 1 }
 			}
 			trigger_mission_award_tooltip = {
 				trigger = owns_or_non_sovereign_subject_of
 				triggervalue = 4141
 			}
 			tooltip = {
-				4141 = { change_culture = frisian
-				add_base_tax = 1 add_base_manpower = 1 add_base_production = 1 }
+				4141 = { change_culture = frisian add_base_manpower = 1 }
 			}
 			trigger_mission_award_tooltip = {
 				trigger = owns_or_non_sovereign_subject_of
 				triggervalue = 13
 			}
 			tooltip = {
-				13 = { change_culture = frisian
-				add_base_tax = 1 add_base_manpower = 1 add_base_production = 1 }
+				13 = { change_culture = frisian add_base_manpower = 1 }
 			}
 			trigger_mission_award_tooltip = {
 				trigger = owns_or_non_sovereign_subject_of
 				triggervalue = 98
 			}
 			tooltip = {
-				98 = { change_culture = frisian change_province_name = "Doarestêd"
-				add_base_tax = 1 add_base_manpower = 1 add_base_production = 1 }
+				98 = { change_culture = frisian change_province_name = "Doarestêd" add_base_manpower = 1 }
 			}
 			hidden_effect = {
 				if = {
 					limit = { owns_or_non_sovereign_subject_of = 97 }
-					97 = { change_culture = frisian add_base_tax = 1 add_base_manpower = 1 add_base_production = 1 }
+					97 = { change_culture = frisian add_base_manpower = 1 }
 				}
 				if = {
 					limit = { owns_or_non_sovereign_subject_of = 4141 }
-					4141 = { change_culture = frisian add_base_tax = 1 add_base_manpower = 1 add_base_production = 1 }
+					4141 = { change_culture = frisian add_base_manpower = 1 }
 				}
 				if = {
 					limit = { owns_or_non_sovereign_subject_of = 13 }
-					13 = { change_culture = frisian add_base_tax = 1 add_base_manpower = 1 add_base_production = 1 }
+					13 = { change_culture = frisian add_base_manpower = 1 }
 				}
 				if = {
 					limit = { owns_or_non_sovereign_subject_of = 55 }
-					55 = { change_culture = frisian add_base_tax = 1 add_base_manpower = 1 add_base_production = 1 }
+					55 = { change_culture = frisian add_base_manpower = 1 }
 				}
 				if = {
 					limit = { owns_or_non_sovereign_subject_of = 98 }
-					98 = { change_culture = frisian change_province_name = "Doarestêd" add_base_tax = 1 add_base_manpower = 1 add_base_production = 1 }
+					98 = { change_culture = frisian change_province_name = "Doarestêd" add_base_manpower = 1 }
 				}
 			}
 		}
@@ -1663,6 +1749,27 @@ dom_ned_friesland_group = {
 			factor = 500	#Historical mission
 		}
 	}
+	
+	fri_anglo_frisia = { #
+		icon = mission_pirate_flag
+		required_missions = { fri_sack_of_medemblik }
+		position = 4
+		#completed_by = 1568.5.23 #look up groot_privilege
+		
+		trigger = {
+			num_of_owned_provinces_with = {
+				region = british_isles_region
+				value = 15
+			}
+		}
+		effect = {
+			add_accepted_culture = english
+			custom_tooltip = change_all_english_culture_provinces_to_anglo-frisian
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
 }
 
 dom_ned_groningen_group = {
@@ -2048,6 +2155,30 @@ dom_ned_utrecht_2_group = {
 			factor = 500	#Historical mission
 		}
 	}
+	
+	utr_electorate = { 
+		icon = mission_alliances
+		required_missions = { utr_conquer_liege utr_papal_control utr_domstad }
+		position = 3
+		#completed_by =
+		#1464.1.1 = { hre = yes } # East Frisia raised to the status of Imperial Count in 1464 by Emperor Frederick III
+				
+		trigger = {
+			if = {
+				limit = { is_part_of_hre = yes }
+				is_elector = yes
+			}
+			else = {
+				total_development = 200
+			}
+		}
+		effect = {
+			add_prestige = 50
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
 }
 
 dom_ned_utrecht_3_group = {
@@ -2071,6 +2202,10 @@ dom_ned_utrecht_3_group = {
 		icon = mission_high_income
 		required_missions = { }
 		position = 1
+		
+		provinces_to_highlight = {
+			province_id = 4381
+		}
 		
 		trigger = {
 			4381 = {
@@ -2101,7 +2236,11 @@ dom_ned_utrecht_3_group = {
 	utr_domstad = {
 		icon = mission_european_church
 		required_missions = { utr_ijssel_cities }
-		position = 2
+		position = 3
+		
+		provinces_to_highlight = {
+			province_id = 98
+		}
 		
 		trigger = {
 			98 = {

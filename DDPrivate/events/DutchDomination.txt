@@ -1636,6 +1636,7 @@ country_event = { #Commission Art
 			name = art_maritime_mod
 			duration = 365
 		}
+		#secondary event to define the quality of the painting
 		add_treasury = -100
 		ai_chance = { factor = 1 }
 	}
@@ -1648,6 +1649,7 @@ country_event = { #Commission Art
 			name = art_foreign_lands_mod
 			duration = 365
 		}
+		#secondary event to define the quality of the painting
 		add_treasury = -100
 		ai_chance = { factor = 1 }
 	}
@@ -1660,6 +1662,7 @@ country_event = { #Commission Art
 			name = art_military_mod
 			duration = 365
 		}
+		#secondary event to define the quality of the painting
 		add_treasury = -100
 		ai_chance = { factor = 1 }
 	}
@@ -1672,6 +1675,7 @@ country_event = { #Commission Art
 			name = art_aristocrats
 			duration = 365
 		}
+		#secondary event to define the quality of the painting
 		add_treasury = -100
 		ai_chance = { factor = 1 }
 	}
@@ -1684,6 +1688,7 @@ country_event = { #Commission Art
 			name = art_landscape
 			duration = 365
 		}
+		#secondary event to define the quality of the painting
 		add_treasury = -100
 		ai_chance = { factor = 1 }
 	}
@@ -1696,6 +1701,7 @@ country_event = { #Commission Art
 			name = art_every_day
 			duration = 365
 		}
+		#secondary event to define the quality of the painting
 		add_treasury = -100
 		ai_chance = { factor = 1 }
 	}
@@ -1723,6 +1729,51 @@ country_event = { #Commission Art
 			name = recently_commissioned_art
 			duration = 30
 		}
+	}
+}
+
+country_event = { #Auto cede provinces to VOC
+	id = dutch_domination.60
+	title = "dutch_domination.60.t"
+	desc = "dutch_domination.60.d"
+	picture = COURT_eventPicture
+	
+	hidden = yes
+	
+	trigger = {
+		VOC = {
+			exists = yes
+			is_subject_of = ROOT
+		}
+		any_owned_province = {
+			OR = {
+				trade_company_region = trade_company_east_india
+				trade_company_region = trade_company_moluccas
+				is_permanent_claim = VOC
+			}
+			is_city = yes
+		}
+	}
+	
+	mean_time_to_happen = {
+		days = 1
+	}
+	
+	immediate = {
+		every_owned_province = {
+			limit = {
+				OR = {
+					trade_company_region = trade_company_east_india
+					trade_company_region = trade_company_moluccas
+				}
+			}
+			cede_province = VOC
+		}		
+	}
+	
+	option = {
+		name = "dutch_domination.60.a"
+		ai_chance = { factor = 1 }
 	}
 }
 

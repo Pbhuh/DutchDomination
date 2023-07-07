@@ -365,7 +365,7 @@ dom_ned_exploration_start_1_branch_group = {
 	}
 }
 
-dom_ned_exploration_start_1_branch_group = {
+dom_ned_exploration_start_1_usa_group = {
 	slot = 1
 	generic = no
 	ai = yes
