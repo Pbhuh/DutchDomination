@@ -1222,7 +1222,7 @@ dom_ned_frisian_1_group = {
 				triggervalue = 98
 			}
 			tooltip = {
-				98 = { change_culture = frisian change_province_name = "DoarestÃªd"
+				98 = { change_culture = frisian change_province_name = "Doarestêd"
 				add_base_tax = 1 add_base_manpower = 1 add_base_production = 1 }
 			}
 			hidden_effect = {
@@ -1244,7 +1244,7 @@ dom_ned_frisian_1_group = {
 				}
 				if = {
 					limit = { owns_or_non_sovereign_subject_of = 98 }
-					98 = { change_culture = frisian change_province_name = "DoarestÃªd" add_base_tax = 1 add_base_manpower = 1 add_base_production = 1 }
+					98 = { change_culture = frisian change_province_name = "Doarestêd" add_base_tax = 1 add_base_manpower = 1 add_base_production = 1 }
 				}
 			}
 		}
