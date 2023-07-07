@@ -26,6 +26,31 @@ voc_ships_allowed = {
 	has_voc_indiamen = yes
 }
 
+recently_commissioned_art = { 
+
+}
+
+art_maritime_mod = { 
+	navy_tradition = 1 
+}
+art_foreign_lands_mod = { 
+	colonist_placement_chance = 0.05
+}
+art_military_mod = { 
+	army_tradition = 1
+}
+
+art_aristocrats = { 
+	prestige = 0.5 
+}
+art_landscape = { 
+	build_time = -0.10
+}
+art_every_day = { 
+	global_tax_income = 1 
+}
+
+
 #STANDARD
 
 diplo_rep_neg_1 = {

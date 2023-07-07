@@ -24,15 +24,15 @@ incident_king_in_frisia = {
 			factor = 100
 			OR = {
 				ai_attitude = {
-					who = PRU
+					who = FRI
 					attitude = attitude_friendly
 				}
 				ai_attitude = {
-					who = PRU
+					who = FRI
 					attitude = attitude_loyal
 				}
 				ai_attitude = {
-					who = PRU
+					who = FRI
 					attitude = attitude_allied
 				}
 			}
@@ -44,7 +44,7 @@ incident_king_in_frisia = {
 		modifier = {
 			factor = 100
 			ai_attitude = {
-				who = PRU
+				who = FRI
 				attitude = attitude_neutral
 			}
 		}
@@ -56,27 +56,27 @@ incident_king_in_frisia = {
 			factor = 100
 			OR = {
 				ai_attitude = {
-					who = PRU
+					who = FRI
 					attitude = attitude_rivalry
 				}
 				ai_attitude = {
-					who = PRU
+					who = FRI
 					attitude = attitude_hostile
 				}
 				ai_attitude = {
-					who = PRU
+					who = FRI
 					attitude = attitude_threatened
 				}
 				ai_attitude = {
-					who = PRU
+					who = FRI
 					attitude = attitude_outraged
 				}
 				ai_attitude = {
-					who = PRU
+					who = FRI
 					attitude = attitude_disloyal
 				}
 				ai_attitude = {
-					who = PRU
+					who = FRI
 					attitude = attitude_rebellious
 				}
 			}

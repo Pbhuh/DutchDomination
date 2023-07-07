@@ -24,7 +24,6 @@ country_event = {
 	}
 }
 
-
 country_event = {
 	id = dom_frisian.2
 	title = "dom_frisian.EVTNAME2"
@@ -118,7 +117,6 @@ country_event = {
 	}
 }
 
-
 country_event = {
 	id = dom_frisian.4
 	title = "dom_frisian.EVTNAME4"
@@ -174,7 +172,6 @@ country_event = {
 		add_stability = -1
 	}
 }
-
 
 country_event = {
 	id = dom_frisian.5
@@ -489,6 +486,7 @@ country_event = {
 		}
 	}
 }
+
 country_event = { #Magna Frisia
 	id = dom_frisian.8
 	title = "dom_frisian.8.t"
@@ -554,6 +552,19 @@ country_event = { #Magna Frisia
 				claim = 95
 			}
 		}
+		if = {
+			limit = {
+				is_part_of_hre = yes
+				is_emperor = no
+				has_dlc = "Emperor"
+			}
+			set_imperial_incident = incident_king_in_frisia
+		}
+		else = {
+			set_government_rank = 2
+			add_prestige = 20
+			add_legitimacy = 20
+		}
 		#set_legacy_government = administrative_monarchy
 	}
 	option = {
@@ -568,6 +579,19 @@ country_event = { #Magna Frisia
 				dynasty = "Folcwalding"
 				claim = 95
 			}
+		}
+		if = {
+			limit = {
+				is_part_of_hre = yes
+				is_emperor = no
+				has_dlc = "Emperor"
+			}
+			set_imperial_incident = incident_king_in_frisia
+		}
+		else = {
+			set_government_rank = 2
+			add_prestige = 20
+			add_legitimacy = 20
 		}
 		#set_legacy_government = administrative_monarchy
 	}
@@ -584,13 +608,43 @@ country_event = { #Magna Frisia
 		define_leader_to_ruler = {
 			name = "Grutte Pier"
 		}
+		if = {
+			limit = {
+				is_part_of_hre = yes
+				is_emperor = no
+				has_dlc = "Emperor"
+			}
+			set_imperial_incident = incident_king_in_frisia
+		}
+		else = {
+			set_government_rank = 2
+			add_prestige = 20
+			add_legitimacy = 20
+		}
 		#set_legacy_government = administrative_monarchy
 	}
 	option = {
 		name = "flavor_hol.EVTOPTD3502" #Keep current government
 		ai_chance = { factor = 0 }
+		if = {
+			limit = { government = monarchy }
+			if = {
+			limit = {
+				is_part_of_hre = yes
+				is_emperor = no
+				has_dlc = "Emperor"
+			}
+			set_imperial_incident = incident_king_in_frisia
+			}
+			else = {
+				set_government_rank = 2
+				add_prestige = 20
+				add_legitimacy = 20
+			}
+		}
 	}
 }
+
 country_event = {
 	id = dom_frisian.11
 	title = dom_frisian.11.t
@@ -654,25 +708,26 @@ country_event = {
 			}
 		}
 		add_imperial_influence = -10
-		custom_tooltip = king_in_prussia_elevated_tt
+		custom_tooltip = king_in_frisia_elevated_tt
 		reverse_add_opinion = {
 			who = FRI
-			modifier = elevated_prussia
+			modifier = elevated_frisia
 		}
 		tooltip = {
 			FRI = {
+				elector = yes
 				set_government_rank = 2
 				add_prestige = 25
 				add_legitimacy = 25
 				reverse_add_opinion = {
 					who = emperor
-					modifier = elevated_prussia
+					modifier = elevated_frisia
 				}
 			}
 		}
 		hidden_effect = {
 			FRI = {
-				set_country_flag = king_in_prussia_elevated
+				set_country_flag = king_in_frisia_elevated
 				country_event = { id = dom_frisian.13 days = 3 }
 			}
 		}
@@ -682,14 +737,14 @@ country_event = {
 		ai_chance = {
 			factor = 2
 		}
-		custom_tooltip = king_in_prussia_compromise_tt
+		custom_tooltip = king_in_frisia_compromise_tt
 		reverse_add_opinion = {
 			who = FRI
-			modifier = opinion_king_in_prussia
+			modifier = opinion_king_in_frisia
 		}
 		hidden_effect = {
 			FRI = {
-				set_country_flag = king_in_prussia_compromise
+				set_country_flag = king_in_frisia_compromise
 				country_event = { id = dom_frisian.13 days = 3 }
 			}
 		}
@@ -703,14 +758,14 @@ country_event = {
 				is_rival = FRI
 			}
 		}
-		custom_tooltip = king_in_prussia_rejection_tt
+		custom_tooltip = king_in_frisia_rejection_tt
 		reverse_add_opinion = {
 			who = FRI
-			modifier = opinion_prussia_not_recognized
+			modifier = opinion_frisia_not_recognized
 		}
 		hidden_effect = {
 			FRI = {
-				set_country_flag = king_in_prussia_rejection
+				set_country_flag = king_in_frisia_rejection
 				country_event = { id = dom_frisian.13 days = 3 }
 			}
 		}
@@ -723,21 +778,21 @@ country_event = {
 	title = dom_frisian.13.t
 	desc = {
 		trigger = {
-			has_country_flag = king_in_prussia_elevated
+			has_country_flag = king_in_frisia_elevated
 		}
-		desc = king_in_prussia.3.d
+		desc = dom_frisian.13.d
 	}
 	desc = {
 		trigger = {
-			has_country_flag = king_in_prussia_compromise
+			has_country_flag = king_in_frisia_compromise
 		}
-		desc = king_in_prussia.3.d2
+		desc = dom_frisian.13.d2
 	}
 	desc = {
 		trigger = {
-			has_country_flag = king_in_prussia_rejection
+			has_country_flag = king_in_frisia_rejection
 		}
-		desc = king_in_prussia.3.d3
+		desc = dom_frisian.13.d3
 	}
 	picture = GOOD_WITH_MONARCH_eventPicture
 	
@@ -746,33 +801,35 @@ country_event = {
 	
 	option = {
 		trigger = {
-			has_country_flag = king_in_prussia_elevated
+			has_country_flag = king_in_frisia_elevated
 		}
-		name = king_in_prussia.3.a
+		name = dom_frisian.13.a
+		elector = yes
 		set_government_rank = 2
 		add_prestige = 25
 		add_legitimacy = 25
 		reverse_add_opinion = {
 			who = emperor
-			modifier = elevated_prussia
+			modifier = elevated_frisia
 		}
 	}
 	option = {
 		trigger = {
-			has_country_flag = king_in_prussia_compromise
+			has_country_flag = king_in_frisia_compromise
 		}
-		name = king_in_prussia.3.b
+		name = dom_frisian.13.b
+		elector = yes
 		set_government_rank = 2
 		add_prestige = 10
 		add_legitimacy = 10
 		reverse_add_opinion = {
 			who = emperor
-			modifier = opinion_king_in_prussia
+			modifier = opinion_king_in_frisia
 		}
 	}
 	option = {
 		trigger = {
-			has_country_flag = king_in_prussia_rejection
+			has_country_flag = king_in_frisia_rejection
 		}
 		ai_chance = { 
 			factor = 1
@@ -781,17 +838,17 @@ country_event = {
 				total_development = 500
 			}
 		}
-		name = king_in_prussia.3.c
+		name = dom_frisian.13.c
 		set_government_rank = 2
 		set_in_empire = no
 		reverse_add_opinion = {
 			who = emperor
-			modifier = opinion_prussia_not_recognized
+			modifier = opinion_frisia_not_recognized
 		}
 	}
 	option = {
 		trigger = {
-			has_country_flag = king_in_prussia_rejection
+			has_country_flag = king_in_frisia_rejection
 		}
 		ai_chance = { 
 			factor = 100 
@@ -800,7 +857,7 @@ country_event = {
 				total_development = 500
 			}
 		}
-		name = king_in_prussia.3.optd
+		name = dom_frisian.13.optd
 		add_prestige = -10
 		add_legitimacy = -10
 		add_casus_belli = {

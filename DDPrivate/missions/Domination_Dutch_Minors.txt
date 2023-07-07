@@ -4,7 +4,11 @@ dom_ned_slot2_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+		}
+		NOT = {
+			was_tag = FRI
+			was_tag = EFR
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -762,10 +766,26 @@ dom_ned_gelre_friend_1_group = {
 		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {		
-			OR = {
-				war_with = BUR 
-				war_with = SPA
-				war_with = HAB
+			#OR = {
+			#	war_with = BUR 
+			#	war_with = SPA
+			#	war_with = HAB
+			#}
+			if = {
+				limit = { BUR = { exists = yes is_subject = no } }
+				BUR = {
+					any_rival_country = {
+						alliance_with = GEL
+					}
+				}
+			}
+			if = {
+				limit = { BUR = { exists = yes is_subject = no } }
+				BUR = {
+					any_rival_country = {
+						alliance_with = GEL
+					}
+				}
 			}
 		}
 		effect = {
@@ -1544,6 +1564,9 @@ dom_ned_frisian_2_group = {
 			country_event = {
 				id = dom_frisian.8
 			}
+			tooltip = {
+				set_imperial_incident = incident_king_in_frisia
+			}
 			#event to elect king or stay frisian freedom 
 			#event to choose color?
 			}
@@ -1730,6 +1753,125 @@ dom_ned_efr_group = {
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
+		}
+	}
+}
+
+dom_ned_utrecht_branch1_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = UTR
+			AND = {
+				tag = NED
+				was_tag = UTR
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { has_country_flag = mission_branch_bur_friend }
+		NOT = { has_country_flag = mission_branch_bur_foe }
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	utr_mission_unknown = {
+		icon = mission_unknown_mission  
+		required_missions = { dom_ned_the_burgundians } 
+		position = 2
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = selectable_mission_trigger_tt
+				always = no
+			}
+		}
+		effect = { 		
+			custom_tooltip = ned_branch_sub_tt
+			custom_tooltip = ned_branch_sub_2_tt
+		}
+	}
+}
+
+dom_ned_utrecht_branch2_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = UTR
+			AND = {
+				tag = NED
+				was_tag = UTR
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		has_country_flag = mission_branch_bur_friend
+		NOT = { has_country_flag = mission_branch_bur_foe }
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	utr_burgundian_cleric = {
+		icon = mission_religious
+		required_missions = { dom_ned_the_burgundians } 
+		position = 2
+		trigger = {
+			if = {
+				limit = {
+					is_subject_of = BUR
+				}
+				BUR = {					
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+				}
+			}
+		}
+		effect = {
+			add_devotion = 50
+			add_papal_influence = 10
+		}
+	}
+}
+
+dom_ned_utrecht_branch3_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = UTR
+			AND = {
+				tag = NED
+				was_tag = UTR
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { has_country_flag = mission_branch_bur_friend }
+		has_country_flag = mission_branch_bur_foe
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	utr_burgundian_excommunication = {
+		icon = mission_religious
+		required_missions = { dom_ned_the_burgundians } 
+		position = 2
+		trigger = {
+			if = {
+				limit = {
+					BUR = { exists = yes }
+				}
+				BUR = {
+					is_excommunicated = yes 
+				}
+			}
+		}
+		effect = {
+			add_devotion = 50
+			add_papal_influence = 10
 		}
 	}
 }
@@ -1932,14 +2074,16 @@ dom_ned_utrecht_3_group = {
 		
 		trigger = {
 			4381 = {
+				NOT = {
 				unrest = 0
+				}
 			}
 			4381 = {
 				development = 10
 			}
 			HSA = {
 				has_opinion = {
-					who = UTR
+					who = ROOT
 					value = 50
 				}
 			}

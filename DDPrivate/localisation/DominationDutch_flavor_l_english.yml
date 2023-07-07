@@ -106,11 +106,14 @@
  ned_fluyt_ship_desc: "§REXPERIMENTAL ADDITION!§! \n\nThe Dutch sailing vessel from Hoorn is a dedicated cargo vessel. It is not built for conversion in wartime to a warship, but carries twice the cargo."
  dutch_revoke_waterlinie_inundation_title: "Revert the Inundation of the Waterlinie"
  ned_revoke_fluyt_ship_title: "Revert the transformation of Fluytships"
+ ned_commission_art_title: "Commission Art"
+ ned_commission_art_desc: "By spending some gold we can commission artists in our country to make masterpieces."
  
  dom_ned_reload_missions_update_title: "Reload Missions"
  dom_ned_reload_missions_update_desc: "After an update, there is a chance that the current missions are no longer up to date, to make sure it is up to date again, use this decision."
  
  not_magna_frisia_tt: "Did §RNot§! become §YMagna Frisia§!"
+ ned_commission_art_tt: "This event allows us to choose what art we should commission"
  #
  #Holland Ideas
  
@@ -182,12 +185,21 @@
  sided_against_burgundy_friend: "Shared Burgundian Policy"
  sided_with_burgundy_foe: "Opposing Burgundian Policy"
  sided_against_burgundy_foe: "Opposing Burgundian Policy"
- 
  burgundy_state_reform_tt: "Burgundian State becomes available as a reform"
  
  #BOOKMARKS
  PeaceWestphalia_BOOKMARK:0 "Peace of Westphalia"
  PeaceWestphalia_BOOKMARK_DESC:0 "On the 24th of October 1648, the Thirty Years War was formally ended with multiple treaties being signed between the various nations involved. Now we stand upon a New Europe, with the Victors in a perfect position to expand and the Holy Roman Empire effectively being made a mere confederation."
+ 
+ #HRE Incidents
+ incident_king_in_frisia_member_alert: "The King in Frisia"
+ incident_king_in_frisia: "The King in Frisia"
+ incident_king_in_frisia_member_alert: "Frisia is once again becoming dominant and considers itself as a contender on the world stage. [FRI.Monarch.GetTitle] [FRI.Monarch.GetName] has announced [FRI.Monarch.GetHerHis] intention to create a Kingdom of Magna Frisia, elevating the nation from its status as a mere [FRI.GovernmentName]. This is almost unprecedented within the Holy Roman Empire, and the Emperor must consider how to handle this matter."
+ incident_king_in_frisia_emperor_alert: "Frisia is once again becoming dominant and considers itself as a contender on the world stage. [FRI.Monarch.GetTitle] [FRI.Monarch.GetName] has announced [FRI.Monarch.GetHerHis] intention to create a Kingdom of Magna Frisia, elevating the nation from its status as a mere [FRI.GovernmentName]. This is almost unprecedented within the Holy Roman Empire, and the Emperor must consider how to handle this matter."
+ elevated_frisia: "Elevated Frisia"
+ opinion_king_in_frisia: "King in Frisia"
+ opinion_frisia_not_recognized: "Denies Frisian Legitimacy"
+ 
  
  #OTHER
  NOT_PEASANT_REPUBLIC: "Peasant Republics cannot become a Free City"

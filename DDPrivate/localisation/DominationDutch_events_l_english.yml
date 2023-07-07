@@ -126,6 +126,17 @@
  dutch_domination.22.b: "We must find a friendly dynasty to invite to our nation." 
  #dutch_domination.22.b: "We shall keep the status quo"
  
+ dutch_domination.23.t: "Commission Art"
+ dutch_domination.23.d: "With so many artists in our nation, we must decide who we should give patronage."
+ dutch_domination.23.a: "We should hire an Artist Full-Time."
+ dutch_domination.23.b: "Opt out of supporting an artist."
+ dutch_domination.23.maritime: "Art showing our maritime accomplishments will be welcome."
+ dutch_domination.23.foreign: "The wonders of our recent explorations will make great art"
+ dutch_domination.23.military: "Art showing our military prowess."
+ dutch_domination.23.aristocrats: "Art featuring our aristocrats will surely help."
+ dutch_domination.23.landscape: "The beautiful landscape of the Low Countries."
+ dutch_domination.23.everyday: "Everyday working people should be our focus."
+ 
  dom_frisian.EVTNAME1: "Skieringers en Fetkeapers"
  dom_frisian.EVTDESC1: "Since the economic downturn of the 14th Century, the Frisian lands have politically fragmented, where rich landowners have attempted to establish themselves as Nobles. This ultimately led to the Great Frisian War only a few decades ago, in which East Frisia became independant from the rest of Friesland and is now ruled by a local chieftain. \nMeanwhile, the troubles haven't ended and the factions are still at eachothers throat. If we are to restore peace and stability we must act."
  dom_frisian.EVTOPTA1: "We must deal with this." 
@@ -164,6 +175,24 @@
  dom_frisian.8.c: "A descendant from our last ruling kings"
  dom_frisian.8.d: "We must elect Pier Gerlofs Donia"
  #dutch_domination.22.b: "We shall keep the status quo"
+ 
+ dom_frisian.12.t: "The King in Prussia"
+ dom_frisian.12.d: "Frisia is once again becoming dominant and considers itself as a contender on the world stage. [FRI.Monarch.GetTitle] [FRI.Monarch.GetName] has announced [FRI.Monarch.GetHerHis] intention to create a Kingdom of Magna Frisia, elevating the nation from its status as a mere [FRI.GovernmentName]. This is almost unprecedented within the Holy Roman Empire, and the Emperor must consider how to handle this matter."
+ dom_frisian.12.a: "Elevate Magna Frisia to an Imperial Kingdom"
+ dom_frisian.12.b: "Let [FRI.Monarch.GetHerHim] call [FRI.Monarch.GetHerselfHimself] the King in Frisia"
+ dom_frisian.12.c: "We will not recognize this self-appointed monarch."
+ 
+ dom_frisian.13.t: "The King in Frisia"
+ dom_frisian.13.d: "Our close friend and ally, the Emperor [emperor.Monarch.GetName], has graciously decided to elevate Prussia to the rank of Imperial Kingdom! Such a privilege has not been granted since the rise of the Kings of Bohemia. The Kings of Prussia shall wear their crown with pride, always remembering the favor granted to them by the Emperor."
+ dom_frisian.13.d2: "Imperial tradition dictates that the only Kings in the Empire should be the King of the Romans, that being the Emperor himself, and the King of Bohemia. We have however reached an intriguing legal compromise with the Emperor: our monarchs shall use the title of ‘King in Prussia’. As Prussia lies outside the bounds of the Holy Roman Empire, we can name ourselves Kings without any need for the Emperor to break Imperial traditions."
+ dom_frisian.13.d3: "The Emperor, that honorless cur, has refused to acknowledge our right to call ourselves Kings no matter what reasonable compromises we proposed. We shall pay him no heed of course, and title ourselves as Kings regardless."
+ dom_frisian.13.a: "Thank God and the Emperor!"
+ dom_frisian.13.b: "A satisfying compromise."
+ dom_frisian.13.c: "We do not need the Emperor's permission."
+ 
+ king_in_frisia_elevated_tt: "§YFrisia will become a Kingdom within the Holy Roman Empire through the sponsorship of the Emperor.§!"
+ king_in_frisia_compromise_tt: "§YFrisia will become a Kingdom within the Holy Roman Empire through a legal compromise tolerated by the Emperor.§!"
+ king_in_frisia_rejection_tt: "§YFrisia must choose between their false crown and their status as an Imperial Prince.§!"
  
  dutch_domination.9.a.tt: "§Y[Root.GetName]§! releases the §YVereenigde Oostindische Compagnie§! in §YEast Indies§!.\n§YThe VOC§! becomes a §YCommercial Enterprise§! subject of §Y[Root.GetName]§!."
  

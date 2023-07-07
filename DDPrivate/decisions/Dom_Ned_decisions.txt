@@ -153,4 +153,49 @@ country_decisions = {
 		}
 		ai_importance = 400
 	}
+	
+	ned_commission_art = {
+		color = { 20 240 240 }
+		potential = {
+			OR = {
+				primary_culture = dutch
+				primary_culture = flemish
+				primary_culture = frisian
+			}
+		}
+		allow = {
+			#OR = { 
+				mission_completed = dom_ned_fund_artists
+			#	has_country_flag = dutch_comission_art_decision_true
+			#}
+			treasury = 100
+			custom_trigger_tooltip = {
+				tooltip = bad
+				NOT = {
+					OR = {
+						has_country_modifier = recently_commissioned_art
+						has_country_modifier = art_maritime_mod
+						has_country_modifier = art_foreign_lands_mod
+						has_country_modifier = art_military_mod
+						has_country_modifier = art_aristocrats
+						has_country_modifier = art_landscape
+						has_country_modifier = art_every_day
+					}
+				}
+			}
+		}
+	 	effect = {
+			country_event_with_insight = {
+				id = dutch_domination.23
+				insight_tooltip = ned_commission_art_tt
+			}
+			#country_event = {
+			#	id = dutch_domination.23
+			#}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_importance = 400
+	}
 }

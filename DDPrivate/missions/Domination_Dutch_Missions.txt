@@ -47,7 +47,7 @@ dom_ned_reconquest_group = {
 	}
 	
 	dom_ned_lowlands_one = { #become dominant power in Netherlands, probably replace this with something better
-		icon = mission_hanseatic_city
+		icon = mission_hanseatic_city #bavarian_netherlands
 		required_missions = { dom_ned_assert_dutch_sovereignty }
 		position = 2
 		completed_by = 1560.1.1
@@ -160,7 +160,7 @@ dom_ned_reconquest_1_branching_big = {
 	has_country_shield = yes
 
 	dom_ned_lowlands_two = { #control larger parts of the NL
-		icon = mission_spanish_netherlands
+		icon = bavarian_netherlands #mission_spanish_netherlands
 		required_missions = { dom_ned_lowlands_one }
 		position = 3
 		completed_by = 1560.1.1
@@ -1326,7 +1326,7 @@ dom_ned_brb_fla_slot2_group = {
 	#}
 }
 
-dom_ned_economy_group = {
+dom_ned_economy_3_group = {
 	slot = 3
 	generic = no
 	ai = yes
@@ -1450,208 +1450,6 @@ dom_ned_economy_group = {
 		}
 	}
 	
-	dom_ned_moedernegotie = {
-		icon = support_the_bulk_trades
-		required_missions = { dom_ned_hanseatic_relations }
-		position = 7
-		completed_by = 1550.1.1
-		
-		provinces_to_highlight = {
-			province_id = 45
-		}
-		trigger = {
-			45 = {
-				trade_share = {
-					country = ROOT
-					share = 15
-				}
-			}
-			trading_part = {
-				trade_goods = grain
-				value = 0.05
-			}
-		}
-		effect = {
-			#add_power_projection = 10
-			custom_tooltip = moedernegotie_tt
-			if = {
-				limit = {
-					num_of_centers_of_trade = 1
-				}
-				custom_tooltip = BONUS_REWARD_YES
-			}
-			else = { custom_tooltip = BONUS_REWARD_NO }
-			tooltip = {
-				add_treasury = 100
-			}
-			random_owned_province = {
-				limit = {
-					OR = { province_has_center_of_trade_of_level = 1 province_has_center_of_trade_of_level = 2   }
-				}
-				add_center_of_trade_level = 1
-			}
-			custom_tooltip = mission_alternatively_tt
-			tooltip = {
-				add_treasury = 350
-			}
-			hidden_effect = {
-			if = {
-				limit = {
-					NOT = { 
-					num_of_centers_of_trade = 1
-					}
-				}
-				add_treasury = 350
-			}
-			}
-		}
-	}
-	
-	dom_ned_dutch_university = {
-		icon = leiden_university
-		required_missions = { dom_ned_moedernegotie }
-		position = 8
-		completed_by = 1575.1.1
-		provinces_to_highlight = {
-			#OR = {
-			#	if = {
-			#		limit = { primary_culture = dutch NOT = { tag = GEL } }
-			#		province_id = 4383
-			#	}
-			#	if = {
-			#		limit = { primary_culture = flemish }
-			#		province_id = 92
-			#	}
-			#	if = {
-			#		limit = { primary_culture = frisian}
-			#		province_id = 100
-			#	}
-			#	if = {
-			#		limit = { tag = GEL }
-			#		province_id = 99
-			#	}
-			#}
-			OR = {
-				province_id = 92
-				province_id = 99
-				province_id = 100
-				province_id = 4383				
-			}
-			#
-			
-			#OR = {
-			#	AND = {
-			#		owned_by = ROOT
-			#		controlled_by = REB
-			#	}
-			#	AND = {
-			#		province_id = 25
-			#		OR = {
-			#			NOT = { owned_by = ROOT }
-			#			NOT = { is_core = ROOT }
-			#		}
-			#	}
-			#}
-		}
-		
-		trigger = {
-			OR = {
-				philosopher = 3
-				natural_scientist = 3
-				artist = 3
-				theologian = 3
-				master_of_mint = 3
-			}
-			custom_trigger_tooltip = {
-				tooltip = TOOLTIP_CUSTOM_UNIVERSITY
-				OR = {
-					AND = {
-						primary_culture = dutch
-						NOT = { tag = GEL }
-						owns = 4383
-					}
-					AND = {
-						primary_culture = flemish
-						owns = 92
-					}
-					AND = {
-						primary_culture = frisian
-						owns = 100
-					}
-					AND = {
-						tag = GEL
-						owns = 99
-					}
-				}
-			}
-		}
-		effect = {
-			if = { limit = { primary_culture = dutch NOT = { tag = GEL } }
-			add_country_modifier = {
-				name = "ned_leiden_faculty"
-				duration = 7300
-			}
-			4383 = {
-				add_building = university
-			}
-			}
-			else_if = { limit = { primary_culture = flemish }
-			add_country_modifier = {
-				name = "ned_leuven_faculty"
-				duration = 7300
-			}
-			92 = {
-				add_building = university
-			}
-			}
-			else_if = { limit = { primary_culture = frisian }
-			add_country_modifier = {
-				name = "ned_franeker_faculty"
-				duration = 7300
-			}
-			100 = {
-				add_building = university
-			}
-			}
-			else_if = { limit = { tag = GEL }
-			add_country_modifier = {
-				name = "ned_harderwijk_faculty"
-				duration = 7300
-			}
-			99 = {
-				add_building = university
-			}
-			}
-		}
-	}
-}
-
-dom_ned_economy_group = {
-	slot = 4
-	generic = no
-	ai = yes
-	potential = {
-		OR = {
-			tag = NED
-			tag = HOL
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = EFR
-			tag = GRN
-			tag = IJS
-			tag = VOC
-		}
-		NOT = {
-			was_tag = BRB
-			was_tag = FLA
-			was_tag = HAI
-			was_tag = LUX
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-	}
-	has_country_shield = yes
 	
 	dom_ned_nordic_lumber = {
 		icon = mission_conquer_norway
@@ -1767,6 +1565,92 @@ dom_ned_economy_group = {
 						amount = 25
 					}
 				}
+			}
+		}
+	}	
+}
+
+dom_ned_economy_4_group = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = EFR
+			tag = GRN
+			tag = IJS
+			tag = VOC
+		}
+		NOT = {
+			was_tag = BRB
+			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	
+	dom_ned_moedernegotie = {
+		icon = support_the_bulk_trades
+		required_missions = { dom_ned_hanseatic_relations }
+		position = 7
+		completed_by = 1550.1.1
+		
+		provinces_to_highlight = {
+			province_id = 45
+		}
+		trigger = {
+			45 = {
+				trade_share = {
+					country = ROOT
+					share = 15
+				}
+			}
+			trading_part = {
+				trade_goods = grain
+				value = 0.05
+			}
+		}
+		effect = {
+			#add_power_projection = 10
+			custom_tooltip = moedernegotie_tt
+			if = {
+				limit = {
+					num_of_centers_of_trade = 1
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_treasury = 100
+			}
+			random_owned_province = {
+				limit = {
+					OR = { province_has_center_of_trade_of_level = 1 province_has_center_of_trade_of_level = 2   }
+				}
+				add_center_of_trade_level = 1
+			}
+			custom_tooltip = mission_alternatively_tt
+			tooltip = {
+				add_treasury = 350
+			}
+			hidden_effect = {
+			if = {
+				limit = {
+					NOT = { 
+					num_of_centers_of_trade = 1
+					}
+				}
+				add_treasury = 350
+			}
 			}
 		}
 	}
@@ -2178,7 +2062,133 @@ dom_ned_naval_branch = {
 	}
 }
 
-dom_ned_exploration_start_group = {
+dom_ned_economy_2_group = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = IJS tag = VOC
+		}
+		NOT = {
+			was_tag = BRB
+			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+		
+	dom_ned_fund_artists = {
+		icon = mission_sail_to_the_east_indies
+		required_missions = { dom_ned_dutch_university }
+		position = 7
+		#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
+		
+		trigger = {
+			artist = 4
+			monthly_income = 100
+		}
+		effect = {
+			custom_tooltip = ned_artist_option_tt
+			#hidden_effect = {
+			set_country_flag = dutch_comission_art_decision_true
+
+
+		
+			#define_advisor = {
+			#	type = artist
+			#	name = "Johannes Vermeer"
+			#	culture = dutch
+			#	discount = yes
+			#	skill = 4
+			#	#location = 92 #Brabant
+			#}
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	#dom_ned_find_spice_islands = { #Route to the Spice Islands
+	#	icon = mission_look_west
+	#	required_missions = { dom_ned_dutch_cartography }
+	#	position = 8
+	#	#completed_by = around 1592 Barentz tries to find the Northeast route
+	#	
+	#	provinces_to_highlight = {
+	#		area = spice_islands_area
+	#		has_discovered = ROOT
+	#	}
+	#	trigger = {		
+	#		custom_trigger_tooltip = {
+	#			tooltip = ned_found_a_path_spice_tt
+	#			OR = {
+	#				has_country_flag = flag_passed_nova_zembla
+	#				has_country_flag = flag_passed_mauritius
+	#				has_country_flag = flag_passed_tierra_del_fuego
+	#				has_country_flag = flag_passed_hudson
+	#				AND = {
+	#					has_discovered = 648
+	#					has_discovered = 649
+	#					has_discovered = 650
+	#				}
+	#			}
+	#		}
+	#		has_discovered = 648
+	#		has_discovered = 649
+	#		has_discovered = 650
+	#	}
+	#	effect = {
+	#		add_prestige = 10
+	#		custom_tooltip = ned_barentszzee_passed_tt
+	#		tooltip = {
+	#			1263 = { change_province_name = "Barentszzee" }
+	#			add_prestige = 5
+	#		}
+	#		custom_tooltip = ned_mauritius_passed_tt
+	#		tooltip = {
+	#			1102 = { change_province_name = "Mauritius" }
+	#			add_prestige = 5
+	#		}
+	#		custom_tooltip = ned_capehorn_passed_tt
+	#		tooltip = {
+	#			1593 = { change_province_name = "Kaap Hoorn" }
+	#			add_prestige = 5
+	#		}
+	#		hidden_effect = {
+	#		if = {
+	#			limit = {
+	#				has_country_flag = flag_passed_nova_zembla
+	#			}
+	#			1263 = { change_province_name = "Barentszzee" }
+	#			add_prestige = 5
+	#		}
+	#		if = {
+	#			limit = {
+	#				has_country_flag = flag_passed_kaap_horn
+	#			}
+	#			1593 = { change_province_name = "Kaap Hoorn" }
+	#			add_prestige = 5
+	#		}
+	#		if = {
+	#			limit = {
+	#				has_country_flag = flag_passed_mauritius
+	#			}
+	#			1102 = { change_province_name = "Mauritius" }
+	#			add_prestige = 5
+	#		}
+	#		}
+	#	}
+	#	ai_weight = {
+	#		factor = 500	#Historical mission
+	#	}
+	#}
+}
+
+dom_ned_economy_2_group = {
 	slot = 2
 	generic = no
 	ai = yes
@@ -2197,9 +2207,127 @@ dom_ned_exploration_start_group = {
 	}
 	has_country_shield = yes
 	
+	dom_ned_dutch_university = {
+		icon = leiden_university
+		required_missions = { dom_ned_kaasmarkten }
+		position = 6
+		completed_by = 1575.1.1
+		provinces_to_highlight = {
+			#OR = {
+			#	if = {
+			#		limit = { primary_culture = dutch NOT = { tag = GEL } }
+			#		province_id = 4383
+			#	}
+			#	if = {
+			#		limit = { primary_culture = flemish }
+			#		province_id = 92
+			#	}
+			#	if = {
+			#		limit = { primary_culture = frisian}
+			#		province_id = 100
+			#	}
+			#	if = {
+			#		limit = { tag = GEL }
+			#		province_id = 99
+			#	}
+			#}
+			OR = {
+				province_id = 92
+				province_id = 99
+				province_id = 100
+				province_id = 4383				
+			}
+			#
+			
+			#OR = {
+			#	AND = {
+			#		owned_by = ROOT
+			#		controlled_by = REB
+			#	}
+			#	AND = {
+			#		province_id = 25
+			#		OR = {
+			#			NOT = { owned_by = ROOT }
+			#			NOT = { is_core = ROOT }
+			#		}
+			#	}
+			#}
+		}
+		
+		trigger = {
+			OR = {
+				philosopher = 3
+				natural_scientist = 3
+				artist = 3
+				theologian = 3
+				master_of_mint = 3
+			}
+			custom_trigger_tooltip = {
+				tooltip = TOOLTIP_CUSTOM_UNIVERSITY
+				OR = {
+					AND = {
+						primary_culture = dutch
+						NOT = { tag = GEL }
+						owns = 4383
+					}
+					AND = {
+						primary_culture = flemish
+						owns = 92
+					}
+					AND = {
+						primary_culture = frisian
+						owns = 100
+					}
+					AND = {
+						tag = GEL
+						owns = 99
+					}
+				}
+			}
+		}
+		effect = {
+			if = { limit = { primary_culture = dutch NOT = { tag = GEL } }
+			add_country_modifier = {
+				name = "ned_leiden_faculty"
+				duration = 7300
+			}
+			4383 = {
+				add_building = university
+			}
+			}
+			else_if = { limit = { primary_culture = flemish }
+			add_country_modifier = {
+				name = "ned_leuven_faculty"
+				duration = 7300
+			}
+			92 = {
+				add_building = university
+			}
+			}
+			else_if = { limit = { primary_culture = frisian }
+			add_country_modifier = {
+				name = "ned_franeker_faculty"
+				duration = 7300
+			}
+			100 = {
+				add_building = university
+			}
+			}
+			else_if = { limit = { tag = GEL }
+			add_country_modifier = {
+				name = "ned_harderwijk_faculty"
+				duration = 7300
+			}
+			99 = {
+				add_building = university
+			}
+			}
+		}
+	}
+	
 	dom_ned_dutch_cartography = {
 		icon = mission_sail_to_the_east_indies
-		required_missions = { dom_ned_hanseatic_relations }
+		required_missions = { dom_ned_dutch_university }
 		position = 7
 		#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
 		

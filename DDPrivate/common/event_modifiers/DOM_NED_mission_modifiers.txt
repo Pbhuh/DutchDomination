@@ -151,3 +151,8 @@ ned_sugar_enterprise = {
 	unjustified_demands = -0.1
 	#reduced_stab_impacts = yes 
 }
+
+voc_investments_moluccas = {
+	trade_company_investment_cost = -0.1
+	center_of_trade_upgrade_cost = -0.1 
+}

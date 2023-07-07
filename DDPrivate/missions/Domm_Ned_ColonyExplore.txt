@@ -584,19 +584,28 @@ dom_ned_exploration_start_2_group = {
 					owned_by = ROOT
 				}
 				#AND = {
-				custom_trigger_tooltip = {
-					tooltip = ned_shogun_tt
-					any_country = {
-						has_reform = shogunate
-						#ROOT = { 
-						#	owes_favors = { 
-						#	who = PREV
-						#	value = 75
-						#	}
-						#}
-						has_opinion = {
-							who = ROOT
-							value = 100
+				if = {
+					limit = { JAP = { exists = yes } }
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+				}
+				else = {
+					custom_trigger_tooltip = {
+						tooltip = ned_shogun_tt
+						any_country = {
+							has_reform = shogunate
+							#ROOT = { 
+							#	owes_favors = { 
+							#	who = PREV
+							#	value = 75
+							#	}
+							#}
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
 						}
 					}
 				}
@@ -876,10 +885,8 @@ dom_ned_exploration_start_3_group = {
 		position = 12
 
 		provinces_to_highlight = {
-			OR = {
-				area = molluca_area
-				area = sulawesi_area
-			}
+			area = molluca_area
+			#area = sulawesi_area
 			NOT = { owned_by = ROOT }
 			has_discovered = ROOT
 		}
@@ -889,16 +896,29 @@ dom_ned_exploration_start_3_group = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
 				is_city = yes
+				has_trade_company_investment_in_area  = {
+					investment = officers_mess
+					investor = ROOT
+				}
+				#num_investments_in_trade_company_region = { 
+				#	investment = company_administration
+				#	value = 3
+				#}
 			}
-			sulawesi_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-				is_city = yes
-			}
+			
+			#sulawesi_area = {
+			#	type = all
+			#	country_or_non_sovereign_subject_holds = ROOT
+			#	is_city = yes
+			#}
 		}
 		
 		effect = {
 			add_prestige = 20
+			add_country_modifier = {
+				name = voc_investments_moluccas
+				duration = -1
+			}
 		}
 	}
 	

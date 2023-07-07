@@ -225,12 +225,11 @@ dom_ned_religious_slot_5_branch_protestant = {
 					}
 				}
 			}
-			if = { 
+			if = {
 				limit = {
-					has_country_flag = ned_chose_persecution					
+					has_country_flag = ned_chose_tolerance					
 				}
 				AND = {
-					has_country_flag = ned_chose_tolerance
 					full_idea_group = humanist_ideas
 				}
 			}
@@ -329,15 +328,19 @@ dom_ned_religious_slot_5_branch_catholic = {
 		position = 4
 		
 		trigger = {
-			OR = {
-				AND = {
-					has_country_flag = ned_chose_persecution
-					all_owned_province = {
-						religion = catholic
-					}
+			if = { 
+				limit = {
+					has_country_flag = ned_chose_persecution					
+				}
+				all_owned_province = {
+					religion = catholic
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = ned_chose_tolerance					
 				}
 				AND = {
-					has_country_flag = ned_chose_tolerance
 					full_idea_group = humanist_ideas
 				}
 			}
@@ -595,6 +598,21 @@ dom_ned_religious_slot_5_branch_doopsgezinden_pacifist = {
 				any_trade_node_member_province = {
 					religion = anabaptist
 				}
+			}
+			any_active_trade_node = {
+				ROOT = {
+					trading_policy_in_node = {
+						node = PREV
+						policy = propagate_religion
+					}
+				}
+			}
+			any_province = {
+				OR = {
+					continent = north_america
+					continent = south_america
+				}
+				religion = anabaptist
 			}
 		}
 		

@@ -1024,16 +1024,16 @@ country_event = { #The Burgundians Missions
 				is_subject_of = BUR
 			}
 		}
-		ai_chance = { 
-			factor = 1
-			modifier = {
-				factor = 0.01
-				OR = {
-					tag = FRI
-					tag = EFR
-				}
-			}
-		}
+		#ai_chance = { 
+		#	factor = 1
+		#	modifier = {
+		#		factor = 0.01
+		#		OR = {
+		#			tag = FRI
+		#			tag = EFR
+		#		}
+		#	}
+		#}
 		set_country_flag = ned_join_burgundy
 		BUR = { 
 			country_event = { 
@@ -1044,7 +1044,10 @@ country_event = { #The Burgundians Missions
 		}
 		if = {
 			limit = {
+				OR = {
 				tag = GEL
+				tag = UTR
+				}
 			}
 			set_country_flag = mission_branch_bur_friend
 			custom_tooltip = pol_impact_future_missions_tt
@@ -1068,7 +1071,10 @@ country_event = { #The Burgundians Missions
 		set_country_flag = ned_reject_burgundy
 		if = {
 			limit = {
+				OR = {
 				tag = GEL
+				tag = UTR
+				}
 			}
 			set_country_flag = mission_branch_bur_foe
 			custom_tooltip = pol_impact_future_missions_tt
@@ -1516,6 +1522,207 @@ country_event = { #Plakkaat van Verlatinghe
 	option = {
 		name = "flavor_hol.EVTOPTD3502" #Keep current government
 		ai_chance = { factor = 0 }
+	}
+}
+
+country_event = { #Commission Art
+	id = dutch_domination.231
+	title = "dutch_domination.231.t"
+	desc = "dutch_domination.231.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		#hidden_effect = {
+			random_list = {
+				1 = {
+				 	ROOT = { set_country_flag = art_maritime }
+				}
+				1 = {
+					ROOT = { set_country_flag = art_foreign_lands }
+				}
+				1 = {
+					ROOT = { set_country_flag = art_military }
+				}
+			}
+			random_list = {
+				1 = {
+					ROOT = { set_country_flag = art_aristocrats }
+				}
+				1 = {
+					ROOT = { set_country_flag = art_landscape }
+				}
+				1 = {
+					ROOT = { set_country_flag = art_every_day }
+				}
+			}
+			country_event = {
+				id = dutch_domination.23
+			}
+		#}
+	}
+	
+	option = {
+		name = "dutch_domination.23.a"
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = { #Commission Art
+	id = dutch_domination.23
+	title = "dutch_domination.23.t"
+	desc = "dutch_domination.23.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		clr_country_flag = art_maritime
+		clr_country_flag = art_foreign_lands
+		clr_country_flag = art_military
+		clr_country_flag = art_aristocrats
+		clr_country_flag = art_landscape
+		clr_country_flag = art_every_day
+		hidden_effect = {
+			random_list = {
+				1 = {
+					set_country_flag = art_maritime
+				}
+				1 = {
+					set_country_flag = art_foreign_lands
+				}
+				1 = {
+					set_country_flag = art_military
+				}
+				1 = {
+					set_country_flag = art_aristocrats
+				}
+				1 = {
+					set_country_flag = art_landscape
+				}
+				1 = {
+					set_country_flag = art_every_day
+				}
+			}
+			random_list = {
+				1 = {
+					set_country_flag = art_aristocrats
+				}
+				1 = {
+					set_country_flag = art_landscape
+				}
+				1 = {
+					set_country_flag = art_every_day
+				}
+				1 = {
+					set_country_flag = art_maritime
+				}
+				1 = {
+					set_country_flag = art_foreign_lands
+				}
+				1 = {
+					set_country_flag = art_military
+				}
+			}
+		}
+	}
+	option = {
+		name = "dutch_domination.23.maritime"
+		trigger = {
+			has_country_flag = art_maritime
+		}
+		add_country_modifier = {
+			name = art_maritime_mod
+			duration = 365
+		}
+		add_treasury = -100
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = "dutch_domination.23.foreign"
+		trigger = {
+			has_country_flag = art_foreign_lands
+		}
+		add_country_modifier = {
+			name = art_foreign_lands_mod
+			duration = 365
+		}
+		add_treasury = -100
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = "dutch_domination.23.military"
+		trigger = {
+			has_country_flag = art_military
+		}
+		add_country_modifier = {
+			name = art_military_mod
+			duration = 365
+		}
+		add_treasury = -100
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = "dutch_domination.23.aristocrats"
+		trigger = {
+			has_country_flag = art_aristocrats
+		}
+		add_country_modifier = {
+			name = art_aristocrats
+			duration = 365
+		}
+		add_treasury = -100
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = "dutch_domination.23.landscape"
+		trigger = {
+			has_country_flag = art_landscape
+		}
+		add_country_modifier = {
+			name = art_landscape
+			duration = 365
+		}
+		add_treasury = -100
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = "dutch_domination.23.everyday"
+		trigger = {
+			has_country_flag = art_every_day
+		}
+		add_country_modifier = {
+			name = art_every_day
+			duration = 365
+		}
+		add_treasury = -100
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = "dutch_domination.23.a"
+		ai_chance = { factor = 1 }
+		add_country_modifier = {
+			name = recently_commissioned_art
+			duration = 365
+		}
+		add_treasury = -500
+		define_advisor = {
+			type = artist
+			name = "Johannes Vermeer"
+			culture = dutch
+			discount = yes
+			skill = 4
+			#location = 92 #Brabant
+		}
+	}
+	option = {
+		name = "dutch_domination.23.b"
+		ai_chance = { factor = 1 }
+		add_country_modifier = {
+			name = recently_commissioned_art
+			duration = 30
+		}
 	}
 }
 

@@ -77,6 +77,24 @@ defined_text = {
 }
 
 defined_text = {
+    name = GetSwedesMissionName
+
+    text = {
+        localisation_key = string_the_swedes
+        trigger = {
+			SWE = { exists = yes }
+        }
+    }
+    text = {
+        localisation_key = string_the_scandinavians
+        trigger = {
+			NOT = { SWE = { exists = yes } }
+			SCA = { exists = yes }
+        }
+    }
+}
+
+defined_text = {
     name = GetUniNameNetherlandsPROV
 
     text = {
