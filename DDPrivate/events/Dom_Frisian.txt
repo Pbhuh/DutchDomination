@@ -550,7 +550,6 @@ country_event = { #Magna Frisia
 				change_adm = 2
 				change_dip = 2
 				change_mil = 2
-				fixed = no
 				claim = 95
 			}
 		}
@@ -589,7 +588,6 @@ country_event = { #Magna Frisia
 			change_adm = 2
 			change_dip = 2
 			change_mil = 2
-			fixed = no
 			claim = 95
 		}
 		if = {

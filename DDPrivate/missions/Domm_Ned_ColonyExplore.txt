@@ -73,7 +73,7 @@ dom_ned_exploration_start_1_group = {
 	}
 	
 	dom_ned_colonize_the_cape = {
-		icon = colonize_the_cape
+		icon = mission_invade_island #mission_rb_take_gibraltar
 		required_missions = { dom_ned_kaapstad }
 		position = 11
 		completed_by = 1652.1.1
@@ -134,17 +134,17 @@ dom_ned_exploration_start_1_group = {
 				limit = {
 					is_random_new_world = yes
 				}
-				add_prestige = 15
+				add_prestige_or_monarch_power = { amount = 15 }
 			}
 			else = {
-			add_prestige = 10
+			add_prestige_or_monarch_power = { amount = 10 }
 			trigger_mission_award_tooltip = {
 				tooltip = ned_hudson_bay_passed_tt
 				trigger = has_country_flag
 				triggervalue = flag_passed_hudson_bay
 			}
 			tooltip = {
-				add_prestige = 10
+				add_prestige_or_monarch_power = { amount = 10 }
 				1485 = { change_province_name = "Hudson Strait" }
 				1487 = { change_province_name = "Western Hudson Bay" }
 				1488 = { change_province_name = "Eastern Hudson Bay" }
@@ -154,7 +154,7 @@ dom_ned_exploration_start_1_group = {
 					limit = { 
 						has_country_flag = flag_passed_hudson_bay
 					}
-					add_prestige = 10
+					add_prestige_or_monarch_power = { amount = 10 }
 					1485 = { change_province_name = "Hudson Strait" }
 					1487 = { change_province_name = "Western Hudson Bay" }
 					1488 = { change_province_name = "Eastern Hudson Bay" }
@@ -467,7 +467,7 @@ dom_ned_exploration_start_2_group = {
 				triggervalue = flag_passed_nova_zembla
 			}
 			tooltip = {
-				add_prestige = 5
+				add_prestige_or_monarch_power = { amount = 5 }
 				1263 = { change_province_name = "Barentszzee" }
 			}
 			hidden_effect = {
@@ -475,7 +475,7 @@ dom_ned_exploration_start_2_group = {
 					limit = { 
 						has_country_flag = flag_passed_nova_zembla
 					}
-					add_prestige = 5
+					add_prestige_or_monarch_power = { amount = 5 }
 					1263 = { change_province_name = "Barentszzee" }
 				}
 			}
@@ -494,7 +494,7 @@ dom_ned_exploration_start_2_group = {
 				triggervalue = flag_passed_kaap_horn
 			}
 			tooltip = {
-				add_prestige = 5
+				add_prestige_or_monarch_power = { amount = 5 }
 				1593 = { change_province_name = "Kaap Hoorn" }
 			}
 			hidden_effect = {
@@ -502,7 +502,7 @@ dom_ned_exploration_start_2_group = {
 					limit = { 
 						has_country_flag = ned_capehorn_passed_tt
 					}
-					add_prestige = 5
+					add_prestige_or_monarch_power = { amount = 5 }
 					1593 = { change_province_name = "Kaap Hoorn" }
 				}
 			}
@@ -564,6 +564,7 @@ dom_ned_exploration_start_2_group = {
 		}
 		
 		effect = {
+			custom_tooltip = tooltip_wip
 			#new zealand
 		}
 	}
@@ -627,6 +628,63 @@ dom_ned_exploration_start_2_group = {
 					duration = 5475
 					power = 50
 					key = DUTCH_DEJIMA
+				}
+			}
+		}
+	}
+	
+	dom_ned_japanese_friendship = {
+		icon = mission_japanese_samurai #mission_trade_with_japan
+		required_missions = { dom_ned_secure_dejima }
+		position = 12
+		
+		provinces_to_highlight = {
+			if = {
+				limit = { JAP = { exists = yes } }
+				owned_by = JAP
+			}
+			else = {
+				region = japan_region
+			}
+			has_discovered = ROOT
+		}
+		trigger = {
+			if = {
+				limit = { JAP = { exists = yes } }
+				JAP = {
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+					alliance_with = ROOT
+					trust = { 
+						who = ROOT 
+						value = 100 
+					} 
+				}
+			}
+			else = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = japan_region
+					value = 25
+				}
+			}
+		}
+		
+		effect = {
+			custom_tooltip = tooltip_wip
+			add_country_modifier = {
+				name = ned_japanese_friend
+				duration = -1
+			}
+			add_accepted_culture = japanese
+			if = {
+				limit = { JAP = { exists = yes } }
+				JAP = {
+					add_country_modifier = {
+						name = ned_japanese_dutch_friendship
+						duration = -1
+					}
 				}
 			}
 		}
@@ -721,7 +779,7 @@ dom_ned_exploration_start_2_group = {
 	}
 	
 	dom_ned_sugar_plantations = {
-		icon = explore_caribbean
+		icon = mission_caribbean_cn #mission_pol_develop_countryside # mission_iberian_conquistador #mission_son_own_develop_clothes_and_salt
 		required_missions = { dom_ned_settle_suriname }
 		position = 16
 		completed_by = 1660.1.1
@@ -826,7 +884,7 @@ dom_ned_exploration_start_2_group = {
 				name = "ned_brazil_mod"
 				duration = 5475
 			}
-			add_prestige = 25
+			add_prestige_or_monarch_power = { amount = 25 }
 			clr_country_flag = dom_ned_desseyn_challenge
 		}
 	}
@@ -880,7 +938,7 @@ dom_ned_exploration_start_3_group = {
 	}
 	
 	dom_ned_maluku = {
-		icon = dutch_formosa
+		icon = mission_portuguese_malacca #placeholder
 		required_missions = { dom_ned_found_batavia }
 		position = 12
 
@@ -892,33 +950,64 @@ dom_ned_exploration_start_3_group = {
 		}
 		
 		trigger = {
-			molluca_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-				is_city = yes
-				has_trade_company_investment_in_area  = {
-					investment = officers_mess
-					investor = ROOT
+			OR = {
+				AND = {
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						area = molluca_area
+						value = 3
+					}
+					molluca_area = {
+						has_trade_company_investment_in_area  = {
+							investment = company_warehouse
+							investor = ROOT
+						}
+					}
 				}
-				#num_investments_in_trade_company_region = { 
-				#	investment = company_administration
-				#	value = 3
-				#}
+				AND = {
+					alliance_with = TER
+					NOT = {
+						molluca_area = {
+							country_or_non_sovereign_subject_holds = POR
+						}
+					}
+				}
 			}
-			
-			#sulawesi_area = {
-			#	type = all
-			#	country_or_non_sovereign_subject_holds = ROOT
-			#	is_city = yes
-			#}
 		}
 		
 		effect = {
-			add_prestige = 20
+			add_prestige_or_monarch_power = { amount = 20 }
 			add_country_modifier = {
 				name = voc_investments_moluccas
 				duration = -1
 			}
+			custom_tooltip = country_event_burn_cloves_monopoly
+			custom_tooltip = if_allied_with_ternate_do_x_else
+			custom_tooltip = do_y
+		}
+	}
+	
+	dom_ned_clove_monopoly = {
+		icon = mission_mnd_maj_cloves #mission_market_place_with_asian_traders #mission_dominate_persian_gulf
+		required_missions = { dom_ned_maluku }
+		position = 13
+
+		provinces_to_highlight = {
+			trade_goods = cloves
+			has_discovered = ROOT
+		}
+		
+		trigger = {			
+			trading_part = {
+				trade_goods = cloves
+				value = 0.90
+			}
+		}
+		
+		effect = {
+			add_prestige_or_monarch_power = { amount = 20 }
+			add_treasury = 2500
+			custom_tooltip = tooltip_wip
+			custom_tooltip = permanent_cb_on_clove_countries
 		}
 	}
 	
@@ -1080,7 +1169,7 @@ dom_ned_exploration_start_3_group = {
 		}
 		
 		effect = {
-			add_prestige = 25
+			add_prestige_or_monarch_power = { amount = 25 }
 			add_power_projection = {
 				type = ned_desseyn_powerp_luanda
 				amount = 10
@@ -1348,7 +1437,7 @@ dom_ned_exploration_start_4_group = {
 		}
 		
 		effect = {
-			add_prestige = 25
+			add_prestige_or_monarch_power = { amount = 25 }
 			add_power_projection = {
 				type = ned_desseyn_powerp_gold_coast
 				amount = 10

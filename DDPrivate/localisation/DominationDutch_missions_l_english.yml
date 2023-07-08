@@ -4,8 +4,11 @@
  #Low Countries
  
  #Eco Missions
- dom_ned_kaasmarkten_title: "Cheese Markets"
- dom_ned_kaasmarkten_desc: "The Low Countries were able to exploit their lands to produce a lot of dairy. Because of our great connections to other parts of Europe, we can easily profit off this valuable trade and increase our income."
+ #dom_ned_kaasmarkten_title: 
+ string_cheese_markets: "Cheese Markets"
+ string_flemish_cloth: "Flemish Cloth"
+ string_cheese_markets_desc: "The Low Countries were able to exploit their lands to produce a lot of dairy. Because of our great connections to other parts of Europe, we can easily profit off this valuable trade and increase our income."
+ string_flemish_cloth_desc: "The region of flanders has been famous for it's cloth. We must invest into our most lucrative export and make sure we can continue making our region one of the richest in Europe."
  dom_ned_hanseatic_relations_title: "Hanseatic Relations"
  dom_ned_hanseatic_relations_desc: "The Hollander-Wendic Wars, the conflict between the Vetkopers and Schieringers make the relations with the Hanseatic League tensious. Some cities in the Netherlands have interest in aligning ourselves further with them, while others feel that they are a rival to our trade."
  dom_ned_moedernegotie_title: "Moedernegotie"
@@ -25,22 +28,14 @@
  dom_ned_fund_artists_desc: "With our new found wealth we should spend it generously. There are great artists in our nation that could use this wealth."
  dom_ned_dutch_cartography_title: "Dutch Cartography"
  dom_ned_dutch_cartography_desc: "The Netherlands were famous for it's cartographers and explorers, Mercator, Ortelius and Frisius as example of famous Cartographers."
+ dom_ned_economy_start_mission_title: "[Root.GetEconomyStartMissionName]"
+ dom_ned_economy_start_mission_desc: "[Root.GetEconomyStartMissionDesc]"
  
  #Flanders/Brabant/Belgian Missions
  fla_cartography_title: "Flemish Cartography"
  fla_cartography_desc: "The Low Countries were famous for it's cartographers and explorers, Mercator, Ortelius and Frisius as example of famous Cartographers."
- fla_fund_artists_title: "Fund the Artists"
- fla_fund_artists_desc: "With our new found wealth we should spend it generously. There are great artists in our nation that could use this wealth."
- fla_hanseatic_relations_title: "Hanseatic Relations"
- fla_hanseatic_relations_desc: "The Hollander-Wendic Wars, the conflict between the Vetkopers and Schieringers make the relations with the Hanseatic League tensious. Some cities in the Netherlands have interest in aligning ourselves further with them, while others feel that they are a rival to our trade."
- dom_ned_cloth_industry_title: "Flemish Cloth"
- dom_ned_cloth_industry_desc: "The region of flanders has been famous for it's cloth. We must invest into our most lucrative export and make sure we can continue making our region one of the richest in Europe."
  dom_ned_english_wool_title: "English Wool"
  dom_ned_english_wool_desc: "To secure the production of Flemish Cloth, we must also secure it's primary resource. The British Islands have tons of wool we have been using and we must make sure we can hold on to it."
- fla_the_swedes_title: "The [Root.GetSwedesMissionName]"
- fla_the_swedes_desc: "The [Root.GetSwedesMissionName] were historically a powerful scandinavian nation. It is important that we keep them friendly or to weaken them if we are to keep our trade in the Nordic and Baltic Region Secured."
- fla_nordic_lumber_title: "Nordic Lumber"
- fla_nordic_lumber_desc: "The Lumber in Norway and in the rest of Scandinavia is vital to our ability to construct new ships. We must secure this supply if we are to become a naval empire."
  
  #Naval Missions
  dom_ned_build_up_navy_title: "Build a Fleet"
@@ -233,8 +228,8 @@
  dom_ned_found_batavia_desc: "Our growing presence in the East Indies requires a nearby administrative center, where our merchants can be protected by our guns and our ships can safely dock."
  dom_ned_conquer_malacca_title: "Conquer Malacca"
  dom_ned_conquer_malacca_desc: "Malacca is an important town in the East Indies, one which we must not tolerate falling into the hands of our competitors. It must be taken!"
- dom_ned_maluku_title: "Maluku"
- dom_ned_maluku_desc: "Maluku"
+ dom_ned_maluku_title: "Dutch Moluccas"
+ dom_ned_maluku_desc: "The VOC would gain a foothold in the Moluccas during the course of the Dutch-Portuguese War by allying with the Sultan of Ternate and expelling the Portuguese."
  dom_ned_dutch_formosa_title: "Dutch Formosa"
  dom_ned_dutch_formosa_desc: "To better intercept our competitors' trade in the Far East, and to help our own merchants trade with China and Japan, we should establish a base on the island of Formosa."
  dom_ned_control_coromandel_trade_title: "Control Coromandel"
@@ -259,6 +254,10 @@
  dom_ned_indonesia_cot_desc: "The East Indies are full of spices and other lucrative goods. We must establish ourselves in the Indies and take control of as much trade as we can."
  dom_ned_secure_dejima_title: "Secure Dejima"
  dom_ned_secure_dejima_desc: "The island of Dejima sits in southern Japan, just outside the mercantile port town of Nagasaki. Japanese authorities are not keen on having us establishing a major presence everywhere in Japan, but if we were able to gain a foothold in Dejima, that alone would be enough for us to break into Japanese trade networks."
+ dom_ned_clove_monopoly_title: "Monopoly on Cloves"
+ dom_ned_clove_monopoly_desc: "Monopoly on Cloves"
+ dom_ned_japanese_friendship_title: "Japanese Friendship"
+ dom_ned_japanese_friendship_desc: "Japanese Friendship"
 
 # Burgundian Missions
  dom_bur_nevers_title: "Integrate Nevers" #copied from bur_nevers
@@ -338,8 +337,8 @@
  ned_capehorn_passed_tt: "\nIf we complete the mission while §Y[1539.GetName]§! has been charted by us,"
  ned_mauritius_passed_tt: "\nIf we complete the mission while §Y[1102.GetName]§! has been charted by us,"
  ned_hudson_bay_passed_tt: "\nIf we complete the mission while §Y[1485.GetName]§!, §Y[1487.GetName]§! and §Y[1488.GetName]§! has been charted by us, we will also gain the following reward:"
- ned_if_we_rivaled_tt: "\nIf we have §Y[HSA.GetName]§! rivaled, we will also gain the following reward:"
- ned_subject_of_tt: "\nIf we are a subject of §Y[BUR.GetName]§!, the following will happen:"
+ ned_if_we_rivaled_tt: "\nIf we have §Y[HSA.GetName]§! rivaled,"
+ ned_subject_of_tt: "\nIf we are a subject of §Y[Root.Overlord.GetName]§!, the following will happen:"
  every_neighbour_province_claimed: "Gain a claim on all neighbouring provinces in the Low Countries. Currently this would claim:"
  ned_if_choose_small_netherlands_1_tt: "\nIf we choose to only reclaim the §YNorthern Netherlands§! this mission will lead us to focus on the §Yeconomy§! there."
  ned_if_choose_big_netherlands_1_tt: "\nIf we choose to only reclaim all of the §YLow Countries§! this mission will lead us to focus to unify and compete with other nations around us."
@@ -366,6 +365,7 @@
  
  bur_state_reform_tt: "Gain access to the §YBurgundian State§! Tier 1 Reform."
  sub_becomes_senior_tt: "Make §Y[Root.GetName]§! a Senior Partner"
+ voc_province_warning_tt: "Every §YEast Indies§! Province we §Yconquer§! will be §Yceded§! to §Y[VOC.GetName]§!"
  
  #fra_if_choose_to_break_habsburg_ring_by_conquering_swaths_of_the_germanic_provinces_tt: "If we choose to conquer the §YHoly Roman Empire§! this mission will lead us to conquer large portions of §YNorth§! & §YSouth Germany§!"
  #pru_access_franconian_conquest_success_tt: "\nShould we accept the union with Ansbach in the '§YFranconian Hohenzollerns§!' event, we will have §Y5§! years to complete the following timed objective for the §YFranconian Conquest§! mission:\n\n§MSuccess§!:"
@@ -454,6 +454,8 @@
  gel_nijmegen_desc: "The City of Nijmegen, the oldest in the Netherlands, has been in our possession for centuries. It's history as a roman settlement and imperial residency in the time of the Frankish Empire gives us great legitimacy."
  gel_imperial_ambitions_title: "Imperial Ambitions"
  gel_imperial_ambitions_desc: "It is time for us to proclaim the greatness of Gelre."
+ gel_fate_of_gelre_title: "Fate of Gelre"
+ gel_fate_of_gelre_desc: "The fate of Gelre is no longer guaranteed, the Burgundians are offering us protection and we should seriously consider it."
  
  gel_if_complete_diplomatically: "\nIf we complete the mission with §YRoyal Marriages§!. We will gain the following reward:"
  gel_if_complete_50_dev: "\nIf we complete the mission with §Y10 Development Growth§!. We will gain the following reward:"
@@ -474,6 +476,8 @@
  fri_lady_of_stavoren_desc: "Het Vrouwtje van Stavoren is a folktale in Friesland about the hubris of a rich merchant's widow who owned more ships than any other merchant and with the day was getting richer, but she was never satisfied, thus sent her shipper to get her the most precious thing in the world. After searching for long, he returned with a ship full of grain, which she was disgusted by, ordering the man to drop it in the harbor. To this day it's explained that the prosperous town of Stavoren lost it's status to this story."
  fri_sack_of_medemblik_title: "Sack of Medemblik"
  fri_sack_of_medemblik_desc: "In the final conflict between the Hollanders and Frisians during the Guelders Wars, Grutte Pier wanted revenge for the burning of his birth village. He set his eyes on Medemblik and after gathering some troops, landed there and burned the town to the ground."
+ fri_anglo_frisia_title: "Anglo-Frisia"
+ fri_anglo_frisia_desc: "Anglo-Frisia"
  efr_emden_title: "Port of Emden"
  efr_emden_desc: "The Port of Emden offers us a ton of posibilities. If we manage to upgrade the port, we can easily push our trade advantage."
  grn_imperial_city_title: "Imperial City"
@@ -485,6 +489,7 @@
  #Subject Missions
  dom_ned_groot_privilege_title: "Groot Privilege"
  dom_ned_groot_privilege_desc: "On February 3, 1477, a meeting of the States General was urgently called to discuss the matter of the Burgundian Succession and Mary's Inheritance. The States were prepared to recognize Mary of Burgundy as monarch and to support her with financial resources, if certain rights were involved in return. All points were discussed and laid down by Mary in a feudal agreement, the Grand Privilege or Groot Privilege"
+ ned_burgundy_war_loans_tt: "§Y[Root.Overlord.GetName]§! is currently at §Ywar§! and has at least §Y1§! Loan"
  dom_ned_eedverbond_der_edelen_title: "Eedverbond der Edelen"
  dom_ned_eedverbond_der_edelen_desc: "With the Protestant Reformation in full effect and conflicts on the rise, reformed and catholic nobles gathered into an alliance and begged the governoress of the low countries to be more humane towards the inhabitants. This alliance was known as the Eedverbond der Edelen. But in the end the Nobles would be remembered more as Beggars."
  dom_ned_plakaat_van_verlatinghe_title: "Plakkaat van Verlatinghe"

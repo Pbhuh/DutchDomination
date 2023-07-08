@@ -663,7 +663,7 @@ dom_ned_united_republic_slot_3_branch = {
 	has_country_shield = yes
 	
 	dom_ned_ties_in_germany = {
-		icon = strengthen_the_vroedschappen
+		icon = interfere_in_germany
 		required_missions = { dom_ned_form_dutch_republic }
 		position = 19
 		#completed_by
@@ -707,7 +707,7 @@ dom_ned_united_republic_slot_3_branch = {
 	}
 	
 	dom_ned_eastern_business = {
-		icon = strengthen_the_vroedschappen
+		icon = mission_rb_prospect_for_coal
 		required_missions = { dom_ned_ties_in_germany }
 		position = 20
 		#completed_by

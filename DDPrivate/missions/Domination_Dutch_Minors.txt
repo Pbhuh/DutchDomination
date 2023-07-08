@@ -96,7 +96,10 @@ dom_ned_subject_1_group = {
 				limit = { is_subject = yes }
 				treasury = 300
 				NOT = { num_of_loans = 1 }
-				overlord = { is_at_war = yes num_of_loans = 1 }
+				custom_trigger_tooltip = {
+					tooltip = ned_burgundy_war_loans_tt
+					overlord = { is_at_war = yes num_of_loans = 1 }
+				}
 			}
 			else = {
 				treasury = 300
@@ -149,7 +152,6 @@ dom_ned_subject_1_group = {
 		icon = friends_in_high_places
 		required_missions = { dom_ned_groot_privilege }
 		position = 3
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {
 			if = {
@@ -534,7 +536,15 @@ domination_dutch_slot_3_branching_chose_bur = {
 					was_tag = BRB
 					was_tag = HAI
 					was_tag = LUX
+					AND = {
+						was_tag = GEL 
+						has_country_flag = gel_subject_of_burgundians
+					}
 				}
+			}
+			AND = {
+				tag = GEL 
+				has_country_flag = gel_subject_of_burgundians
 			}
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -548,7 +558,6 @@ domination_dutch_slot_3_branching_chose_bur = {
 		icon = mission_plc_governance_act 
 		required_missions = { dom_ned_groot_privilege }
 		position = 3
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {
 			if = {
@@ -1179,7 +1188,8 @@ dom_ned_gelre_3_group = {
 			}
 		}
 		effect = {
-			#add country modifier
+			custom_tooltip = tooltip_wip
+			add_prestige_or_monarch_power = { amount = 25 }
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -1704,7 +1714,7 @@ dom_ned_friesland_group = {
 	}
 	
 	fri_anglo_frisia = { #
-		icon = mission_pirate_flag
+		icon = mission_rb_angevin_kingdom
 		required_missions = { fri_sack_of_medemblik }
 		position = 4
 		#completed_by = 1568.5.23 #look up groot_privilege
@@ -1746,7 +1756,6 @@ dom_ned_groningen_group = {
 		icon = mission_early_modern_university
 		required_missions = { }
 		position = 1
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {			
 			has_reform = free_city
@@ -1762,8 +1771,7 @@ dom_ned_groningen_group = {
 	grn_hansa = { #
 		icon = mission_corsairs_of_the_north_sea
 		required_missions = { grn_imperial_city }
-		position = 1
-		#completed_by = 1568.5.23 #look up groot_privilege
+		position = 2
 		
 		trigger = {			
 			num_of_light_ship = 10
@@ -1798,7 +1806,6 @@ dom_ned_efr_group = {
 		icon = mission_rb_unite_the_clans
 		required_missions = { }
 		position = 1
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {
 			1931 = {
@@ -2257,7 +2264,6 @@ dom_ned_holland_1_group = {
 		icon = mission_the_austrian_succession #icon wip
 		required_missions = { }
 		position = 1
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		#provinces_to_highlight = {
 		#	OR = {
@@ -2328,7 +2334,6 @@ dom_ned_holland_1_group = {
 		icon = duchy_of_bavaria
 		required_missions = { hol_factional_twisten }
 		position = 2
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		provinces_to_highlight = {
 			OR = {
@@ -2376,7 +2381,6 @@ dom_ned_holland_1_group = {
 		icon = mission_empire
 		required_missions = { hol_straubing_heritage }
 		position = 2
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {	
 			is_emperor = yes
@@ -2415,7 +2419,6 @@ dom_ned_brabant_1_group = {
 		icon = mission_unite_home_region
 		required_missions = { }
 		position = 1
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		provinces_to_highlight = {
 			#OR = {
@@ -2502,7 +2505,6 @@ dom_ned_brabant_1_group = {
 		icon = mission_unite_home_region
 		required_missions = { brb_hertog_jan }
 		position = 2
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		provinces_to_highlight = {
 			OR = {
@@ -2542,7 +2544,6 @@ dom_ned_brabant_1_group = {
 		icon = the_crown_of_lothair
 		required_missions = { brb_nederlotharingen }
 		position = 3
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		provinces_to_highlight = {
 			OR = {
@@ -2680,7 +2681,6 @@ dom_ned_flanders_1_group = {
 		icon = mission_unite_home_region
 		required_missions = { }
 		position = 1
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		provinces_to_highlight = {
 			OR = {
@@ -2762,7 +2762,6 @@ dom_ned_flanders_1_group = {
 		icon = mission_unite_home_region
 		required_missions = { fla_gulden_sporen }
 		position = 2
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		provinces_to_highlight = {
 			OR = {
@@ -2800,7 +2799,6 @@ dom_ned_flanders_1_group = {
 		icon = mission_unite_home_region
 		required_missions = { fla_county_of_burgundy }
 		position = 3
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		provinces_to_highlight = {
 			#OR = {

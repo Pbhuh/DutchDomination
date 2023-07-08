@@ -710,6 +710,7 @@ country_event = {
 	option = {
 		name = dutch_domination.9.a
 		custom_tooltip = dutch_domination.9.a.tt
+		custom_tooltip = voc_province_warning_tt
 		hidden_effect = {
 			every_owned_province = {
 				limit = {
