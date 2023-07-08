@@ -195,7 +195,7 @@ dom_ned_reconquest_1_branching_big = {
 			}
 		}
 		ai_weight = {
-			factor = 500	#Historical mission
+			factor = 1000	#Historical mission #added weight to see if AI truly goes for it
 		}
 	}
 	
@@ -375,7 +375,7 @@ dom_ned_reconquest_1_branching_small = {
 			}
 		}
 		ai_weight = {
-			factor = 500	#Historical mission
+			factor = 1000	#Historical mission #added weight to see if AI truly goes for it
 		}
 	}
 	
@@ -460,6 +460,7 @@ dom_ned_reconquest_1_branching_small = {
 			#hidden_effect = {
 				set_country_flag = dutch_waterlinie_inundation_decision_true
 			#}
+			custom_tooltip = tooltip_wip
 			#can now inundate for a while to gain extra defensiveness + attrition
 		}
 		ai_weight = {
@@ -557,6 +558,7 @@ dom_ned_reconquest_1_branching_small = {
 		
 		effect = {
 			add_dip_power = 250 #placeholder
+			custom_tooltip = tooltip_wip
 		}
 		ai_weight = {
 			factor = 300 #heavy priority for Border Gore purposes
@@ -788,7 +790,7 @@ dom_ned_fla_reconquest_group = {
 			}
 		}
 		ai_weight = {
-			factor = 500	#Historical conquest
+			factor = 5000	#Historical conquest
 		}
 	}
 	
@@ -1326,779 +1328,6 @@ dom_ned_brb_fla_slot2_group = {
 	#}
 }
 
-dom_ned_economy_3_group = {
-	slot = 3
-	generic = no
-	ai = yes
-	potential = {
-		OR = {
-			tag = NED
-			tag = HOL
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = EFR
-			tag = GRN
-			tag = IJS
-			tag = VOC
-		}
-		NOT = {
-			was_tag = BRB
-			was_tag = FLA
-			was_tag = HAI
-			was_tag = LUX
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-	}
-	has_country_shield = yes
-	
-	dom_ned_kaasmarkten = {
-		icon = mission_entrepot_of_india
-		required_missions = { }
-		position = 5
-
-		provinces_to_highlight = {
-			trade_goods = livestock
-			has_discovered = ROOT
-		}
-
-		trigger = { 
-			livestock = 1 marketplace = 2
-		}
-
-		effect = { 
-			45 = {
-				add_trade_modifier = {
-					who = ROOT
-					duration = 9125
-					power = 25
-					key = STRONG_MERCHANTS
-				}
-			}
-		}
-	}
-	
-	dom_ned_hanseatic_relations = { #Holland-Wendish Wars or just any dutch city being part of the hansa league
-		icon = mission_rb_hanseatic_east
-		required_missions = { dom_ned_kaasmarkten }
-		position = 6
-		#completed_by = 1568.5.23 # Battle of Heiligerlee, first Dutch victory of the Eighty Years' War
-		
-		trigger = {
-			#add opposite as well later, probably humiliate or rival hanseatic ppl
-			OR = {
-			calc_true_if = {
-				all_country = {
-					OR = {
-						tag = BRE
-						tag = HAM
-						tag = HSA
-						tag = MKL
-						tag = WOL
-						tag = STE
-						is_in_trade_league_with = HSA 
-					}
-					has_opinion = {
-						who = ROOT
-						value = 100
-					}
-				}
-				amount = 2
-			}
-			AND = {
-				is_rival = HSA				
-				custom_trigger_tooltip = {
-					tooltip = obj_humiliate_rival_tooltip
-					has_country_flag = humiliated_rival
-				}
-			}
-			HSA = {
-				exists = no
-			}
-			}
-		}
-		effect = {
-			add_dip_power = 100
-			trigger_mission_award_tooltip = {
-				tooltip = ned_if_we_rivaled_tt
-				trigger = is_rival
-				triggervalue = HSA
-			}
-			tooltip = {
-			add_casus_belli = {
-				target = HSA
-				type = cb_trade_conflict
-				months = 120
-			}
-			}
-			hidden_effect = {
-				if = { 
-					limit = {
-						is_rival = HSA		
-					}
-					add_casus_belli = {
-						target = HSA
-						type = cb_trade_conflict
-						months = 120
-					}
-				}
-			}
-		}
-		ai_weight = {
-			factor = 500	#Historical mission
-		}
-	}
-	
-	
-	dom_ned_nordic_lumber = {
-		icon = mission_conquer_norway
-		required_missions = { dom_ned_hanseatic_relations }
-		position = 7
-		completed_by = 1550.1.1
-		
-		#provinces_to_highlight = {
-		#	province_id = 1975
-		#}
-		trigger = {
-			1975 = {
-				trade_share = {
-					country = ROOT
-					share = 15
-				}
-			}
-			trading_part = {
-				trade_goods = naval_supplies
-				value = 0.03
-			}
-		}
-		effect = {
-			add_country_modifier = {
-				name = ned_nordic_lumber
-				duration = 7300
-			}
-		}
-	}
-	
-	dom_ned_the_swedes = {
-		icon = mission_swedish_independence
-		required_missions = { dom_ned_nordic_lumber }
-		position = 8
-		completed_by = 1550.1.1
-		
-		provinces_to_highlight = {
-			is_capital_of = SWE 
-		}
-		trigger = {
-			if = { limit = { SWE = { exists = YES } }
-				OR = {
-					AND = {
-						alliance_with = SWE				
-						4163 = {
-							owned_by = SWE
-						}
-					}
-					AND = {
-						is_rival = SWE
-						SWE = { 
-							great_power_rank = 7
-						}
-					}
-				}
-			}
-			else = {
-				any_country = {
-					culture_group = scandinavian
-					great_power_rank = 7
-				}
-			}
-		}
-		effect = {
-			trigger_mission_award_tooltip = {
-				tooltip = ned_swedes_tt
-				trigger = alliance_with
-				triggervalue = SWE
-			}
-			tooltip = {
-				4163 = {
-					change_province_name = "Göteborg"
-					change_culture = dutch
-					add_base_production = 2
-				}
-				add_country_modifier = {
-					name = ned_nordic_lumber
-					duration = -1
-				}
-			}
-			trigger_mission_award_tooltip = {
-				tooltip = ned_swedes_alt_tt
-				trigger = is_rival
-				triggervalue = SWE
-			}
-			tooltip = {
-				add_power_projection = {
-					type = mission_rewards_power_projection
-					amount = 10
-				}
-			}	
-			hidden_effect = {
-				if = {
-					limit = {
-						alliance_with = SWE
-					}
-					4163 = {
-						change_province_name = "Göteborg"
-						change_culture = dutch
-						add_base_production = 2
-					}
-					add_country_modifier = {
-						name = ned_nordic_lumber
-						duration = -1
-					}
-				}
-				if = {
-					limit = {
-						is_rival = SWE
-					}
-					add_power_projection = {
-						type = mission_rewards_power_projection
-						amount = 25
-					}
-				}
-			}
-		}
-	}	
-}
-
-dom_ned_economy_4_group = {
-	slot = 4
-	generic = no
-	ai = yes
-	potential = {
-		OR = {
-			tag = NED
-			tag = HOL
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = EFR
-			tag = GRN
-			tag = IJS
-			tag = VOC
-		}
-		NOT = {
-			was_tag = BRB
-			was_tag = FLA
-			was_tag = HAI
-			was_tag = LUX
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-	}
-	has_country_shield = yes
-	
-	
-	dom_ned_moedernegotie = {
-		icon = support_the_bulk_trades
-		required_missions = { dom_ned_hanseatic_relations }
-		position = 7
-		completed_by = 1550.1.1
-		
-		provinces_to_highlight = {
-			province_id = 45
-		}
-		trigger = {
-			45 = {
-				trade_share = {
-					country = ROOT
-					share = 15
-				}
-			}
-			trading_part = {
-				trade_goods = grain
-				value = 0.05
-			}
-		}
-		effect = {
-			#add_power_projection = 10
-			if = {
-				limit = { 
-					capital_scope = {
-						province_has_center_of_trade_of_level = 1
-					}
-				}
-				add_center_of_trade_level = 1
-				add_treasury = 100				
-			}
-			else = {
-			custom_tooltip = moedernegotie_tt
-			if = {
-				limit = {
-					num_of_centers_of_trade = 1
-				}
-				custom_tooltip = BONUS_REWARD_YES
-			}
-			else = { custom_tooltip = BONUS_REWARD_NO }
-			tooltip = {
-				add_treasury = 100
-			}
-			random_owned_province = {
-				limit = {
-					province_has_center_of_trade_of_level = 1
-				}
-				add_center_of_trade_level = 1
-			}
-			custom_tooltip = mission_alternatively_tt
-			tooltip = {
-				add_treasury = 350
-			}
-			hidden_effect = {
-			if = {
-				limit = {
-					NOT = { 
-					num_of_centers_of_trade = 1
-					}
-				}
-				add_treasury = 350
-			}
-			}
-			}
-		}
-	}
-	
-	dom_ned_raid_medway = {
-		icon = mission_pirate_fleet
-		required_missions = { dom_ned_sea_beggars }
-		position = 8
-		completed_by = 1667.6.1
-		
-		trigger = { #check for war or something
-			253 = {
-				num_of_units_in_province = {
-					who = ROOT
-					type = marines
-					amount = 1
-				}
-			}
-			#any_war_enemy_country = {
-			#	any_owned_province = {
-			#		has_port = yes
-			#		is_controlled_by = ROOT
-			#	}
-			#}
-		}
-		effect = {
-			#add_country_modifier = {
-			#name = 
-			#duration = -1
-			#}
-		}
-	}
-	
-	dom_ned_five_admiralities = {
-		icon = challenge_spanish_power
-		required_missions = { dom_ned_zeemacht }
-		position = 9
-		
-		trigger = {
-			grand_shipyard = 5
-		}
-		effect = {
-			#add_country_modifier = {
-			#name = 
-			#duration = 7300
-			#}
-			
-			#max_flagships = 4
-		}
-	}
-}
-
-dom_ned_slot2_ned_fla_branch = {
-	slot = 3
-	generic = no
-	ai = yes
-	potential_on_load = {
-		has_dlc = "Emperor"
-	}
-	potential = {
-		has_dlc = "Emperor"
-		OR = {
-			tag = FLA
-			tag = BRB
-			tag = HAI
-			tag = LUX
-			AND = {
-				tag = NED
-				OR = {
-					was_tag = FLA
-					was_tag = BRB
-					was_tag = HAI
-					was_tag = LUX
-				}
-			}
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-	}
-	has_country_shield = yes
-	
-	dom_ned_cloth_industry = {
-		icon = mission_entrepot_of_india
-		required_missions = { }
-		position = 5
-
-		provinces_to_highlight = {
-			trade_goods = cloth
-		}
-
-		trigger = { 
-			cloth = 3 marketplace = 2
-		}
-
-		effect = { 
-			#add_casus_belli = {
-			#	target = HSA
-			#	type = cb_trade_conflict
-			#	months = 120
-			#}
-			#45 = {
-			#	add_trade_modifier = {
-			#		who = ROOT
-			#		duration = 5475
-			#		power = 15
-			#		key = STRONG_MERCHANTS
-			#	}
-			#}
-			add_mercantilism = 2
-			1269 = {
-				add_trade_modifier = {
-					who = ROOT
-					duration = 9125
-					power = 25
-					key = STRONG_MERCHANTS
-				}
-			}
-		}
-	}
-	
-	dom_ned_english_wool = {
-		icon = support_the_bulk_trades
-		required_missions = { dom_ned_cloth_industry emp_ned_sea_beggars }
-		position = 6
-		#completed_by = 1550.1.1
-		
-		trigger = {
-			if = {
-				limit = {
-					NOT = {
-						exists = GBR
-					}
-				}
-				OR = {
-					AND = {
-						alliance_with = ENG
-						reverse_has_opinion = {
-							who = ENG
-							value = 100
-						}
-					}
-					is_rival = ENG
-				}
-			}
-			else_if = {
-				limit = { 
-					exists = GBR
-				}
-				OR = {
-					AND = {
-						alliance_with = GBR
-						reverse_has_opinion = {
-							who = GBR
-							value = 100
-						}
-					}
-					is_rival = GBR
-				}
-			}
-			else = {
-				wool = 4
-			}
-			1269 = { # English Channel
-				trade_share = {
-					country = ROOT
-					share = 10
-				}
-			}
-			trading_part = {
-				trade_goods = wool
-				value = 0.01
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					num_of_centers_of_trade = 1
-				}
-				custom_tooltip = BONUS_REWARD_YES
-			}
-			else = { custom_tooltip = BONUS_REWARD_NO }
-			tooltip = {
-				add_treasury = 100
-			}
-			random_owned_province = {
-				limit = {
-					OR = { province_has_center_of_trade_of_level = 1 province_has_center_of_trade_of_level = 2   }
-				}
-				add_center_of_trade_level = 1
-			}
-			custom_tooltip = mission_alternatively_tt
-			tooltip = {
-				add_treasury = 350
-			}
-			hidden_effect = {
-			if = {
-				limit = {
-					NOT = { 
-					num_of_centers_of_trade = 1
-					}
-				}
-				add_treasury = 350
-			}
-			}
-		}
-	}
-	
-	dom_fla_european_networks = {
-		icon = mission_alliances
-		required_missions = { dom_ned_english_wool }
-		position = 7
-				
-		trigger = {
-			calc_true_if = {
-				desc = fla_european_agents_tt
-				all_known_country = {
-					capital_scope = {
-						continent = europe
-					}
-					has_spy_network_from = {
-						who = ROOT
-						value = 25
-					}
-				}
-				amount = 3
-			}
-		}
-		effect = {
-			add_country_modifier = {
-				name = fla_european_agents_mod
-				duration = 9125
-			}
-		}
-		ai_weight = {
-			factor = 75	#Default
-		}
-	}
-}
-
-dom_ned_naval_branch = {
-	slot = 5
-	generic = no
-	ai = yes
-	potential_on_load = {
-		has_dlc = "Emperor"
-	}
-	potential = {
-		has_dlc = "Emperor"
-		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-	}
-	has_country_shield = yes
-	
-	dom_ned_build_up_navy = {
-		icon = mission_rb_scottish_north_sea_trade
-		required_missions = { }
-		position = 5
-		completed_by = 1480.1.1 #random date
-		
-		trigger = {
-			navy_size_percentage = 0.9
-			navy_size = 12
-		}
-		effect = {
-			add_sailors = 2000
-			add_navy_tradition = 10
-			define_admiral = {
-				shock = 4
-				fire = 4
-				manuever = 3
-				siege = 3
-			}
-		}
-	}
-	
-	dom_ned_fluyt = { #
-		icon = mission_entrepot_of_india
-		required_missions = { dom_ned_build_up_navy }
-		position = 6
-	
-		trigger = {
-			num_of_light_ship = 16
-			shipyard = 2
-		}
-		effect = {
-			#add decision to remove cannons from light ships for extra tradepower but no more combat power?
-			custom_tooltip = ned_fluyt_option_tt
-			#hidden_effect = {
-				set_country_flag = ned_fluyt_tradeship_true
-			#FILLER
-			add_country_modifier = {
-				name = "ned_sea_beggar_activity"
-				duration = 5475
-			}
-			
-			
-				# The Fluyte
-				#country_event = {
-					#id = flavor_hol.9
-		}
-	}
-	
-	dom_ned_sea_beggars = {
-		icon = mission_pirate_fleet
-		required_missions = { dom_ned_fluyt }
-		position = 7
-		completed_by = 1566.1.1
-		
-		trigger = { #check for war or something
-			any_war_enemy_country = {
-				any_owned_province = {
-					is_blockaded_by = ROOT
-				}
-			}
-			OR = {
-				war_with = BUR
-				war_with = SPA
-				war_with = HAB
-				any_rival_country = {
-					war_with = ROOT
-					is_great_power = yes
-				}
-			}
-		}
-		effect = {
-			tooltip = {
-				#random_owned_province = {
-					marine_infantry = ROOT
-					marine_infantry = ROOT
-					marine_infantry = ROOT
-				#}
-			}
-			add_country_modifier = {
-				name = ned_seabeggars
-				duration = 7300
-			}
-			hidden_effect = {
-			random_war_enemy_country = {
-				random_owned_province = {
-					limit = {
-						has_port = yes  	
-						NOT = {
-						border_distance = {
-							who = ROOT
-							distance = 100
-						} 
-						}
-						is_blockaded_by = ROOT
-					}
-					marine_infantry = ROOT
-					marine_infantry = ROOT
-					marine_infantry = ROOT
-				}
-				}
-				#random_owned_province = {
-				#	limit = { has_port = yes }
-				#	light_ship = ROOT
-				#}
-			}
-		}
-	}
-	
-	dom_ned_zeemacht = {
-		icon = challenge_spanish_power
-		required_missions = { dom_ned_sea_beggars }
-		position = 8
-		
-		trigger = {
-			OR = {
-			any_rival_country = {
-				is_great_power = yes
-				navy_size = 50
-				NOT = { navy_size = ROOT }
-			}
-			is_hegemon_of_type = naval_hegemon
-			}
-		}
-		effect = {
-			add_navy_tradition = 15
-			tooltip = {
-			add_country_modifier = {
-				name = ned_security_on_and_from_the_sea
-				duration = 5475
-			}
-			}
-			custom_tooltip = ned_naval_hegemon_tt
-			if = {
-				limit = {
-					is_hegemon_of_type = naval_hegemon
-				}
-				custom_tooltip = BONUS_REWARD_YES
-			}
-			else = { custom_tooltip = BONUS_REWARD_NO }
-			tooltip = {
-				add_country_modifier = {
-					name = ned_security_on_and_from_the_sea
-					duration = -1
-				}
-				#add_power_projection = 
-			}
-			hidden_effect = {
-				if = {
-					limit = {
-						is_hegemon_of_type = naval_hegemon
-					}
-					add_country_modifier = {
-						name = ned_security_on_and_from_the_sea
-						duration = -1
-					}
-				}
-				else = {
-					add_country_modifier = {
-						name = ned_security_on_and_from_the_sea
-						duration = 5475
-					}
-				}
-			}
-		}
-	}
-	
-	dom_ned_zeven_provincien = {
-		icon = challenge_spanish_power
-		required_missions = { dom_ned_zeemacht }
-		position = 9
-		
-		trigger = {
-			has_flagship = yes
-		}
-		effect = {
-			add_navy_tradition = 15
-		}
-	}
-}
-
 dom_ned_economy_1_group = {
 	slot = 1
 	generic = no
@@ -2483,7 +1712,349 @@ dom_ned_economy_2_group = {
 	#}
 }
 
-dom_ned_economy_1_flabrb_group = {
+dom_ned_economy_3_group = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = EFR
+			tag = GRN
+			tag = IJS
+			tag = VOC
+		}
+		NOT = {
+			was_tag = BRB
+			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_ned_kaasmarkten = {
+		icon = mission_entrepot_of_india
+		required_missions = { }
+		position = 5
+
+		provinces_to_highlight = {
+			trade_goods = livestock
+			has_discovered = ROOT
+		}
+
+		trigger = { 
+			livestock = 1 marketplace = 2
+		}
+
+		effect = { 
+			45 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = 9125
+					power = 25
+					key = STRONG_MERCHANTS
+				}
+			}
+		}
+	}
+	
+	dom_ned_hanseatic_relations = { #Holland-Wendish Wars or just any dutch city being part of the hansa league
+		icon = mission_rb_hanseatic_east
+		required_missions = { dom_ned_kaasmarkten }
+		position = 6
+		#completed_by = 1568.5.23 # Battle of Heiligerlee, first Dutch victory of the Eighty Years' War
+		
+		trigger = {
+			#add opposite as well later, probably humiliate or rival hanseatic ppl
+			OR = {
+			calc_true_if = {
+				all_country = {
+					OR = {
+						tag = BRE
+						tag = HAM
+						tag = HSA
+						tag = MKL
+						tag = WOL
+						tag = STE
+						is_in_trade_league_with = HSA 
+					}
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+				}
+				amount = 2
+			}
+			AND = {
+				is_rival = HSA				
+				custom_trigger_tooltip = {
+					tooltip = obj_humiliate_rival_tooltip
+					has_country_flag = humiliated_rival
+				}
+			}
+			HSA = {
+				exists = no
+			}
+			}
+		}
+		effect = {
+			add_dip_power = 100
+			trigger_mission_award_tooltip = {
+				tooltip = ned_if_we_rivaled_tt
+				trigger = is_rival
+				triggervalue = HSA
+			}
+			tooltip = {
+			add_casus_belli = {
+				target = HSA
+				type = cb_trade_conflict
+				months = 120
+			}
+			}
+			hidden_effect = {
+				if = { 
+					limit = {
+						is_rival = HSA		
+					}
+					add_casus_belli = {
+						target = HSA
+						type = cb_trade_conflict
+						months = 120
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	
+	dom_ned_nordic_lumber = {
+		icon = mission_conquer_norway
+		required_missions = { dom_ned_hanseatic_relations }
+		position = 7
+		completed_by = 1550.1.1
+		
+		#provinces_to_highlight = {
+		#	province_id = 1975
+		#}
+		trigger = {
+			1975 = {
+				trade_share = {
+					country = ROOT
+					share = 15
+				}
+			}
+			trading_part = {
+				trade_goods = naval_supplies
+				value = 0.03
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = ned_nordic_lumber
+				duration = 7300
+			}
+		}
+	}
+	
+	dom_ned_the_swedes = {
+		icon = mission_swedish_independence
+		required_missions = { dom_ned_nordic_lumber }
+		position = 8
+		completed_by = 1550.1.1
+		
+		provinces_to_highlight = {
+			is_capital_of = SWE 
+		}
+		trigger = {
+			if = { limit = { SWE = { exists = YES } }
+				OR = {
+					AND = {
+						alliance_with = SWE				
+						4163 = {
+							owned_by = SWE
+						}
+					}
+					AND = {
+						is_rival = SWE
+						SWE = { 
+							great_power_rank = 7
+						}
+					}
+				}
+			}
+			else = {
+				any_country = {
+					culture_group = scandinavian
+					great_power_rank = 7
+				}
+			}
+		}
+		effect = {
+			trigger_mission_award_tooltip = {
+				tooltip = ned_swedes_tt
+				trigger = alliance_with
+				triggervalue = SWE
+			}
+			tooltip = {
+				4163 = {
+					change_province_name = "Göteborg"
+					change_culture = dutch
+					add_base_production = 2
+				}
+				add_country_modifier = {
+					name = ned_nordic_lumber
+					duration = -1
+				}
+			}
+			trigger_mission_award_tooltip = {
+				tooltip = ned_swedes_alt_tt
+				trigger = is_rival
+				triggervalue = SWE
+			}
+			tooltip = {
+				add_power_projection = {
+					type = mission_rewards_power_projection
+					amount = 10
+				}
+			}
+			custom_tooltip = tooltip_wip
+			hidden_effect = {
+				if = {
+					limit = {
+						alliance_with = SWE
+					}
+					4163 = {
+						change_province_name = "Göteborg"
+						change_culture = dutch
+						add_base_production = 2
+					}
+					add_country_modifier = {
+						name = ned_nordic_lumber
+						duration = -1
+					}
+				}
+				if = {
+					limit = {
+						is_rival = SWE
+					}
+					add_power_projection = {
+						type = mission_rewards_power_projection
+						amount = 25
+					}
+				}
+			}
+		}
+	}	
+}
+
+dom_ned_economy_4_group = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = EFR
+			tag = GRN
+			tag = IJS
+			tag = VOC
+		}
+		NOT = {
+			was_tag = BRB
+			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	
+	dom_ned_moedernegotie = {
+		icon = support_the_bulk_trades
+		required_missions = { dom_ned_hanseatic_relations }
+		position = 7
+		completed_by = 1550.1.1
+		
+		provinces_to_highlight = {
+			province_id = 45
+		}
+		trigger = {
+			45 = {
+				trade_share = {
+					country = ROOT
+					share = 15
+				}
+			}
+			trading_part = {
+				trade_goods = grain
+				value = 0.05
+			}
+		}
+		effect = {
+			#add_power_projection = 10
+			if = {
+				limit = { 
+					capital_scope = {
+						province_has_center_of_trade_of_level = 1
+					}
+				}
+				add_center_of_trade_level = 1
+				add_treasury = 100				
+			}
+			else = {
+			custom_tooltip = moedernegotie_tt
+			if = {
+				limit = {
+					num_of_centers_of_trade = 1
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_treasury = 100
+			}
+			random_owned_province = {
+				limit = {
+					province_has_center_of_trade_of_level = 1
+				}
+				add_center_of_trade_level = 1
+			}
+			custom_tooltip = mission_alternatively_tt
+			tooltip = {
+				add_treasury = 350
+			}
+			hidden_effect = {
+			if = {
+				limit = {
+					NOT = { 
+					num_of_centers_of_trade = 1
+					}
+				}
+				add_treasury = 350
+			}
+			}
+			}
+		}
+	}
+}
+	
+fla_economy_1_branch = {
 	slot = 1
 	generic = no
 	ai = yes
@@ -2508,9 +2079,39 @@ dom_ned_economy_1_flabrb_group = {
 	}
 	has_country_shield = yes
 	
+	fla_fund_artists = {
+		icon = mission_sail_to_the_east_indies
+		required_missions = { fla_leuven_university }
+		position = 7
+		#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
+		
+		trigger = {
+			artist = 4
+			monthly_income = 100
+		}
+		effect = {
+			custom_tooltip = ned_artist_option_tt
+			#hidden_effect = {
+			set_country_flag = dutch_comission_art_decision_true
+
+
+		
+			#define_advisor = {
+			#	type = artist
+			#	name = "Johannes Vermeer"
+			#	culture = dutch
+			#	discount = yes
+			#	skill = 4
+			#	#location = 92 #Brabant
+			#}
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
 }
 
-dom_ned_economy_2_flabrb_group = {
+fla_economy_2_branch = {
 	slot = 2
 	generic = no
 	ai = yes
@@ -2569,7 +2170,7 @@ dom_ned_economy_2_flabrb_group = {
 		}
 	}
 	
-	dom_ned_brbfla_cartography = {
+	fla_cartography = {
 		icon = mission_sail_to_the_east_indies
 		required_missions = { fla_leuven_university }
 		position = 7
@@ -2598,6 +2199,655 @@ dom_ned_economy_2_flabrb_group = {
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
+		}
+	}
+}
+
+fla_economy_3_branch = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Emperor"
+	}
+	potential = {
+		has_dlc = "Emperor"
+		OR = {
+			tag = FLA
+			tag = BRB
+			tag = HAI
+			tag = LUX
+			AND = {
+				tag = NED
+				OR = {
+					was_tag = FLA
+					was_tag = BRB
+					was_tag = HAI
+					was_tag = LUX
+				}
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_ned_cloth_industry = {
+		icon = mission_entrepot_of_india
+		required_missions = { }
+		position = 5
+
+		provinces_to_highlight = {
+			trade_goods = cloth
+		}
+
+		trigger = { 
+			cloth = 3 marketplace = 2
+		}
+
+		effect = { 
+			#add_casus_belli = {
+			#	target = HSA
+			#	type = cb_trade_conflict
+			#	months = 120
+			#}
+			#45 = {
+			#	add_trade_modifier = {
+			#		who = ROOT
+			#		duration = 5475
+			#		power = 15
+			#		key = STRONG_MERCHANTS
+			#	}
+			#}
+			add_mercantilism = 2
+			1269 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = 9125
+					power = 25
+					key = STRONG_MERCHANTS
+				}
+			}
+		}
+	}
+	fla_hanseatic_relations = { #Holland-Wendish Wars or just any dutch city being part of the hansa league
+		icon = mission_rb_hanseatic_east
+		required_missions = { dom_ned_cloth_industry }
+		position = 6
+		#completed_by = 1568.5.23 # Battle of Heiligerlee, first Dutch victory of the Eighty Years' War
+		
+		trigger = {
+			#add opposite as well later, probably humiliate or rival hanseatic ppl
+			OR = {
+			calc_true_if = {
+				all_country = {
+					OR = {
+						tag = BRE
+						tag = HAM
+						tag = HSA
+						tag = MKL
+						tag = WOL
+						tag = STE
+						is_in_trade_league_with = HSA 
+					}
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+				}
+				amount = 2
+			}
+			AND = {
+				is_rival = HSA				
+				custom_trigger_tooltip = {
+					tooltip = obj_humiliate_rival_tooltip
+					has_country_flag = humiliated_rival
+				}
+			}
+			HSA = {
+				exists = no
+			}
+			}
+		}
+		effect = {
+			add_dip_power = 100
+			trigger_mission_award_tooltip = {
+				tooltip = ned_if_we_rivaled_tt
+				trigger = is_rival
+				triggervalue = HSA
+			}
+			tooltip = {
+			add_casus_belli = {
+				target = HSA
+				type = cb_trade_conflict
+				months = 120
+			}
+			}
+			hidden_effect = {
+				if = { 
+					limit = {
+						is_rival = HSA		
+					}
+					add_casus_belli = {
+						target = HSA
+						type = cb_trade_conflict
+						months = 120
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	fla_nordic_lumber = {
+		icon = mission_conquer_norway
+		required_missions = { fla_hanseatic_relations }
+		position = 7
+		completed_by = 1550.1.1
+		
+		#provinces_to_highlight = {
+		#	province_id = 1975
+		#}
+		trigger = {
+			1975 = {
+				trade_share = {
+					country = ROOT
+					share = 15
+				}
+			}
+			trading_part = {
+				trade_goods = naval_supplies
+				value = 0.03
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = ned_nordic_lumber
+				duration = 7300
+			}
+		}
+	}
+	
+	fla_the_swedes = {
+		icon = mission_swedish_independence
+		required_missions = { fla_nordic_lumber }
+		position = 8
+		completed_by = 1550.1.1
+		
+		provinces_to_highlight = {
+			is_capital_of = SWE 
+		}
+		trigger = {
+			if = { limit = { SWE = { exists = YES } }
+				OR = {
+					AND = {
+						alliance_with = SWE				
+						4163 = {
+							owned_by = SWE
+						}
+					}
+					AND = {
+						is_rival = SWE
+						SWE = { 
+							great_power_rank = 7
+						}
+					}
+				}
+			}
+			else = {
+				any_country = {
+					culture_group = scandinavian
+					great_power_rank = 7
+				}
+			}
+		}
+		effect = {
+			trigger_mission_award_tooltip = {
+				tooltip = ned_swedes_tt
+				trigger = alliance_with
+				triggervalue = SWE
+			}
+			tooltip = {
+				4163 = {
+					change_province_name = "Göteborg"
+					change_culture = dutch
+					add_base_production = 2
+				}
+				add_country_modifier = {
+					name = ned_nordic_lumber
+					duration = -1
+				}
+			}
+			trigger_mission_award_tooltip = {
+				tooltip = ned_swedes_alt_tt
+				trigger = is_rival
+				triggervalue = SWE
+			}
+			tooltip = {
+				add_power_projection = {
+					type = mission_rewards_power_projection
+					amount = 10
+				}
+			}
+			custom_tooltip = tooltip_wip
+			hidden_effect = {
+				if = {
+					limit = {
+						alliance_with = SWE
+					}
+					4163 = {
+						change_province_name = "Göteborg"
+						change_culture = dutch
+						add_base_production = 2
+					}
+					add_country_modifier = {
+						name = ned_nordic_lumber
+						duration = -1
+					}
+				}
+				if = {
+					limit = {
+						is_rival = SWE
+					}
+					add_power_projection = {
+						type = mission_rewards_power_projection
+						amount = 25
+					}
+				}
+			}
+		}
+	}
+}
+
+fla_economy_4_branch = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Emperor"
+	}
+	potential = {
+		has_dlc = "Emperor"
+		OR = {
+			tag = FLA
+			tag = BRB
+			tag = HAI
+			tag = LUX
+			AND = {
+				tag = NED
+				OR = {
+					was_tag = FLA
+					was_tag = BRB
+					was_tag = HAI
+					was_tag = LUX
+				}
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_ned_english_wool = {
+		icon = support_the_bulk_trades
+		required_missions = { dom_ned_cloth_industry emp_ned_sea_beggars }
+		position = 6
+		#completed_by = 1550.1.1
+		
+		trigger = {
+			if = {
+				limit = {
+					NOT = {
+						exists = GBR
+					}
+				}
+				OR = {
+					AND = {
+						alliance_with = ENG
+						reverse_has_opinion = {
+							who = ENG
+							value = 100
+						}
+					}
+					is_rival = ENG
+				}
+			}
+			else_if = {
+				limit = { 
+					exists = GBR
+				}
+				OR = {
+					AND = {
+						alliance_with = GBR
+						reverse_has_opinion = {
+							who = GBR
+							value = 100
+						}
+					}
+					is_rival = GBR
+				}
+			}
+			else = {
+				wool = 4
+			}
+			1269 = { # English Channel
+				trade_share = {
+					country = ROOT
+					share = 10
+				}
+			}
+			trading_part = {
+				trade_goods = wool
+				value = 0.01
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					num_of_centers_of_trade = 1
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_treasury = 100
+			}
+			random_owned_province = {
+				limit = {
+					OR = { province_has_center_of_trade_of_level = 1 province_has_center_of_trade_of_level = 2   }
+				}
+				add_center_of_trade_level = 1
+			}
+			custom_tooltip = mission_alternatively_tt
+			tooltip = {
+				add_treasury = 350
+			}
+			hidden_effect = {
+			if = {
+				limit = {
+					NOT = { 
+					num_of_centers_of_trade = 1
+					}
+				}
+				add_treasury = 350
+			}
+			}
+		}
+	}
+	
+	dom_fla_european_networks = {
+		icon = mission_alliances
+		required_missions = { dom_ned_english_wool }
+		position = 7
+				
+		trigger = {
+			calc_true_if = {
+				desc = fla_european_agents_tt
+				all_known_country = {
+					capital_scope = {
+						continent = europe
+					}
+					has_spy_network_from = {
+						who = ROOT
+						value = 25
+					}
+				}
+				amount = 3
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = fla_european_agents_mod
+				duration = 9125
+			}
+		}
+		ai_weight = {
+			factor = 75	#Default
+		}
+	}
+}
+
+dom_ned_naval_4_branch = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Emperor"
+	}
+	potential = {
+		has_dlc = "Emperor"
+		OR = {
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_ned_five_admiralities = {
+		icon = challenge_spanish_power
+		required_missions = { dom_ned_sea_beggars }
+		position = 8
+		
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				has_building = shipyard
+				has_building = dock
+			}
+			OR = {
+				num_of_owned_provinces_with = {
+					value = 1
+					has_manufactory_trigger = yes
+					OR = {
+						trade_goods = naval_supplies
+						trade_goods = fish
+						trade_goods = salt
+					}
+				}
+				impressment_offices = 1
+			}
+			navy_tradition = 50
+		}
+		effect = {
+			add_country_modifier = {
+				name = ned_5_admiralities
+				duration = -1
+			}
+			random_owned_province = {
+				limit = { has_port = yes }
+				create_flagship = {    
+					name = "De Zeven Provinciën"
+					type = heavy_ship
+				}
+			}
+		}
+	}
+}
+	
+dom_ned_naval_5_branch = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Emperor"
+	}
+	potential = {
+		has_dlc = "Emperor"
+		OR = {
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_ned_build_up_navy = {
+		icon = mission_rb_scottish_north_sea_trade
+		required_missions = { }
+		position = 5
+		completed_by = 1480.1.1 #random date
+		
+		trigger = {
+			navy_size_percentage = 0.9
+			navy_size = 12
+		}
+		effect = {
+			add_sailors = 2000
+			add_navy_tradition = 10
+			define_admiral = {
+				shock = 4
+				fire = 4
+				manuever = 3
+				siege = 3
+			}
+		}
+	}
+	
+	dom_ned_fluyt = { #
+		icon = mission_entrepot_of_india
+		required_missions = { dom_ned_build_up_navy }
+		position = 6
+	
+		trigger = {
+			num_of_light_ship = 16
+			shipyard = 2
+		}
+		effect = {
+			#add decision to remove cannons from light ships for extra tradepower but no more combat power?
+			custom_tooltip = ned_fluyt_option_tt
+			#hidden_effect = {
+				set_country_flag = ned_fluyt_tradeship_true
+			#FILLER
+			add_country_modifier = {
+				name = "ned_sea_beggar_activity"
+				duration = 5475
+			}
+			
+			
+				# The Fluyte
+				#country_event = {
+					#id = flavor_hol.9
+		}
+	}
+	
+	dom_ned_sea_beggars = {
+		icon = mission_pirate_fleet
+		required_missions = { dom_ned_fluyt }
+		position = 7
+		completed_by = 1566.1.1
+		
+		trigger = { #check for war or something
+			any_war_enemy_country = {
+				any_owned_province = {
+					is_blockaded_by = ROOT
+				}
+			}
+			OR = {
+				war_with = BUR
+				war_with = SPA
+				war_with = HAB
+				any_rival_country = {
+					war_with = ROOT
+					is_great_power = yes
+				}
+			}
+		}
+		effect = {
+			tooltip = {
+				#random_owned_province = {
+					marine_infantry = ROOT
+					marine_infantry = ROOT
+					marine_infantry = ROOT
+				#}
+			}
+			add_country_modifier = {
+				name = ned_seabeggars
+				duration = 7300
+			}
+			hidden_effect = {
+			random_war_enemy_country = {
+				random_owned_province = {
+					limit = {
+						has_port = yes  	
+						NOT = {
+						border_distance = {
+							who = ROOT
+							distance = 100
+						} 
+						}
+						is_blockaded_by = ROOT
+					}
+					marine_infantry = ROOT
+					marine_infantry = ROOT
+					marine_infantry = ROOT
+				}
+				}
+				#random_owned_province = {
+				#	limit = { has_port = yes }
+				#	light_ship = ROOT
+				#}
+			}
+		}
+	}
+	
+	dom_ned_zeemacht = {
+		icon = challenge_spanish_power
+		required_missions = { dom_ned_sea_beggars }
+		position = 8
+		
+		trigger = {
+			OR = {
+			any_rival_country = {
+				is_great_power = yes
+				navy_size = 50
+				NOT = { navy_size = ROOT }
+			}
+			is_hegemon_of_type = naval_hegemon
+			}
+		}
+		effect = {
+			add_navy_tradition = 15
+			tooltip = {
+			add_country_modifier = {
+				name = ned_security_on_and_from_the_sea
+				duration = 5475
+			}
+			}
+			custom_tooltip = ned_naval_hegemon_tt
+			if = {
+				limit = {
+					is_hegemon_of_type = naval_hegemon
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_country_modifier = {
+					name = ned_security_on_and_from_the_sea
+					duration = -1
+				}
+				#add_power_projection = 
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						is_hegemon_of_type = naval_hegemon
+					}
+					add_country_modifier = {
+						name = ned_security_on_and_from_the_sea
+						duration = -1
+					}
+				}
+				else = {
+					add_country_modifier = {
+						name = ned_security_on_and_from_the_sea
+						duration = 5475
+					}
+				}
+			}
 		}
 	}
 }

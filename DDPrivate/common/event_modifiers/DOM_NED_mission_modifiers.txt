@@ -156,3 +156,7 @@ voc_investments_moluccas = {
 	trade_company_investment_cost = -0.1
 	center_of_trade_upgrade_cost = -0.1 
 }
+
+ned_5_admiralities = {
+	max_flagships = 2 #4
+}

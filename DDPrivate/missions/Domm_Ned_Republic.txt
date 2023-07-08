@@ -26,7 +26,10 @@ dom_ned_united_republic_slot_3a_branch = {
 		
 		effect = {
 			#country event
-			add_prestige = 5
+			add_prestige_or_monarch_power = { amount = 5 }
+			country_event = {
+				id = flavor_hol.3502
+			}
 		}
 	
 	}
@@ -421,209 +424,6 @@ dom_ned_united_republic_slot_2_branch = {
 			}
 		}
 	}
-	
-	dom_ned_the_glorious_revolution = {
-		icon = the_glorious_revolution
-		required_missions = { dom_ned_control_of_the_state }
-		position = 21
-		completed_by = 1689.1.1
-		
-		ai_weight = {
-			factor = 3
-			modifier = {
-				factor = 0
-				home_counties_area = {
-					owner = {
-						alliance_with = ROOT
-					}
-				}
-			}
-		}
-		
-		provinces_to_highlight = {
-			OR = {
-				area = home_counties_area
-				area = east_anglia_area
-				area = east_midlands_area
-			}
-			NOT = { country_or_non_sovereign_subject_holds = ROOT }
-		}
-		trigger = {
-			home_counties_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			east_anglia_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			east_midlands_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-		}
-		effect = {
-			1269 = {
-				add_trade_modifier = {
-					who = root
-					duration = 7300
-					power = 30
-					key = DUTCH_CHANNEL_SUPREMACY
-				}
-			}
-			if = {
-				limit = {
-					OR = {
-						has_reform = dutch_republic
-						has_reform = states_general_reform
-					}
-				}
-				change_statists_vs_orangists = 0.2
-			}
-			else_if = {
-				limit = {
-					government = monarchy
-					NOT = { has_reform = states_general_reform }
-				}
-				add_legitimacy = 20
-			}
-			else_if = {
-				limit = {
-					government = republic
-					NOT = { has_reform = states_general_reform }
-				}
-				add_republican_tradition = 20
-			}
-			else = {
-				add_prestige = 10
-				add_adm_power = 100
-			}
-		}
-	}
-	
-	dom_ned_defeat_the_jacobites = {
-		icon = mission_rb_rein_in_the_highland_clans
-		required_missions = { dom_ned_the_glorious_revolution }
-		position = 22
-		completed_by = 1689.1.1
-		
-		ai_weight = {
-			factor = 3
-			modifier = {
-				factor = 0
-				home_counties_area = {
-					owner = {
-						alliance_with = ROOT
-					}
-				}
-			}
-		}
-		
-		provinces_to_highlight = {
-			OR = {
-				area = lowlands_area
-				area = highlands_area
-				area = kingdom_of_the_isles_area
-				area = ulster_area
-				area = leinster_area
-				area = connacht_area
-			}
-			NOT = { country_or_non_sovereign_subject_holds = ROOT }
-		}
-		trigger = {
-			lowlands_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			highlands_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			kingdom_of_the_isles_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			ulster_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			leinster_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			connacht_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					OR = {
-						has_reform = dutch_republic
-						has_reform = states_general_reform
-					}
-				}
-				change_statists_vs_orangists = 0.2
-			}
-			else_if = {
-				limit = {
-					government = monarchy
-					NOT = { has_reform = states_general_reform }
-				}
-				add_legitimacy = 20
-			}
-			else_if = {
-				limit = {
-					government = republic
-					NOT = { has_reform = states_general_reform }
-				}
-				add_republican_tradition = 20
-			}
-			else = {
-				add_prestige = 10
-				add_adm_power = 100
-			}
-		}
-	}
-	
-	dom_ned_league_of_augsburg = {
-		icon = the_glorious_revolution
-		required_missions = { dom_ned_defeat_the_jacobites }
-		position = 23
-		completed_by = 1689.1.1
-		
-		ai_weight = {
-			factor = 3
-			modifier = {
-				factor = 0
-				home_counties_area = {
-					owner = {
-						alliance_with = ROOT
-					}
-				}
-			}
-		}
-		
-		provinces_to_highlight = {
-			#any_province = {
-			#	owner = { great_power_rank = 8 }
-			#}
-			#owner = { great_power_rank = 1 }
-			is_capital = yes
-		}
-		trigger = {
-			if = { limit = { NOT = { great_power_rank = 1 } } 
-				total_development = 2000
-			}
-			if = { limit = { great_power_rank = 1 } 
-				total_development = 3000
-			}
-		}
-		effect = {
-		
-		}
-	}
 }
 
 dom_ned_statists-orangist_branch_slot_2_branch = {
@@ -869,25 +669,37 @@ dom_ned_united_republic_slot_3_branch = {
 		#completed_by
 		
 		trigger = {
-			OR = {
-				any_country = {
-					is_part_of_hre = yes
+			if = {
+				limit = {
 					OR = {
-						AND = {
-							government = monarchy
-							dynasty = ROOT
-						}
+						government = monarchy
+						has_reform = dutch_republic
 					}
 				}
-				emperor = { 
-					trust = { who = ROOT value = 90 } 
+				OR = {
+				any_country = {
+					is_part_of_hre = yes
+					dynasty = ROOT
 				}
-				has_reform = dutch_republic
+				dynasty = "von Nassau"
+				dynasty = "van Oranje"
+				}
+			}
+			else = {
+			OR = {
+				emperor = {
+					trust = { who = ROOT value = 90 }
+				}
+				HSA = {
+					trust = { who = ROOT value = 90 }
+				}
+			}
 			}
 			#something with either relations with emperor or friendship with protestants or dynastic ties like with nassau
 		}
 		effect = {
-			add_prestige = 10
+			add_prestige_or_monarch_power = { amount = 10 }
+			custom_tooltip = tooltip_wip
 			#filler
 			#diplomatic relations
 			#probably a branch mission
@@ -901,6 +713,17 @@ dom_ned_united_republic_slot_3_branch = {
 		#completed_by
 		
 		#maybe better as a branch mission
+		
+		provinces_to_highlight = {
+			OR = {
+				area = lower_rhineland_area
+				area = north_rhine_area
+				area = westphalia_area
+				area = north_westphalia_area
+				area = hesse_area
+				area = weser_area
+			}
+		}
 		
 		trigger = {
 			OR = {
@@ -943,6 +766,22 @@ dom_ned_united_republic_slot_3_branch = {
 		
 		#maybe better as a branch mission
 		
+		provinces_to_highlight = {
+			OR = {
+				trade_goods = coal
+				any_owned_province = {
+					OR = {
+						area = lower_rhineland_area
+						area = north_rhine_area
+						area = westphalia_area
+						area = north_westphalia_area
+						area = hesse_area
+						area = weser_area
+					}
+				}
+			}
+		}
+		
 		trigger = {
 			OR = {
 				AND = {
@@ -980,3 +819,294 @@ dom_ned_united_republic_slot_3_branch = {
 		}
 	}
 }
+
+dom_ned_united_republic_slot_4_branch = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Emperor"
+	}
+	potential = {
+		has_dlc = "Emperor"
+		tag = NED
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_ned_raid_medway = {
+		icon = mission_pirate_fleet
+		required_missions = { dom_ned_form_dutch_republic }
+		position = 19
+		completed_by = 1667.6.1
+		
+		trigger = { #check for war or something
+			235 = {
+				num_of_units_in_province = {
+					who = ROOT
+					type = marine_infantry
+					amount = 1
+				}
+			}
+			num_of_captured_ships_with_boarding_doctrine = 5
+			#any_war_enemy_country = {
+			#	any_owned_province = {
+			#		has_port = yes
+			#		is_controlled_by = ROOT
+			#	}
+			#}
+		}
+		effect = {			
+			if = {
+				limit = {
+					exists = ENG
+					NOT = { exists = GBR }
+					ENG = { 
+						valid_for_personal_unions_trigger = yes
+					}
+					religion_group = christian
+					OR = {
+						AND = {
+							has_dlc = "Res Publica"
+							has_states_general_mechanic = yes
+							is_orangists_in_power = yes
+						}
+						government = monarchy
+					}
+				}
+				add_casus_belli = {
+					type = cb_restore_personal_union
+					months = 300
+					target = ENG
+				}
+			}
+			else_if = {
+				limit = {
+					exists = GBR
+					GBR = {
+						valid_for_personal_unions_trigger = yes
+					}
+					religion_group = christian
+					OR = {
+						AND = {
+							has_dlc = "Res Publica"
+							has_states_general_mechanic = yes
+							is_orangists_in_power = yes
+						}
+						government = monarchy
+					}
+				}
+				add_casus_belli = {
+					type = cb_restore_personal_union
+					months = 300
+					target = GBR
+				}
+			}
+			else = {
+				home_counties_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT	}
+					}
+					add_permanent_claim = ROOT
+				}
+				east_anglia_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT	}
+					}
+					add_permanent_claim = ROOT
+				}
+				east_midlands_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT	}
+					}
+					add_permanent_claim = ROOT
+				}
+			}
+		}
+	}
+	
+	dom_ned_the_glorious_revolution = {
+		icon = the_glorious_revolution
+		required_missions = { dom_ned_raid_medway }
+		position = 20
+		completed_by = 1689.1.1
+		
+		ai_weight = {
+			factor = 3
+			modifier = {
+				factor = 0
+				home_counties_area = {
+					owner = {
+						alliance_with = ROOT
+					}
+				}
+			}
+		}
+		
+		provinces_to_highlight = {
+			OR = {
+				area = home_counties_area
+				area = east_anglia_area
+				area = east_midlands_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		trigger = {
+			home_counties_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			east_anglia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			east_midlands_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			1269 = {
+				add_trade_modifier = {
+					who = root
+					duration = 7300
+					power = 30
+					key = DUTCH_CHANNEL_SUPREMACY
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_reform = dutch_republic
+						has_reform = states_general_reform
+					}
+				}
+				change_statists_vs_orangists = 0.2
+			}
+			else_if = {
+				limit = {
+					government = monarchy
+					NOT = { has_reform = states_general_reform }
+				}
+				add_legitimacy = 20
+			}
+			else_if = {
+				limit = {
+					government = republic
+					NOT = { has_reform = states_general_reform }
+				}
+				add_republican_tradition = 20
+			}
+			else = {
+				add_prestige_or_monarch_power = { amount = 10 }
+ 				add_adm_power = 100
+			}
+		}
+	}
+	
+	dom_ned_defeat_the_jacobites = {
+		icon = mission_rb_rein_in_the_highland_clans
+		required_missions = { dom_ned_the_glorious_revolution }
+		position = 21
+		completed_by = 1689.1.1
+				
+		provinces_to_highlight = {
+			OR = {
+				area = lowlands_area
+				area = highlands_area
+				area = kingdom_of_the_isles_area
+				area = ulster_area
+				area = leinster_area
+				area = connacht_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		trigger = {
+			lowlands_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			highlands_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			kingdom_of_the_isles_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			ulster_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			leinster_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			connacht_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_reform = dutch_republic
+						has_reform = states_general_reform
+					}
+				}
+				change_statists_vs_orangists = 0.2
+			}
+			else_if = {
+				limit = {
+					government = monarchy
+					NOT = { has_reform = states_general_reform }
+				}
+				add_legitimacy = 20
+			}
+			else_if = {
+				limit = {
+					government = republic
+					NOT = { has_reform = states_general_reform }
+				}
+				add_republican_tradition = 20
+			}
+			else = {
+				add_prestige_or_monarch_power = { amount = 10 }
+				add_adm_power = 100
+			}
+		}
+	}
+	
+	dom_ned_league_of_augsburg = {
+		icon = the_glorious_revolution
+		required_missions = { dom_ned_defeat_the_jacobites }
+		position = 22
+		completed_by = 1689.1.1
+		
+		provinces_to_highlight = {
+			#any_province = {
+			#	owner = { great_power_rank = 8 }
+			#}
+			#owner = { great_power_rank = 1 }
+			is_capital = yes
+		}
+		trigger = {
+			if = { limit = { NOT = { great_power_rank = 1 } } 
+				total_development = 2000
+			}
+			if = { limit = { great_power_rank = 1 } 
+				total_development = 3000
+			}
+		}
+		effect = {
+		
+		}
+	}
+}
+	
+	

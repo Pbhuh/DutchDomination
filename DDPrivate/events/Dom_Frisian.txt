@@ -503,6 +503,7 @@ country_event = { #Magna Frisia
 			limit = { NOT = { government = republic } }
 			change_government = republic
 		}
+		add_republican_tradition = 25
 	}
 	option = {
 		name = "dom_frisian.8.b" #Monarchy
@@ -518,6 +519,9 @@ country_event = { #Magna Frisia
 			}
 			define_ruler = {
 				dynasty = event_target:dynasty_found
+				change_adm = 2
+				change_dip = 2
+				change_mil = 2
 				claim = 95
 			}
 		}
@@ -543,12 +547,18 @@ country_event = { #Magna Frisia
 			}
 			define_ruler = {
 				dynasty = event_target:dynasty_found
+				change_adm = 2
+				change_dip = 2
+				change_mil = 2
+				fixed = no
 				claim = 95
 			}
 		}
 		else = {
 			define_ruler = {
-				dynasty = event_target:dynasty_found
+				adm = 2
+				dip = 2
+				mil = 2
 				claim = 95
 			}
 		}
@@ -574,11 +584,13 @@ country_event = { #Magna Frisia
 			limit = { NOT = { government = monarchy } }
 			change_government = monarchy
 		}
-		else = {
-			define_ruler = {
-				dynasty = "Folcwalding"
-				claim = 95
-			}
+		define_ruler = {
+			dynasty = "Folcwalding"
+			change_adm = 2
+			change_dip = 2
+			change_mil = 2
+			fixed = no
+			claim = 95
 		}
 		if = {
 			limit = {
@@ -617,6 +629,7 @@ country_event = { #Magna Frisia
 			set_imperial_incident = incident_king_in_frisia
 		}
 		else = {
+			elector = yes
 			set_government_rank = 2
 			add_prestige = 20
 			add_legitimacy = 20
@@ -637,6 +650,7 @@ country_event = { #Magna Frisia
 			set_imperial_incident = incident_king_in_frisia
 			}
 			else = {
+				elector = yes
 				set_government_rank = 2
 				add_prestige = 20
 				add_legitimacy = 20

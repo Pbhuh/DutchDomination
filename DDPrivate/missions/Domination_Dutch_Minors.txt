@@ -25,33 +25,9 @@ dom_ned_slot2_group = {
 		}
 		
 		trigger = {
-			#sort out trigger later
-			#OR = {
-			#	AND = {
-			#		is_neighbor_of = BUR
-			#		has_opinion = {
-			#			who = BUR
-			#			value = 100
-			#		}
-			#	}
-			#	AND = {
-			#		is_neighbor_of = BUR
-			#		is_threat = BUR
-			#	}
-			#	is_rival = BUR
-			#	army_size = BUR
-			#	is_subject_of = BUR
-			#}
+			
 		}
 		effect = {
-			#custom_tooltip
-			#tooltip
-			#hidden_effect
-			#if = {
-			#	limit = {
-			#		
-			#	}
-			#}
 			country_event_with_insight = {
 				id = dutch_domination.13
 				insight_tooltip = ned_burgundians_tt
@@ -108,6 +84,66 @@ dom_ned_subject_1_group = {
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
+	
+	dom_ned_groot_privilege = {
+		icon = mission_rb_monopolize_the_channel
+		required_missions = { dom_ned_the_burgundians }
+		position = 2
+		#completed_by = 1568.5.23 #look up groot_privilege
+		
+		trigger = {
+			if = {
+				limit = { is_subject = yes }
+				treasury = 300
+				NOT = { num_of_loans = 1 }
+				overlord = { is_at_war = yes num_of_loans = 1 }
+			}
+			else = {
+				treasury = 300
+				NOT = { num_of_loans = 1 }
+			}
+		}
+		effect = {
+			add_adm_power = 100
+			custom_tooltip = ned_subject_of_tt
+			if = { 
+				limit = { is_subject = yes } 
+				overlord = {
+				country_event_with_insight = {
+					id = dutch_domination.11
+					insight_tooltip = bur_subjectgold_accept_tt
+				}
+				}
+				tooltip = {
+				add_treasury = -300 
+				overlord = {
+					add_treasury = 300
+				}
+				add_favors = {
+						who = OVERLORD
+						amount = 25
+					}
+				add_trust = {
+					who = OVERLORD
+					value = 25
+					mutual = yes
+				}
+				}
+				custom_tooltip = bur_subjectgold_reject_tt
+				tooltip = {
+					overlord = {
+					add_country_modifier = {
+						name = bur_subjects_pissed
+						duration = 7300
+					}
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
 	
 	dom_ned_eedverbond_der_edelen = {
 		icon = friends_in_high_places
@@ -282,102 +318,6 @@ dom_ned_subject_1_group = {
 	}
 }
 
-dom_ned_subject_2_group = {
-	slot = 3
-	generic = no
-	ai = yes
-	potential = {
-		OR = {
-			tag = HOL
-			tag = FLA
-			tag = BRB
-			tag = HAI
-			tag = LUX
-			AND = {
-				tag = NED
-				OR = {
-					was_tag = HOL
-					was_tag = FLA
-					was_tag = BRB
-					was_tag = HAI
-					was_tag = LUX
-					AND = {
-						was_tag = GEL 
-						has_country_flag = gel_subject_of_burgundians
-					}
-				}
-			}
-			AND = {
-				tag = GEL 
-				has_country_flag = gel_subject_of_burgundians
-			}
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-	}
-	has_country_shield = yes
-	
-	dom_ned_groot_privilege = { #REWORK THIS
-		icon = mission_rb_monopolize_the_channel
-		required_missions = { dom_ned_the_burgundians }
-		position = 2
-		#completed_by = 1568.5.23 #look up groot_privilege
-		
-		trigger = {
-			if = {
-				limit = { is_subject = yes }
-				treasury = 300
-				NOT = { num_of_loans = 1 }
-				overlord = { is_at_war = yes num_of_loans = 1 }
-			}
-			else = {
-				treasury = 300
-				NOT = { num_of_loans = 1 }
-			}
-		}
-		effect = {
-			add_adm_power = 100
-			custom_tooltip = ned_subject_of_tt
-			if = { 
-				limit = { is_subject = yes } 
-				overlord = {
-				country_event_with_insight = {
-					id = dutch_domination.11
-					insight_tooltip = bur_subjectgold_accept_tt
-				}
-				}
-				tooltip = {
-				add_treasury = -300 
-				overlord = {
-					add_treasury = 300
-				}
-				add_favors = {
-						who = OVERLORD
-						amount = 25
-					}
-				add_trust = {
-					who = OVERLORD
-					value = 25
-					mutual = yes
-				}
-				}
-				custom_tooltip = bur_subjectgold_reject_tt
-				tooltip = {
-					overlord = {
-					add_country_modifier = {
-						name = bur_subjects_pissed
-						duration = 7300
-					}
-					}
-				}
-			}
-		}
-		ai_weight = {
-			factor = 500	#Historical mission
-		}
-	}
-}
-
 domination_dutch_slot_3_branching_unknown = { 
 	slot = 3
 	generic = no
@@ -453,7 +393,7 @@ domination_dutch_slot_3_branching_reject_bur = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_plakaat_van_verlatinghe = { #WIP
+	dom_ned_plakaat_van_verlatinghe = {
 		icon = mission_plc_governance_act 
 		required_missions = { dom_ned_groot_privilege }
 		position = 3
@@ -604,7 +544,7 @@ domination_dutch_slot_3_branching_chose_bur = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_burgundian_netherlands = { #WIP
+	dom_ned_burgundian_netherlands = {
 		icon = mission_plc_governance_act 
 		required_missions = { dom_ned_groot_privilege }
 		position = 3
@@ -1118,8 +1058,8 @@ dom_ned_gelre_2_group = {
 			#else = {
 			#	add_prestige = 25
 			#	add_legitimacy = 25
-			#}			
-			add_prestige = 25
+			#}
+			add_prestige_or_monarch_power = { amount = 25 }
 			add_country_modifier = {
 				name = gel_grand_dynasty
 				duration = 7300
@@ -1143,6 +1083,7 @@ dom_ned_gelre_2_group = {
 			}
 		}
 		effect = {
+			custom_tooltip = tooltip_wip
 			#add_country_modifier = { chance to inherit, chance of heir? } 
 			#if = { 
 			#	limit = { is_subject = yes } 
@@ -1609,15 +1550,24 @@ dom_ned_frisian_2_group = {
 				}
 			}
 			else = {
-			holland_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-				culture = frisian
-			}
-			owns_or_non_sovereign_subject_of = 100
-			owns_or_non_sovereign_subject_of = 1931
-			owns_or_non_sovereign_subject_of = 4382
-			total_development = 200
+				holland_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+					culture = frisian
+				}
+				owns_or_non_sovereign_subject_of = 100
+				owns_or_non_sovereign_subject_of = 1931
+				owns_or_non_sovereign_subject_of = 4382
+				if = {
+					limit = { is_part_of_hre = yes }
+					OR = {
+						is_elector = yes
+						treasury = 6000
+					}
+				}
+				else = {	
+					total_development = 300
+				}
 			}
 		}
 		effect = {
@@ -1650,8 +1600,11 @@ dom_ned_frisian_2_group = {
 			country_event = {
 				id = dom_frisian.8
 			}
-			tooltip = {
-				set_imperial_incident = incident_king_in_frisia
+			if = {
+				limit = { is_part_of_hre = yes }
+				tooltip = {
+					set_imperial_incident = incident_king_in_frisia
+				}
 			}
 			#event to elect king or stay frisian freedom 
 			#event to choose color?
@@ -1935,9 +1888,18 @@ dom_ned_utrecht_branch2_group = {
 					}
 				}
 			}
+			else = {
+				OR = {
+					AND = {
+						alliance_with = BUR
+						dynasty = BUR
+					}
+					is_subject_of = BUR
+				}
+			}
+			devotion = 95
 		}
 		effect = {
-			add_devotion = 50
 			add_papal_influence = 10
 		}
 	}
@@ -2013,7 +1975,7 @@ dom_ned_utrecht_1_group = {
 				name = utr_legacy_of_pope
 				duration = -1
 			}
-			add_prestige = 10
+			add_prestige_or_monarch_power = { amount = 25 }
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -2060,7 +2022,7 @@ dom_ned_utrecht_2_group = {
 					province_id = 100
 					province_id = 4382
 				}
-				is_core = root
+				is_core = this
 			}
 		}
 		effect = {
@@ -2075,7 +2037,7 @@ dom_ned_utrecht_2_group = {
 	}
 	
 	utr_expand_into_munster = { #
-		icon = mission_alliances
+		icon = mission_noble_council
 		required_missions = { utr_reclaim_north_east }
 		position = 2
 		#completed_by =
@@ -2156,7 +2118,7 @@ dom_ned_utrecht_2_group = {
 		}
 	}
 	
-	utr_electorate = { 
+	utr_archbishopric = { 
 		icon = mission_alliances
 		required_missions = { utr_conquer_liege utr_papal_control utr_domstad }
 		position = 3
@@ -2166,14 +2128,18 @@ dom_ned_utrecht_2_group = {
 		trigger = {
 			if = {
 				limit = { is_part_of_hre = yes }
-				is_elector = yes
+				OR = {
+					is_elector = yes
+					treasury = 6000
+				}
 			}
 			else = {
-				total_development = 200
+				total_development = 300
 			}
 		}
 		effect = {
-			add_prestige = 50
+			add_government_reform = dutch_theocracy_reform
+			set_government_rank = 3
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -2214,7 +2180,7 @@ dom_ned_utrecht_3_group = {
 				}
 			}
 			4381 = {
-				development = 10
+				base_production = 6
 			}
 			HSA = {
 				has_opinion = {
@@ -2245,7 +2211,7 @@ dom_ned_utrecht_3_group = {
 		trigger = {
 			98 = {
 				has_building = temple
-				development = 16
+				development = 20
 			}
 		}
 		effect = {
@@ -2288,7 +2254,7 @@ dom_ned_holland_1_group = {
 	has_country_shield = yes
 	
 	hol_factional_twisten = { #
-		icon = mission_the_austrian_succession #wip
+		icon = mission_the_austrian_succession #icon wip
 		required_missions = { }
 		position = 1
 		#completed_by = 1568.5.23 #look up groot_privilege
@@ -2390,7 +2356,7 @@ dom_ned_holland_1_group = {
 			}
 		}
 		effect = {
-			add_prestige = 25
+			add_prestige_or_monarch_power = { amount = 10 }
 			add_country_modifier = {
 				name = hol_straubing_heritage_mod
 				duration = 7300
@@ -2563,7 +2529,8 @@ dom_ned_brabant_1_group = {
 			}
 		}
 		effect = {
-			add_prestige = 50
+			custom_tooltip = tooltip_wip
+			add_prestige_or_monarch_power = { amount = 25 }
 			#fix later
 		}
 		ai_weight = {
@@ -2682,7 +2649,8 @@ dom_ned_brabant_1_group = {
 		}
 		effect = {
 			country_event = { id = new_flavour_bur.4 }
-			add_prestige = 50
+			custom_tooltip = tooltip_wip
+			add_prestige_or_monarch_power = { amount = 25 }
 			#fix later
 		}
 		ai_weight = {
@@ -2778,10 +2746,12 @@ dom_ned_flanders_1_group = {
 				}
 			}
 			if ={
-				limit = { sieged_by = FRA }
+				limit = { any_owned_province = { sieged_by = FRA } }
 				add_manpower = 10
 				#merc company
 			}
+			custom_tooltip = tooltip_wip
+			add_prestige_or_monarch_power = { amount = 10 }
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -2810,7 +2780,8 @@ dom_ned_flanders_1_group = {
 			owns_or_non_sovereign_subject_of = 4764		
 		}
 		effect = {
-			add_prestige = 50
+			custom_tooltip = tooltip_wip
+			add_prestige_or_monarch_power = { amount = 25 }
 			#fix later
 			france_region = {
 				limit = {
@@ -2844,8 +2815,15 @@ dom_ned_flanders_1_group = {
 			}
 		}
 		effect = {
-			add_prestige = 50
+			custom_tooltip = tooltip_wip
+			add_prestige_or_monarch_power = { amount = 25 }
 			#fix later
+			tooltip = {
+				add_accepted_culture = dutch
+				add_accepted_culture = flemish
+				#add_accepted_culture = frisian
+				change_tag = FRA
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
