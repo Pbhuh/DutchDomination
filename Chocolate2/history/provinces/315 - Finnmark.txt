@@ -21,7 +21,6 @@ discovered_by = western
 
 1444.1.1 = {
 	add_siberian_construction = 1
-	culture = sapmi
 }
 1450.1.1 = { culture = norwegian }
 1536.1.1 = { religion = protestant owner = DAN controller = DAN add_core = DAN }

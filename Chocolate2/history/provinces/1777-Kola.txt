@@ -1,7 +1,7 @@
 #Kola
 
-owner = NOV
-controller = NOV 
+#owner = NOV
+#controller = NOV 
 add_core = SMI
 capital = "Kola"
 culture = sapmi
@@ -24,9 +24,7 @@ discovered_by = eastern
 #add_local_autonomy = 25
 
 1444.1.1 = {
-	#add_siberian_construction = 1
-	#culture = sapmi
-	create_colony = 200
+	add_siberian_construction = 1
 }
 1478.1.15 = { owner = MOS controller = MOS add_core = MOS remove_core = NOV }
 1503.4.1 = { owner = RUS controller = RUS add_core = RUS remove_core = MOS }

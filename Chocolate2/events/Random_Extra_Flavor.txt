@@ -1,0 +1,40 @@
+namespace = extra_flavour
+#normal_or_historical_nations = yes
+#https://imgur.com/a/pmEhA
+#mission_selector
+
+country_event = {
+	id = extra_flavour.1
+	title = "extra_flavour.1.t"
+	desc = "extra_flavour.1.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		always = no
+	}
+		
+	option = { #close
+		name = "extra_flavour.1.a" #
+		change_government = republic
+	}
+}
+
+country_event = {
+	id = extra_flavour.2
+	title = "extra_flavour.2.t"
+	desc = "extra_flavour.2.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		always = no
+	}
+	
+	option = {
+		name = "extra_flavour.2.c" 
+		ai_chance = { factor = 1 }
+	}
+}

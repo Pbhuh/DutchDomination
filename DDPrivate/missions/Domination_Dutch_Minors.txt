@@ -1398,14 +1398,19 @@ dom_ned_frisian_2_group = {
 				limit = {
 					tag = EFR
 				}
-				emperor = {
-					has_opinion = {
-						who = ROOT
-						value = 100
+				OR = {
+					emperor = {
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
 					}
+					owns_or_non_sovereign_subject_of = 100
+					owns_or_non_sovereign_subject_of = 4382
+					owns_or_non_sovereign_subject_of = 1931
 				}
 			}
-			if = {
+			else_if = {
 				limit = {
 					is_subject = yes					
 				}
@@ -1944,9 +1949,15 @@ dom_ned_utrecht_branch3_group = {
 					is_excommunicated = yes 
 				}
 			}
+			else = {
+				estate_loyalty = {
+					estate = estate_church
+					loyalty = 60
+				}
+			}
 		}
 		effect = {
-			add_devotion = 50
+			add_devotion = 25
 			add_papal_influence = 10
 		}
 	}

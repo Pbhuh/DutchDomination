@@ -1,0 +1,22 @@
+country_decisions = {
+	dom_ned_reload_missions_update = {
+		major = yes
+		potential = {
+			tag = POR
+		}
+		provinces_to_highlight = {
+		}
+		allow = {
+			government = republic
+		}
+	 	effect = {
+			change_country_color = { 
+				color = { 57  160  101 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+}
