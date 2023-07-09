@@ -1083,28 +1083,86 @@ dom_ned_united_republic_slot_4_branch = {
 	}
 	
 	dom_ned_league_of_augsburg = {
-		icon = the_glorious_revolution
-		required_missions = { dom_ned_defeat_the_jacobites }
+		icon = balance_of_power
+		required_missions = {  }
 		position = 22
-		completed_by = 1689.1.1
-		
 		provinces_to_highlight = {
-			#any_province = {
-			#	owner = { great_power_rank = 8 }
-			#}
-			#owner = { great_power_rank = 1 }
 			is_capital = yes
+			if = {
+				limit = {
+					ROOT = {
+						total_development = 1000
+						NOT = {
+							any_country = {
+								root = { is_rival = prev }
+							}
+						}
+					}
+				}
+				is_capital = yes
+				owner = {
+					army_size = root
+				}
+			}
+			else = {
+				OR = {
+					AND = {
+						owned_by = root
+						root = { is_great_power = no }
+					}
+					AND = {
+						NOT = { owned_by = root }
+						owner = {
+							is_great_power = yes
+							NOT = { alliance_with = root }
+							NOT = { is_rival = root }
+						}
+						root = {
+							OR = {
+								NOT = {
+									any_rival_country = {
+										is_great_power = yes
+									}
+								}
+								NOT = {
+									any_ally = {
+										is_great_power = yes
+									}
+								}
+							}
+						}
+					}
+				}
+			}
 		}
 		trigger = {
-			if = { limit = { NOT = { great_power_rank = 1 } } 
-				total_development = 2000
+			if = {
+				limit = {
+					total_development = 1000
+					NOT = {
+						any_country = {
+							root = { is_rival = prev }
+						}
+					}
+				}
+				all_country = {
+					NOT = {
+						army_size = root
+					}
+				}
 			}
-			if = { limit = { great_power_rank = 1 } 
-				total_development = 3000
+			else = {
+				is_great_power = yes
+				any_rival_country = {
+					is_great_power = yes
+				}
+				any_ally = {
+					is_great_power = yes
+				}
 			}
 		}
 		effect = {
-		
+			custom_tooltip = tooltip_wip
 		}
 	}
 }

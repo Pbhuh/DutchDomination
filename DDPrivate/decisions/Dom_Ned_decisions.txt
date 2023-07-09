@@ -136,7 +136,7 @@ country_decisions = {
 				tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 			}
 			NOT = {
-				has_country_flag = update_minors_flavor_320701
+				has_country_flag = update_minors_flavor_320709
 			}
 		}
 		provinces_to_highlight = {

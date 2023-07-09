@@ -116,7 +116,7 @@
  dom_ned_sail_west_title: "Sail West"
  dom_ned_sail_west_desc: "Sail West - Connection Mission - §RWIP§!"
  dom_ned_round_the_cape_title: "Round the Cape"
- dom_ned_round_the_cape_desc: "Round the Cape - Connection Missions basically - §RWIP§!"
+ dom_ned_round_the_cape_desc: "We must follow the Portuguese east and round the Cape ourselves. Going past the Cape will allows us to access the Indian Ocean."
  dom_ned_brazilian_exp_title: "Brazilian Expansion"
  dom_ned_brazilian_exp_desc: "In 1630, the Dutch would establish the colony of Dutch Brazil or New Holland. A part of the colonies were conquered from the Portuguese, who they had been at war with through the Dutch-Spanish War."
  dom_ned_zilvervloot_title: "Capture the Zilvervloot"
@@ -381,22 +381,24 @@
  ned_desseyn_powerp_gold_coast: "Victory on the Gold Coast"
  
  #mission tooltips
- round_the_cape_tt: "Reach [1460.GetName] with any ship"
+ round_the_cape_tt: "Reach §Y[1460.GetName]§! with any ship"
  ned_shogun_tt: "The §YShogunate§! has at least §Y100§! opinion of us."
  NED_zilvervloot_tt: "Privateer a Treasure Fleet for more than §Y100§!¤"
  #NED_zilvervloot_tt: "Privateer a Treasure Fleet from any §YIberian§! nation"
  tooltip_wip: "Additional Effects §RWIP§!"
+ additional_rewards_unlocked_tt: "You've unlocked additional mission rewards."
 
  #mission event insight
  ned_control_state_tt: "This event allows us access to different §Ymissions§! favoring §YOrangists§! or §YStatists§!"
  ned_establish_voc_at: "This event allows us to establish the @VOC §YVOC§! in the East Indies as our §YCommercial Enterprise§! subject."
  bur_subjectgold_accept_tt: "This event allows §Y[Root.Overlord.GetName]§! to weigh our offer of Ducats. If they are to §Yaccept§!, we will:"
  bur_subjectgold_reject_tt: "\nAlternatively, if they §Yreject§! our offer they will:"
- bur_subject_coalition_tt: "This event will force §[Root.Overlord.GetName]§! to decide on how to handle our unified front. If they are to accept our demands, §Y[HAI.GetName]§! and §Y[LUX.GetName]§! are released, alternatively, all subjects will gain liberty desire."
+ bur_subject_coalition_tt: "This event will force §Y[Root.Overlord.GetName]§! to decide on how to handle our unified front. If they are to accept our demands, §Y[HAI.GetName]§! and §Y[LUX.GetName]§! are released, alternatively, all subjects will gain liberty desire."
  ned_burgundians_tt: "This event allows us to choose how we interact with §Y[BUR.GetName]§!."
  gel_offer_gold_tt: "This event allows §Y[BUR.GetName]§! or it's Inheritor to give us some Ducats, resulting in:"
  bur_gel_offer_gold_tt: "This event allows §Y[GEL.GetName]§! to take our offer of Ducats in return for a claim to their throne, resulting in:"
  hol_straubing_tt: "This event will allow us how to shape our Destiny. We can decide to remain as §Y[HOL.GetName]§! or become §Y[SBV.GetName]§!."
+ verlatinghe_event_tt: "This event allows us to choose our government form."
  
  #dynamic mission strings 
  string_leuven: "Leuven"
@@ -482,6 +484,8 @@
  efr_emden_desc: "The Port of Emden offers us a ton of posibilities. If we manage to upgrade the port, we can easily push our trade advantage."
  grn_imperial_city_title: "Imperial City"
  grn_imperial_city_desc: "Our city has always acted on it's own. It's time we demand recognition from the Emperor of our Free City Status."
+ grn_hansa_title: "The Hanseatic League"
+ grn_hansa_desc: "The Hanseatic League holds large influences over our small city. Our merchants are relied on their trade with them. It is time we increased our merchant navy and become just as influential."
  
  MAGNA_FRISIA: "Magna Frisia"
  MAGNA_FRISIA_ADJ: "Frisian"

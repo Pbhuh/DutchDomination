@@ -92,6 +92,9 @@
  #Disasters
  
  schieringers_vetkopers: "Schieringers and Vetkopers"
+ desc_schieringers_vetkopers: "This nation is suffering from conflicts between the Schieringers and Vetkopers"
+ guelders_wars: "Guelders Wars"
+ desc_guelders_wars: "This nation is suffering from the Guelders Wars"
  
  #Decision Requirements
  

@@ -482,7 +482,8 @@ country_event = { #Willem Barrentz
 	title = "dutch_domination.EVTNAME7"
 	desc = "dutch_domination.EVTDESC7"
 	picture = COLONIZATION_eventPicture
-		
+	goto = 1263
+	
 	trigger = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
@@ -505,14 +506,32 @@ country_event = { #Willem Barrentz
 		ai_chance = { 
 			factor = 1
 		}
-		if = {
-			limit = { mission_completed = dom_ned_dutch_cartography }
-			kill_leader = {
-				type = "Willem Barentsz"
-			}
-			create_explorer = {
-				tradition = 100
-			}
+		trigger = {
+			has_leader = "Willem Barentsz"
+		}
+		kill_leader = {
+			type = "Willem Barentsz"
+		}
+		create_explorer = {
+			tradition = 100
+		}
+		if = { limit = { NOT = { mission_completed = dom_ned_round_the_cape } }
+			custom_tooltip = additional_rewards_unlocked_tt
+		}
+		hidden_effect = {
+			set_country_flag = flag_passed_nova_zembla
+		}
+	}
+	option = { #close
+		name = "dutch_domination.7.b"
+		ai_chance = { 
+			factor = 1
+		}
+		trigger = {
+			NOT = { has_leader = "Willem Barentsz" }
+		}
+		if = { limit = { NOT = { mission_completed = dom_ned_round_the_cape } }
+			custom_tooltip = additional_rewards_unlocked_tt
 		}
 		hidden_effect = {
 			set_country_flag = flag_passed_nova_zembla
@@ -525,6 +544,7 @@ country_event = { #Mauritius
 	title = "dutch_domination.EVTNAME701"
 	desc = "dutch_domination.EVTDESC701"
 	picture = COLONIZATION_eventPicture
+	goto = 1454
 	
 	trigger = {
 		OR = {
@@ -566,6 +586,9 @@ country_event = { #Mauritius
 		ai_chance = { 
 			factor = 1
 		}
+		if = { limit = { NOT = { mission_completed = dom_ned_round_the_cape } }
+			custom_tooltip = additional_rewards_unlocked_tt
+		}
 		#maybe tie it with the dodo event
 		hidden_effect = {
 			set_country_flag = flag_passed_mauritius
@@ -578,6 +601,7 @@ country_event = { #Kaap Hoorn
 	title = "dutch_domination.EVTNAME702"
 	desc = "dutch_domination.EVTDESC702"
 	picture = COLONIZATION_eventPicture
+	goto = 1595
 	
 	fire_only_once = yes
 	
@@ -618,6 +642,9 @@ country_event = { #Kaap Hoorn
 		ai_chance = { 
 			factor = 1
 		}
+		if = { limit = { NOT = { mission_completed = dom_ned_round_the_cape } }
+			custom_tooltip = additional_rewards_unlocked_tt
+		}
 		hidden_effect = {
 			set_country_flag = flag_passed_kaap_horn
 		}
@@ -629,6 +656,7 @@ country_event = { #The Cape
 	title = "dutch_domination.EVTNAME703"
 	desc = "dutch_domination.EVTDESC703"
 	picture = COLONIZATION_eventPicture
+	goto = 1460
 	
 	fire_only_once = yes
 	
@@ -659,9 +687,8 @@ country_event = { #The Cape
 		ai_chance = { 
 			factor = 1
 		}
-		#maybe tie it with the dodo event
 		hidden_effect = {
-			set_country_flag = flag_passed_kaap_horn
+			set_country_flag = flag_passed_the_cape
 		}
 	}
 }
@@ -1799,7 +1826,7 @@ country_event = {
 		}
 		name = "dutch_domination.20.a" #
 		set_country_flag = dom_ned_modded_missions
-		set_country_flag = update_minors_flavor_320701
+		set_country_flag = update_minors_flavor_320709
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes
 	}
@@ -1810,7 +1837,7 @@ country_event = {
 		name = "dutch_domination.20.b" #
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes
-		set_country_flag = update_minors_flavor_320701
+		set_country_flag = update_minors_flavor_320709
 	}
 }
 

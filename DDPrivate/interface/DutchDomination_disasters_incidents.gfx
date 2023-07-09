@@ -5,6 +5,12 @@ spriteTypes = {
 		noOfFrames = 3
 		loadType = "INGAME"
 	}
+	spriteType = {
+		name = "GFX_disaster_guelders_wars"
+		texturefile = "gfx//interface//disasters//counts_feud.dds"
+		noOfFrames = 3
+		loadType = "INGAME"
+	}
 
 spriteType = {
 	name = "GFX_dom_frisian.12.a"

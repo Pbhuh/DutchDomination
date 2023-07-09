@@ -213,17 +213,6 @@ on_country_released = {
 			days = 1
 		}
 	}
-	ROOT = {
-		country_event = {
-			id = dutch_domination.20
-			days = 1
-		}
-	}
-	#FROM = {
-	#	country_event = {
-	#		id = dutch_domination.20
-	#	}
-	#}
 }
 
 # ROOT = New vassal, FROM = Overlord
@@ -253,23 +242,12 @@ on_create_vassal = {
 		limit = { NOT = { is_year = 1445 } }
 		set_country_flag = released_in_1444
 	}
-	THIS = {
-		country_event = {
-			id = dutch_domination.20
-			days = 1
-		}
-	}
 	ROOT = {
 		country_event = {
 			id = dutch_domination.20
 			days = 1
 		}
 	}
-	#FROM = {
-	#	country_event = {
-	#		id = dutch_domination.20
-	#	}
-	#}
 }
 
 on_country_creation = {
@@ -292,16 +270,16 @@ on_country_creation = {
 		change_government = theocracy
 		add_government_reform = papacy_reform
 	}
-	THIS = {
-		country_event = {
-			id = dutch_domination.20
-			days = 1
-		}
-	}
-	ROOT = {
-		country_event = {
-			id = dutch_domination.20
-			days = 1
-	}
-	}
+	#THIS = {
+	#	country_event = {
+	#		id = dutch_domination.20
+	#		days = 1
+	#	}
+	#}
+	#ROOT = {
+	#	country_event = {
+	#		id = dutch_domination.20
+	#		days = 1
+	#}
+	#}
 }

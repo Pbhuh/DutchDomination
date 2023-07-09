@@ -4,11 +4,13 @@ dom_ned_slot2_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			tag = NED tag = UTR tag = GEL tag = HOL tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX 
 		}
 		NOT = {
 			was_tag = FRI
 			was_tag = EFR
+			was_tag = GRN
+			was_tag = VOC
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -89,7 +91,7 @@ dom_ned_subject_1_group = {
 		icon = mission_rb_monopolize_the_channel
 		required_missions = { dom_ned_the_burgundians }
 		position = 2
-		#completed_by = 1568.5.23 #look up groot_privilege
+		#completed_by = 1568.5.23 #look up groot privilege
 		
 		trigger = {
 			if = {
@@ -108,9 +110,9 @@ dom_ned_subject_1_group = {
 		}
 		effect = {
 			add_adm_power = 100
-			custom_tooltip = ned_subject_of_tt
 			if = { 
 				limit = { is_subject = yes } 
+				custom_tooltip = ned_subject_of_tt
 				overlord = {
 				country_event_with_insight = {
 					id = dutch_domination.11
@@ -209,62 +211,62 @@ dom_ned_subject_1_group = {
 		}
 		effect = {
 			add_dip_power = 100
-			custom_tooltip = ned_subject_of_tt
 			if = {
 			limit = { is_subject = yes }
+			custom_tooltip = ned_subject_of_tt
 			overlord = {
 			country_event_with_insight = {
 				id = dutch_domination.12
 				insight_tooltip = bur_subject_coalition_tt
 			}
 			}
-			}
 			custom_tooltip = mission_alternatively_tt
-				tooltip = {
-					if = { limit = { NOT = { tag = FLA }  } 
-					if = { limit = { FLA = { exists = yes }  } 
-						add_casus_belli = {
-							target = FLA
-							type = cb_claim_throne
-							months = -1
-						}
-					}
-					else = {
-						add_permanent_claim = 1865
-						add_permanent_claim = 90
-						add_permanent_claim = 4769
-					}
-					}
-					if = { limit = { NOT = { tag = BRB }  } 
-					if = { limit = { BRB = { exists = yes }  } 
-						add_casus_belli = {
-							target = BRB
-							type = cb_claim_throne
-							months = -1
-						}
-					}
-					else = {
-						add_permanent_claim = 92
-						add_permanent_claim = 95
-						add_permanent_claim = 1744
-						add_permanent_claim = 4770
-					}
-					}
-					if = { limit = { NOT = { tag = HOL } }
-					if = { limit = { HOL = { exists = yes } } 
-						add_casus_belli = {
-							target = HOL
-							type = cb_claim_throne
-							months = -1
-						}
-					}
-					else = {
-						add_permanent_claim = 96
-						add_permanent_claim = 4383
-						add_permanent_claim = 97
-					}
+			}
+			tooltip = {
+				if = { limit = { NOT = { tag = FLA }  } 
+				if = { limit = { FLA = { exists = yes }  } 
+					add_casus_belli = {
+						target = FLA
+						type = cb_claim_throne
+						months = -1
 					}
 				}
+				else = {
+					add_permanent_claim = 1865
+					add_permanent_claim = 90
+					add_permanent_claim = 4769
+				}
+				}
+				if = { limit = { NOT = { tag = BRB }  } 
+				if = { limit = { BRB = { exists = yes }  } 
+					add_casus_belli = {
+						target = BRB
+						type = cb_claim_throne
+						months = -1
+					}
+				}
+				else = {
+					add_permanent_claim = 92
+					add_permanent_claim = 95
+					add_permanent_claim = 1744
+					add_permanent_claim = 4770
+				}
+				}
+				if = { limit = { NOT = { tag = HOL } }
+				if = { limit = { HOL = { exists = yes } } 
+					add_casus_belli = {
+						target = HOL
+						type = cb_claim_throne
+						months = -1
+					}
+				}
+				else = {
+					add_permanent_claim = 96
+					add_permanent_claim = 4383
+					add_permanent_claim = 97
+				}
+				}
+			}
 			hidden_effect = {
 			if = {
 				limit = { is_subject = no }
@@ -432,27 +434,30 @@ domination_dutch_slot_3_branching_reject_bur = {
 				}
 			}
 			else = {
-				army_size = 20
+				army_size = 25
 				legitimacy_equivalent = 90
 				prestige = 25
 			}
 		}
 		effect = {
 			add_manpower = 5
-			custom_tooltip = ned_subject_of_tt #dom_ned_bur_liberty_tt
-			tooltip = {					
-				grant_independence = yes
+			# = {
+			country_event_with_insight = {
+				id = dutch_domination.22
+				insight_tooltip = verlatinghe_event_tt
 			}
-			custom_tooltip = plakaat_abjuration_tt
-			custom_tooltip = mission_alternatively_tt
-			tooltip = {
-				add_mil_power = 250				
-				country_event = {
-					id = dutch_domination.22
+			if = { 
+				limit = { is_subject = yes }
+				custom_tooltip = ned_subject_of_tt #dom_ned_bur_liberty_tt
+				tooltip = {
+					grant_independence = yes
 				}
+				custom_tooltip = mission_alternatively_tt
 			}
-			hidden_effect = { 
-			
+			tooltip = {
+				add_mil_power = 250
+			}
+			hidden_effect = {
 			if = { 
 				limit = { is_subject_of = BUR } 
 				if = {
@@ -484,9 +489,6 @@ domination_dutch_slot_3_branching_reject_bur = {
 					}
 					grant_independence = yes
 				}
-				country_event = {
-					id = dutch_domination.22
-				}
 			}
 			else_if = {
 				limit = {
@@ -501,10 +503,6 @@ domination_dutch_slot_3_branching_reject_bur = {
 					}
 				}
 				grant_independence = yes
-				#country_event_with_insight = {
-				country_event = {
-					id = dutch_domination.22
-				}
 			}
 			else = {
 				add_mil_power = 250
@@ -1541,15 +1539,17 @@ dom_ned_frisian_2_group = {
 		icon = mission_monarch_in_throne_room
 		required_missions = { fri_frisian_hero fri_reclaim_frisian_lands } #add split missions later for this
 		position = 4
-		#completed_by = 1568.5.23 #look up groot_privilege 
 		#1464.1.1 = { hre = yes } # East Frisia raised to the status of Imperial Count in 1464 by Emperor Frederick III
 		
 		provinces_to_highlight = {
 			OR = {
-			area = holland_area
 			province_id = 100
 			province_id = 1931
 			province_id = 4382
+			AND = {
+				area = holland_area
+				NOT = { culture = frisian }
+			}
 			}
 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
 		}
@@ -1652,7 +1652,6 @@ dom_ned_friesland_group = {
 		icon = mission_pol_breadbasket_europe
 		required_missions = { }
 		position = 1
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {
 			#OR = {
@@ -1683,7 +1682,6 @@ dom_ned_friesland_group = {
 		icon = mission_pirate_flag
 		required_missions = { fri_lady_of_stavoren }
 		position = 3
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {
 			OR = {
@@ -1722,7 +1720,6 @@ dom_ned_friesland_group = {
 		icon = mission_rb_angevin_kingdom
 		required_missions = { fri_sack_of_medemblik }
 		position = 4
-		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {
 			num_of_owned_provinces_with = {
@@ -1808,16 +1805,17 @@ dom_ned_efr_group = {
 	has_country_shield = yes
 
 	efr_emden = { #
-		icon = mission_rb_unite_the_clans
+		icon = mission_early_game_buildings
 		required_missions = { }
 		position = 1
 		
 		trigger = {
 			1931 = {
-			OR = {
-			has_building = shipyard
-			has_building = dock
-			}
+				OR = {
+				has_building = shipyard
+				has_building = dock
+				}
+				base_production = 5
 			}
 		}
 		effect = {
@@ -2427,7 +2425,7 @@ dom_ned_brabant_1_group = {
 	has_country_shield = yes
 	
 	brb_hertog_jan = { #
-		icon = mission_unite_home_region
+		icon = establish_oktoberfest
 		required_missions = { }
 		position = 1
 		
@@ -2689,7 +2687,7 @@ dom_ned_flanders_1_group = {
 	has_country_shield = yes
 	
 	fla_gulden_sporen = { #House of Dampierre
-		icon = mission_unite_home_region
+		icon = mercenary_companies #mission_thirty_years_war
 		required_missions = { }
 		position = 1
 		
@@ -2807,7 +2805,7 @@ dom_ned_flanders_1_group = {
 	}
 	
 	fla_kingdom_of_france = {
-		icon = mission_unite_home_region
+		icon = king_of_france #centralize_france
 		required_missions = { fla_county_of_burgundy }
 		position = 3
 		

@@ -40,8 +40,9 @@
  dutch_domination.EVTDESC5: "It's come to our attention that a group of Preachers from Zürich have reached our nation and are preaching about rebaptizing oneselves. How shall we handle them?"
  
  dutch_domination.EVTNAME7: "Willem Barentsz and Het Behouden Huys"
- dutch_domination.EVTDESC7: "After a few earlier attempts to find the Northeastern Passage to the Asia, Willem Barentsz reached Nova Zembla. Here he was forced to shelter for Winter. Sadly he didn't survive to return home."
- dutch_domination.EVTOPTA7: "We shall honor his memory." 
+ dutch_domination.EVTDESC7: "The Northwestern and Northeastern Passages to Asia were a theoretical pathway, which both the Dutch and other nations believed existed and could help them bypass lands held by Portugal and Spain. After a few earlier attempts to find the Northeastern Passage to the Asia, Willem Barentsz went past the Norwegian Sea, past Spitsbergen and made it to the Murman Sea, reaching Nova Zembla. The Ice was too thick however and he was forced to shelter for Winter. Sadly he didn't survive his return home."
+ dutch_domination.EVTOPTA7: "We shall honor his memory."
+ dutch_domination.7.b: "It seems our sailors are stuck in the ice as well."
  
  dutch_domination.EVTNAME701: "The Mascarenes"
  dutch_domination.EVTDESC701: "While sailing pass the Cape of Good Hope, our ships have stumbled upon a archepelago of islands. The Mascarenes feature a bunch of islands, but one in particular stands out. It seems to be inhabited by giant chickens!"
