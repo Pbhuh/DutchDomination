@@ -515,12 +515,8 @@ country_event = { #Willem Barrentz
 		create_explorer = {
 			tradition = 100
 		}
-		if = { limit = { NOT = { mission_completed = dom_ned_round_the_cape } }
-			custom_tooltip = additional_rewards_unlocked_tt
-		}
-		hidden_effect = {
-			set_country_flag = flag_passed_nova_zembla
-		}
+		add_prestige_or_monarch_power = { amount = 5 }
+		1263 = { change_province_name = "Barentszzee" }
 	}
 	option = { #close
 		name = "dutch_domination.7.b"
@@ -530,12 +526,8 @@ country_event = { #Willem Barrentz
 		trigger = {
 			NOT = { has_leader = "Willem Barentsz" }
 		}
-		if = { limit = { NOT = { mission_completed = dom_ned_round_the_cape } }
-			custom_tooltip = additional_rewards_unlocked_tt
-		}
-		hidden_effect = {
-			set_country_flag = flag_passed_nova_zembla
-		}
+		add_prestige_or_monarch_power = { amount = 5 }
+		1263 = { change_province_name = "Barentszzee" }
 	}
 }
 
@@ -586,13 +578,9 @@ country_event = { #Mauritius
 		ai_chance = { 
 			factor = 1
 		}
-		if = { limit = { NOT = { mission_completed = dom_ned_round_the_cape } }
-			custom_tooltip = additional_rewards_unlocked_tt
-		}
+		add_prestige_or_monarch_power = { amount = 5 }
+		1102 = { change_province_name = "Mauritius" }
 		#maybe tie it with the dodo event
-		hidden_effect = {
-			set_country_flag = flag_passed_mauritius
-		}
 	}
 }
 
@@ -642,12 +630,8 @@ country_event = { #Kaap Hoorn
 		ai_chance = { 
 			factor = 1
 		}
-		if = { limit = { NOT = { mission_completed = dom_ned_round_the_cape } }
-			custom_tooltip = additional_rewards_unlocked_tt
-		}
-		hidden_effect = {
-			set_country_flag = flag_passed_kaap_horn
-		}
+		add_prestige_or_monarch_power = { amount = 5 }
+		1593 = { change_province_name = "Kaap Hoorn" }
 	}
 }
 

@@ -6,8 +6,9 @@ guelders_wars = {
 				OR = {
 				NOT = {
 					culture_group = germanic #Everyone except HRE 
+					primary_culture = wallonian
 				}
-				culture = austrian #Habsburg Austria
+				primary_culture = austrian #Habsburg Austria
 				}
 			}
 			owned_by = ROOT
@@ -17,8 +18,9 @@ guelders_wars = {
 				OR = {
 				NOT = {
 					culture_group = germanic #Everyone except HRE 
+					primary_culture = wallonian
 				}
-				culture = austrian #Habsburg Austria
+				primary_culture = austrian #Habsburg Austria
 				}
 			}
 			owned_by = ROOT
@@ -100,25 +102,31 @@ guelders_wars = {
 	}
 	
 	can_end = {
-		99 = {
-			NOT = { owned_by = ROOT }
-		}
-		100 = {
-			NOT = { owned_by = ROOT }
-		}
-		1742 = {
-			NOT = { owned_by = ROOT }
-		}
-		4382 = {
-			NOT = { owned_by = ROOT }
+		OR = {
+			AND = {
+				99 = {
+					NOT = { owned_by = ROOT }
+				}
+				100 = {
+					NOT = { owned_by = ROOT }
+				}
+				1742 = {
+					NOT = { owned_by = ROOT }
+				}
+				4382 = {
+					NOT = { owned_by = ROOT }
+				}
+			}
+			is_year = 1570
 		}
 		NOT = { num_of_rebel_controlled_provinces = 1 }
 	}
 
 	modifier = {
-		global_unrest = -2 
+		global_unrest = 1
 		stability_cost_modifier = 0.2
 		years_of_nationalism = 5
+		trade_efficiency = -0.05
 	}
 	
 	

@@ -26,6 +26,8 @@
  fri_magna_frisia_mod: "Magna Frisia"
  ned_nordic_lumber: "Nordic Lumber"
  ned_sugar_enterprise: "Sugar Enterprise"
+ ned_japanese_friend: "Japanese Friendship"
+ ned_5_admiralities: "Five Admiralities"
  #
  diplo_rep_neg_1: "Negative Reputation"
  diplo_rep_neg_2: "Bad Reputation"
@@ -203,6 +205,9 @@
  opinion_king_in_frisia: "King in Frisia"
  opinion_frisia_not_recognized: "Denies Frisian Legitimacy"
  
+ #Governments
+ BURGEMEESTER: "Burgemeester"
+ BURGEMEESTER_fem: "Burgemeester"
  
  #OTHER
  NOT_PEASANT_REPUBLIC: "Peasant Republics cannot become a Free City"

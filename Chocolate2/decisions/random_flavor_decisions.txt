@@ -1,5 +1,5 @@
 country_decisions = {
-	dom_ned_reload_missions_update = {
+	random_flavor = {
 		major = yes
 		potential = {
 			tag = POR

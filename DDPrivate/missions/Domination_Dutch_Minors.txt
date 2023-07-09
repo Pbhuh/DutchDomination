@@ -1815,6 +1815,8 @@ dom_ned_efr_group = {
 				has_building = shipyard
 				has_building = dock
 				}
+			}
+			1931 = {
 				base_production = 5
 			}
 		}

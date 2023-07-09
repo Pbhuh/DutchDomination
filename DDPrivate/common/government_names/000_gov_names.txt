@@ -40,3 +40,104 @@ hansa_free_city = {
 	}
 }
 
+dutch_hansa_free_city = {
+	rank = {
+		1 = FREE_CITY
+	}
+
+	ruler_male = {
+		1 = BURGEMEESTER
+	}
+
+	ruler_female = {
+		1 = BURGEMEESTER_fem
+	}
+
+	trigger = {
+		has_reform = hansa_free_city_reform
+		culture_group = germanic
+	}
+}
+
+#Republics
+dutch_free_city = {
+	rank = {
+		1 = FREE_CITY
+	}
+
+	ruler_male = {
+		1 = BURGEMEESTER
+	}
+
+	ruler_female = {
+		1 = BURGEMEESTER_fem
+	}
+
+	trigger = {
+		has_reform = free_city
+		OR = {
+			primary_culture = dutch
+			primary_culture = frisian
+			primary_culture = flemish
+		}
+	}
+}
+
+
+hre_dutch_lordship = {
+	rank = {
+		1 = LORDSHIP
+		2 = KINGDOM
+		3 = EMPIRE
+	}
+
+	ruler_male = {
+		1 = LORD
+		2 = KING
+		3 = EMPEROR
+	}
+
+	ruler_female = {
+		1 = LADY
+		2 = QUEEN
+		3 = EMPRESS
+	}
+
+	consort_male  = {
+		1 = LORD
+		2 = PRINCE_CONSORT
+		3 = PRINCE_CONSORT
+	}
+
+	consort_female = {
+		1 = LADY
+		2 = QUEEN_CONSORT
+		3 = EMPRESS_CONSORT
+	}
+
+	heir_male = {
+		1 = HEIR
+		2 = HEIR
+		3 = HEIR
+	}
+
+	heir_female = {
+		1 = HEIR_fem
+		2 = HEIR_fem
+		3 = HEIR_fem
+	}
+
+	government_reform = monarchy_mechanic
+
+	trigger = {
+		has_reform = monarchy_mechanic
+		is_part_of_hre = yes
+		OR = { 
+			tag = FRI
+			tag = GRN
+			tag = UTR
+			tag = IJS
+		}
+		NOT = { total_development = 50 }
+	}
+}

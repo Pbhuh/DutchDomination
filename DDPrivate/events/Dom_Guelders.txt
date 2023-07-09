@@ -10,17 +10,19 @@ country_event = {
 	picture = COURT_eventPicture
 	
 	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			region = low_countries_region
+		}
+	}
 	
 	trigger = {
-		OR = {
-			tag = FRI
-			tag = EFR
-			tag = GRN
-		}
 	}
 		
 	option = { #close
 		name = "dom_guelders.EVTOPTA1" #
+		
 	}
 }
 

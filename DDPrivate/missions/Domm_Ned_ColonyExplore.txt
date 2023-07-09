@@ -461,51 +461,8 @@ dom_ned_exploration_start_2_group = {
 			}
 		}
 		effect = {
-			trigger_mission_award_tooltip = {
-				tooltip = ned_barentszzee_passed_tt
-				trigger = has_country_flag
-				triggervalue = flag_passed_nova_zembla
-			}
-			tooltip = {
-				add_prestige_or_monarch_power = { amount = 5 }
-				1263 = { change_province_name = "Barentszzee" }
-			}
-			hidden_effect = {
-				if = { 
-					limit = { 
-						has_country_flag = flag_passed_nova_zembla
-					}
-					add_prestige_or_monarch_power = { amount = 5 }
-					1263 = { change_province_name = "Barentszzee" }
-				}
-			}
-			trigger_mission_award_effect = {
-				tooltip = ned_mauritius_passed_tt
-				flag = flag_passed_mauritius
-				simpleeffect = add_prestige
-				value = 5
-				province = 1102
-				provinceeffect = change_province_name
-				value2 = "Mauritius"
-			}
-			trigger_mission_award_tooltip = {
-				tooltip = ned_capehorn_passed_tt
-				trigger = has_country_flag
-				triggervalue = flag_passed_kaap_horn
-			}
-			tooltip = {
-				add_prestige_or_monarch_power = { amount = 5 }
-				1593 = { change_province_name = "Kaap Hoorn" }
-			}
-			hidden_effect = {
-				if = { 
-					limit = { 
-						has_country_flag = ned_capehorn_passed_tt
-					}
-					add_prestige_or_monarch_power = { amount = 5 }
-					1593 = { change_province_name = "Kaap Hoorn" }
-				}
-			}
+			add_prestige = 5
+			custom_tooltip = tooltip_wip
 		}
 	}
 	
@@ -735,7 +692,10 @@ dom_ned_exploration_start_2_group = {
 		completed_by = 1660.1.1
 		
 		provinces_to_highlight = {
-			area = suriname_area
+			OR = {
+				area = suriname_area
+				area = guyana_area
+			}
 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
 			has_discovered = ROOT
 			
@@ -754,26 +714,44 @@ dom_ned_exploration_start_2_group = {
 				}
 			}
 			else = {
-				suriname_area = {
-					owned_by = ROOT is_city = yes
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 3
+					area = suriname_area
+					area = guyana_area
+					is_city = yes
 				}
 			}
 		}
 		
 		effect = {
-			random_owned_province = {
-				limit = {
-					area = suriname_area
+			tooltip = {
+				suriname_area = {
+					change_trade_goods = sugar
+					add_base_production = 1
 				}
-				add_base_production = 3
+				guyana_area = {
+					change_trade_goods = sugar
+					add_base_production = 1
+				}
+			}
+			hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = suriname_area
+						area = guyana_area
+					}
+				}
+				add_base_production = 1
 				if = {
 					limit = {
 						NOT = {
 							trade_goods = sugar
 						}
+						change_trade_goods = sugar
 					}
-					change_trade_goods = sugar
 				}
+			}
 			}
 		}
 	}
