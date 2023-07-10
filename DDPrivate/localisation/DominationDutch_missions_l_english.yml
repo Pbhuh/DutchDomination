@@ -458,6 +458,7 @@
  gel_imperial_ambitions_desc: "It is time for us to proclaim the greatness of Gelre."
  gel_fate_of_gelre_title: "Fate of Gelre"
  gel_fate_of_gelre_desc: "The fate of Gelre is no longer guaranteed, the Burgundians are offering us protection and we should seriously consider it."
+ gel_fate_of_gelre_tt: "If we have an army equal or larger than §Y25,000§!,"
  
  gel_if_complete_diplomatically: "\nIf we complete the mission with §YRoyal Marriages§!. We will gain the following reward:"
  gel_if_complete_50_dev: "\nIf we complete the mission with §Y10 Development Growth§!. We will gain the following reward:"

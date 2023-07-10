@@ -748,8 +748,8 @@ dom_ned_exploration_start_2_group = {
 						NOT = {
 							trade_goods = sugar
 						}
-						change_trade_goods = sugar
 					}
+					change_trade_goods = sugar
 				}
 			}
 			}

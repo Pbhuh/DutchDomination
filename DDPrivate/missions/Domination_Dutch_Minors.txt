@@ -679,22 +679,18 @@ dom_ned_gelre_friend_1_group = {
 			tooltip = {
 				BUR = {
 					country_event_with_insight = {
-						id = dutch_domination.17
+						id = dom_guelders.5
 						insight_tooltip = gel_offer_gold_tt
 					}
-				add_casus_belli = {
-					type = cb_restore_personal_union
-					months = -1
-					target = GEL
-				}
 				}
 				add_treasury = 300
 			}
+			custom_tooltip = gel_next_monarch_death_tt
 			hidden_effect = {
 			if = { limit = { BUR = { exists = yes is_subject = no treasury = 300 } } 
 				BUR = {
 					country_event_with_insight = {
-					id = dutch_domination.17
+					id = dom_guelders.5
 					insight_tooltip = gel_offer_gold_tt
 					}
 				}
@@ -702,7 +698,7 @@ dom_ned_gelre_friend_1_group = {
 			if = { limit = { HAB = { exists = yes OR = { any_owned_province = { region = low_countries_region } BUR = { is_subject_of = HAB } } treasury = 300 }  	} 
 				HAB = {
 					country_event_with_insight = {
-					id = dutch_domination.17
+					id = dom_guelders.5
 					insight_tooltip = gel_offer_gold_tt
 					}
 				}
@@ -710,7 +706,7 @@ dom_ned_gelre_friend_1_group = {
 			if = { limit = { SPA = { exists = yes OR = { any_owned_province = { region = low_countries_region } BUR = { is_subject_of = SPA } } treasury = 300 }	} 
 				SPA = {
 					country_event_with_insight = {
-					id = dutch_domination.17
+					id = dom_guelders.5
 					insight_tooltip = gel_offer_gold_tt
 					}
 				}
@@ -742,6 +738,7 @@ dom_ned_gelre_friend_1_group = {
 			trigger_mission_award_tooltip = {
 				trigger = army_size
 				triggervalue = 25
+				tooltip = gel_fate_of_gelre_tt
 			}
 			tooltip = {
 				unlock_merc_company = {
@@ -751,9 +748,9 @@ dom_ned_gelre_friend_1_group = {
 			}
 			custom_tooltip = mission_alternatively_tt
 			tooltip = {
-				set_country_flag = gel_subject_of_burgundians
-				custom_tooltip = pol_impact_future_missions_tt 
 				swap_non_generic_missions = yes
+				custom_tooltip = pol_impact_future_missions_tt 
+				set_country_flag = gel_subject_of_burgundians
 			}
 			hidden_effect = {
 			if = {
@@ -775,7 +772,7 @@ dom_ned_gelre_friend_1_group = {
 					}
 				}
 				set_country_flag = gel_subject_of_burgundians
-				custom_tooltip = pol_impact_future_missions_tt 
+				custom_tooltip = pol_impact_future_missions_tt
 				swap_non_generic_missions = yes
 			}
 			#reset missions

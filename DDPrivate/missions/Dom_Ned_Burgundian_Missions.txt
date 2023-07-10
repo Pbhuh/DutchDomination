@@ -741,21 +741,17 @@ dom_ned_emp_burgundy_3 = {
 			tooltip = {
 				GEL = {
 					country_event_with_insight = {
-					id = dutch_domination.18
+					id = dom_guelders.6
 					insight_tooltip = bur_gel_offer_gold_tt
 					}
 				}
 				add_treasury = -300
-				add_casus_belli = {
-					target = GEL
-					type = cb_claim_throne
-					months = -1
-				}
 				GEL = {
 					complete_mission = gel_title_of_gelre
 					add_treasury = 300
 				}
 			}
+			custom_tooltip = gel_next_monarch_death_tt
 			hidden_effect = {
 			if = {
 				limit = { 
@@ -772,7 +768,7 @@ dom_ned_emp_burgundy_3 = {
 			else = {		
 				GEL = {
 					country_event = {
-						id = dutch_domination.18
+						id = dom_guelders.6
 					}
 				}
 			}
