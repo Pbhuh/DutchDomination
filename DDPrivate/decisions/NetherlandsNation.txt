@@ -27,6 +27,12 @@ country_decisions = {
 				primary_culture = frisian
 				tag = BUR
 			}
+			NOT = {
+				custom_trigger_tooltip = {
+					tooltip = not_magna_frisia_tt
+					has_country_flag = magna_frisia_formed
+				}
+			}
 		}
 		provinces_to_highlight = {
 			OR = {
@@ -82,12 +88,6 @@ country_decisions = {
 					tag = BUR
 				}
 				NOT = { has_disaster = dutch_revolt_disaster }
-			}
-			NOT = {
-				custom_trigger_tooltip = {
-					tooltip = not_magna_frisia_tt
-					has_country_flag = magna_frisia_formed
-				}
 			}
 		}
 	 	effect = {

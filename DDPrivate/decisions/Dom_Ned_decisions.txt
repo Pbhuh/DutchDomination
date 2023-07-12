@@ -1,7 +1,8 @@
 country_decisions = {
 	
 	dutch_waterlinie_inundation = {
-		color = { 20 240 240 }
+		color = { 255 172 28 }
+		major = yes
 		potential = {
 			OR = {
 				primary_culture = dutch
@@ -17,7 +18,11 @@ country_decisions = {
 			owned_by = ROOT
 		}
 		allow = {
-			mission_completed = dom_ned_fixed_garrison_system_two
+			OR = {
+				mission_completed = dom_ned_fixed_garrison_system_two
+				mission_completed = dom_ned_fixed_garrison_system
+				
+			}
 		}
 	 	effect = {
 			every_owned_province = {
@@ -47,7 +52,8 @@ country_decisions = {
 	}
 	
 	ned_fluyt_ship = {
-		color = { 20 240 240 }
+		color = { 255 172 28 }
+		major = yes
 		potential = {
 			OR = {
 				primary_culture = dutch
@@ -77,7 +83,7 @@ country_decisions = {
 	}
 	
 	ned_revoke_fluyt_ship = {
-		color = { 20 240 240 }
+		#color = { 255 172 28 }
 		potential = {
 			OR = {
 				primary_culture = dutch
@@ -102,7 +108,7 @@ country_decisions = {
 	}
 	
 	dutch_revoke_waterlinie_inundation = {
-		color = { 20 240 240 }
+		#color = { 255 172 28 }
 		potential = {
 			OR = {
 				primary_culture = dutch
@@ -155,7 +161,8 @@ country_decisions = {
 	}
 	
 	ned_commission_art = {
-		color = { 20 240 240 }
+		color = { 255 172 28 }
+		major = yes
 		potential = {
 			OR = {
 				primary_culture = dutch

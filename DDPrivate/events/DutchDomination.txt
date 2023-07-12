@@ -1565,10 +1565,10 @@ country_event = { #Commission Art
 		}
 		add_country_modifier = {
 			name = art_maritime_mod
-			duration = 365
+			duration = 1825
 		}
 		#secondary event to define the quality of the painting
-		add_treasury = -100
+		add_treasury = -250
 		ai_chance = { factor = 1 }
 	}
 	option = {
@@ -1578,10 +1578,10 @@ country_event = { #Commission Art
 		}
 		add_country_modifier = {
 			name = art_foreign_lands_mod
-			duration = 365
+			duration = 1825
 		}
 		#secondary event to define the quality of the painting
-		add_treasury = -100
+		add_treasury = -250
 		ai_chance = { factor = 1 }
 	}
 	option = {
@@ -1591,10 +1591,10 @@ country_event = { #Commission Art
 		}
 		add_country_modifier = {
 			name = art_military_mod
-			duration = 365
+			duration = 1825
 		}
 		#secondary event to define the quality of the painting
-		add_treasury = -100
+		add_treasury = -250
 		ai_chance = { factor = 1 }
 	}
 	option = {
@@ -1604,10 +1604,10 @@ country_event = { #Commission Art
 		}
 		add_country_modifier = {
 			name = art_aristocrats
-			duration = 365
+			duration = 1825
 		}
 		#secondary event to define the quality of the painting
-		add_treasury = -100
+		add_treasury = -250
 		ai_chance = { factor = 1 }
 	}
 	option = {
@@ -1617,10 +1617,10 @@ country_event = { #Commission Art
 		}
 		add_country_modifier = {
 			name = art_landscape
-			duration = 365
+			duration = 1825
 		}
 		#secondary event to define the quality of the painting
-		add_treasury = -100
+		add_treasury = -250
 		ai_chance = { factor = 1 }
 	}
 	option = {
@@ -1630,10 +1630,10 @@ country_event = { #Commission Art
 		}
 		add_country_modifier = {
 			name = art_every_day
-			duration = 365
+			duration = 1825
 		}
 		#secondary event to define the quality of the painting
-		add_treasury = -100
+		add_treasury = -250
 		ai_chance = { factor = 1 }
 	}
 	option = {
@@ -1641,7 +1641,7 @@ country_event = { #Commission Art
 		ai_chance = { factor = 1 }
 		add_country_modifier = {
 			name = recently_commissioned_art
-			duration = 365
+			duration = 1825
 		}
 		add_treasury = -500
 		define_advisor = {

@@ -5,6 +5,14 @@ dom_ned_reconquest_group = {
 	potential = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = VOC tag = HAI tag = LUX
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { has_country_flag = EFR_join_germany }
@@ -142,9 +150,15 @@ dom_ned_reconquest_1_branching_big = {
 			tag = EFR
 			tag = GRN
 			tag = IJS
-			tag = HAI
-			tag = LUX
 			tag = VOC
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
 		}
 		NOT = {
 			was_tag = BRB
@@ -260,6 +274,11 @@ dom_ned_reconquest_1_branching_big = {
 				name = "ned_fixed_garrisons"
 				duration = 7300
 			}
+			custom_tooltip = ned_waterlinie_option_tt
+			#hidden_effect = {
+				set_country_flag = dutch_waterlinie_inundation_decision_true
+			#}
+			custom_tooltip = tooltip_wip
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -323,6 +342,14 @@ dom_ned_reconquest_1_branching_small = {
 			tag = GRN
 			tag = IJS
 			tag = VOC
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
 		}
 		NOT = {
 			was_tag = BRB
@@ -455,7 +482,10 @@ dom_ned_reconquest_1_branching_small = {
 			}
 		}
 		effect = {
-			add_mil_power = 250 #placeholder
+			add_country_modifier = {
+				name = "ned_fixed_garrisons"
+				duration = 7300
+			}
 			custom_tooltip = ned_waterlinie_option_tt
 			#hidden_effect = {
 				set_country_flag = dutch_waterlinie_inundation_decision_true
@@ -582,6 +612,14 @@ domination_dutch_slot_1_branching_big_small = {
 			tag = GRN
 			tag = IJS
 			tag = VOC
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
 		}
 		NOT = {
 			was_tag = BRB
@@ -845,6 +883,14 @@ dom_ned_big_small_slot2_group = {
 			tag = GRN
 			tag = IJS
 			tag = VOC
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
 		}
 		NOT = {
 			was_tag = BRB
@@ -979,6 +1025,14 @@ dom_ned_big_slot2_group = {
 			tag = GRN
 			tag = IJS
 			tag = VOC
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
 		}
 		NOT = {
 			was_tag = BRB
@@ -1081,6 +1135,14 @@ dom_ned_small_slot2_group = {
 			tag = GRN
 			tag = IJS
 			tag = VOC
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
 		}
 		NOT = {
 			was_tag = BRB
@@ -1335,6 +1397,14 @@ dom_ned_economy_1_group = {
 	potential = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1455,6 +1525,14 @@ dom_ned_economy_2_group = {
 	potential = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1707,6 +1785,14 @@ dom_ned_economy_3_group = {
 	potential = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -2035,6 +2121,14 @@ dom_ned_economy_4_group = {
 			tag = GRN
 			tag = IJS
 			tag = VOC
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
 		}
 		NOT = {
 			was_tag = BRB
@@ -2277,6 +2371,14 @@ dom_ned_naval_4_branch = {
 		has_dlc = "Emperor"
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -2346,6 +2448,14 @@ dom_ned_naval_5_branch = {
 		has_dlc = "Emperor"
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
