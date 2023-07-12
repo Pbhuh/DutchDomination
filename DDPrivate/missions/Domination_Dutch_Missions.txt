@@ -2057,7 +2057,15 @@ dom_ned_economy_3_group = {
 			tooltip = {
 				4163 = {
 					change_province_name = "Göteborg"
+					if = { limit = { primary_culture = dutch }
 					change_culture = dutch
+					}
+					if = { limit = { primary_culture = frisian }
+					change_culture = frisian
+					}
+					if = { limit = { primary_culture = flemish }
+					change_culture = flemish
+					}
 					add_base_production = 2
 				}
 				add_country_modifier = {
@@ -2084,7 +2092,15 @@ dom_ned_economy_3_group = {
 					}
 					4163 = {
 						change_province_name = "Göteborg"
+						if = { limit = { primary_culture = dutch } 
 						change_culture = dutch
+						}
+						if = { limit = { primary_culture = frisian } 
+						change_culture = frisian
+						}
+						if = { limit = { primary_culture = flemish } 
+						change_culture = flemish
+						}
 						add_base_production = 2
 					}
 					add_country_modifier = {

@@ -1704,6 +1704,10 @@ dom_ned_friesland_group = {
 		}
 		effect = {
 			add_treasury = 500
+			add_country_modifier = {
+				name = fri_zuiderzee_pirates
+				duration = 7300
+			}
 			#add country modifier 
 			#privateering efficiency
 			#looting efficiency
@@ -1719,14 +1723,116 @@ dom_ned_friesland_group = {
 		position = 4
 		
 		trigger = {
+			OR = {
 			num_of_owned_provinces_with = {
 				region = british_isles_region
 				value = 15
 			}
+			ENG = {
+				is_subject_of = ROOT
+			}
+			GBR = {
+				is_subject_of = ROOT
+			}
+			}
 		}
 		effect = {
-			add_accepted_culture = english
-			custom_tooltip = change_all_english_culture_provinces_to_anglo-frisian
+			custom_tooltip = dom_fri_promote_anglo_frisian_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						ENG = { exists = yes is_subject_of = ROOT }
+					}
+				ENG = {
+				change_primary_culture = anglo_frisian
+				set_ruler_culture = anglo_frisian
+				if = {
+					limit = { has_heir = yes }
+					set_heir_culture = anglo_frisian
+				}
+				if = {
+					limit = { has_consort = yes }
+					set_consort_culture = anglo_frisian
+				}
+				every_subject_country = {
+					limit = {
+						culture_group = british
+						NOT = { primary_culture = american }
+					}
+					change_primary_culture = anglo_frisian
+				}
+				every_province = {
+					limit = {
+						culture_group = british
+						owner = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+					change_culture = anglo_frisian
+				}
+				}
+				}
+				else_if = {
+					limit = {
+						GBR = { exists = yes is_subject_of = ROOT }
+					}
+				GBR = {
+				change_primary_culture = anglo_frisian
+				set_ruler_culture = anglo_frisian
+				if = {
+					limit = { has_heir = yes }
+					set_heir_culture = anglo_frisian
+				}
+				if = {
+					limit = { has_consort = yes }
+					set_consort_culture = anglo_frisian
+				}
+				every_subject_country = {
+					limit = {
+						culture_group = british
+						NOT = { primary_culture = american }
+					}
+					change_primary_culture = anglo_frisian
+				}
+				every_province = {
+					limit = {
+						culture_group = british
+						owner = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+					change_culture = anglo_frisian
+				}
+				}
+				}
+				else = {
+					every_subject_country = {
+						limit = {
+							culture_group = british
+							NOT = { primary_culture = american }
+						}
+						change_primary_culture = anglo_frisian
+					}
+					every_province = {
+						limit = {
+							culture_group = british
+							owner = {
+								OR = {
+									tag = ROOT
+									is_subject_of = ROOT
+								}
+							}
+						}
+						change_culture = anglo_frisian
+					}
+				}
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -1819,6 +1925,162 @@ dom_ned_efr_group = {
 		}
 		effect = {
 			1931 = { center_of_trade = 1 }
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	dom_efr_vitalien_brethren = { #
+		icon = mission_pirate_flag
+		required_missions = { efr_emden }
+		position = 3
+		
+		trigger = {
+			OR = {
+				1269 = {
+					has_privateer_share_in_trade_node = {
+						who = ROOT
+						share = 0.05
+					}
+				}
+				AND = {
+				alliance_with = GOT
+				GOT = { has_reform = pirate_republic_reform }
+				}
+			}
+		}
+		effect = {
+			add_treasury = 500
+			add_country_modifier = {
+				name = efr_pirate_homebase
+				duration = 7300
+			}
+			#add country modifier 
+			#privateering efficiency
+			#looting efficiency
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	dom_efr_anglo_frisia = { #
+		icon = mission_rb_angevin_kingdom
+		required_missions = { dom_efr_vitalien_brethren }
+		position = 4
+		
+		trigger = {
+			OR = {
+			num_of_owned_provinces_with = {
+				region = british_isles_region
+				value = 15
+			}
+			ENG = {
+				is_subject_of = ROOT
+			}
+			GBR = {
+				is_subject_of = ROOT
+			}
+			}
+		}
+		effect = {
+			custom_tooltip = dom_fri_promote_anglo_frisian_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						ENG = { exists = yes is_subject_of = ROOT }
+					}
+				ENG = {
+				change_primary_culture = anglo_frisian
+				set_ruler_culture = anglo_frisian
+				if = {
+					limit = { has_heir = yes }
+					set_heir_culture = anglo_frisian
+				}
+				if = {
+					limit = { has_consort = yes }
+					set_consort_culture = anglo_frisian
+				}
+				every_subject_country = {
+					limit = {
+						culture_group = british
+						NOT = { primary_culture = american }
+					}
+					change_primary_culture = anglo_frisian
+				}
+				every_province = {
+					limit = {
+						culture_group = british
+						owner = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+					change_culture = anglo_frisian
+				}
+				}
+				}
+				else_if = {
+					limit = {
+						GBR = { exists = yes is_subject_of = ROOT }
+					}
+				GBR = {
+				change_primary_culture = anglo_frisian
+				set_ruler_culture = anglo_frisian
+				if = {
+					limit = { has_heir = yes }
+					set_heir_culture = anglo_frisian
+				}
+				if = {
+					limit = { has_consort = yes }
+					set_consort_culture = anglo_frisian
+				}
+				every_subject_country = {
+					limit = {
+						culture_group = british
+						NOT = { primary_culture = american }
+					}
+					change_primary_culture = anglo_frisian
+				}
+				every_province = {
+					limit = {
+						culture_group = british
+						owner = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+					change_culture = anglo_frisian
+				}
+				}
+				}
+				else = {
+					every_subject_country = {
+						limit = {
+							culture_group = british
+							NOT = { primary_culture = american }
+						}
+						change_primary_culture = anglo_frisian
+					}
+					every_province = {
+						limit = {
+							culture_group = british
+							owner = {
+								OR = {
+									tag = ROOT
+									is_subject_of = ROOT
+								}
+							}
+						}
+						change_culture = anglo_frisian
+					}
+				}
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
