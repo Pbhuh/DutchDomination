@@ -732,26 +732,26 @@ dom_ned_emp_burgundy_3 = {
 		}
 		
 		effect = {
-			custom_tooltip = bur_conquered_gel_tt
+			custom_tooltip = bur_conquered_dom_gel_tt
 			tooltip = {
 				add_prestige_or_monarch_power = { amount = 15 }
 				add_mil_power = 50
 			}
-			custom_tooltip = bur_alternative_gel_tt
+			custom_tooltip = bur_alternative_dom_gel_tt
 			tooltip = {
 				GEL = {
 					country_event_with_insight = {
 					id = dom_guelders.6
-					insight_tooltip = bur_gel_offer_gold_tt
+					insight_tooltip = bur_dom_gel_offer_gold_tt
 					}
 				}
 				add_treasury = -300
 				GEL = {
-					complete_mission = gel_title_of_gelre
+					complete_mission = dom_gel_title_of_gelre
 					add_treasury = 300
 				}
 			}
-			custom_tooltip = gel_next_monarch_death_tt
+			custom_tooltip = dom_gel_next_monarch_death_tt
 			hidden_effect = {
 			if = {
 				limit = { 

@@ -129,6 +129,7 @@
  dom_frisian.EVTNAME1: "Skieringers en Fetkeapers"
  dom_frisian.EVTDESC1: "Since the economic downturn of the 14th Century, the Frisian lands have politically fragmented, where rich landowners have attempted to establish themselves as Nobles. This ultimately led to the Great Frisian War only a few decades ago, in which East Frisia became independant from the rest of Friesland and is now ruled by a local chieftain. \nMeanwhile, the troubles haven't ended and the factions are still at eachothers throat. If we are to restore peace and stability we must act."
  dom_frisian.EVTOPTA1: "We must deal with this." 
+ frisian_disaster_tt: "Starts the §YSkieringers en Fetkeapers§! disaster"
  
  dom_frisian.EVTNAME2: "End of Turmoil"
  dom_frisian.EVTDESC2: "With the actions taken, the conflict has mostly settled down. It's time our nation recovered from this period of time and make decisions for the future."
@@ -204,7 +205,7 @@
  dom_guelders.6.a: "This is a great deal"
  dom_guelders.6.b: "We have no need for their Ducats."
  gelre_warning_mission_tt: "§RWarning:§! This will complete the mission §YDucal Title§! without rewards."
- gel_next_monarch_death_tt: "§RWarning:§! On [GEL.GetAdjective] next §YRuler§!'s Death. The nation will form a union with §Y[BUR.GetName]§!"
+ dom_gel_next_monarch_death_tt: "§RWarning:§! On [GEL.GetAdjective] next §YRuler§!'s Death. The nation will form a union with §Y[BUR.GetName]§!"
  
  dom_guelders.7.t: "Death of our Monarch"
  dom_guelders.7.desc: "Historically, Arnold of Gelre borrowed money from the Duke of Burgundy. He failed to repay his debt however and as a collatoral, the Duchy of Gelre passed to the Duke of Burgundy. We have found ourselves in a similar position, as stipulated in the agreement we made with Burgundy, our Duchy would fall under their rule after our current Rulers Death."

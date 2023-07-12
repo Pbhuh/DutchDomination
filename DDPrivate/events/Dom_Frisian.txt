@@ -21,6 +21,7 @@ country_event = {
 		
 	option = { #close
 		name = "dom_frisian.EVTOPTA1" #
+		custom_tooltip = frisian_disaster_tt
 	}
 }
 
@@ -112,7 +113,7 @@ country_event = {
 			size = 0.5
 		}
 		}
-		set_country_flag = fri_calls_for_an_end
+		set_country_flag = dom_fri_calls_for_an_end
 		#add_stability = -1
 	}
 }
@@ -189,7 +190,7 @@ country_event = {
 		months = 300 #25 years
 		modifier = { #2.5 years
 			factor = 10
-			has_country_flag = fri_calls_for_an_end
+			has_country_flag = dom_fri_calls_for_an_end
 		}
 		modifier = { #12.5 years
 			factor = 2
@@ -223,7 +224,7 @@ country_event = {
 							}
 						}
 					}
-					save_event_target_as = fri_hre_protector_nation
+					save_event_target_as = dom_fri_hre_protector_nation
 				}
 			}
 			else_if = {
@@ -252,12 +253,12 @@ country_event = {
 							}
 						}
 					}
-					save_event_target_as = fri_hre_protector_nation
+					save_event_target_as = dom_fri_hre_protector_nation
 				}
 			}
 			else = {
 				emperor = {
-					save_event_target_as = fri_hre_protector_nation
+					save_event_target_as = dom_fri_hre_protector_nation
 				}
 			}
 		#}
@@ -266,7 +267,7 @@ country_event = {
 	option = {
 		name = "dom_frisian.EVTOPTA5" 
 		ai_chance = { factor = 1 }
-		event_target:fri_hre_protector_nation = {
+		event_target:dom_fri_hre_protector_nation = {
 			create_union = ROOT
 		}
 		FRI = {
@@ -290,7 +291,7 @@ country_event = {
 	}
 	option = {
 		name = "dom_frisian.EVTOPTB5" 
-		event_target:fri_hre_protector_nation = {
+		event_target:dom_fri_hre_protector_nation = {
 			create_union = ROOT
 		}
 		FRI = {

@@ -127,10 +127,10 @@ country_event = { #Burgundy> Gelre Claim Throne
 		name = "dom_guelders.5.a" #
 		FROM = {
 			add_treasury = 300
-			set_ruler_flag = gel_ruler_who_took_money
-			set_country_flag = gel_accepted_money
+			set_ruler_flag = dom_gel_ruler_who_took_money
+			set_country_flag = dom_gel_accepted_money
 		}
-		custom_tooltip = gel_next_monarch_death_tt
+		custom_tooltip = dom_gel_next_monarch_death_tt
 		add_treasury = -300 
 		#add_truce_with = GEL
 		#add_casus_belli = {
@@ -171,9 +171,9 @@ country_event = { #Gelre > Burgundy Claim Throne
 		}
 		name = "dom_guelders.6.a" #
 		add_treasury = 300
-		custom_tooltip = gel_next_monarch_death_tt
-		set_ruler_flag = gel_ruler_who_took_money
-		set_country_flag = gel_accepted_money
+		custom_tooltip = dom_gel_next_monarch_death_tt
+		set_ruler_flag = dom_gel_ruler_who_took_money
+		set_country_flag = dom_gel_accepted_money
 		FROM = { 
 			add_treasury = -300 
 			#add_casus_belli = {
@@ -184,7 +184,7 @@ country_event = { #Gelre > Burgundy Claim Throne
 		}
 		custom_tooltip = gelre_warning_mission_tt
 		hidden_effect = {
-			complete_mission = gel_title_of_gelre
+			complete_mission = dom_gel_title_of_gelre
 		}
 	}
 	option = { #reject
@@ -214,9 +214,9 @@ country_event = { #Gelre forms union
 	trigger = {
 		tag = GEL
 		NOT = {
-			has_ruler_flag = gel_ruler_who_took_money
+			has_ruler_flag = dom_gel_ruler_who_took_money
 		}
-		has_country_flag = gel_accepted_money
+		has_country_flag = dom_gel_accepted_money
 	}
 	
 	option = {
@@ -227,6 +227,6 @@ country_event = { #Gelre forms union
 		BUR = {
 			create_union = GEL
 		}
-		clr_country_flag = gel_accepted_money
+		clr_country_flag = dom_gel_accepted_money
 	}
 }

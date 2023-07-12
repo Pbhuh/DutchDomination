@@ -1,8 +1,8 @@
 country_decisions = {
 	
 	dutch_waterlinie_inundation = {
-		color = { 255 172 28 }
 		major = yes
+		color = { 255 152 45 }
 		potential = {
 			OR = {
 				primary_culture = dutch
@@ -52,8 +52,8 @@ country_decisions = {
 	}
 	
 	ned_fluyt_ship = {
-		color = { 255 172 28 }
 		major = yes
+		color = { 255 152 45 }
 		potential = {
 			OR = {
 				primary_culture = dutch
@@ -161,7 +161,7 @@ country_decisions = {
 	}
 	
 	ned_commission_art = {
-		color = { 255 172 28 }
+		color = { 255 162 25 }
 		major = yes
 		potential = {
 			OR = {
@@ -175,7 +175,7 @@ country_decisions = {
 				mission_completed = dom_ned_fund_artists
 			#	has_country_flag = dutch_comission_art_decision_true
 			#}
-			treasury = 100
+			treasury = 250
 			custom_trigger_tooltip = {
 				tooltip = bad
 				NOT = {

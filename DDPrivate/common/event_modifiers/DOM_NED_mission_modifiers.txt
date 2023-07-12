@@ -36,15 +36,15 @@ ned_doopsgezind = {
 	#
 }
 
-utr_legacy_of_pope = {
+dom_utr_legacy_of_pope = {
 	papal_influence = 1
 }
 
-utr_bishop_of_munster = {
+dom_utr_bishop_of_munster = {
 	papal_influence = 0.5
 }
 
-utr_bishop_of_liege = {
+dom_utr_bishop_of_liege = {
 	papal_influence = 0.5
 	num_accepted_cultures = 1
 }
@@ -88,12 +88,12 @@ ned_big_prosperous_burghers = {
 	nobles_loyalty_modifier = 0.05
 }
 
-gel_diplomatic_ties = {
+dom_gel_diplomatic_ties = {
 	heir_chance = 0.25
 	reduced_liberty_desire = 10
 }
 
-gel_expansion_goal = {
+dom_gel_expansion_goal = {
  	ae_impact = -0.1
 	core_creation = -0.1
 }
@@ -123,12 +123,12 @@ ned_leo_belgicus = {
 	global_manpower_modifier = 0.10
 	land_morale = 0.05
 }
-fri_magna_frisia_mod = { 
+dom_fri_magna_frisia_mod = { 
 	global_manpower_modifier = 0.10
 	land_morale = 0.05
 }
 
-gel_grand_dynasty = {
+dom_gel_grand_dynasty = {
 	legitimacy = 0.1
 	diplomatic_reputation = 1
 	reasons_to_elect = 10

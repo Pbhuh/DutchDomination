@@ -307,7 +307,7 @@ option = {
 	option = {
 		name = theocracy.1.utr		# Ruler of Utrecht
 		trigger = {
-			has_country_flag = utr_influenced_election
+			has_country_flag = dom_utr_influenced_election
 		}
 		ai_chance = { 
 			factor = 100
@@ -366,7 +366,7 @@ option = {
 	}
 	option = {
 		name = theocracy.1.a		# A Local Noble
-		trigger = { NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = bur_influenced_election has_country_flag = utr_influenced_election } } }
+		trigger = { NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = bur_influenced_election has_country_flag = dom_utr_influenced_election } } }
 		if = {
 			limit = {
 				has_estate = estate_nobles
@@ -816,7 +816,7 @@ option = {
 	}
 	option = {
 		name = theocracy.1.e		# A Talented Theologian
-		trigger = { NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = utr_influenced_election } } }
+		trigger = { NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = dom_utr_influenced_election } } }
 		if = {
 			limit = {
 				has_estate = estate_church
@@ -1144,7 +1144,7 @@ option = {
 	option = {
 		name = theocracy.1.d		# A Papal Protege
 		trigger = {
-			NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = bur_influenced_election has_country_flag = utr_influenced_election } }
+			NOT = { OR = { has_country_flag = KOL_secondogeniture_of_BAV has_country_flag = bur_influenced_election has_country_flag = dom_utr_influenced_election } }
 			religion = catholic
 		}
 		if = {

@@ -21,9 +21,9 @@
  desc_fluyt_tradeship: "The Dutch sailing vessel from Hoorn were a dedicated cargo vessel. It is not built for conversion in wartime to a warship, but carries twice the cargo."
  ned_big_prosperous_burghers: "Prosperous Populace"
  desc_ned_big_prosperous_burghers: "Prosperous Populace"
- gel_grand_dynasty: "Grand Dynasty"
+ dom_gel_grand_dynasty: "Grand Dynasty"
  hol_straubing_heritage_mod: "Straubing Heritage"
- fri_magna_frisia_mod: "Magna Frisia"
+ dom_fri_magna_frisia_mod: "Magna Frisia"
  ned_nordic_lumber: "Nordic Lumber"
  ned_sugar_enterprise: "Sugar Enterprise"
  ned_japanese_friend: "Japanese Friendship"
@@ -40,9 +40,9 @@
  fla_leiden_university_title: "Leuven University"
  fla_leiden_university_desc: "Leuven University"
  
- utr_bishop_of_munster: "Bishop of Münster"
- utr_legacy_of_pope: "Legacy of Papacy"
- utr_bishop_of_liege: "Bishop of Liège"
+ dom_utr_bishop_of_munster: "Bishop of Münster"
+ dom_utr_legacy_of_pope: "Legacy of Papacy"
+ dom_utr_bishop_of_liege: "Bishop of Liège"
  
  dutch_inundation: "Dutch Inundation"
  experimental_warning_tt: "§REXPERIMENTAL ADDITION!§! \n\n"
@@ -60,8 +60,8 @@
  ned_religious_persecution: "Religious Persecution"
  ned_religious_tolerance: "Religious Tolerance"
  
- gel_diplomatic_ties: "Diplamatic Ties"
- gel_expansion_goal: "Expansive Aims"
+ dom_gel_diplomatic_ties: "Diplamatic Ties"
+ dom_gel_expansion_goal: "Expansive Aims"
  
  ned_kaapstad: "Kaapstad Founded"
  ned_seabeggars: "Legacy of the Seabeggars"
