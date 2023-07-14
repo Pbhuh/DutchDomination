@@ -4,7 +4,7 @@ dom_ned_exploration_start_1_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -331,7 +331,7 @@ dom_ned_exploration_start_1_branch_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -387,7 +387,7 @@ dom_ned_exploration_start_1_usa_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -443,7 +443,7 @@ dom_ned_exploration_start_2_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -524,16 +524,11 @@ dom_ned_exploration_start_2_group = {
 	
 	dom_ned_oceania_exploration = {
 		icon = mission_oceania_dev_capital #mission_rb_conquer_wales
-		required_missions = { dom_ned_discover_new_holland }
+		required_missions = { dom_ned_discover_new_holland dom_ned_charter_the_voc }
 		position = 11
 		completed_by = 1660.1.1
 		
 		trigger = {
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				colonial_region = colonial_australia
-				value = 5
-				is_city = yes
-			}
 			tasmania_area = { 
 				type = all
 				has_discovered = ROOT
@@ -550,11 +545,51 @@ dom_ned_exploration_start_2_group = {
 				type = all
 				has_discovered = ROOT
 			}
+			#
+			OR = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				colonial_region = colonial_australia
+				value = 5
+				is_city = yes
+			}
+			any_ally = {
+				primary_culture = maori
+			}
+			any_subject_country = { 
+				primary_culture = maori
+			}
+			}
 		}
 		
 		effect = {
 			custom_tooltip = tooltip_wip
 			#new zealand
+			if = {
+				limit = {
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						colonial_region = colonial_australia
+						value = 5
+						is_city = yes
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			custom_tooltip = alternatively_tt
+			if = {
+				limit = {
+					OR = {						
+						any_ally = {
+							primary_culture = maori
+						}
+						any_subject_country = { 
+							primary_culture = maori
+						}
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
 		}
 	}
 	
@@ -906,7 +941,7 @@ dom_ned_exploration_start_3_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -1203,7 +1238,7 @@ dom_ned_exploration_start_4_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -1479,7 +1514,7 @@ dom_ned_exploration_start_5_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {

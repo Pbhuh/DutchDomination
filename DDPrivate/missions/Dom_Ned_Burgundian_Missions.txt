@@ -800,6 +800,7 @@ dom_ned_emp_burgundy_3 = {
 					tooltip = emp_bur_dutch_revolt_has_happened
 					has_country_flag = had_dutch_revolt
 				}
+				was_tag = NED
 			}
 			low_countries_region = {
 				type = all
@@ -1520,6 +1521,9 @@ dom_ned_burgundy_5 = {
 			if = {
 				limit = { exists = GBR }
 				OR = {
+					GBR = { 
+						is_subject_of = ROOT
+					}
 					alliance_with = GBR
 					GBR = {
 						custom_trigger_tooltip = {
@@ -1548,6 +1552,9 @@ dom_ned_burgundy_5 = {
 			else_if = {
 				limit = { exists = ENG }
 				OR = {
+					ENG = { 
+						is_subject_of = ROOT
+					}
 					alliance_with = ENG
 					ENG = {
 						custom_trigger_tooltip = {

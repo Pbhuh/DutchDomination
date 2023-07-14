@@ -4,7 +4,7 @@ dom_ned_reconquest_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = VOC tag = HAI tag = LUX
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = VOC tag = HAI tag = LUX tag = ZEE tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -150,6 +150,8 @@ dom_ned_reconquest_1_branching_big = {
 			tag = EFR
 			tag = GRN
 			tag = IJS
+			tag = ZEE
+			tag = LBG
 			tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
@@ -341,6 +343,8 @@ dom_ned_reconquest_1_branching_small = {
 			tag = EFR
 			tag = GRN
 			tag = IJS
+			tag = ZEE
+			tag = LBG
 			tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
@@ -611,6 +615,8 @@ domination_dutch_slot_1_branching_big_small = {
 			tag = EFR
 			tag = GRN
 			tag = IJS
+			tag = ZEE
+			tag = LBG
 			tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
@@ -883,6 +889,8 @@ dom_ned_big_small_slot2_group = {
 			tag = GRN
 			tag = IJS
 			tag = VOC
+			tag = ZEE
+			tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -1025,6 +1033,8 @@ dom_ned_big_slot2_group = {
 			tag = GRN
 			tag = IJS
 			tag = VOC
+			tag = ZEE
+			tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -1134,6 +1144,8 @@ dom_ned_small_slot2_group = {
 			tag = EFR
 			tag = GRN
 			tag = IJS
+			tag = ZEE
+			tag = LBG
 			tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
@@ -1396,7 +1408,7 @@ dom_ned_economy_1_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = LBG tag = ZEE tag = HAI tag = LUX tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -1524,7 +1536,7 @@ dom_ned_economy_2_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = LBG tag = ZEE tag = HAI tag = LUX tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -1784,7 +1796,7 @@ dom_ned_economy_3_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = LBG tag = ZEE tag = HAI tag = LUX tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -2137,6 +2149,8 @@ dom_ned_economy_4_group = {
 			tag = GRN
 			tag = IJS
 			tag = VOC
+			tag = ZEE
+			tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -2386,7 +2400,7 @@ dom_ned_naval_4_branch = {
 	potential = {
 		has_dlc = "Emperor"
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC tag = ZEE tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -2463,7 +2477,7 @@ dom_ned_naval_5_branch = {
 	potential = {
 		has_dlc = "Emperor"
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC tag = ZEE tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {

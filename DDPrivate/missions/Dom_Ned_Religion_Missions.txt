@@ -20,6 +20,8 @@ dom_ned_religious_slot_5 = {
 			tag = GRN
 			tag = VOC
 			tag = IJS
+			tag = ZEE
+			tag = LBG
 			tag = HAI
 			tag = LUX
 			AND = {
@@ -74,7 +76,7 @@ dom_ned_religious_slot_5_branch_unknown = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = ZEE tag = LBG tag = HAI tag = LUX tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -145,7 +147,7 @@ dom_ned_religious_slot_5_branch_protestant = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = ZEE tag = LBG tag = HAI tag = LUX tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -306,7 +308,7 @@ dom_ned_religious_slot_5_branch_catholic = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = ZEE tag = LBG tag = HAI tag = LUX tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -423,7 +425,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = ZEE tag = LBG tag = HAI tag = LUX tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -465,7 +467,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_unknown = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = ZEE tag = LBG tag = HAI tag = LUX tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -522,7 +524,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_conquer = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = ZEE tag = LBG tag = HAI tag = LUX tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -599,7 +601,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_pacifist = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = ZEE tag = LBG tag = HAI tag = LUX tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {

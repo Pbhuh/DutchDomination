@@ -52,8 +52,11 @@ defined_text = {
     text = {
         localisation_key = string_leuven
         trigger = {
-		   primary_culture = flemish
-        }
+			OR = {
+				primary_culture = flemish
+				primary_culture = wallonian
+			}
+		}
     }
     text = {
         localisation_key = string_leiden
@@ -115,7 +118,7 @@ defined_text = {
         localisation_key = string_cheese_markets
         trigger = {
 			OR = {
-				tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = IJS tag = VOC
+				tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = IJS tag = VOC tag = ZEE tag = LBG
 			}
 			NOT = {
 				was_tag = BRB was_tag = FLA was_tag = HAI was_tag = LUX
