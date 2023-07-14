@@ -1740,7 +1740,7 @@ country_event = {
 		}
 		name = "dutch_domination.20.a" #
 		set_country_flag = dom_ned_modded_missions
-		set_country_flag = update_minors_flavor_320709
+		set_country_flag = update_minors_flavor_320714
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes
 	}
@@ -1751,7 +1751,7 @@ country_event = {
 		name = "dutch_domination.20.b" #
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes
-		set_country_flag = update_minors_flavor_320709
+		set_country_flag = update_minors_flavor_320714
 	}
 }
 
