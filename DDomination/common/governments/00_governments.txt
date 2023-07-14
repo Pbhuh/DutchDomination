@@ -576,8 +576,10 @@ republic = {
 				parliamentary_republic_reform
 				absolute_shogunate_reform
 				japanese_divine_empire
-				peasants_chiefdom
 				land_christian_sun_reform
+				#
+				hansa_free_city_reform
+				peasants_chiefdom
 			}
 		}
 		republican_virtues = {
@@ -1114,6 +1116,8 @@ theocracy = {
 				japanese_divine_empire
 				sisterhood_of_jeanne_darc_reform
 				land_christian_sun_reform
+				#
+				new_jerusalem_reform
 			}
 		}
 		internal_vs_external_mission = {

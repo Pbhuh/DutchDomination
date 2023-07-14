@@ -27,3 +27,28 @@ bur_denied_protection = {
 	opinion = -25
 	yearly_decay = 1
 }
+
+elevated_frisia = {
+	opinion = 100
+	yearly_decay = 2.5
+}
+
+opinion_king_in_frisia = {
+	opinion = 50
+	yearly_decay = 2.5
+}
+
+opinion_frisia_not_recognized = {
+	opinion = -100
+	yearly_decay = 2.5
+}
+
+opinion_frisia_not_recognized_allies = {
+	opinion = -50
+	yearly_decay = 2.5
+}
+
+elevated_frisia_rivals = {
+	opinion = -50
+	yearly_decay = 2.5
+}

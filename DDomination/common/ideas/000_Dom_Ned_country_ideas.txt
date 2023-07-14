@@ -15,30 +15,31 @@ HOL_ideas = {
     free = yes        #will be added at load.
     
     hol_swampy_land = {
-        defensiveness = 0.10
-        hostile_attrition = 1
+		defensiveness = 0.10
+		hostile_attrition = 1
     }
     hol_monding_rivieren = {
-         embargo_efficiency = 0.05
-         trade_efficiency = 0.05
+		embargo_efficiency = 0.05
+		trade_steering = 0.05
     }
     hol_dutch_courage = {
-        land_morale = 0.1
+		land_morale = 0.1
     }
     hol_land_of_migrants = {
-        num_accepted_cultures = 1
-        promote_culture_cost = -0.25
+		num_accepted_cultures = 1
+		#promote_culture_cost = -0.25
+		innovativeness_gain = 0.25
     }
     hol_oostzeehandel = {
-         global_ship_cost = -0.1
-         merchants = 1
+		global_ship_cost = -0.1
+		merchants = 1
     }
     hol_amstelredam = {
-        inflation_reduction = 0.1
-        trade_efficiency = 0.05
+		inflation_reduction = 0.1
+		trade_efficiency = 0.05
     }
     hol_polders = {
-        development_cost = -0.1
+		development_cost = -0.1
     }
 }
 

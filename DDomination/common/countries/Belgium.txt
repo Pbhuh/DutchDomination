@@ -3,6 +3,7 @@
 graphical_culture = westerngfx # was dutchgfx # UPE compatibility
 
 color = { 255  233  54 }
+revolutionary_colors = { 1 8 16 }
 
 historical_idea_groups = {
 	trade_ideas

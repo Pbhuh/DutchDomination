@@ -54,7 +54,7 @@ influence_bishop_election = {
 			FROM = { set_country_flag = bur_influenced_election }
 		}
 		if = { limit = { ROOT = { tag = UTR } }
-			FROM = { set_country_flag = utr_influenced_election }
+			FROM = { set_country_flag = dom_utr_influenced_election }
 		}
 		FROM = {
 			kill_heir = {}

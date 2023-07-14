@@ -1,6 +1,7 @@
 #Chocolate Countries
 
 #HRE
+SBV = "countries/Straubing.txt"
 JUL = "countries/Julich.txt"
 TEC = "countries/Tecklenburg.txt"
 ZCH = "countries/Zurich.txt"
@@ -15,4 +16,5 @@ GRN = "countries/Groningen.txt"
 CMB = "countries/Cambrai.txt"
 IJS = "countries/Overijssel.txt"
 VOC = "countries/VOC.txt"
+ZEE = "countries/Zeeland.txt"
 #STV = "countries/Stavelot.txt"

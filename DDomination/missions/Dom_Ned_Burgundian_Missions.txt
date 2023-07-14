@@ -486,7 +486,7 @@ dom_ned_emp_lotharingia_1 = {
 			}
 		}
 		effect = {
-			add_prestige = 20
+			add_prestige_or_monarch_power = { amount = 25 }
 			add_country_modifier = {
 				name = bur_italian_king
 				duration = -1
@@ -545,7 +545,7 @@ dom_ned_emp_burgundy_2 = {
 		}
 		
 		effect = {
-			add_prestige = 15
+			add_prestige_or_monarch_power = { amount = 15 }
 			add_country_modifier = {
 				name = "bur_diplo_mod"
 				duration = 5475
@@ -599,12 +599,13 @@ dom_ned_emp_burgundy_2 = {
 		}
 		
 		effect = {
-			add_prestige = 15
+			add_prestige_or_monarch_power = { amount = 15 }
 			#add_country_modifier = {
 			#	name = "bur_diplo_mod"
 			#	duration = 5475
 			#}
 			#papal influence modifier?
+			custom_tooltip = tooltip_wip
 		}
 		ai_weight = {
 			factor = 500	#Natural conquest
@@ -632,7 +633,7 @@ dom_ned_emp_burgundy_2 = {
 		}
 		
 		effect = {
-			add_prestige = 20
+			add_prestige_or_monarch_power = { amount = 20 }
 			add_mil_power = 100
 			1975 = {
 				add_trade_modifier = {
@@ -731,30 +732,26 @@ dom_ned_emp_burgundy_3 = {
 		}
 		
 		effect = {
-			custom_tooltip = bur_conquered_gel_tt
+			custom_tooltip = bur_conquered_dom_gel_tt
 			tooltip = {
-				add_prestige = 15
+				add_prestige_or_monarch_power = { amount = 15 }
 				add_mil_power = 50
 			}
-			custom_tooltip = bur_alternative_gel_tt
+			custom_tooltip = bur_alternative_dom_gel_tt
 			tooltip = {
 				GEL = {
 					country_event_with_insight = {
-					id = dutch_domination.18
-					insight_tooltip = bur_gel_offer_gold_tt
+					id = dom_guelders.6
+					insight_tooltip = bur_dom_gel_offer_gold_tt
 					}
 				}
 				add_treasury = -300
-				add_casus_belli = {
-					target = GEL
-					type = cb_claim_throne
-					months = -1
-				}
 				GEL = {
-					complete_mission = gel_title_of_gelre
+					complete_mission = dom_gel_title_of_gelre
 					add_treasury = 300
 				}
 			}
+			custom_tooltip = dom_gel_next_monarch_death_tt
 			hidden_effect = {
 			if = {
 				limit = { 
@@ -765,13 +762,13 @@ dom_ned_emp_burgundy_3 = {
 					country_or_non_sovereign_subject_holds = ROOT
 				} 
 				}
-				add_prestige = 15
+				add_prestige_or_monarch_power = { amount = 15 }
 				add_mil_power = 50
 			}
 			else = {		
 				GEL = {
 					country_event = {
-						id = dutch_domination.18
+						id = dom_guelders.6
 					}
 				}
 			}
@@ -803,6 +800,7 @@ dom_ned_emp_burgundy_3 = {
 					tooltip = emp_bur_dutch_revolt_has_happened
 					has_country_flag = had_dutch_revolt
 				}
+				was_tag = NED
 			}
 			low_countries_region = {
 				type = all
@@ -1084,7 +1082,7 @@ dom_ned_emp_burgundy_4 = {
 		}
 		
 		effect = {
-			add_prestige = 10
+			add_prestige_or_monarch_power = { amount = 10 }
 			93 = {
 				add_permanent_claim = ROOT
 			}
@@ -1340,7 +1338,7 @@ dom_ned_emp_burgundy_4 = {
 				add_legitimacy = 10
 			}
 			else = {
-				add_prestige = 15
+				add_prestige_or_monarch_power = { amount = 15 }
 			}
 			add_country_modifier = {
 				name = bur_influence_over_princes
@@ -1392,7 +1390,7 @@ dom_ned_emp_burgundy_4 = {
 			}
 		}
 		effect = {
-			add_prestige = 20
+			add_prestige_or_monarch_power = { amount = 20 }
 			if = {
 				limit = { hre_size = 1 }
 				add_imperial_influence = 25
@@ -1523,6 +1521,9 @@ dom_ned_burgundy_5 = {
 			if = {
 				limit = { exists = GBR }
 				OR = {
+					GBR = { 
+						is_subject_of = ROOT
+					}
 					alliance_with = GBR
 					GBR = {
 						custom_trigger_tooltip = {
@@ -1551,6 +1552,9 @@ dom_ned_burgundy_5 = {
 			else_if = {
 				limit = { exists = ENG }
 				OR = {
+					ENG = { 
+						is_subject_of = ROOT
+					}
 					alliance_with = ENG
 					ENG = {
 						custom_trigger_tooltip = {

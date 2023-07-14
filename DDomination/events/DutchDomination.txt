@@ -44,7 +44,25 @@ country_event = { #conquest missions selection
 	}
 	option = {
 		name = "dutch_domination.EVTOPTB1" # Refuse to enact
-		ai_chance = { factor = 3 }
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 10 #making the AI proactively defensive
+				NOT = {
+					is_great_power = yes
+				}
+				any_province = {
+					low_countries_region = {
+						OR = {
+							owned_by = FRA
+							owned_by = SPA
+							owned_by = CAS
+							owned_by = HAB
+						}
+					}
+				}
+			}
+		}
 		set_country_flag = mission_branch_conquest_small
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes
@@ -184,7 +202,7 @@ country_event = { #fix religion missions
 	picture = ADVISOR_eventPicture
 	
 	mean_time_to_happen = {
-		days = 1
+		days = 365
 	}
 	
 	trigger = {
@@ -195,6 +213,24 @@ country_event = { #fix religion missions
 					religion = catholic
 				}
 			}
+			AND = {
+				has_country_flag = ned_chose_protestant
+				NOT = {
+					OR = {
+						religion = protestant
+						religion = reformed
+					}
+				}
+			}
+			AND = {
+				has_country_flag = ned_chose_doopgsgezind
+				NOT = {
+					religion = anabaptist
+				}
+			}
+		}
+		NOT = {
+			current_age = age_of_discovery
 		}
 	}
 	
@@ -446,18 +482,11 @@ country_event = { #Willem Barrentz
 	title = "dutch_domination.EVTNAME7"
 	desc = "dutch_domination.EVTDESC7"
 	picture = COLONIZATION_eventPicture
-		
+	goto = 1263
+	
 	trigger = {
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = FLA
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = BRB
-			tag = EFR
-			tag = GRN
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
 		}
 		1263 = {
 			OR = {
@@ -477,18 +506,30 @@ country_event = { #Willem Barrentz
 		ai_chance = { 
 			factor = 1
 		}
-		if = {
-			limit = { mission_completed = dom_ned_dutch_cartography }
-			kill_leader = {
-				type = "Willem Barentsz"
-			}
-			create_explorer = {
-				tradition = 100
-			}
+		trigger = {
+			has_leader = "Willem Barentsz"
 		}
-		hidden_effect = {
-			set_country_flag = flag_passed_nova_zembla
+		kill_leader = {
+			type = "Willem Barentsz"
 		}
+		create_explorer = {
+			tradition = 100
+		}
+		set_country_flag = flag_passed_nova_zembla
+		add_prestige_or_monarch_power = { amount = 5 }
+		1263 = { change_province_name = "Barentszzee" }
+	}
+	option = { #close
+		name = "dutch_domination.7.b"
+		ai_chance = { 
+			factor = 1
+		}
+		trigger = {
+			NOT = { has_leader = "Willem Barentsz" }
+		}
+		set_country_flag = flag_passed_nova_zembla
+		add_prestige_or_monarch_power = { amount = 5 }
+		1263 = { change_province_name = "Barentszzee" }
 	}
 }
 
@@ -497,6 +538,7 @@ country_event = { #Mauritius
 	title = "dutch_domination.EVTNAME701"
 	desc = "dutch_domination.EVTDESC701"
 	picture = COLONIZATION_eventPicture
+	goto = 1454
 	
 	trigger = {
 		OR = {
@@ -538,10 +580,10 @@ country_event = { #Mauritius
 		ai_chance = { 
 			factor = 1
 		}
+		set_country_flag = flag_passed_mauritius
+		add_prestige_or_monarch_power = { amount = 5 }
+		1102 = { change_province_name = "Mauritius" }
 		#maybe tie it with the dodo event
-		hidden_effect = {
-			set_country_flag = flag_passed_mauritius
-		}
 	}
 }
 
@@ -550,6 +592,7 @@ country_event = { #Kaap Hoorn
 	title = "dutch_domination.EVTNAME702"
 	desc = "dutch_domination.EVTDESC702"
 	picture = COLONIZATION_eventPicture
+	goto = 1595
 	
 	fire_only_once = yes
 	
@@ -590,9 +633,8 @@ country_event = { #Kaap Hoorn
 		ai_chance = { 
 			factor = 1
 		}
-		hidden_effect = {
-			set_country_flag = flag_passed_kaap_horn
-		}
+		add_prestige_or_monarch_power = { amount = 5 }
+		1593 = { change_province_name = "Kaap Hoorn" }
 	}
 }
 
@@ -601,6 +643,7 @@ country_event = { #The Cape
 	title = "dutch_domination.EVTNAME703"
 	desc = "dutch_domination.EVTDESC703"
 	picture = COLONIZATION_eventPicture
+	goto = 1460
 	
 	fire_only_once = yes
 	
@@ -631,9 +674,8 @@ country_event = { #The Cape
 		ai_chance = { 
 			factor = 1
 		}
-		#maybe tie it with the dodo event
 		hidden_effect = {
-			set_country_flag = flag_passed_kaap_horn
+			set_country_flag = flag_passed_the_cape
 		}
 	}
 }
@@ -682,6 +724,7 @@ country_event = {
 	option = {
 		name = dutch_domination.9.a
 		custom_tooltip = dutch_domination.9.a.tt
+		custom_tooltip = voc_province_warning_tt
 		hidden_effect = {
 			every_owned_province = {
 				limit = {
@@ -829,47 +872,47 @@ country_event = {
 	}
 }
 
-#country_event = {
-#	id = dutch_domination.10
-#	title = dutch_domination.10.t
-#	desc = dutch_domination.10.d
-#	picture = BAD_WITH_MONARCH_eventPicture
-#	fire_only_once = yes 
-#	trigger = {
-#		had_country_flag = {
-#			flag = dom_ned_desseyn_challenge
-#			days = 1825
-#		}
-#	}
-#	
-#	mean_time_to_happen = { days = 1 } 
-#	
-#	immediate = {
-#		hidden_effect = {
-#			clr_country_flag = dom_ned_desseyn_challenge
-#			complete_mission = dom_ned_gold_coast
-#			complete_mission = dom_ned_brazilian_exp
-#			complete_mission = dom_ned_siege_luanda
-#		}
-#	}
-#	
-#	option = {
-#		name = dutch_domination.10.a 
-#		custom_tooltip = gain_15_ae_n_s_germany_tt #fix later
-#		hidden_effect = {
-#			every_country = {
-#				limit = { 
-#					culture_group = iberian
-#				}
-#				add_aggressive_expansion = {
-#					who = ROOT 
-#					value = 15
-#					apply_calc = no 
-#				}
-#			}
-#		}
-#	}
-#}
+country_event = {
+	id = dutch_domination.10
+	title = dutch_domination.10.t
+	desc = dutch_domination.10.d
+	picture = BAD_WITH_MONARCH_eventPicture
+	fire_only_once = yes 
+	trigger = {
+		had_country_flag = {
+			flag = dom_ned_desseyn_challenge
+			days = 1825
+		}
+	}
+	
+	mean_time_to_happen = { days = 1 } 
+	
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = dom_ned_desseyn_challenge
+			complete_mission = dom_ned_gold_coast
+			complete_mission = dom_ned_brazilian_exp
+			complete_mission = dom_ned_siege_luanda
+		}
+	}
+	
+	option = {
+		name = dutch_domination.10.a 
+		custom_tooltip = gain_15_ae_n_s_germany_tt #fix later
+		hidden_effect = {
+			every_country = {
+				limit = { 
+					culture_group = iberian
+				}
+				add_aggressive_expansion = {
+					who = ROOT 
+					value = 15
+					apply_calc = no 
+				}
+			}
+		}
+	}
+}
 
 country_event = { #groot privilege
 	id = dutch_domination.11
@@ -996,16 +1039,16 @@ country_event = { #The Burgundians Missions
 				is_subject_of = BUR
 			}
 		}
-		ai_chance = { 
-			factor = 1
-			modifier = {
-				factor = 0.01
-				OR = {
-					tag = FRI
-					tag = EFR
-				}
-			}
-		}
+		#ai_chance = { 
+		#	factor = 1
+		#	modifier = {
+		#		factor = 0.01
+		#		OR = {
+		#			tag = FRI
+		#			tag = EFR
+		#		}
+		#	}
+		#}
 		set_country_flag = ned_join_burgundy
 		BUR = { 
 			country_event = { 
@@ -1016,7 +1059,10 @@ country_event = { #The Burgundians Missions
 		}
 		if = {
 			limit = {
+				OR = {
 				tag = GEL
+				tag = UTR
+				}
 			}
 			set_country_flag = mission_branch_bur_friend
 			custom_tooltip = pol_impact_future_missions_tt
@@ -1040,7 +1086,10 @@ country_event = { #The Burgundians Missions
 		set_country_flag = ned_reject_burgundy
 		if = {
 			limit = {
+				OR = {
 				tag = GEL
+				tag = UTR
+				}
 			}
 			set_country_flag = mission_branch_bur_foe
 			custom_tooltip = pol_impact_future_missions_tt
@@ -1206,6 +1255,7 @@ country_event = { #Bur election
 		}
 	}
 }
+
 country_event = { #Utr election
 	id = dutch_domination.161
 	title = "dutch_domination.16.t"
@@ -1225,84 +1275,439 @@ country_event = { #Utr election
 	}
 }
 
-country_event = { #Burgundy> Gelre Claim Throne
-	id = dutch_domination.17
-	title = "dutch_domination.17.t"
-	desc = "dutch_domination.17.d"
+country_event = { #conquest missions selection
+	id = dutch_domination.19
+	title = "dutch_domination.19.t"
+	desc = "dutch_domination.19.d"
 	picture = COURT_eventPicture
 	
-	major = yes
-	major_trigger = {
-		tag = GEL
+	is_triggered_only = yes
+	
+	trigger = {
+		
 	}
+	
+	option = {
+		name = "dutch_domination.19.a" # Enact
+		ai_chance = { factor = 1 }
+		set_country_flag = mission_branch_america_usa
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes
+		northeast_america_region = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}
+		southeast_america_region = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}
+	}
+}
+
+country_event = { #Holland Straubing
+	id = dutch_domination.21
+	title = "dutch_domination.21.t"
+	desc = "dutch_domination.21.d"
+	picture = COURT_eventPicture
+	
 	is_triggered_only = yes
 		
 	option = { #accept
-		ai_chance = { 
-			factor = 4
-		}
-		name = "dutch_domination.17.a" #
-		FROM = { add_treasury = 300 }
-		add_treasury = -300 
-		#add_truce_with = GEL
-		add_casus_belli = {
-			type = cb_restore_personal_union #cb_restore_personal_union
-			months = -1
-			target = GEL
-		}
-		custom_tooltip = burgundy_warning_mission_tt
-		hidden_effect = {
-		complete_mission = dom_ned_bur_duchy_of_gelre
-		}
-	}
-	option = { #reject
-		ai_chance = { 
+		ai_chance = {
 			factor = 1
 		}
-		name = "dutch_domination.17.b" #
-		add_truce_with = GEL
-		#secondary effect
+		name = "dutch_domination.21.a" #
+		add_prestige = 10
 	}
-} 
- 
-country_event = { #Gelre > Burgundy Claim Throne
-	id = dutch_domination.18
-	title = "dutch_domination.18.t"
-	desc = "dutch_domination.17.Gelre_Desc"
-	picture = COURT_eventPicture
-	
-	major = yes
-	major_trigger = {
-		tag = BUR
-	}
-	is_triggered_only = yes
-		
-	option = { #accept
+	option = { #become straubing
 		ai_chance = { 
-			factor = 4
+			factor = 0
 		}
-		name = "dutch_domination.18.a" #
-		add_treasury = 300
-		FROM = { 
-			add_treasury = -300 
-			add_casus_belli = {
-				type = cb_restore_personal_union #cb_restore_personal_union
-				months = -1
-				target = GEL
+		name = "dutch_domination.21.b" #
+		change_tag = SBV
+		change_primary_culture = bavarian
+		#add_accepted_culture = dutch
+		
+		if = {
+			limit = {
+				2956 = {
+				NOT = { is_core = ROOT }
+				}
+			}
+			2956 = {
+				add_core = ROOT
 			}
 		}
-		custom_tooltip = gelre_warning_mission_tt
-		hidden_effect = {
-			complete_mission = gel_title_of_gelre
+		if = {
+			limit = {
+				91 = {
+					owned_by = ROOT NOT = { is_core = ROOT }
+				}
+			}
+			91 = {
+				add_core = ROOT
+			}
+		}
+		if = {
+			limit = {
+				1743 = {
+					owned_by = ROOT NOT = { is_core = ROOT }
+				}
+			}
+			1743 = {
+				add_core = ROOT
+			}
+		}
+		lower_bavaria_area = {
+			limit = { owned_by = ROOT NOT = { is_core = ROOT } }
+			add_core = ROOT			
+		}
+		upper_bavaria_area = {
+			limit = { owned_by = ROOT NOT = { is_core = ROOT } }
+			add_core = ROOT
+		}
+		east_bavaria_area = {
+			limit = { owned_by = ROOT NOT = { is_core = ROOT } }
+			add_core = ROOT
+		}
+		on_change_tag_effect = yes
+		restore_country_name = yes
+		swap_non_generic_missions = yes
+		if = {
+			limit = {
+				has_custom_ideas = no
+			}
+			country_event = { id = ideagroups.1 } #Swap Ideas
+		}
+		if = {
+			limit = { 2956 = { owned_by = ROOT } }
+			set_capital = 2956
 		}
 	}
-	option = { #reject
-		ai_chance = { 
-			factor = 1
+}
+
+country_event = { #Plakkaat van Verlatinghe
+	id = dutch_domination.22
+	title = "dutch_domination.22.t"
+	desc = "dutch_domination.22.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+		
+	
+	option = {
+		name = "dutch_domination.22.a" #Republic
+		ai_chance = { factor = 1 }
+		if = {
+			limit = { NOT = { government = republic } }
+			change_government = republic
 		}
-		name = "dutch_domination.18.b" #
-		add_truce_with = BUR
-		#secondary effect
+	}
+	option = {
+		name = "dutch_domination.22.b" #Monarchy
+		ai_chance = { factor = 1 }
+		if = {
+			limit = { NOT = { government = monarchy } }
+			change_government = monarchy
+		}
+		if = {
+			limit = { any_ally = { government = monarchy } }
+			random_ally = {
+				save_event_target_as = dynasty_found
+			}
+			define_ruler = {
+				dynasty = event_target:dynasty_found
+				claim = 95
+			}
+		}
+		else_if = {
+			limit = {				
+				any_neighbor_country = {
+					reverse_has_opinion = {
+						who = ROOT
+						value = 50
+					}
+					government = monarchy
+				}
+			}
+			random_neighbor_country = {
+				limit = {
+					reverse_has_opinion = {
+						who = ROOT
+						value = 50
+					}
+					government = monarchy
+				}
+				save_event_target_as = dynasty_found
+			}
+			define_ruler = {
+				dynasty = event_target:dynasty_found
+				claim = 95
+			}
+		}
+		else = {
+			define_ruler = {
+				dynasty = event_target:dynasty_found
+				claim = 95
+			}
+		}
+		#set_legacy_government = administrative_monarchy
+	}
+	option = {
+		name = "flavor_hol.EVTOPTD3502" #Keep current government
+		ai_chance = { factor = 0 }
+	}
+}
+
+country_event = { #Commission Art
+	id = dutch_domination.231
+	title = "dutch_domination.231.t"
+	desc = "dutch_domination.231.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		#hidden_effect = {
+			random_list = {
+				1 = {
+				 	ROOT = { set_country_flag = art_maritime }
+				}
+				1 = {
+					ROOT = { set_country_flag = art_foreign_lands }
+				}
+				1 = {
+					ROOT = { set_country_flag = art_military }
+				}
+			}
+			random_list = {
+				1 = {
+					ROOT = { set_country_flag = art_aristocrats }
+				}
+				1 = {
+					ROOT = { set_country_flag = art_landscape }
+				}
+				1 = {
+					ROOT = { set_country_flag = art_every_day }
+				}
+			}
+			country_event = {
+				id = dutch_domination.23
+			}
+		#}
+	}
+	
+	option = {
+		name = "dutch_domination.23.a"
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = { #Commission Art
+	id = dutch_domination.23
+	title = "dutch_domination.23.t"
+	desc = "dutch_domination.23.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		clr_country_flag = art_maritime
+		clr_country_flag = art_foreign_lands
+		clr_country_flag = art_military
+		clr_country_flag = art_aristocrats
+		clr_country_flag = art_landscape
+		clr_country_flag = art_every_day
+		hidden_effect = {
+			random_list = {
+				1 = {
+					set_country_flag = art_maritime
+				}
+				1 = {
+					set_country_flag = art_foreign_lands
+				}
+				1 = {
+					set_country_flag = art_military
+				}
+				1 = {
+					set_country_flag = art_aristocrats
+				}
+				1 = {
+					set_country_flag = art_landscape
+				}
+				1 = {
+					set_country_flag = art_every_day
+				}
+			}
+			random_list = {
+				1 = {
+					set_country_flag = art_aristocrats
+				}
+				1 = {
+					set_country_flag = art_landscape
+				}
+				1 = {
+					set_country_flag = art_every_day
+				}
+				1 = {
+					set_country_flag = art_maritime
+				}
+				1 = {
+					set_country_flag = art_foreign_lands
+				}
+				1 = {
+					set_country_flag = art_military
+				}
+			}
+		}
+	}
+	option = {
+		name = "dutch_domination.23.maritime"
+		trigger = {
+			has_country_flag = art_maritime
+		}
+		add_country_modifier = {
+			name = art_maritime_mod
+			duration = 1825
+		}
+		#secondary event to define the quality of the painting
+		add_treasury = -250
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = "dutch_domination.23.foreign"
+		trigger = {
+			has_country_flag = art_foreign_lands
+		}
+		add_country_modifier = {
+			name = art_foreign_lands_mod
+			duration = 1825
+		}
+		#secondary event to define the quality of the painting
+		add_treasury = -250
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = "dutch_domination.23.military"
+		trigger = {
+			has_country_flag = art_military
+		}
+		add_country_modifier = {
+			name = art_military_mod
+			duration = 1825
+		}
+		#secondary event to define the quality of the painting
+		add_treasury = -250
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = "dutch_domination.23.aristocrats"
+		trigger = {
+			has_country_flag = art_aristocrats
+		}
+		add_country_modifier = {
+			name = art_aristocrats
+			duration = 1825
+		}
+		#secondary event to define the quality of the painting
+		add_treasury = -250
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = "dutch_domination.23.landscape"
+		trigger = {
+			has_country_flag = art_landscape
+		}
+		add_country_modifier = {
+			name = art_landscape
+			duration = 1825
+		}
+		#secondary event to define the quality of the painting
+		add_treasury = -250
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = "dutch_domination.23.everyday"
+		trigger = {
+			has_country_flag = art_every_day
+		}
+		add_country_modifier = {
+			name = art_every_day
+			duration = 1825
+		}
+		#secondary event to define the quality of the painting
+		add_treasury = -250
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = "dutch_domination.23.a"
+		ai_chance = { factor = 1 }
+		add_country_modifier = {
+			name = recently_commissioned_art
+			duration = 1825
+		}
+		add_treasury = -500
+		define_advisor = {
+			type = artist
+			name = "Johannes Vermeer"
+			culture = dutch
+			discount = yes
+			skill = 4
+			#location = 92 #Brabant
+		}
+	}
+	option = {
+		name = "dutch_domination.23.b"
+		ai_chance = { factor = 1 }
+		add_country_modifier = {
+			name = recently_commissioned_art
+			duration = 30
+		}
+	}
+}
+
+country_event = { #Auto cede provinces to VOC
+	id = dutch_domination.60
+	title = "dutch_domination.60.t"
+	desc = "dutch_domination.60.d"
+	picture = COURT_eventPicture
+	
+	hidden = yes
+	
+	trigger = {
+		VOC = {
+			exists = yes
+			is_subject_of = ROOT
+		}
+		any_owned_province = {
+			OR = {
+				trade_company_region = trade_company_east_india
+				trade_company_region = trade_company_moluccas
+				is_permanent_claim = VOC
+			}
+			is_city = yes
+		}
+	}
+	
+	mean_time_to_happen = {
+		days = 1
+	}
+	
+	immediate = {
+		every_owned_province = {
+			limit = {
+				OR = {
+					trade_company_region = trade_company_east_india
+					trade_company_region = trade_company_moluccas
+				}
+			}
+			cede_province = VOC
+		}		
+	}
+	
+	option = {
+		name = "dutch_domination.60.a"
+		ai_chance = { factor = 1 }
 	}
 }
 
@@ -1316,8 +1721,16 @@ country_event = {
 	
 	trigger = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
-			tag = BUR
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC tag = ZEE tag = LBG
+			tag = BUR tag = LOT
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
 		}
 	}
 		
@@ -1327,6 +1740,7 @@ country_event = {
 		}
 		name = "dutch_domination.20.a" #
 		set_country_flag = dom_ned_modded_missions
+		set_country_flag = update_minors_flavor_320709
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes
 	}
@@ -1337,12 +1751,13 @@ country_event = {
 		name = "dutch_domination.20.b" #
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes
+		set_country_flag = update_minors_flavor_320709
 	}
 }
 
 country_event = {
-	id = dutch_domination.21
-	title = "dutch_domination.21.t"
+	id = dutch_domination.70
+	title = "dutch_domination.70.t"
 	desc = {
 		desc = dutch_domination.EVTDESC1
 		trigger = {

@@ -36,15 +36,15 @@ ned_doopsgezind = {
 	#
 }
 
-utr_legacy_of_pope = {
+dom_utr_legacy_of_pope = {
 	papal_influence = 1
 }
 
-utr_bishop_of_munster = {
+dom_utr_bishop_of_munster = {
 	papal_influence = 0.5
 }
 
-utr_bishop_of_liege = {
+dom_utr_bishop_of_liege = {
 	papal_influence = 0.5
 	num_accepted_cultures = 1
 }
@@ -88,12 +88,12 @@ ned_big_prosperous_burghers = {
 	nobles_loyalty_modifier = 0.05
 }
 
-gel_diplomatic_ties = {
+dom_gel_diplomatic_ties = {
 	heir_chance = 0.25
 	reduced_liberty_desire = 10
 }
 
-gel_expansion_goal = {
+dom_gel_expansion_goal = {
  	ae_impact = -0.1
 	core_creation = -0.1
 }
@@ -123,9 +123,58 @@ ned_leo_belgicus = {
 	global_manpower_modifier = 0.10
 	land_morale = 0.05
 }
+dom_fri_magna_frisia_mod = { 
+	global_manpower_modifier = 0.10
+	land_morale = 0.05
+}
 
-gel_grand_dynasty = {
+dom_gel_grand_dynasty = {
 	legitimacy = 0.1
 	diplomatic_reputation = 1
 	reasons_to_elect = 10
+}
+
+hol_straubing_heritage_mod = {
+	legitimacy = 0.1
+	diplomatic_reputation = 1
+	reasons_to_elect = 10
+}
+
+ned_nordic_lumber = {
+	flagship_cost = -0.1 
+	heavy_ship_cost = -0.1
+	global_ship_recruit_speed = -0.1
+}
+
+ned_sugar_enterprise = {
+	monthly_favor_modifier = 0.1 
+	unjustified_demands = -0.1
+	#reduced_stab_impacts = yes 
+}
+
+voc_investments_moluccas = {
+	trade_company_investment_cost = -0.1
+	center_of_trade_upgrade_cost = -0.1 
+}
+
+ned_5_admiralities = {
+	max_flagships = 2 #4
+}
+
+ned_japanese_friend = {
+	has_samurai = yes
+}
+
+ned_japanese_dutch_friendship = {
+	global_institution_spread = 0.1
+	embracement_cost = -0.1
+}
+
+fri_zuiderzee_pirates = {
+	privateer_efficiency = 0.2 
+	capture_ship_chance = 0.1 
+}
+efr_pirate_homebase = {
+	privateer_efficiency = 0.2 
+	capture_ship_chance = 0.1 
 }
