@@ -300,7 +300,6 @@ estate_burghers = {
 		estate_burghers_financial_demand
 		estate_burghers_sindicat_remensa_privilege
 		estate_burghers_promote_burgher_bookkeeping
-		estate_peasants_frisian_freedom #move
 	}
 
 	agendas = {

@@ -139,6 +139,13 @@
  estate_peasants_statutory_rights_desc: "In return for their support in a moment of need, the [Root.Monarch.GetTitle] has agreed to grant the Estates considerable rights that place stringent limitations on [Root.Monarch.GetHerHis] authority."
  estate_peasants_lowered_taxes: "Lowered Taxes"
  estate_peasants_lowered_taxes_desc: "With the economic pressure on the Peasantry increasing, they have been requesting it be lowered."
+ estate_peasants_armed_citizenry: "Armed Citizenry"
+ estate_peasants_armed_citizenry_desc: "By granting our citizens the right to arm themselves, we are sure to improve our military prowess, of course this will make them far more influental and lower their loyalty to our standing army."
+ estate_peasants_levies:0 "Peasant Levies"
+ estate_peasants_levies_desc:0 "Levies from the [Root.GetPeasantsName] provide the majority of our nation's armies. An arrangement can be made for them to provide us with more men in return for other compensation."
+ 
+ 
+ 
  estate_peasants_peasant_army: "The Peasant Army"
  estate_peasants_peasant_army_desc: "Local Inhabitants have been defending the country and have gotten experienced with running the armed defences."
  estate_peasants_homeland_defense: "Defense of the Homeland"

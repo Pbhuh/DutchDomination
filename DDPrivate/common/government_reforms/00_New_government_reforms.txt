@@ -1,51 +1,8 @@
-slider_theocratic_reform = {
-	icon = "prussian_monarchy"
-	allow_normal_conversion = yes
-	potential = {
-		tag = FRI
-	}
-	trigger = {
-		#OR = {
-		#	religion = protestant
-		#	religion = reformed
-		#	religion = hussite
-		#	religion = anglican
-		#}
-	}
-	valid_for_nation_designer = no
-	
-	modifiers = {
-		war_exhaustion = -0.02
-		monthly_militarized_society = 0.05
-		global_autonomy = -0.075
-		devotion = -0.5
-		max_absolutism = 10
-		manpower_in_true_faith_provinces = 0.15
-		governing_capacity_modifier = 1
-	}
-	
-	conditional = {
-		allow = {
-			has_dlc = "Res Publica"
-		}
-
-		states_general_mechanic = {
-			militants = {
-				republican_tradition = 1
-			}
-
-			preachers = {
-				republican_tradition = -1
-			}
-		}
-	}
-}
-
 peasants_chiefdom = { #mix between peasant republic and dictatorship
 	allow_normal_conversion = yes
 	dictatorship = yes
 	lock_level_when_selected = yes
-	icon = "peasant_republic"
+	icon = "soldiers"
 	potential = {
 		OR = {
 			has_country_flag = great_peasants_war_peasant_republic
@@ -86,7 +43,7 @@ peasants_chiefdom = { #mix between peasant republic and dictatorship
 		enables_plutocratic_idea_group = yes
 		locked_government_type = yes
 		enables_aristocratic_idea_group = no
-		disables_estate_nobles = yes
+		#disables_estate_nobles = yes
 		#is_peasants_republic = yes
 	}
 	has_term_election = no 

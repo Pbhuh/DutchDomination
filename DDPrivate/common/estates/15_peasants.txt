@@ -28,7 +28,10 @@ estate_peasants =
 		#IR_no_estate_triggers = yes
 		
 		#EASY OPT. 3 Trigs
-		has_reform = peasants_republic
+		OR = {
+			has_reform = peasants_republic
+			has_reform = peasants_chiefdom
+		}
 	}
 
 	# These scale with loyalty & power
@@ -241,13 +244,14 @@ estate_peasants =
 	
 	privileges = {
 		estate_peasants_land_rights
-		estate_peasants_peasant_army
+		estate_peasants_armed_citizenry
 		estate_peasants_lowered_taxes
 		estate_peasants_statutory_rights
 		estate_peasants_homeland_defense
 		estate_peasants_serfdom
 		estate_peasants_frisian_karelsprivilege
 		estate_peasants_autonomous_villagers
+		estate_peasants_frisian_freedom
 	}
 
 	agendas = {

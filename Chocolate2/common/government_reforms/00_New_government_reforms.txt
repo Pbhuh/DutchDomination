@@ -1,0 +1,42 @@
+slider_theocratic_reform = {
+	icon = "prussian_monarchy"
+	allow_normal_conversion = yes
+	potential = {
+		tag = FRI
+	}
+	trigger = {
+		#OR = {
+		#	religion = protestant
+		#	religion = reformed
+		#	religion = hussite
+		#	religion = anglican
+		#}
+	}
+	valid_for_nation_designer = no
+	
+	modifiers = {
+		war_exhaustion = -0.02
+		monthly_militarized_society = 0.05
+		global_autonomy = -0.075
+		devotion = -0.5
+		max_absolutism = 10
+		manpower_in_true_faith_provinces = 0.15
+		governing_capacity_modifier = 1
+	}
+	
+	conditional = {
+		allow = {
+			has_dlc = "Res Publica"
+		}
+
+		states_general_mechanic = {
+			militants = {
+				republican_tradition = 1
+			}
+
+			preachers = {
+				republican_tradition = -1
+			}
+		}
+	}
+}
