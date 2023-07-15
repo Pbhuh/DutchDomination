@@ -207,6 +207,15 @@ estate_burghers = {
 		}
 		loyalty = -20
 	}
+	
+	influence_modifier = {
+		desc = IR_Peasant_Republic_Lowered_Burghers
+		trigger = {
+			has_reform = peasants_republic
+		}	
+		influence = -15
+	}
+	
 	#Custom Names
 	custom_name = {
 		desc = estate_quartersmasters
@@ -291,7 +300,7 @@ estate_burghers = {
 		estate_burghers_financial_demand
 		estate_burghers_sindicat_remensa_privilege
 		estate_burghers_promote_burgher_bookkeeping
-		estate_peasants_frisian_freedom
+		estate_peasants_frisian_freedom #move
 	}
 
 	agendas = {
