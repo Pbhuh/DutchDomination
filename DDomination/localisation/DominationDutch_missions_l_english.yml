@@ -542,6 +542,12 @@
  hol_straubing_heritage_desc: "While the Straubing Lineage may have died out, we must claim it's inheritance for ourselves, it's our destiny."
  hol_king_of_germany_title: "King of Germany"
  hol_king_of_germany_desc: "It is time for our county to elevate ourselves to a kingdom. In 1248 our ruler managed to gain the title of King of Germany. We must once more convince the German Princes that we are the most trustworthy to become the Imperial Leader."
+ hol_amsterdamse_grachten_title: "Amsterdamse Grachten"
+ hol_amsterdamse_grachten_desc: "Amsterdamse Grachten"
+ fla_golden_inlet_title: "Golden Inlet"
+ fla_golden_inlet_desc: "Golden Inlet"
+ brb_port_of_antwerp_title: "Port of Antwerp"
+ brb_port_of_antwerp_desc: "Port of Antwerp"
  
  #Brabant Missions
  brb_hertog_jan_title: "Hertog Jan"

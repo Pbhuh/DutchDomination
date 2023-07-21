@@ -822,8 +822,18 @@ dom_ned_united_republic_slot_3_branch = {
 			#
 		}
 		effect = {
-			#diplomatic relations
-			add_dip_power = 100
+			if = {
+				limit = { has_dlc = "Rule Britannia" }
+				custom_tooltip = earlier_coal_available_tt
+			}
+			set_country_flag = earlier_coal_available
+			custom_tooltip = tooltip_wip
+			every_owned_province = {
+				limit = {
+					has_latent_trade_goods = coal 
+				}
+				add_base_production = 1
+			}
 		}
 	}
 }

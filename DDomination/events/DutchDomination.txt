@@ -1412,8 +1412,10 @@ country_event = { #Plakkaat van Verlatinghe
 		}
 		if = {
 			limit = { any_ally = { government = monarchy } }
+			hidden_effect = {
 			random_ally = {
 				save_event_target_as = dynasty_found
+			}
 			}
 			define_ruler = {
 				dynasty = event_target:dynasty_found
@@ -1438,7 +1440,9 @@ country_event = { #Plakkaat van Verlatinghe
 					}
 					government = monarchy
 				}
+				hidden_effect = {
 				save_event_target_as = dynasty_found
+				}
 			}
 			define_ruler = {
 				dynasty = event_target:dynasty_found
