@@ -162,6 +162,7 @@ ned_5_admiralities = {
 }
 
 ned_japanese_friend = {
+	allowed_samurai_fraction = 0.1
 	has_samurai = yes
 }
 

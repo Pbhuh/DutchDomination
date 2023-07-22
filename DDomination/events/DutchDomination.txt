@@ -1432,15 +1432,15 @@ country_event = { #Plakkaat van Verlatinghe
 					government = monarchy
 				}
 			}
-			random_neighbor_country = {
-				limit = {
-					reverse_has_opinion = {
-						who = ROOT
-						value = 50
+			hidden_effect = {
+				random_neighbor_country = {
+					limit = {
+						reverse_has_opinion = {
+							who = ROOT
+							value = 50
+						}
+						government = monarchy
 					}
-					government = monarchy
-				}
-				hidden_effect = {
 				save_event_target_as = dynasty_found
 				}
 			}

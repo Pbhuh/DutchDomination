@@ -667,6 +667,11 @@ dom_ned_exploration_start_2_group = {
 				limit = { JAP = { exists = yes } }
 				owned_by = JAP
 			}
+			else_if = {
+				limit = {
+					
+				}
+			}
 			else = {
 				region = japan_region
 			}
@@ -687,6 +692,21 @@ dom_ned_exploration_start_2_group = {
 					} 
 				}
 			}
+			else_if = {
+				limit = {
+					any_country = {
+						has_reform = shogunate
+					}
+				}
+				any_country = {
+					has_reform = shogunate
+					alliance_with = ROOT
+					trust = { 
+						who = ROOT 
+						value = 100 
+					} 
+				}
+			}
 			else = {
 				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 					region = japan_region
@@ -697,6 +717,7 @@ dom_ned_exploration_start_2_group = {
 		
 		effect = {
 			custom_tooltip = tooltip_wip
+			custom_tooltip = japanese_triggered_mod_tt
 			add_country_modifier = {
 				name = ned_japanese_friend
 				duration = -1
@@ -705,6 +726,22 @@ dom_ned_exploration_start_2_group = {
 			if = {
 				limit = { JAP = { exists = yes } }
 				JAP = {
+					add_country_modifier = {
+						name = ned_japanese_dutch_friendship
+						duration = -1
+					}
+				}
+			}
+			else_if = {
+				limit = { 
+					any_country = {
+						has_reform = shogunate
+					}
+				}
+				random_country = {
+					limit = {
+						has_reform = shogunate						
+					}
 					add_country_modifier = {
 						name = ned_japanese_dutch_friendship
 						duration = -1

@@ -255,10 +255,11 @@
  dom_ned_secure_dejima_title: "Secure Dejima"
  dom_ned_secure_dejima_desc: "The island of Dejima sits in southern Japan, just outside the mercantile port town of Nagasaki. Japanese authorities are not keen on having us establishing a major presence everywhere in Japan, but if we were able to gain a foothold in Dejima, that alone would be enough for us to break into Japanese trade networks."
  dom_ned_clove_monopoly_title: "Monopoly on Cloves"
- dom_ned_clove_monopoly_desc: "Monopoly on Cloves"
+ dom_ned_clove_monopoly_desc: "With the control over the Clove Trade secured, we must secure a limit on other nations being able to gain access to cloves."
  dom_ned_japanese_friendship_title: "Japanese Friendship"
- dom_ned_japanese_friendship_desc: "Japanese Friendship"
-
+ dom_ned_japanese_friendship_desc: "With Dutch help, the Shogunate was successful against the Catholic Preachers and in doing so, they developed a friendship. A Dutchman and an Englishman would stay in Japan and overtime would be inducted into becoming Samurai."
+ japanese_triggered_mod_tt: "The Triggered Modifier: §YJapanese Friendship§! becomes available, while active we will gain the following modifier:"
+ 
 # Burgundian Missions
  dom_bur_nevers_title: "Integrate Nevers" #copied from bur_nevers
  dom_bur_nevers_desc: "Rumor has it that our puppet on the throne of Nevers is a practitioner of black magics. It wouldn't do to associate with such heresy; Nevers is better off brought into the fold." #copied from bur_nevers
