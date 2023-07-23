@@ -1,3 +1,207 @@
+dom_ned_holland_1_group = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = HOL
+			AND = {
+				tag = NED
+				NOT = {
+					OR = { 
+						was_tag = FRI was_tag = EFR was_tag = GRN was_tag = UTR was_tag = GEL was_tag = FLA was_tag = BRB #was_tag = GRN was_tag = UTR was_tag = FRI
+					}
+				}
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	hol_amsterdamse_grachten = { #
+		icon = mission_rb_hanseatic_east #icon wip
+		required_missions = { }
+		position = 1
+		
+		provinces_to_highlight = {
+			province_id = 97
+		}
+		
+		trigger = {
+			if = {
+				limit = { 
+				97 = { 
+					NOT = {
+					owned_by = ROOT
+					}
+				}
+				}
+				97 = {
+					owned_by = ROOT
+				}
+			}
+			97 = {
+				has_building = workshop
+			}
+			97 = {
+				total_development = 25
+			}
+		}
+		effect = {
+			97 = {
+				add_province_modifier = {
+					name = hol_amsterdamse_grachten_mod
+					duration = -1
+				}
+			}
+			custom_tooltip = tooltip_wip
+			add_prestige_or_monarch_power = { amount = 10 }
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+}
+
+dom_ned_flanders_1_group = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = FLA
+			AND = {
+				tag = NED
+				was_tag = FLA
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	fla_golden_inlet = {
+		icon = mission_advance_to_the_dnieper
+		required_missions = { }
+		position = 1
+		
+		provinces_to_highlight = {
+			province_id = 90
+		}
+		
+		trigger = {
+			if = {
+				limit = { 
+				90 = { 
+					NOT = {
+					owned_by = ROOT
+					}
+				}
+				}
+				90 = {
+					owned_by = ROOT
+				}
+			}
+			OR = { 
+			90 = {
+				development = 30
+				has_building = marketplace
+			}
+			AND = {
+				90 = {
+					province_has_center_of_trade_of_level = 2 
+				}
+				is_year = 1600
+			}
+			}
+		}
+		effect = {
+			90 = {
+			add_province_modifier = {
+				name = golden_inlet_secured
+				duration = -1
+			}
+			}
+			custom_tooltip = tooltip_wip
+			add_prestige_or_monarch_power = { amount = 10 }
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+}
+
+dom_ned_brabant_1_group = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BRB
+			AND = {
+				tag = NED
+				was_tag = BRB
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	brb_port_of_antwerp = { #
+		icon = mission_early_game_buildings
+		required_missions = { }
+		position = 1
+		
+		provinces_to_highlight = {
+			#OR = {
+				province_id = 1744
+			#}
+		}
+		
+		trigger = {	
+			if = {
+				limit = { 
+				1744 = { 
+					NOT = {
+					owned_by = ROOT
+					}
+				}
+				}
+				1744 = {
+					owned_by = ROOT
+				}
+			}
+			OR = { 
+			1744 = {
+				development = 25
+				has_building = marketplace
+			}
+			AND = {
+				1744 = {
+					province_has_center_of_trade_of_level = 2 
+				}
+				is_year = 1600
+			}
+			}
+		}
+		effect = {
+			1744 = {
+				add_province_modifier = {
+					name = antwerp_golden_age_mod
+					duration = -1
+				}
+			}
+			custom_tooltip = tooltip_wip
+			add_prestige_or_monarch_power = { amount = 10 }
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+}
+
 dom_ned_slot2_group = {
 	slot = 2
 	generic = no
@@ -80,6 +284,14 @@ dom_ned_subject_1_group = {
 			AND = {
 				tag = GEL 
 				has_country_flag = dom_gel_subject_of_burgundians
+			}
+			AND = {
+				tag = NED
+				NOT = {
+					OR = { 
+						was_tag = FRI was_tag = EFR was_tag = GRN was_tag = UTR was_tag = GEL
+					}
+				}
 			}
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -381,19 +593,27 @@ domination_dutch_slot_3_branching_reject_bur = {
 			tag = LUX
 			AND = {
 				tag = NED
-				OR = {
-					was_tag = HOL
-					was_tag = FLA
-					was_tag = BRB
-					was_tag = HAI
-					was_tag = LUX
+				NOT = {
+					OR = { 
+						was_tag = FRI was_tag = EFR was_tag = GRN was_tag = UTR was_tag = GEL
+					}
 				}
 			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		NOT = { has_country_flag = ned_join_burgundy }
-		has_country_flag = ned_reject_burgundy
+		OR = {
+			has_country_flag = ned_reject_burgundy
+			AND = {
+				tag = NED
+				NOT = {
+					OR = { 
+						was_tag = FRI was_tag = EFR was_tag = GRN was_tag = UTR was_tag = GEL
+					}
+				}
+			}
+		}
 	}
 	has_country_shield = yes
 	
@@ -2516,7 +2736,7 @@ dom_ned_utrecht_3_group = {
 	}
 }	
 
-dom_ned_holland_1_group = {
+dom_ned_holland_2_group = {
 	slot = 4
 	generic = no
 	ai = yes
@@ -2671,7 +2891,7 @@ dom_ned_holland_1_group = {
 	}
 }
 
-dom_ned_brabant_1_group = {
+dom_ned_brabant_2_group = {
 	slot = 4
 	generic = no
 	ai = yes
@@ -2933,7 +3153,7 @@ dom_ned_brabant_1_group = {
 	}
 }
 
-dom_ned_flanders_1_group = {
+dom_ned_flanders_2_group = {
 	slot = 4
 	generic = no
 	ai = yes
