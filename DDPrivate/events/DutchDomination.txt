@@ -1412,8 +1412,10 @@ country_event = { #Plakkaat van Verlatinghe
 		}
 		if = {
 			limit = { any_ally = { government = monarchy } }
+			hidden_effect = {
 			random_ally = {
 				save_event_target_as = dynasty_found
+			}
 			}
 			define_ruler = {
 				dynasty = event_target:dynasty_found
@@ -1430,15 +1432,17 @@ country_event = { #Plakkaat van Verlatinghe
 					government = monarchy
 				}
 			}
-			random_neighbor_country = {
-				limit = {
-					reverse_has_opinion = {
-						who = ROOT
-						value = 50
+			hidden_effect = {
+				random_neighbor_country = {
+					limit = {
+						reverse_has_opinion = {
+							who = ROOT
+							value = 50
+						}
+						government = monarchy
 					}
-					government = monarchy
-				}
 				save_event_target_as = dynasty_found
+				}
 			}
 			define_ruler = {
 				dynasty = event_target:dynasty_found
@@ -1740,7 +1744,7 @@ country_event = {
 		}
 		name = "dutch_domination.20.a" #
 		set_country_flag = dom_ned_modded_missions
-		set_country_flag = update_minors_flavor_320709
+		set_country_flag = update_minors_flavor_320714
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes
 	}
@@ -1751,7 +1755,7 @@ country_event = {
 		name = "dutch_domination.20.b" #
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes
-		set_country_flag = update_minors_flavor_320709
+		set_country_flag = update_minors_flavor_320714
 	}
 }
 

@@ -14,22 +14,35 @@ defined_text = {
 	#	}
     #}
 }
-
 defined_text = {
-    name = GetTradeCompanyName
+    name = GetGuildsName
 
     text = {
-        localisation_key = string_trade_company
+        localisation_key = string_guilds
         trigger = {
-           has_estate = estate_trade_company
+		   always = yes
         }
     }
-	#text = {
-    #   localisation_key = string_serfdom
-    #    trigger = {
-	#		#has_estate_privilege = estate_peasants_serfdom
-	#	}
-    #}
+}
+defined_text = {
+    name = GetTradersName
+
+    text = {
+        localisation_key = string_traders
+        trigger = {
+		   always = yes
+        }
+    }
+}
+defined_text = {
+    name = GetAristocratsName
+
+    text = {
+        localisation_key = string_aristocrats
+        trigger = {
+		   always = yes
+        }
+    }
 }
 
 

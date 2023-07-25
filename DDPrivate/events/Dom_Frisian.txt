@@ -488,14 +488,30 @@ country_event = {
 	}
 }
 
-country_event = { #Magna Frisia
+country_event = { #A Frisian King? - Magna Frisia
 	id = dom_frisian.8
 	title = "dom_frisian.8.t"
 	desc = "dom_frisian.8.desc"
 	picture = COURT_eventPicture
 	
 	is_triggered_only = yes
-		
+
+	immediate = {
+		random_ally = {
+			save_event_target_as = dynasty_found
+		}
+		random_neighbor_country = {
+			limit = {
+				reverse_has_opinion = {
+					who = ROOT
+					value = 50
+				}
+				government = monarchy
+			}
+			save_event_target_as = dynasty_found
+		}
+		swap_non_generic_missions = yes
+	}
 	
 	option = {
 		name = "dom_frisian.8.a" #Republic
@@ -509,15 +525,12 @@ country_event = { #Magna Frisia
 	option = {
 		name = "dom_frisian.8.b" #Monarchy
 		ai_chance = { factor = 1 }
-		if = {
-			limit = { NOT = { government = monarchy } }
-			change_government = monarchy
+		trigger = {
+			NOT = { government = monarchy }
 		}
+		change_government = monarchy
 		if = {
 			limit = { any_ally = { government = monarchy } }
-			random_ally = {
-				save_event_target_as = dynasty_found
-			}
 			define_ruler = {
 				dynasty = event_target:dynasty_found
 				change_adm = 2
@@ -527,7 +540,7 @@ country_event = { #Magna Frisia
 			}
 		}
 		else_if = {
-			limit = {				
+			limit = {
 				any_neighbor_country = {
 					reverse_has_opinion = {
 						who = ROOT
@@ -535,16 +548,6 @@ country_event = { #Magna Frisia
 					}
 					government = monarchy
 				}
-			}
-			random_neighbor_country = {
-				limit = {
-					reverse_has_opinion = {
-						who = ROOT
-						value = 50
-					}
-					government = monarchy
-				}
-				save_event_target_as = dynasty_found
 			}
 			define_ruler = {
 				dynasty = event_target:dynasty_found
@@ -580,10 +583,10 @@ country_event = { #Magna Frisia
 	option = {
 		name = "dom_frisian.8.c" #Monarchy
 		ai_chance = { factor = 1 }
-		if = {
-			limit = { NOT = { government = monarchy } }
-			change_government = monarchy
+		trigger = {
+			NOT = { government = monarchy }
 		}
+		change_government = monarchy
 		define_ruler = {
 			dynasty = "Folcwalding"
 			change_adm = 2
@@ -635,6 +638,30 @@ country_event = { #Magna Frisia
 		}
 		#set_legacy_government = administrative_monarchy
 	}
+	#option = {
+	#	name = "dom_frisian.8.e"
+	#	ai_chance = { factor = 1 }
+	#	trigger = {
+	#		government = monarchy
+	#	}
+	#	if = {
+	#		limit = {  }
+	#		if = {
+	#		limit = {
+	#			is_part_of_hre = yes
+	#			is_emperor = no
+	#			has_dlc = "Emperor"
+	#		}
+	#		set_imperial_incident = incident_king_in_frisia
+	#		}
+	#		else = {
+	#			elector = yes
+	#			set_government_rank = 2
+	#			add_prestige = 20
+	#			add_legitimacy = 20
+	#		}
+	#	}
+	#}
 	option = {
 		name = "flavor_hol.EVTOPTD3502" #Keep current government
 		ai_chance = { factor = 0 }

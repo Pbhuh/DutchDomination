@@ -15,7 +15,6 @@ capital = 1931	# Emden
 		dip = 1
 		mil = 2
 	}
-	set_estate_privilege = estate_peasants_frisian_freedom
 }
 
 1380.1.1 = {
@@ -143,30 +142,7 @@ capital = 1931	# Emden
 	}
 }
 
-
-1464.1.1 = { # East Frisia raised to the status of Imperial Count in 1464 by Emperor Frederick III
-	#change_government = monarchy
-	government = monarchy
-	monarch = {
-		name = "Ulrich I"
-		dynasty = "Cirksena"
-		birth_date = 1408.1.1
-		adm = 2
-		dip = 3
-		mil = 3
-	}
-	heir = {
-		name = "Edzard"
-		monarch_name = "Edzard I"
-		dynasty = "Cirksena"
-		birth_date = 1461.1.1
-		death_date = 1528.2.14
-		claim = 95
-		adm = 4
-		dip = 4
-		mil = 6
-	}
-}
+# East Frisia raised to the status of Imperial Count in 1464 by Emperor Frederick III
 
 1491.1.1 = {
 	monarch = {

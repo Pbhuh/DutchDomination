@@ -29,17 +29,34 @@ dom_ned_united_republic_slot_3a_branch = {
 		position = 18
 		
 		trigger = {
-			tag = NED
+			if = {
+				limit = {
+					NOT = {
+						mission_completed = dom_fri_magna_frisia
+					}
+				}
+				tag = NED
+			}
+			if = {
+				limit = {
+						mission_completed = dom_fri_magna_frisia
+				}
+				legitimacy_equivalent = 99
+			}
 		}
 		
 		effect = {
 			#country event
 			add_prestige_or_monarch_power = { amount = 5 }
-			country_event = {
-				id = flavor_hol.3502
+			if = {
+				limit = {
+					tag = NED
+				}
+				country_event = {
+					id = flavor_hol.3502
+				}
 			}
-		}
-	
+		}	
 	}
 }
 
@@ -822,8 +839,18 @@ dom_ned_united_republic_slot_3_branch = {
 			#
 		}
 		effect = {
-			#diplomatic relations
-			add_dip_power = 100
+			if = {
+				limit = { has_dlc = "Rule Britannia" }
+				custom_tooltip = earlier_coal_available_tt
+			}
+			set_country_flag = earlier_coal_available
+			custom_tooltip = tooltip_wip
+			every_owned_province = {
+				limit = {
+					has_latent_trade_goods = coal 
+				}
+				add_base_production = 1
+			}
 		}
 	}
 }

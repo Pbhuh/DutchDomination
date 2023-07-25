@@ -110,6 +110,7 @@
  #Governments
  BURGEMEESTER: "Burgemeester"
  BURGEMEESTER_fem: "Burgemeester"
+ PEASANT_REPUBLIC: "Peasant Republic"
  
  #OTHER
  NOT_PEASANT_REPUBLIC: "Peasant Republics cannot become a Free City"
@@ -201,4 +202,7 @@
  #Custom Localisation
  string_peasants: "Peasants"
  string_serfdom: "Serfs"
- string_trade_company: "Trade Companies"
+ string_trade_company: "Trade Companies" 
+ 
+ #Triggered Modifiers
+ japanese_samurai_mission: "Japanese Friendship"

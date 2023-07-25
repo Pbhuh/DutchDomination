@@ -258,7 +258,7 @@
  dom_ned_clove_monopoly_desc: "With the control over the Clove Trade secured, we must secure a limit on other nations being able to gain access to cloves."
  dom_ned_japanese_friendship_title: "Japanese Friendship"
  dom_ned_japanese_friendship_desc: "With Dutch help, the Shogunate was successful against the Catholic Preachers and in doing so, they developed a friendship. A Dutchman and an Englishman would stay in Japan and overtime would be inducted into becoming Samurai."
- japanese_triggered_mod_tt: "The Triggered Modifier: §Yjapanese_samurai_mission§! becomes available, while active we will gain the following modifier:"
+ japanese_triggered_mod_tt: "The Triggered Modifier: §YJapanese Friendship§! becomes available, while active we will gain the following modifier:"
  
 # Burgundian Missions
  dom_bur_nevers_title: "Integrate Nevers" #copied from bur_nevers
@@ -482,7 +482,7 @@
  dom_fri_sack_of_medemblik_desc: "In the final conflict between the Hollanders and Frisians during the Guelders Wars, Grutte Pier wanted revenge for the burning of his birth village. He set his eyes on Medemblik and after gathering some troops, landed there and burned the town to the ground."
  dom_fri_anglo_frisia_title: "Anglo-Frisia"
  dom_fri_anglo_frisia_desc: "The English have distanced themselves from their Anglosaxon heritage. It is time we remind them once more that we are brethren that should unite and form a shared nation." 
- dom_fri_promote_anglo_frisian_tt: "The §YBritish§! culture group gets converted into the §YAnglo-Frisian§! culture of the §YGermanic§! culture group."
+ dom_fri_promote_anglo_frisian_tt: "The §YBritish§! culture group gets converted into the §YAnglosaxon§! culture of the §YLost§! culture group."
  dom_efr_anglo_frisia_title: "Anglo-Frisia"
  dom_efr_anglo_frisia_desc: "The English have distanced themselves from their Anglosaxon heritage. It is time we remind them once more that we are brethren that should unite and form a shared nation." 
  efr_emden_title: "Port of Emden"
@@ -543,6 +543,12 @@
  hol_straubing_heritage_desc: "While the Straubing Lineage may have died out, we must claim it's inheritance for ourselves, it's our destiny."
  hol_king_of_germany_title: "King of Germany"
  hol_king_of_germany_desc: "It is time for our county to elevate ourselves to a kingdom. In 1248 our ruler managed to gain the title of King of Germany. We must once more convince the German Princes that we are the most trustworthy to become the Imperial Leader."
+ hol_amsterdamse_grachten_title: "Amsterdamse Grachten"
+ hol_amsterdamse_grachten_desc: "Amsterdamse Grachten"
+ fla_golden_inlet_title: "Golden Inlet"
+ fla_golden_inlet_desc: "Golden Inlet"
+ brb_port_of_antwerp_title: "Port of Antwerp"
+ brb_port_of_antwerp_desc: "Port of Antwerp"
  
  #Brabant Missions
  brb_hertog_jan_title: "Hertog Jan"

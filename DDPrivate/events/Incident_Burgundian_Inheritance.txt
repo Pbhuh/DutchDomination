@@ -105,6 +105,12 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 	
+	trigger = {
+		NOT = {
+			has_country_flag = Prevent_Burgundian_Intheritance_Flag
+		}
+	}
+	
 	immediate = {
 		hidden_effect = {
 			set_country_flag = burgundian_succession_start
@@ -370,8 +376,14 @@ country_event = {
 				}
 				FRA = { exists = yes }
 			}
-			FRA = { vassalize = NEV }
+			FRA = { 
+				create_subject = {
+					subject_type = appanage
+					subject = NEV
+				} 
+			}
 		}
+		#CHANGE LATER - TODO
 		every_subject_country = {
 			limit = {
 				ai = yes
@@ -388,6 +400,7 @@ country_event = {
 			}
 			BUR = { inherit = PREV }
 		}
+		#
 		hidden_effect = {
 			if = {
 				limit = {
@@ -483,8 +496,14 @@ country_event = {
 				}
 				FRA = { exists = yes }
 			}
-			FRA = { vassalize = NEV }
+			FRA = { 
+				create_subject = {
+					subject_type = appanage
+					subject = NEV
+				} 
+			}
 		}
+		#CHANGE LATER - TODO
 		every_subject_country = {
 			limit = {
 				ai = yes
@@ -501,6 +520,7 @@ country_event = {
 			}
 			BUR = { inherit = PREV }
 		}
+		#
 		event_target:bur_strongest_ally = {
 			create_union = ROOT
 		}
@@ -589,6 +609,7 @@ country_event = {
 		}
 		custom_tooltip = marry_french_tt
 		#Absorb subjects
+		#CHANGE LATER - TODO
 		every_subject_country = {
 			limit = {
 				ai = yes
@@ -605,6 +626,7 @@ country_event = {
 			}
 			BUR = { inherit = PREV }
 		}
+		#
 		FRA = {
 			create_union = ROOT
 			hidden_effect = {

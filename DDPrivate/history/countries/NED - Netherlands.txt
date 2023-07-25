@@ -13,9 +13,9 @@ capital = 4383 #Haag
 
 1559.1.1 = {
 	monarch = {
-		name = "Willem I"
-		culture = hessian
-		dynasty = "van Oranje"
+		name = "Willem van Oranje"
+		culture = dutch #family was brought up in the netherlands, not nassau
+		dynasty = "von Nassau"
 		adm = 5
 		dip = 4
 		mil = 5
@@ -24,15 +24,15 @@ capital = 4383 #Haag
 }
 1560.1.1 = { set_country_flag = ned_chose_protestant set_country_flag = ned_chose_small }
 
-1565.1.1 = { leader = {	name = "W. Bloys van Treslong"	type = admiral	fire = 3	shock = 2	manuever = 4	siege = 0	death_date = 1594.1.1 } }
+1565.1.1 = { leader = {	name = "W. Bloys von Treslong"	type = admiral	fire = 3	shock = 2	manuever = 4	siege = 0	death_date = 1594.1.1 } }
 
-1568.5.23 = { leader = { name = "Lodewijk van Nassau"	type = general	fire = 3	shock = 3	manuever = 4	siege = 0	death_date = 1574.4.14 } }
+1568.5.23 = { leader = { name = "Lodewijk von Nassau"	type = general	fire = 3	shock = 3	manuever = 4	siege = 0	death_date = 1574.4.14 } }
 
 1572.1.1 = { leader = {	name = "Joos de Moor"          	type = admiral	fire = 3	shock = 3	manuever = 3	siege = 0	death_date = 1618.2.18 } }
 
 1575.1.1 = { religion = reformed }
 
-1579.1.1 = { leader = {	name = "Willem L. van Nassau"	type = general	fire = 3	shock = 3	manuever = 2	siege = 0	death_date = 1620.6.13 } }
+1579.1.1 = { leader = {	name = "Willem L. von Nassau"	type = general	fire = 3	shock = 3	manuever = 2	siege = 0	death_date = 1620.6.13 } }
 
 
 1579.1.23 = {
@@ -56,17 +56,18 @@ capital = 4383 #Haag
 	}
 }
 
-1585.2.28 = { leader = { name = "Justinus van Nassau"	type = admiral	fire = 2	shock = 3	manuever = 3	siege = 0	death_date = 1631.1.1 } }
+1585.2.28 = { leader = { name = "Justinus von Nassau"	type = admiral	fire = 2	shock = 3	manuever = 3	siege = 0	death_date = 1631.1.1 } }
 
 1585.11.14 = {
 	monarch = {
-		name = "Maurits I"
-		dynasty = "van Nassau"
-		culture = hessian
+		name = "Maurits van Oranje"
+		dynasty = "von Nassau"
+		culture = dutch
+		birth_date = 1567.11.14
 		adm = 5
 		dip = 5
 		mil = 6
-		leader = { name = "Maurits van Nassau"	type = general	fire = 5	shock = 5	manuever = 5	siege = 2 }
+		leader = { name = "Maurits von Nassau"	type = general	fire = 5	shock = 5	manuever = 5	siege = 2 }
 	}
 }
 
@@ -109,11 +110,11 @@ capital = 4383 #Haag
 1625.4.23 = {
 	monarch = {
 		name = "Frederik Hendrik I"
-		dynasty = "van Oranje"
+		dynasty = "von Oranje"
 		adm = 3
 		dip = 2
 		mil = 3
-		leader = { name = "Frederik-Hendrik van Oranje"	type = general	fire = 3	shock = 3	manuever = 3	siege = 2 }
+		leader = { name = "Frederik-Hendrik von Oranje"	type = general	fire = 3	shock = 3	manuever = 3	siege = 2 }
 	}
 }
 
@@ -121,7 +122,7 @@ capital = 4383 #Haag
 
 1634.1.1 = { leader = {	name = "Johannes van Walbeeck"	type = conquistador	fire = 2	shock = 2	manuever = 3	siege = 0	death_date = 1641.1.1 } }
 
-1637.1.1 = { leader = {	name = "J. M. van Nassau-Siegen"	type = conquistador	fire = 4	shock = 3	manuever = 4	siege = 2	death_date = 1679.12.20 } }
+1637.1.1 = { leader = {	name = "J. M. von Nassau-Siegen"	type = conquistador	fire = 4	shock = 3	manuever = 4	siege = 2	death_date = 1679.12.20 } }
 
 1639.1.1 = { leader = {	name = "Abel Tasman"		type = explorer	fire = 2	shock = 2	manuever = 6	siege = 0	death_date = 1659.10.10 } }
 
@@ -131,8 +132,8 @@ capital = 4383 #Haag
 
 1647.3.14 = {
 	monarch = {
-		name = "Willem II"
-		dynasty = "van Oranje"
+		name = "Willem II van Oranje"
+		dynasty = "von Nassau"
 		adm = 5
 		dip = 3
 		mil = 3
@@ -172,8 +173,8 @@ capital = 4383 #Haag
 
 1672.6.28 = {
 	monarch = {
-		name = "Willem III"
-		dynasty = "van Oranje"
+		name = "Willem III van Oranje"
+		dynasty = "von Nassau"
 		adm = 6
 		dip = 4
 		mil = 4
@@ -211,8 +212,8 @@ capital = 4383 #Haag
 
 1747.4.1 = {
 	monarch = {
-		name = "Willem IV"
-		dynasty = "van Oranje"
+		name = "Willem IV van Oranje"
+		dynasty = "von Nassau"
 		adm = 3
 		dip = 1
 		mil = 2
@@ -224,8 +225,8 @@ capital = 4383 #Haag
 
 1751.10.22 = {
 	monarch = {
-		name = "Willem V"
-		dynasty = "van Oranje"
+		name = "Willem V van Oranje"
+		dynasty = "von Nassau"
 		adm = 3
 		dip = 2
 		mil = 2
