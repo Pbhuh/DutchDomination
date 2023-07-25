@@ -5,6 +5,8 @@ estate_peasants_frisian_freedom = {
 	max_absolutism = -50
 	influence = 0.10
 	can_select = {
+		primary_culture = frisian
+		has_reform = peasants_republic		
 	}
 	on_granted = {
 	}

@@ -29,17 +29,34 @@ dom_ned_united_republic_slot_3a_branch = {
 		position = 18
 		
 		trigger = {
-			tag = NED
+			if = {
+				limit = {
+					NOT = {
+						mission_completed = dom_fri_magna_frisia
+					}
+				}
+				tag = NED
+			}
+			if = {
+				limit = {
+						mission_completed = dom_fri_magna_frisia
+				}
+				legitimacy_equivalent = 99
+			}
 		}
 		
 		effect = {
 			#country event
 			add_prestige_or_monarch_power = { amount = 5 }
-			country_event = {
-				id = flavor_hol.3502
+			if = {
+				limit = {
+					tag = NED
+				}
+				country_event = {
+					id = flavor_hol.3502
+				}
 			}
-		}
-	
+		}	
 	}
 }
 

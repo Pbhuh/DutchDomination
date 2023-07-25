@@ -110,6 +110,7 @@
  #Governments
  BURGEMEESTER: "Burgemeester"
  BURGEMEESTER_fem: "Burgemeester"
+ PEASANT_REPUBLIC: "Peasant Republic"
  
  #OTHER
  NOT_PEASANT_REPUBLIC: "Peasant Republics cannot become a Free City"

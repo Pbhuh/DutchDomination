@@ -193,7 +193,7 @@ dom_ned_reconquest_1_branching_big = {
 		
 		trigger = {
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 16 #of 18
+				value = 14 #of 18
 				OR = {
 					area = holland_area
 					area = flanders_area
