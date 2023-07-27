@@ -661,6 +661,7 @@ domination_dutch_slot_3_branching_reject_bur = {
 		}
 		effect = {
 			add_manpower = 5
+			custom_tooltip = dom_ned_todo_dutch_revolt_disaster_tt
 			# = {
 			country_event_with_insight = {
 				id = dutch_domination.22

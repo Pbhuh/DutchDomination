@@ -1193,7 +1193,7 @@ dom_ned_emp_burgundy_4 = {
 	}
 	
 	dom_ned_bur_palace_of_coudenberg = {
-		icon = mission_early_modern_university
+		icon = Compulsory_Education
 		position = 5
 		required_missions = { dom_bur_secure_the_lowlands dom_bur_unite_the_realm }
 		provinces_to_highlight = {
