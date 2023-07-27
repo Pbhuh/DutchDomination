@@ -99,6 +99,16 @@
  dutch_domination.16.a: "Perfect"
  dutch_domination.161.d: "We have successfully influenced the election of our ruler in the nearby Theocracy."
  
+ dutch_domination.17.t: "Wars of Liège"
+ dutch_domination.17.d: "Our recent endeavours have made us effectively the rulers in Liège. However, the locals are not pleased with us taking control. They are threatening to rebel if we do not reliquish our control over them."
+ dutch_domination.17.a: "Don't involve ourselves in Liègian Affairs"
+ dutch_domination.17.b: "The People of Liège must forcefully be taught to obey"
+ 
+ dutch_domination.18.t: "Utrecht Wars"
+ dutch_domination.18.d: "The feuds in Holland between the Hoekse and Kabeljauwse factions have spilled over in Utrecht. With our recent acquisitions in the Low Countries, the locals are split on whether they should be loyal to us or instead reject our rule. Now that our dynasty has taken control over Utrecht, we must now deal with the consequences."
+ dutch_domination.18.a: "Utrecht is not our problem"
+ dutch_domination.18.b: "We shall defend our influence over Utrecht"
+ 
  dutch_domination.19.t: "American Ambitions"
  dutch_domination.19.d: "Do we colonize north or south america"
  dutch_domination.19.a: "North America"

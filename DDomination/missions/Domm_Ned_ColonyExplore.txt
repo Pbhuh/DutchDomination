@@ -740,6 +740,22 @@ dom_ned_exploration_start_2_group = {
 					}
 				}
 			}
+			else_if = {
+				limit = { 
+					any_country = {
+						has_reform = shogunate
+					}
+				}
+				random_country = {
+					limit = {
+						has_reform = shogunate						
+					}
+					add_country_modifier = {
+						name = ned_japanese_dutch_friendship
+						duration = -1
+					}
+				}
+			}
 		}
 	}
 	

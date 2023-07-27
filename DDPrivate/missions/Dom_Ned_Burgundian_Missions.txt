@@ -546,9 +546,27 @@ dom_ned_emp_burgundy_2 = {
 		
 		effect = {
 			add_prestige_or_monarch_power = { amount = 15 }
-			add_country_modifier = {
-				name = "bur_diplo_mod"
-				duration = 5475
+			if = {
+				limit = {
+					LIE = {
+						dynasty = ROOT
+					}
+				}
+				vassalize = LIE
+				add_corruption = 2
+				hidden_effect = {
+				LIE = {
+					define_ruler = {
+						name = "Louis"
+						dynasty = "de Bourbon"
+						adm = 2
+						dip = 1
+						mil = 3
+						age = 18
+						claim = 60
+					}
+				}
+				}
 			}
 			98 = { add_permanent_claim = ROOT }
 			99 = { add_permanent_claim = ROOT }
@@ -599,13 +617,23 @@ dom_ned_emp_burgundy_2 = {
 		}
 		
 		effect = {
+			if = {
+				limit = {
+					UTR = {
+						dynasty = ROOT
+					}
+				}
+				vassalize = UTR
+				add_corruption = 1
+			}
+			4381 = { cede_province = IJS }
+			country_event = {
+				id = dutch_domination.18
+			}
 			add_prestige_or_monarch_power = { amount = 15 }
-			#add_country_modifier = {
-			#	name = "bur_diplo_mod"
-			#	duration = 5475
-			#}
-			#papal influence modifier?
-			custom_tooltip = tooltip_wip
+			add_permanent_claim = 100
+			add_permanent_claim = 4382
+			add_permanent_claim = 1931
 		}
 		ai_weight = {
 			factor = 500	#Natural conquest
@@ -1083,6 +1111,10 @@ dom_ned_emp_burgundy_4 = {
 		
 		effect = {
 			add_prestige_or_monarch_power = { amount = 10 }
+			add_country_modifier = {
+				name = "bur_diplo_mod"
+				duration = 5475
+			}
 			93 = {
 				add_permanent_claim = ROOT
 			}
@@ -1090,9 +1122,6 @@ dom_ned_emp_burgundy_4 = {
 				add_permanent_claim = ROOT
 			}
 			2974 = {
-				add_permanent_claim = ROOT
-			}
-			1742 = {
 				add_permanent_claim = ROOT
 			}
 		}

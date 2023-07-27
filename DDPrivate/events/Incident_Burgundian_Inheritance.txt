@@ -138,6 +138,22 @@ country_event = {
 				}
 				save_event_target_as = bur_strongest_ally
 			}
+			if = {
+				limit = {
+					GEL = {
+						is_subject_of = ROOT
+					}
+				}
+				GEL = { grant_independence = yes }
+			}
+			if = {
+				limit = {
+					LIE = {
+						is_subject_of = ROOT
+					}
+				}
+				LIE = { grant_independence = yes }
+			}
 		}
 	}
 	

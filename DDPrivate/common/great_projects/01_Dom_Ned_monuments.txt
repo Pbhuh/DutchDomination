@@ -247,7 +247,7 @@ fortress_of_luxemburg = {
 palace_of_coudenberg = {
 	start = 92
 	
-	date = 1821.1.1 #dont want it on startdates
+	date = 2000.1.1 #dont want it on startdates
 	
 	time = {
 		months = 120
@@ -273,9 +273,12 @@ palace_of_coudenberg = {
 				culture = burgundian
 			}
 			province_is_or_accepts_culture = yes
-		}		
+		}
 		FROM = {
+			OR = {
 			mission_completed = dom_ned_burgundian_netherlands
+			mission_completed = dom_ned_bur_palace_of_coudenberg
+			}
 		}
 	}
 
@@ -295,6 +298,12 @@ palace_of_coudenberg = {
 				culture = burgundian
 			}
 			province_is_or_accepts_culture = yes
+		}
+		FROM = {
+			OR = {
+			mission_completed = dom_ned_burgundian_netherlands
+			mission_completed = dom_ned_bur_palace_of_coudenberg
+			}
 		}
 	}
 
