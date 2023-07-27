@@ -7,7 +7,7 @@ country_event = {
 	id = dom_frisian.1
 	title = "dom_frisian.EVTNAME1"
 	desc = "dom_frisian.EVTDESC1"
-	picture = COURT_eventPicture
+	picture = LAND_MILITARY_eventPicture
 	
 	is_triggered_only = yes
 	
@@ -29,7 +29,7 @@ country_event = {
 	id = dom_frisian.2
 	title = "dom_frisian.EVTNAME2"
 	desc = "dom_frisian.EVTDESC2"
-	picture = COURT_eventPicture
+	picture = WOUNDED_SOLDIERS_eventPicture
 	
 	is_triggered_only = yes
 	
@@ -73,7 +73,7 @@ country_event = {
 	id = dom_frisian.3
 	title = "dom_frisian.EVTNAME3"
 	desc = "dom_frisian.EVTDESC3"
-	picture = COURT_eventPicture
+	picture = GENERALS_DISCUSSING_eventPicture
 	
 	is_triggered_only = yes
 	
@@ -122,7 +122,7 @@ country_event = {
 	id = dom_frisian.4
 	title = "dom_frisian.EVTNAME4"
 	desc = "dom_frisian.EVTDESC4"
-	picture = COURT_eventPicture
+	picture = GENERALS_DISCUSSING_eventPicture
 	
 	fire_only_once = yes
 	

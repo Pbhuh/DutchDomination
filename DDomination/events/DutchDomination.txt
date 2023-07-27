@@ -970,7 +970,7 @@ country_event = { #The Eedverbond Mission
 	id = dutch_domination.12
 	title = "dutch_domination.12.t"
 	desc = "dutch_domination.12.d"
-	picture = COURT_eventPicture
+	picture = DIPLOMACY_SIGNING_eventPicture
 	
 	major = yes
 	major_trigger = { #not fully working
@@ -1189,7 +1189,7 @@ country_event = { #create guarantees
 	id = dutch_domination.14
 	title = "dutch_domination.14.t"
 	desc = "dutch_domination.14.d"
-	picture = COURT_eventPicture
+	picture = DIPLOMACY_SIGNING_eventPicture
 	
 	is_triggered_only = yes
 	major = yes
@@ -1241,7 +1241,7 @@ country_event = { #Bur election
 	id = dutch_domination.16
 	title = "dutch_domination.16.t"
 	desc = "dutch_domination.16.d"
-	picture = COURT_eventPicture
+	picture = DIPLOMACY_SIGNING_eventPicture
 	
 	is_triggered_only = yes
 	
@@ -1260,7 +1260,7 @@ country_event = { #Utr election
 	id = dutch_domination.161
 	title = "dutch_domination.16.t"
 	desc = "dutch_domination.161.d"
-	picture = COURT_eventPicture
+	picture = DIPLOMACY_SIGNING_eventPicture
 	
 	is_triggered_only = yes
 	
@@ -1271,6 +1271,144 @@ country_event = { #Utr election
 		name = "dutch_domination.16.a" #
 		ai_chance = { 
 			factor = 1
+		}
+	}
+}
+
+country_event = { #Liege Wars
+	id = dutch_domination.17
+	title = "dutch_domination.17.t"
+	desc = "dutch_domination.17.d"
+	picture = ANGRY_MOB_eventPicture
+	
+	trigger = {
+		OR = {
+			tag = BUR
+			was_tag = BUR
+		}
+		OR = {
+			LIE = {
+				is_subject_of = ROOT
+			}
+			2974 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			93 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+	}
+	
+	mean_time_to_happen = {
+		months = 30
+	}
+	
+	option = {
+		name = "dutch_domination.17.a" #
+		trigger = {
+			LIE = {
+				exists = yes
+			}
+		}
+		ai_chance = { 
+			factor = 1
+		}
+		LIE = {
+			grant_independence = yes
+		}
+		add_prestige = -10		
+	}
+	option = {
+		name = "dutch_domination.17.a" #
+		trigger = {
+			LIE = {
+				exists = no
+			}
+		}
+		ai_chance = { 
+			factor = 1
+		}
+		release = LIE
+		add_prestige = -10		
+	}
+	option = {
+		name = "dutch_domination.17.b" #
+		ai_chance = { 
+			factor = 10
+		}
+		LIE = {
+			grant_independence = yes
+			#every_owned_province = {
+			#	add_core = ROOT
+			#}
+			declare_war_with_cb = {
+				who = ROOT
+				casus_belli = cb_liberation
+			}
+		}
+	}
+}
+
+country_event = { #Utrechtian Wars
+	id = dutch_domination.18
+	title = "dutch_domination.18.t"
+	desc = "dutch_domination.18.d"
+	picture = ANGRY_MOB_eventPicture
+	
+	#trigger = {
+	#	OR = {
+	#		tag = BUR
+	#		was_tag = BUR
+	#	}
+	#	OR = {
+	#		UTR = {
+	#			is_subject_of = ROOT
+	#		}
+	#		98 = {
+	#			country_or_non_sovereign_subject_holds = ROOT
+	#		}
+	#	}
+	#}
+	
+	is_triggered_only = yes
+	
+	#mean_time_to_happen = {
+	#	months = 30
+	#}
+	
+	option = {
+		name = "dutch_domination.18.a" #
+		trigger = {
+			UTR = { 
+				exists = yes
+			}
+		}
+		ai_chance = { 
+			factor = 1
+		}
+		UTR = {
+			grant_independence = yes
+		}
+		IJS = {
+			#define_ruler Gijsbrecht van Brederode 
+			declare_war_with_cb = {
+				who = UTR
+				casus_belli = cb_liberation
+			}
+		}
+		add_prestige = -10		
+	}
+	option = {
+		name = "dutch_domination.18.b" #
+		ai_chance = { 
+			factor = 10
+		}
+		IJS = {
+			#define_ruler Gijsbrecht van Brederode 
+			declare_war_with_cb = {
+				who = ROOT
+				casus_belli = cb_liberation
+			}
 		}
 	}
 }

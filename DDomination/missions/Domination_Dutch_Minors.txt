@@ -45,7 +45,7 @@ dom_ned_holland_1_group = {
 				has_building = workshop
 			}
 			97 = {
-				total_development = 25
+				development = 25
 			}
 		}
 		effect = {
@@ -595,7 +595,7 @@ domination_dutch_slot_3_branching_reject_bur = {
 				tag = NED
 				NOT = {
 					OR = { 
-						was_tag = FRI was_tag = EFR was_tag = GRN was_tag = UTR was_tag = GEL
+						was_tag = FRI was_tag = EFR was_tag = GRN was_tag = UTR was_tag = GEL was_tag = BUR
 					}
 				}
 			}
@@ -754,6 +754,7 @@ domination_dutch_slot_3_branching_chose_bur = {
 					was_tag = BRB
 					was_tag = HAI
 					was_tag = LUX
+					was_tag = BUR
 					AND = {
 						was_tag = GEL 
 						has_country_flag = dom_gel_subject_of_burgundians
@@ -768,7 +769,13 @@ domination_dutch_slot_3_branching_chose_bur = {
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		NOT = { has_country_flag = ned_reject_burgundy }
-		has_country_flag = ned_join_burgundy
+		OR = {
+			has_country_flag = ned_join_burgundy
+			AND = {
+				tag = NED
+				was_tag = BUR
+			}
+		}
 	}
 	has_country_shield = yes
 	
