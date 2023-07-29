@@ -30,43 +30,47 @@ center_of_trade = 2
 1540.1.1 = { religion = sunni }
 1613.1.1 = { discovered_by = NED } # The Dutch arrived
 1619.5.30 = {
-	owner = VOC
-	controller = VOC
+	owner = NED
+	controller = NED
+	add_core = NED
 	capital = "Batavia"
 }# Conquered by the Dutch
 1644.1.1 = { 
+	owner = VOC
+	controller = VOC
 	add_core = VOC
+	remove_core = NED
 	add_to_trade_company = VOC
 	add_trade_company_investment = {
 		investment = permanent_quarters
-		investor = NED
+		investor = VOC
 	}
 	add_trade_company_investment = {
 		investment = officers_mess
-		investor = NED
+		investor = VOC
 	}
 	add_trade_company_investment = {
 		investment = company_depot
-		investor = NED
+		investor = VOC
 	}
 	add_trade_company_investment = {
 		investment = property_appraiser
-		investor = NED
+		investor = VOC
 	}
 	add_trade_company_investment = {
 		investment = brokers_exchange
-		investor = NED
+		investor = VOC
 	}
 	add_trade_company_investment = {
 		investment = district
-		investor = NED
+		investor = VOC
 	}
 	add_trade_company_investment = {
 		investment = governor_general_mansion
-		investor = NED
+		investor = VOC
 	}
 	add_trade_company_investment = {
 		investment = military_administration
-		investor = NED
+		investor = VOC
 	}	
 }

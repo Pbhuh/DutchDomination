@@ -108,6 +108,8 @@ monarchy = {
 				courts_of_navarra
 				league_of_lezhe_reform
 				tibetan_dual_government_reform
+				#
+				erfstadhouder_monarchy_reform
 			}
 		}
 		hereditary_vs_nobility = {
@@ -165,6 +167,7 @@ monarchy = {
 				ottoman_provincial_government_system_reform
 				namestnik_reform
 				consulate_of_the_sea
+				dom_ned_great_council_of_mechelen_reform
 			}
 		}
 		state_and_religion = {
@@ -580,6 +583,7 @@ republic = {
 				#
 				hansa_free_city_reform
 				peasants_chiefdom
+				bataafs_republiek
 			}
 		}
 		republican_virtues = {

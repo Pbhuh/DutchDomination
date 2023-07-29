@@ -83,7 +83,8 @@ country_decisions = {
 	}
 	
 	ned_revoke_fluyt_ship = {
-		#color = { 255 172 28 }
+		major = yes
+		color = { 255 152 45 }
 		potential = {
 			OR = {
 				primary_culture = dutch
@@ -108,7 +109,8 @@ country_decisions = {
 	}
 	
 	dutch_revoke_waterlinie_inundation = {
-		#color = { 255 172 28 }
+		major = yes
+		color = { 255 152 45 }
 		potential = {
 			OR = {
 				primary_culture = dutch

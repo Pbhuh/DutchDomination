@@ -9,6 +9,10 @@ dom_ned_burgundy_1 = {
 		OR = {
 			tag = BUR
 			tag = LOT
+			AND = {
+				tag = NED
+				was_tag = BUR
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -169,6 +173,10 @@ dom_ned_emp_burgundy_1 = {
 		OR = {
 			tag = BUR
 			tag = LOT
+			AND = {
+				tag = NED
+				was_tag = BUR
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -506,6 +514,10 @@ dom_ned_emp_burgundy_2 = {
 		OR = {
 			tag = BUR
 			tag = LOT
+			AND = {
+				tag = NED
+				was_tag = BUR
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -626,6 +638,9 @@ dom_ned_emp_burgundy_2 = {
 				vassalize = UTR
 				add_corruption = 1
 			}
+			hidden_effect = {
+				IJS = { override_country_name = OVERSTICHT }
+			}
 			4381 = { cede_province = IJS }
 			country_event = {
 				id = dutch_domination.18
@@ -689,6 +704,10 @@ dom_ned_emp_burgundy_3 = {
 		OR = {
 			tag = BUR
 			tag = LOT
+			AND = {
+				tag = NED
+				was_tag = BUR
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -848,10 +867,30 @@ dom_ned_emp_burgundy_3 = {
 			factor = 500	#Natural conquest
 		}
 	}
+}
 
+dom_ned_emp_burgundy_3b = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Emperor"
+	}
+	potential = {
+		OR = {
+			tag = BUR
+			tag = LOT
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		has_dlc = "Emperor"
+	}
+	has_country_shield = yes
+	
 	dom_bur_flemish_trade = {
 		icon = sources_of_trade
 		required_missions = { dom_bur_secure_the_lowlands }
+		position = 5
 		provinces_to_highlight = {
 			OR = {
 				AND = {
@@ -1075,6 +1114,10 @@ dom_ned_emp_burgundy_4 = {
 		OR = {
 			tag = BUR
 			tag = LOT
+			AND = {
+				tag = NED
+				was_tag = BUR
+			}
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1221,7 +1264,26 @@ dom_ned_emp_burgundy_4 = {
 			factor = 500	#Natural întegration
 		}
 	}
-	
+}
+
+dom_ned_emp_burgundy_4b = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Emperor"
+	}
+	potential = {
+		OR = {
+			tag = BUR
+			tag = LOT
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		has_dlc = "Emperor"
+	}
+	has_country_shield = yes
+		
 	dom_bur_influence_the_princes = {
 		icon = influence_the_princes
 		position = 6

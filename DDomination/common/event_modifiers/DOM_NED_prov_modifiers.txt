@@ -15,3 +15,14 @@ frisians_satisfied = {
 	local_development_cost = -0.05
 	#local_years_of_nationalism = 5
 }
+
+dutch_inundation = {
+	local_hostile_attrition = 5
+	local_defensiveness = 0.2
+	local_hostile_movement_speed = -0.5
+	local_monthly_devastation = 0.1
+}
+
+demand_for_beer = {
+	trade_goods_size_modifier = 0.25
+} 

@@ -196,3 +196,7 @@ antwerp_golden_age_mod = {
 	local_development_cost = -0.1
 	province_trade_power_modifier = 0.1 
 }
+
+groot_privilege_mod = {
+	reduced_liberty_desire = 5
+}

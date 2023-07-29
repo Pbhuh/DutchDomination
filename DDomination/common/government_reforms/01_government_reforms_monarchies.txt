@@ -1662,6 +1662,7 @@ stadthalter_monarchy_reform = {
 		reduced_liberty_desire_on_other_continent = 10
 		has_voc_indiamen = yes
 		allowed_voc_indiamen_fraction = 0.2
+		max_absolutism = -20
 		no_stability_loss_on_monarch_death = yes
 	}
 
@@ -1687,12 +1688,14 @@ stadthalter_monarchy_reform = {
 				naval_forcelimit_modifier = 0.10
 				global_trade_power = 0.05
 				legitimacy = -0.5
+				max_absolutism = -10
 			}
 
 			orangists = {
 				land_forcelimit_modifier = 0.25
 				stability_cost_modifier = -0.10
 				legitimacy = 0.5
+				max_absolutism = 20
 			}
 		}
 	}

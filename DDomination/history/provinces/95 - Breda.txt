@@ -8,8 +8,8 @@ capital = "Breda"
 culture = dutch
 religion = catholic
 hre = yes
-base_tax = 4
-base_production = 3
+base_tax = 5
+base_production = 4
 trade_goods = cloth
 base_manpower = 2
 
@@ -20,9 +20,11 @@ discovered_by = ottoman
 
 1477.1.5 = { owner = HAB controller = HAB add_core = HAB }
 1519.1.12 = { owner = SPA controller = SPA add_core = SPA remove_core = HAB }
-1549.11.4 = { owner = NED controller = NED add_core = NED remove_core = SPA }
 1572.1.1 = { religion = reformed }
-1577.2.12 = { unrest = 16 } # 'Perpetual Edict' (Eeuwig Edict) accepted by Don Juan
+#1549.11.4 = { owner = NED controller = NED add_core = NED remove_core = HAB }
+1576.11.4 = { base_tax = 6 base_production = 5 base_manpower = 3 } #Protestants Flee North
+1577.2.12 = { unrest = 16 owner = NED controller = NED add_core = NED } # Eeuwig Edict accepted by Don Juan formation of Union of Brussels, puts an end to the early period of dutch revolt
+1579.3.23 = { controller = NED unrest = 0 } # Union of Utrecht - Breda joins
 1581.7.2 = { controller = SPA } # Alessandro Farnese takes Breda
 1590.3.4 = { controller = NED } # Breda is retaken after a succesful diversion
 1648.10.24 = { hre = no } # The Peace of Westphalia

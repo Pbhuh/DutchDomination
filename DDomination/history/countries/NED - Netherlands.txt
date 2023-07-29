@@ -22,7 +22,7 @@ capital = 4383 #Haag
 		leader = { name = "Willem van Oranje"	type = general	fire = 3	shock = 3	manuever = 4	siege = 1 }
 	}
 }
-1560.1.1 = { set_country_flag = ned_chose_protestant set_country_flag = ned_chose_small }
+1560.1.1 = { set_country_flag = ned_chose_protestant set_country_flag = mission_branch_conquest_small }
 
 1565.1.1 = { leader = {	name = "W. Bloys von Treslong"	type = admiral	fire = 3	shock = 2	manuever = 4	siege = 0	death_date = 1594.1.1 } }
 
@@ -69,6 +69,8 @@ capital = 4383 #Haag
 		mil = 6
 		leader = { name = "Maurits von Nassau"	type = general	fire = 5	shock = 5	manuever = 5	siege = 2 }
 	}
+	set_ruler_flag = van_oranje_dynasty
+	change_statists_vs_orangists = 0.5
 }
 
 1590.1.1 = { leader = {	name = "Willem Barentsz"	type = explorer	fire = 0	shock = 0	manuever = 5	siege = 0	death_date = 1597.6.20 } }
@@ -89,7 +91,7 @@ capital = 4383 #Haag
 
 1601.1.1 = { leader = {	name = "Willem Corneliszoon Schouten"	type = explorer	fire = 0	shock = 0	manuever = 5	siege = 0	death_date = 1625.1.1 } }
 
-1602.1.1 = { decision = found_voc }
+#1602.1.1 = { decision = found_voc }
 
 1610.1.1 = { leader = {	name = "Hendrik Brouwer"	type = explorer	fire = 0	shock = 0	manuever = 6	siege = 0	death_date = 1643.8.7 } }
 
@@ -149,6 +151,7 @@ capital = 4383 #Haag
 		mil = 4
 		regent = yes
 	}
+	change_statists_vs_orangists = -0.5
 }
 
 1652.5.29 = { leader = { name = "Cornelis Tromp"        type = admiral	fire = 3	shock = 4	manuever = 4	siege = 0	death_date = 1691.5.26 } }
@@ -180,6 +183,7 @@ capital = 4383 #Haag
 		mil = 4
 		leader = { name = "Willem III van Oranje"	type = general	fire = 3	shock = 3	manuever = 3	siege = 0 }
 	}
+	change_statists_vs_orangists = 0.75
 }
 
 1673.1.1 = { leader = {	name = "W. van Nassau-Usingen"	type = general	fire = 3	shock = 2	manuever = 3	siege = 1	death_date = 1702.10.17 } }
@@ -202,6 +206,7 @@ capital = 4383 #Haag
 		mil = 2
 		regent = yes
 	}
+	change_statists_vs_orangists = -0.5
 }
 
 1702.3.8 = { leader = {	name = "Arnold Joost van Keppel"	type = general	fire = 3	shock = 3	manuever = 3	siege = 0	death_date = 1718.5.30 } }
@@ -220,7 +225,7 @@ capital = 4383 #Haag
 	}
 }
 
-1747.11.22 = { set_legacy_government = administrative_monarchy }
+1747.11.22 = { set_legacy_government = administrative_monarchy } #erfstadhouder
 1750.1.1 = { leader = {	name = "Johan Zoutman"		type = admiral	fire = 3	shock = 2	manuever = 3	siege = 0	death_date = 1793.5.7 } }
 
 1751.10.22 = {
