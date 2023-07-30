@@ -6,6 +6,7 @@ add_dip_power = 100000
 add_dip_power = 100000
 add_church_power = 100
 add_papal_influence = 100
+set_country_flag = test_run_flag
 add_manpower = 100
 add_sailors = 10000
 change_government_reform_progress = 1000

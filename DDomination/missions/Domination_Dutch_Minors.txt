@@ -130,6 +130,50 @@ dom_ned_flanders_1_group = {
 			factor = 500	#Historical mission
 		}
 	}
+	
+	fla_house_of_dampierre = {
+		icon = mission_thirty_years_war #placeholder
+		required_missions = { fla_gulden_sporen }
+		position = 2
+		
+		provinces_to_highlight = {
+			OR = {
+				province_id = 88
+				province_id = 1866
+			}
+		}
+		
+		trigger = {	
+			AND = {
+				owns_or_non_sovereign_subject_of = 88
+				owns_or_non_sovereign_subject_of = 1866
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					182 = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+					}
+				}
+				182 = {
+				add_permanent_claim = ROOT
+				}
+			}
+			picardy_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			add_prestige_or_monarch_power = { amount = 10 }
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}	
 }
 
 dom_ned_brabant_1_group = {
@@ -2127,6 +2171,7 @@ dom_ned_brabant_2_group = {
 				add_permanent_claim = ROOT
 				}
 			}
+			custom_tooltip = hertog_jan_tt
 			every_owned_province = {
 				limit = {
 					trade_goods = grain
@@ -2315,10 +2360,66 @@ dom_ned_brabant_2_group = {
 			}
 		}
 		effect = {
-			country_event = { id = new_flavour_bur.4 }
-			custom_tooltip = tooltip_wip
 			add_prestige_or_monarch_power = { amount = 25 }
-			#fix later
+			country_event = { id = new_flavour_bur.4 }
+			custom_tooltip = dom_ned_lotharingian_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						BUR = { exists = yes is_subject_of = ROOT }
+					}
+				BUR = {
+				change_primary_culture = lotharingian
+				set_ruler_culture = lotharingian
+				if = {
+					limit = { has_heir = yes }
+					set_heir_culture = lotharingian
+				}
+				if = {
+					limit = { has_consort = yes }
+					set_consort_culture = lotharingian
+				}
+				every_subject_country = {
+					limit = {
+						primary_culture = burgundian
+					}
+					change_primary_culture = lotharingian
+				}
+				every_province = {
+					limit = {
+						culture = burgundian
+						owner = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+					change_culture = lotharingian
+				}
+				}
+				}
+				else = {
+					every_subject_country = {
+						limit = {
+							primary_culture = burgundian
+						}
+						change_primary_culture = lotharingian
+					}
+					every_province = {
+						limit = {
+							culture = burgundian
+							owner = {
+								OR = {
+									tag = ROOT
+									is_subject_of = ROOT
+								}
+							}
+						}
+						change_culture = lotharingian
+					}
+				}
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -2347,23 +2448,12 @@ dom_ned_flanders_2_group = {
 		icon = mercenary_companies #mission_thirty_years_war
 		required_missions = { }
 		position = 1
-		
-		provinces_to_highlight = {
-			OR = {
-				province_id = 88
-				province_id = 1866
-			}
-		}
-		
+				
 		trigger = {	
+			army_tradition = 60
 			OR = {
-				AND = {
-					owns_or_non_sovereign_subject_of = 88
-					owns_or_non_sovereign_subject_of = 1866
-				}
-				any_owned_province = {
-					sieged_by = FRA
-				}
+				has_building = barracks
+				has_mil_advisor_2 = yes
 			}
 		}
 		effect = {
@@ -2411,11 +2501,6 @@ dom_ned_flanders_2_group = {
 				add_permanent_claim = ROOT
 				}
 			}
-			if ={
-				limit = { any_owned_province = { sieged_by = FRA } }
-				add_manpower = 10
-				#merc company
-			}
 			custom_tooltip = tooltip_wip
 			add_prestige_or_monarch_power = { amount = 10 }
 		}
@@ -2446,8 +2531,57 @@ dom_ned_flanders_2_group = {
 		}
 		effect = {
 			custom_tooltip = tooltip_wip
+			champagne_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			lorraine_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
 			add_prestige_or_monarch_power = { amount = 25 }
 			#fix later
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	fla_march_to_the_seine = {
+		icon = the_hundred_years_war
+		required_missions = { fla_county_of_burgundy fla_house_of_dampierre }
+		position = 3
+		
+		provinces_to_highlight = {
+			OR = {
+				area = champagne_area
+				area = picardy_area
+				area = lorraine_area
+				province_id = 182
+			}			
+			NOT = { owned_by = ROOT }
+		}
+		
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				OR = {
+					area = champagne_area
+					area = picardy_area
+					area = lorraine_area
+					province_id = 182
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = tooltip_wip
+			add_prestige_or_monarch_power = { amount = 25 }
 			france_region = {
 				limit = {
 					NOT = { is_permanent_claim = ROOT }
@@ -2463,8 +2597,8 @@ dom_ned_flanders_2_group = {
 	
 	fla_kingdom_of_france = {
 		icon = king_of_france #centralize_france
-		required_missions = { fla_county_of_burgundy }
-		position = 3
+		required_missions = { fla_march_to_the_seine }
+		position = 4
 		
 		provinces_to_highlight = {
 			#OR = {

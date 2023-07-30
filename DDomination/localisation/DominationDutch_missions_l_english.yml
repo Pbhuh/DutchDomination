@@ -569,16 +569,22 @@
  #Brabant Missions
  brb_hertog_jan_title: "Hertog Jan"
  brb_hertog_jan_desc: "Duke John I of Brabant or better known as Hertog Jan is a famous Brabantian Ruler who defeated the Gelre and conquered Limburg. It is time to honour him and once more defeat Gelre."
+ hertog_jan_tt: "Every province producing §Ygrain§! will grain the following:"
  brb_nederlotharingen_title: "Nederlotharingen"
  brb_nederlotharingen_desc: "While we may not exercise our primacy over the wayward vassals, The Duchy of Nederlotharingen is rightfully in our possession. It is time we taught these rebels who their ruler is."
  brb_united_lotharingia_title: "Unite Lotharingia"
  brb_united_lotharingia_desc: "It is time to unify both Lotharingia's together."
+ dom_ned_lotharingian_tt: "§YBurgundian§! culture gets converted into the §YLotharingian§! culture of the §YGermanic§! culture group."
  
  #Flanders Missions
- fla_gulden_sporen_title: "Gulden Sporen"
- fla_gulden_sporen_desc: "The gulden sporen refer to the guldensporenslag in which the French were soundly defeated by a peasant army of flemish citizens."
+ fla_gulden_sporen_title: "Legacy of the Gulden Sporen"
+ fla_gulden_sporen_desc: "To protect the wealth of our county we must once again prepare our citizens for an eventual defense of the homeland. It is time we reminded them of the legacy of the Guldensporenslag in which the French were soundly defeated by a peasant army of flemish citizens."
+ fla_house_of_dampierre_title: "House of Dampierre"
+ fla_house_of_dampierre_desc: "The House of Dampierre were the prominent family who ruled our county from 1224 till our county fell under control of Burgundy. Our inheritance has been shrunk significantly and we must reclaim our wallonian territories."
  fla_county_of_burgundy_title: "Free County of Burgundy"
- fla_county_of_burgundy_desc: "It's time to reclaim our inheritance. We must retake the Free County."
+ fla_county_of_burgundy_desc: "The Free County of Burgundy used to belong to the House of Dampierre, it is time we liberate the county from it's current rulers and once again establish our control over the territory."
+ fla_march_to_the_seine_title: "March to the Seine"
+ fla_march_to_the_seine_desc: "The territories north of the Seine river form a natural border that will be easy to hold on to. The wealthy lands of Picardy and Champagne form a connection to the Free County of Burgundy and lands of Nevers."
  fla_kingdom_of_france_title: "Kingdom of France"
  fla_kingdom_of_france_desc: "It is time to claim our destiny and proclaim ourselves King of France"
  

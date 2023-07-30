@@ -31,3 +31,41 @@ japanese_samurai_mission = {
 	allowed_samurai_fraction = 0.1 
 }
 ###########################################
+exploration_modifier_1 = {
+	potential = {
+		NOT = {
+			is_year = 1500
+		}
+	}
+
+	trigger = {
+		always = yes
+	}
+	global_colonial_growth = -15
+	range = 0.25 #base needs more
+}
+exploration_modifier_2 = {
+	potential = {
+		is_year = 1500
+		NOT = {
+			is_year = 1600
+		}
+	}
+
+	trigger = {
+		always = yes
+	}
+
+	global_colonial_growth = -5
+	range = 0.25 #base needs more
+}
+test_modifier = {
+	potential = {
+		has_country_flag = test_run_flag
+	}
+
+	trigger = {
+	}
+	
+	global_colonial_growth = -5
+}

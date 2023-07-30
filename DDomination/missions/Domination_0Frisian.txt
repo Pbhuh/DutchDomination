@@ -594,7 +594,7 @@ dom_ned_friesland_group = {
 				}
 				every_province = {
 					limit = {
-						primary_culture = english
+						culture = english
 						owner = {
 							OR = {
 								tag = ROOT
@@ -630,7 +630,7 @@ dom_ned_friesland_group = {
 				}
 				every_province = {
 					limit = {
-						primary_culture = english
+						culture = english
 						owner = {
 							OR = {
 								tag = ROOT
@@ -652,7 +652,7 @@ dom_ned_friesland_group = {
 					}
 					every_province = {
 						limit = {
-							primary_culture = english
+							culture = english
 							owner = {
 								OR = {
 									tag = ROOT

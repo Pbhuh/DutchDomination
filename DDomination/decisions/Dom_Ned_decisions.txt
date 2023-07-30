@@ -21,6 +21,7 @@ country_decisions = {
 			OR = {
 				mission_completed = dom_ned_fixed_garrison_system_two
 				mission_completed = dom_ned_fixed_garrison_system
+				mission_completed = dom_fla_fortify_ardennes
 				
 			}
 		}
