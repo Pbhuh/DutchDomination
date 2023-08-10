@@ -1,0 +1,10 @@
+test_modifier = {
+	potential = {
+		has_country_flag = test_run_flag
+	}
+
+	trigger = {
+	}
+	
+	global_colonial_growth = -5
+}

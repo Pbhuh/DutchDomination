@@ -2452,7 +2452,7 @@ dom_ned_flanders_2_group = {
 		trigger = {	
 			army_tradition = 60
 			OR = {
-				has_building = barracks
+				barracks = 1
 				has_mil_advisor_2 = yes
 			}
 		}

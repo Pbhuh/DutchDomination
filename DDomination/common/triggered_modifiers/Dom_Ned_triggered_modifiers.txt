@@ -36,6 +36,7 @@ exploration_modifier_1 = {
 		NOT = {
 			is_year = 1500
 		}
+		dip_tech = 3
 	}
 
 	trigger = {
@@ -58,14 +59,4 @@ exploration_modifier_2 = {
 
 	global_colonial_growth = -5
 	range = 0.25 #base needs more
-}
-test_modifier = {
-	potential = {
-		has_country_flag = test_run_flag
-	}
-
-	trigger = {
-	}
-	
-	global_colonial_growth = -5
 }

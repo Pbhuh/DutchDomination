@@ -126,3 +126,19 @@
  
  #Triggered Modifiers
  japanese_samurai_mission: "Japanese Friendship"
+ exploration_modifier_1: "Dutch Domination Exploration Balancing"
+ exploration_modifier_2: "Dutch Domination Exploration Balancing"
+ 
+ #Aspects
+ american_expedition_aspect: "American Expeditions"
+ desc_american_expedition_aspect: "American Expeditions"
+ rebaptize_ruler_aspect: "Rebaptize Ruler"
+ desc_rebaptize_ruler_aspect: "Rebaptize Ruler"
+ anabaptist_diplomacy_aspect: "Anabaptist Diplomacy"
+ desc_anabaptist_diplomacy_aspect: "Anabaptist Diplomacy"
+ promote_adult_baptism_aspect: "Promote Adult Baptism"
+ desc_promote_adult_baptism_aspect: "Promote Adult Baptism"
+ 
+ #Religion 
+ string_church_name: "Church"
+ string_brethren_name: "Brethren"

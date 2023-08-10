@@ -1,0 +1,106 @@
+anabaptist_diplomacy_aspect = {
+	sprite = "GFX_diplomats_of_the_reformation_aspect"
+	cost = 100
+	potential = {
+		religion = anabaptist
+	}
+	trigger = {}
+	effect = {
+		custom_tooltip = diplomats_of_the_reformation_aspect_tt
+		hidden_effect = {
+			every_known_country = {
+				limit = {
+					OR = {
+						religion = protestant
+						religion = reformed
+						religion = anglican
+					}
+				}
+				add_opinion = {
+					who = ROOT
+					modifier = anglican_reformation_diplomacy
+				}
+				reverse_add_opinion = {
+					who = ROOT
+					modifier = anglican_reformation_diplomacy
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 0
+	}
+}
+american_expedition_aspect = { #fix later
+	sprite = "GFX_progress_of_the_supreme_governor_icon"
+	cost = 100
+	potential = {
+		religion = anabaptist
+	}
+	trigger = {}
+	effect = {
+	custom_tooltip = expel_heretics_aspect_tt
+		hidden_effect = {
+			random_owned_province = {
+				limit = {
+					is_colony = yes
+				}
+				add_colonysize = 100
+				random_list = {
+					67 = {}
+					11 = {
+						change_religion = catholic
+					}
+					11 = {
+						trigger = { is_religion_enabled = protestant }
+						change_religion = protestant
+					}
+					11 = {
+						trigger = { is_religion_enabled = reformed }
+						change_religion = reformed
+					}
+				}
+			}
+			add_country_modifier = {
+				name = expelling_heretics
+				duration = 5475
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 0
+	}
+}
+rebaptize_ruler_aspect = {
+	sprite = "GFX_icons_of_the_church_icon"
+	cost = 100
+	potential = {
+		religion = anabaptist
+		government = monarchy
+	}
+	trigger = { NOT = { has_ruler_flag = baptized_ruler } }
+	effect = {
+		add_legitimacy = 10
+		set_ruler_flag = baptized_ruler
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+promote_adult_baptism_aspect = {
+	sprite = "GFX_diplomats_of_the_reformation_aspect"
+	cost = 100
+	potential = {
+		religion = anabaptist
+	}
+	trigger = { }
+	effect = {
+		add_country_modifier = {
+			name = adult_baptism_aspect_modifier
+			duration = 3650
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
