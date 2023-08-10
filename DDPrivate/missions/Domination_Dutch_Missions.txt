@@ -17,6 +17,7 @@ dom_ned_reconquest_group = {
 		has_country_flag = dom_ned_modded_missions
 		NOT = { has_country_flag = EFR_join_germany }
 		NOT = { map_setup = map_setup_random }
+		NOT = { was_tag = BUR }
 	}
 	has_country_shield = yes
 	
@@ -167,6 +168,7 @@ dom_ned_reconquest_1_branching_big = {
 			was_tag = FLA
 			was_tag = HAI
 			was_tag = LUX
+			was_tag = BUR
 		}
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = dom_ned_modded_missions
@@ -360,6 +362,7 @@ dom_ned_reconquest_1_branching_small = {
 			was_tag = FLA
 			was_tag = HAI
 			was_tag = LUX
+			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
 		has_country_flag = mission_branch_conquest_small
@@ -483,6 +486,7 @@ dom_ned_reconquest_1_branching_small = {
 						has_building = fort_18th
 					}
 				}
+				amount = 3
 			}
 		}
 		effect = {
@@ -632,6 +636,7 @@ domination_dutch_slot_1_branching_big_small = {
 			was_tag = FLA
 			was_tag = HAI
 			was_tag = LUX
+			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -838,9 +843,167 @@ dom_ned_fla_reconquest_group = {
 		}
 	}
 	
+	dom_fla_fortify_ardennes = {
+		icon = claim_the_borderlands
+		required_missions = { dom_fla_lowlands_two }
+		position = 3
+		
+		provinces_to_highlight = {
+			OR = {
+				area = wallonia_area
+				province_id = 1742
+				province_id = 2974
+				province_id = 94
+				province_id = 181
+			}
+			NOT = {
+				province_id = 91
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		
+		trigger = {
+			if = {
+				limit = { has_dlc = "Leviathan" }
+			OR = {
+				94 = {
+					owned_by = ROOT 
+					has_great_project = {
+						type = fortress_of_luxemburg
+						tier = 1
+					}
+				}
+				calc_true_if = {
+					desc = dom_fla_ardennes_tt
+					all_owned_province = {
+						OR = {
+							area = wallonia_area
+							province_id = 1742
+							province_id = 2974
+							province_id = 94
+							province_id = 181
+						}
+						NOT = {
+							province_id = 91
+						}
+						if = {
+							limit = {
+								ROOT = {
+									NOT = { mil_tech = 14 }
+								}
+							}
+							has_building = fort_15th
+						}
+						else_if = {
+							limit = {
+								ROOT = {
+									AND = {
+										mil_tech = 14
+										NOT = { mil_tech = 19 }
+									}
+								}
+							}
+							has_building = fort_16th
+						}
+						else_if = {
+							limit = {
+								ROOT = {
+									AND = {
+										mil_tech = 19
+										NOT = { mil_tech = 24 }
+									}
+								}
+							}
+							has_building = fort_17th
+						}
+						else_if = {
+							limit = {
+								ROOT = {
+									mil_tech = 24
+								}
+							}
+							has_building = fort_18th
+						}
+					}
+					amount = 2
+				}
+			}
+			}
+			else = {
+				calc_true_if = {
+					desc = dom_fla_ardennes_tt
+					all_owned_province = {
+						OR = {
+							area = wallonia_area
+							province_id = 1742
+							province_id = 2974
+							province_id = 94
+							province_id = 181
+						}
+						NOT = {
+							province_id = 91
+						}
+						if = {
+							limit = {
+								ROOT = {
+									NOT = { mil_tech = 14 }
+								}
+							}
+							has_building = fort_15th
+						}
+						else_if = {
+							limit = {
+								ROOT = {
+									AND = {
+										mil_tech = 14
+										NOT = { mil_tech = 19 }
+									}
+								}
+							}
+							has_building = fort_16th
+						}
+						else_if = {
+							limit = {
+								ROOT = {
+									AND = {
+										mil_tech = 19
+										NOT = { mil_tech = 24 }
+									}
+								}
+							}
+							has_building = fort_17th
+						}
+						else_if = {
+							limit = {
+								ROOT = {
+									mil_tech = 24
+								}
+							}
+							has_building = fort_18th
+						}
+					}
+					amount = 2
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = "ned_fixed_garrisons"
+				duration = 7300
+			}
+			custom_tooltip = ned_waterlinie_option_tt
+			#hidden_effect = {
+				set_country_flag = dutch_waterlinie_inundation_decision_true
+			#}
+		}
+		ai_weight = {
+			factor = 5000	#Historical conquest
+		}
+	}
+	
 	dom_ned_leo_belgicus_fla_brb = {
 		icon = mission_cannons_firing
-		required_missions = { dom_fla_lowlands_two }
+		required_missions = { dom_fla_fortify_ardennes }
 		position = 5
 		
 		provinces_to_highlight = {
@@ -905,6 +1068,7 @@ dom_ned_big_small_slot2_group = {
 			was_tag = FLA
 			was_tag = HAI
 			was_tag = LUX
+			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1049,6 +1213,7 @@ dom_ned_big_slot2_group = {
 			was_tag = FLA
 			was_tag = HAI
 			was_tag = LUX
+			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1161,6 +1326,7 @@ dom_ned_small_slot2_group = {
 			was_tag = FLA
 			was_tag = HAI
 			was_tag = LUX
+			was_tag = BUR
 		}
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = dom_ned_modded_missions
@@ -1815,6 +1981,7 @@ dom_ned_economy_3_group = {
 		icon = mission_entrepot_of_india
 		required_missions = { }
 		position = 5
+		completed_by = 1500.1.1 #DEFAULT DATE
 
 		provinces_to_highlight = {
 			if = { 
@@ -1927,7 +2094,7 @@ dom_ned_economy_3_group = {
 		icon = mission_rb_hanseatic_east
 		required_missions = { dom_ned_economy_start_mission }
 		position = 6
-		#completed_by = 1568.5.23 # Battle of Heiligerlee, first Dutch victory of the Eighty Years' War
+		completed_by = 1500.1.1 #Decline of some Dutch Hanseatic Cities and Rise of Hollander Trade
 		
 		provinces_to_highlight = {
 			is_capital_of = HSA
@@ -2031,7 +2198,7 @@ dom_ned_economy_3_group = {
 		icon = mission_swedish_independence
 		required_missions = { dom_ned_nordic_lumber }
 		position = 8
-		completed_by = 1550.1.1
+		completed_by = 1660.1.1 #Dano-Swedish War
 		
 		provinces_to_highlight = {
 			is_capital_of = SWE 
@@ -2610,7 +2777,7 @@ dom_ned_naval_5_branch = {
 			OR = {
 			any_rival_country = {
 				is_great_power = yes
-				navy_size = 50
+				naval_forcelimit = 75
 				NOT = { navy_size = ROOT }
 			}
 			is_hegemon_of_type = naval_hegemon

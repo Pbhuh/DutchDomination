@@ -14,6 +14,7 @@ trade_goods = cloth #find a better resource
 add_core = FRI
 add_core = GRN
 add_claim = EFR
+fort_15th = yes #City of Groningen
 discovered_by = western
 discovered_by = eastern
 discovered_by = muslim
@@ -33,7 +34,7 @@ discovered_by = ottoman
 1519.1.12 = { owner = SPA add_core = SPA remove_core = HAB } # Unification of Spain under Charles
 1524.1.1 = { controller = SPA } # Charles V annexes Friesland
 1536.1.1 = { religion = reformed }
-1549.11.4 = { owner = NED controller = NED add_core = NED remove_core = SPA }
+#1549.11.4 = { owner = NED controller = NED add_core = NED remove_core = SPA } perpetual edict of 17 provinces
 1559.5.12 = { unrest = 3 } # New bishoprics established in the Lowlands create an outrage
 1565.1.1 = { unrest = 5 } # Letters of Segovia, harsh persecution of Calvinists advocated by Philip I
 1566.4.5 = { unrest = 3 } # 'Eedverbond der Edelen', Margaretha of Parma promises leniency
@@ -42,8 +43,9 @@ discovered_by = ottoman
 1568.7.21 = { revolt = {} controller = SPA } # Louis of Nassau is beaten at Jemmingen (actually just across the German border)
 1569.1.1 = { unrest = 12 } # The Duke of Alba reforms the tax system ('tiende penning')
 1570.1.1 = { unrest = 20 } # The Duke of Alba reforms the penal system, 'Blood Council' (Bloedraad) established
-1577.2.12 = { unrest = 16 } # The 'Perpetual Edict' (Eeuwig Edict) is accepted by Don Juan
-1579.1.23 = { controller = NED unrest = 0 } # Union of Utrecht - Friesland joins
+1577.2.12 = { unrest = 16 owner = NED controller = NED add_core = NED } # Eeuwig Edict accepted by Don Juan formation of Union of Brussels, puts an end to the early period of dutch revolt
+1580.3.3 = { controller = SPA } #Verraad van Rennenberg
+1594.7.22 = { controller = NED } #Reductie van Groningen
 1648.10.24 = { hre = no } # The Peace of Westphalia
 1681.1.1 = { base_tax = 9 
 base_production = 9 } # Protestants expelled from France

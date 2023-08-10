@@ -1,4 +1,4 @@
-# 90 Vlaanderen - Principal cities: Brugge
+# 90 Vlaanderen - Principal cities: Brugge, Ypres
 
 owner = FLA
 controller = FLA
@@ -8,8 +8,8 @@ capital = "Brugge"
 culture = flemish
 religion = catholic
 hre = no
-base_tax = 9
-base_production = 9
+base_tax = 10
+base_production = 10
 trade_goods = cloth
 base_manpower = 5
 discovered_by = eastern
@@ -27,8 +27,11 @@ center_of_trade = 2
 } #Golden Inlet becomes less useable
 1519.1.12 = { owner = SPA controller = SPA add_core = SPA remove_core = HAB } # Charles V gets total control over his Burgundian inheritance
 1548.6.26 = { hre = yes } # Flanders incorporated into the Holy Roman Empire
-1549.11.4 = { owner = NED controller = NED add_core = NED remove_core = SPA }
-#1576.11.4 = { base_tax = 6 base_production = 6 base_manpower = 3 } #Protestants Flee North
+#1549.11.4 = { owner = NED controller = NED add_core = NED remove_core = HAB }
+1576.11.4 = { base_tax = 5 base_production = 6 base_manpower = 3 } #Protestants Flee North
+1577.2.12 = { unrest = 16 owner = NED controller = NED add_core = NED } # Eeuwig Edict accepted by Don Juan formation of Union of Brussels, puts an end to the early period of dutch revolt
+1579.11.1 = { controller = NED unrest = 0 } # Union of Utrecht - Brugge joins
+1588.1.1 = { controller = SPA } #Parma reconquers the south
 1600.7.2 = { controller = NED } # Maurice of Nassau beats the Spanish at Nieuwpoort, but has to retreat soon after
 1604.1.1 = { controller = SPA } # Spinola retakes Ostend and most of Flanders
 1648.1.30 = { owner = SPA controller = SPA add_core = SPA add_claim = NED } # Peace of Münster/Westphalia

@@ -3,6 +3,7 @@ peasants_chiefdom = { #mix between peasant republic and dictatorship
 	dictatorship = yes
 	lock_level_when_selected = yes
 	icon = "soldiers"
+	icon = "peasant_republic"
 	potential = {
 		OR = {
 			has_country_flag = great_peasants_war_peasant_republic
@@ -192,4 +193,193 @@ new_jerusalem_reform = {
 		gives_war_against_the_world_tooltip_dummy = yes
 		gain_monarch_power_from_force_converting = yes
 	}	
+}
+
+dom_ned_great_council_of_mechelen_reform = {
+	icon = "castle"
+	allow_normal_conversion = yes
+	potential = {
+		has_dlc = "Domination"
+		primary_culture = burgundian
+	}
+	trigger = {
+		OR = {
+			is_playing_custom_nation = yes
+			has_reform = dom_ned_great_council_of_mechelen_reform
+			mission_completed = dom_bur_appease_the_estates #placeholder
+			#NOT = {
+			#	any_subject_country = {
+			#		mission_completed = dom_ned_groot_privilege
+			#	}
+			#}
+		}
+	}
+	modifiers = {
+		diplomatic_annexation_cost = -0.1
+		reduced_liberty_desire = 10
+		governing_capacity = 150
+	}
+	custom_attributes = {
+		no_more_dutch_revolt = yes
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Common Sense"
+		}
+		has_parliament = yes
+	}
+}
+
+erfstadhouder_monarchy_reform = {
+	icon = "dutch_republic"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			AND = {
+				OR = {
+					primary_culture = dutch
+					primary_culture = frisian
+					primary_culture = flemish
+				}
+				NOT = { map_setup = map_setup_random }
+			}
+			AND = {
+				is_playing_custom_nation = yes
+				have_had_reform = stadthalter_monarchy_reform
+			}
+		}
+	}
+	trigger = {
+		is_lesser_in_union = no
+	}
+	valid_for_nation_designer = yes
+	nation_designer_cost = 40
+
+	modifiers = {
+		heavy_ship_power = 0.1
+		trade_efficiency = 0.1
+		reduced_liberty_desire_on_other_continent = 10
+		has_voc_indiamen = yes
+		allowed_voc_indiamen_fraction = 0.2
+		no_stability_loss_on_monarch_death = yes
+	}
+
+	removed_effect = {
+		country_event = { id = dutch_republic.33 }
+	}
+
+	custom_attributes = {
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = no
+		has_dutch_election = yes
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Res Publica"
+		}
+		#queen = no
+		#heir = no
+		duration = 4
+		has_term_election = yes
+		states_general_mechanic = {
+			statists = {
+				naval_forcelimit_modifier = 0.10
+				global_trade_power = 0.05
+				legitimacy = -0.5
+			}
+
+			orangists = {
+				land_forcelimit_modifier = 0.25
+				stability_cost_modifier = -0.10
+				legitimacy = 0.5
+				max_absolutism = 20 
+			}
+		}
+	}
+	conditional = {
+		allow = {
+			OR = {
+				has_dlc = "Common Sense"
+				has_dlc = "Domination"
+			}
+		}
+		has_parliament = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+bataafs_republiek = {
+	allow_normal_conversion = no
+	lock_level_when_selected = yes
+	icon = "revolutionary_republic"
+	potential = {
+		mission_completed = dom_ned_statist_republic
+	}
+	valid_for_new_country = no
+	valid_for_nation_designer = no
+	republican_name = yes
+	royal_marriage = no
+	uses_revolutionary_zeal = yes
+	#revolutionary = yes
+
+	modifiers = {
+		tolerance_heretic = 2
+		land_morale = 0.1
+		global_autonomy = -0.2
+		max_revolutionary_zeal = 50
+		max_absolutism = 40
+		papal_influence = -100
+	}
+	
+	custom_attributes = {
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = no
+		locked_government_type = yes
+		has_dutch_election = yes
+	}
+
+	conditional = {
+		allow = {
+			has_dlc = "Rights of Man"
+		}
+		factions = {
+			rr_jacobins
+			rr_royalists
+			rr_girondists
+		}
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Res Publica"
+		}
+		#queen = no
+		#heir = no
+		duration = 4
+		has_term_election = yes
+		states_general_mechanic = {
+			statists = {
+				naval_forcelimit_modifier = 0.10
+				global_trade_power = 0.05
+				legitimacy = -0.5
+			}
+
+			orangists = {
+				land_forcelimit_modifier = 0.25
+				stability_cost_modifier = -0.10
+				legitimacy = 0.5
+				max_absolutism = 20 
+			}
+		}
+	}
+	conditional = {
+		allow = {
+			OR = {
+				has_dlc = "Common Sense"
+				has_dlc = "Domination"
+			}
+		}
+		has_parliament = yes
+	}
 }

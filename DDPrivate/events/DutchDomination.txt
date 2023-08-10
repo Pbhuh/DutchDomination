@@ -953,6 +953,19 @@ country_event = { #groot privilege
 				mutual = yes
 			}
 		}
+		if = {
+			limit = {
+				tag = BUR
+				BUR = {
+					has_reform = dom_ned_great_council_of_mechelen_reform
+				}
+			}
+			add_country_modifier = {
+				name = groot_privilege_mod
+				duration = 7300
+			}
+			remove_government_reform = dom_ned_great_council_of_mechelen_reform
+		}
 	}
 	option = { #reject
 		ai_chance = { 
@@ -1372,6 +1385,17 @@ country_event = { #Utrechtian Wars
 	
 	is_triggered_only = yes
 	
+	immediate = {
+		IJS = {
+			change_government = monarchy
+			add_government_reform = feudalism_reform
+			define_ruler = {
+				name = "Gijsbrecht"
+				dynasty = "van Brederode"
+			}
+		}
+	}
+	
 	#mean_time_to_happen = {
 	#	months = 30
 	#}
@@ -1390,7 +1414,6 @@ country_event = { #Utrechtian Wars
 			grant_independence = yes
 		}
 		IJS = {
-			#define_ruler Gijsbrecht van Brederode 
 			declare_war_with_cb = {
 				who = UTR
 				casus_belli = cb_liberation
@@ -1408,6 +1431,18 @@ country_event = { #Utrechtian Wars
 			declare_war_with_cb = {
 				who = ROOT
 				casus_belli = cb_liberation
+			}
+		}
+		if = {
+			limit = {
+				overlord_of = HOL
+			}
+			97 = {
+				spawn_rebels = {
+					type = noble_rebels
+					size = 2
+					friend = IJS
+				}
 			}
 		}
 	}
@@ -1805,6 +1840,78 @@ country_event = { #Commission Art
 			name = recently_commissioned_art
 			duration = 30
 		}
+	}
+}
+
+country_event = { #
+	id = dutch_domination.24
+	title = "dutch_domination.24.t"
+	desc = "dutch_domination.24.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		if = {
+			limit = {
+			overlord_of = VOC
+			}
+			VOC = {
+				random_owned_province = {
+					limit = {
+						trade_goods = cloves
+					}
+					set_province_flag = one_cloves_prov_saved
+				}
+			}
+		}
+		else = {
+			random_owned_province = {
+				limit = {
+					trade_goods = cloves
+				}
+				set_province_flag = one_cloves_prov_saved
+			}
+		}
+	}
+	
+	option = {
+		name = "dutch_domination.24.a" #Change tradegoods for price increase
+		ai_chance = { factor = 1 }
+		change_price = {
+			trade_goods = cloves
+			key = dutch_cloves_monopoly
+			value = 4
+			duration = -1
+		}
+		custom_tooltip = every_prov_cloves_tt
+		#hidden_effect = {
+		every_owned_province = {
+			limit = {
+				trade_goods = cloves
+				NOT = {
+					has_province_flag = one_cloves_prov_saved
+				}
+			}
+			change_trade_goods = spices
+		}
+		every_subject_country = {
+			every_owned_province = {
+				limit = {
+					trade_goods = cloves
+					NOT = {
+						has_province_flag = one_cloves_prov_saved
+					}
+				}
+				change_trade_goods = spices
+			}
+		}
+		#}
+	}
+	option = {
+		name = "dutch_domination.24.b" #Leave it alone
+		ai_chance = { factor = 1 }
+		custom_tooltip = add_opinion_to_east_indies_nations
 	}
 }
 

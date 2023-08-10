@@ -38,3 +38,4 @@
  emp_ned_assert_dutch_sovereignty_tt:1 "Own §Y3§! core provinces"
  
  bur_diplo_mod: "Legacy of Lothair"
+ #CHURCH_OF: "[Root.GetChurchOrBaptistName] of $COUNTRY$"

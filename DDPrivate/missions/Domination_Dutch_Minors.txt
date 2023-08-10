@@ -9,7 +9,7 @@ dom_ned_holland_1_group = {
 				tag = NED
 				NOT = {
 					OR = { 
-						was_tag = FRI was_tag = EFR was_tag = GRN was_tag = UTR was_tag = GEL was_tag = FLA was_tag = BRB #was_tag = GRN was_tag = UTR was_tag = FRI
+						was_tag = BUR was_tag = FRI was_tag = EFR was_tag = GRN was_tag = UTR was_tag = GEL was_tag = FLA was_tag = BRB #was_tag = GRN was_tag = UTR was_tag = FRI
 					}
 				}
 			}
@@ -130,6 +130,50 @@ dom_ned_flanders_1_group = {
 			factor = 500	#Historical mission
 		}
 	}
+	
+	fla_house_of_dampierre = {
+		icon = mission_thirty_years_war #placeholder
+		required_missions = { fla_gulden_sporen }
+		position = 2
+		
+		provinces_to_highlight = {
+			OR = {
+				province_id = 88
+				province_id = 1866
+			}
+		}
+		
+		trigger = {	
+			AND = {
+				owns_or_non_sovereign_subject_of = 88
+				owns_or_non_sovereign_subject_of = 1866
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					182 = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+					}
+				}
+				182 = {
+				add_permanent_claim = ROOT
+				}
+			}
+			picardy_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			add_prestige_or_monarch_power = { amount = 10 }
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}	
 }
 
 dom_ned_brabant_1_group = {
@@ -215,6 +259,7 @@ dom_ned_slot2_group = {
 			was_tag = EFR
 			was_tag = GRN
 			was_tag = VOC
+			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -225,6 +270,7 @@ dom_ned_slot2_group = {
 		icon = conquer_burgundy
 		required_missions = { }
 		position = 1
+		completed_by = 1445.1.1 #basically after startdate of 1444
 		
 		provinces_to_highlight = {
 			is_capital_of = BUR 
@@ -289,7 +335,7 @@ dom_ned_subject_1_group = {
 				tag = NED
 				NOT = {
 					OR = { 
-						was_tag = FRI was_tag = EFR was_tag = GRN was_tag = UTR was_tag = GEL
+						was_tag = FRI was_tag = EFR was_tag = GRN was_tag = UTR was_tag = GEL was_tag = BUR
 					}
 				}
 			}
@@ -303,7 +349,7 @@ dom_ned_subject_1_group = {
 		icon = mission_rb_monopolize_the_channel
 		required_missions = { dom_ned_the_burgundians }
 		position = 2
-		#completed_by = 1568.5.23 #look up groot privilege
+		completed_by = 1477.2.11
 		
 		trigger = {
 			if = {
@@ -336,6 +382,23 @@ dom_ned_subject_1_group = {
 				overlord = {
 					add_treasury = 300
 				}
+				if = {
+					limit = {
+						is_subject_of = BUR
+						BUR = {
+							has_reform = dom_ned_great_council_of_mechelen_reform
+						}
+					}
+					tooltip = {
+						BUR = {
+							add_country_modifier = {
+								name = groot_privilege_mod
+								duration = 7300
+							}
+							remove_government_reform = dom_ned_great_council_of_mechelen_reform
+						}
+					}
+				}
 				add_favors = {
 						who = OVERLORD
 						amount = 25
@@ -366,6 +429,7 @@ dom_ned_subject_1_group = {
 		icon = friends_in_high_places
 		required_missions = { dom_ned_groot_privilege }
 		position = 3
+		completed_by = 1567.2.8
 		
 		trigger = {
 			if = {
@@ -621,7 +685,7 @@ domination_dutch_slot_3_branching_reject_bur = {
 		icon = mission_plc_governance_act 
 		required_missions = { dom_ned_groot_privilege }
 		position = 3
-		#completed_by = 1568.5.23 #look up groot_privilege
+		completed_by = 1581.7.26
 		
 		trigger = {
 			if = {
@@ -661,6 +725,7 @@ domination_dutch_slot_3_branching_reject_bur = {
 		}
 		effect = {
 			add_manpower = 5
+			custom_tooltip = dom_ned_todo_dutch_revolt_disaster_tt
 			# = {
 			country_event_with_insight = {
 				id = dutch_domination.22
@@ -769,13 +834,7 @@ domination_dutch_slot_3_branching_chose_bur = {
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		NOT = { has_country_flag = ned_reject_burgundy }
-		OR = {
-			has_country_flag = ned_join_burgundy
-			AND = {
-				tag = NED
-				was_tag = BUR
-			}
-		}
+		has_country_flag = ned_join_burgundy
 	}
 	has_country_shield = yes
 	
@@ -1793,11 +1852,24 @@ dom_ned_utrecht_3_group = {
 			4381 = {
 				base_production = 6
 			}
-			HSA = {
+			if = {
+				limit = {
+					HSA = { exists = yes }
+				}
+				HSA = {
 				has_opinion = {
 					who = ROOT
 					value = 50
 				}
+				}
+			}
+			else = {
+				1269 = { #Channel
+					trade_share = {
+						country = ROOT
+						share = 10
+					}
+				}				
 			}
 		}
 		effect = {
@@ -2099,6 +2171,16 @@ dom_ned_brabant_2_group = {
 				add_permanent_claim = ROOT
 				}
 			}
+			custom_tooltip = hertog_jan_tt
+			every_owned_province = {
+				limit = {
+					trade_goods = grain
+				}
+				add_province_modifier = {
+					name = demand_for_beer
+					duration = 7300
+				}
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -2135,9 +2217,35 @@ dom_ned_brabant_2_group = {
 			}
 		}
 		effect = {
-			custom_tooltip = tooltip_wip
-			add_prestige_or_monarch_power = { amount = 25 }
-			#fix later
+			add_prestige_or_monarch_power = { amount = 10 }
+			add_mil_power = 100
+			custom_tooltip = has_subject_elector_tt
+			if = {
+				limit = {
+					any_subject_country = {
+						is_elector = yes
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			custom_tooltip = request_the_electorate_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						any_subject_country = {
+							is_elector = yes
+						}
+					}
+					clr_country_flag = tried_to_get_elector_role
+					set_country_flag = tried_to_get_elector_role
+					emperor = {
+						country_event = {
+							id = hre_event.11
+						}
+					}
+				}
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -2211,6 +2319,7 @@ dom_ned_brabant_2_group = {
 					area = frisia_area
 				}
 			}
+			is_free_or_tributary_trigger = yes
 
 			#just in case (but hidden for a normal run)
 			if = {
@@ -2218,45 +2327,99 @@ dom_ned_brabant_2_group = {
 					NOT = { tag = LOT }
 					OR = {
 						exists = LOT
-						is_free_or_tributary_trigger = no
 						is_nomad = yes
 						normal_or_historical_nations = no
-						was_never_end_game_tag_trigger = no
+						#was_never_end_game_tag_trigger = no
 						AND = {
 							ai = yes
 							is_playing_custom_nation = yes
 						}
-						is_colonial_nation = yes
-						AND = {
-							is_former_colonial_nation = yes
-							ai = yes
-						}
+						#is_colonial_nation = yes
+						#AND = {
+						#	is_former_colonial_nation = yes
+						#	ai = yes
+						#}
 					}
 				}
 				NOT = { exists = LOT }
-				is_free_or_tributary_trigger = yes
 				is_nomad = no
 				normal_or_historical_nations = yes
-				was_never_end_game_tag_trigger = yes
+				#was_never_end_game_tag_trigger = yes
 				OR = {
 					ai = no
 					is_playing_custom_nation = no
 				}
-				is_colonial_nation = no
-				OR = {
-					is_former_colonial_nation = no
-					AND = {
-						is_former_colonial_nation = yes
-						ai = no
-					}
-				}
+				#is_colonial_nation = no
+				#OR = {
+				#	is_former_colonial_nation = no
+				#	AND = {
+				#		is_former_colonial_nation = yes
+				#		ai = no
+				#	}
+				#}
 			}
 		}
 		effect = {
-			country_event = { id = new_flavour_bur.4 }
-			custom_tooltip = tooltip_wip
 			add_prestige_or_monarch_power = { amount = 25 }
-			#fix later
+			country_event = { id = new_flavour_bur.4 }
+			custom_tooltip = dom_ned_lotharingian_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						BUR = { exists = yes is_subject_of = ROOT }
+					}
+				BUR = {
+				change_primary_culture = lotharingian
+				set_ruler_culture = lotharingian
+				if = {
+					limit = { has_heir = yes }
+					set_heir_culture = lotharingian
+				}
+				if = {
+					limit = { has_consort = yes }
+					set_consort_culture = lotharingian
+				}
+				every_subject_country = {
+					limit = {
+						primary_culture = burgundian
+					}
+					change_primary_culture = lotharingian
+				}
+				every_province = {
+					limit = {
+						culture = burgundian
+						owner = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+					change_culture = lotharingian
+				}
+				}
+				}
+				else = {
+					every_subject_country = {
+						limit = {
+							primary_culture = burgundian
+						}
+						change_primary_culture = lotharingian
+					}
+					every_province = {
+						limit = {
+							culture = burgundian
+							owner = {
+								OR = {
+									tag = ROOT
+									is_subject_of = ROOT
+								}
+							}
+						}
+						change_culture = lotharingian
+					}
+				}
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -2285,23 +2448,12 @@ dom_ned_flanders_2_group = {
 		icon = mercenary_companies #mission_thirty_years_war
 		required_missions = { }
 		position = 1
-		
-		provinces_to_highlight = {
-			OR = {
-				province_id = 88
-				province_id = 1866
-			}
-		}
-		
+				
 		trigger = {	
+			army_tradition = 60
 			OR = {
-				AND = {
-					owns_or_non_sovereign_subject_of = 88
-					owns_or_non_sovereign_subject_of = 1866
-				}
-				any_owned_province = {
-					sieged_by = FRA
-				}
+				barracks = 1
+				has_mil_advisor_2 = yes
 			}
 		}
 		effect = {
@@ -2349,11 +2501,6 @@ dom_ned_flanders_2_group = {
 				add_permanent_claim = ROOT
 				}
 			}
-			if ={
-				limit = { any_owned_province = { sieged_by = FRA } }
-				add_manpower = 10
-				#merc company
-			}
 			custom_tooltip = tooltip_wip
 			add_prestige_or_monarch_power = { amount = 10 }
 		}
@@ -2384,8 +2531,57 @@ dom_ned_flanders_2_group = {
 		}
 		effect = {
 			custom_tooltip = tooltip_wip
+			champagne_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			lorraine_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
 			add_prestige_or_monarch_power = { amount = 25 }
 			#fix later
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	fla_march_to_the_seine = {
+		icon = the_hundred_years_war
+		required_missions = { fla_county_of_burgundy fla_house_of_dampierre }
+		position = 3
+		
+		provinces_to_highlight = {
+			OR = {
+				area = champagne_area
+				area = picardy_area
+				area = lorraine_area
+				province_id = 182
+			}			
+			NOT = { owned_by = ROOT }
+		}
+		
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				OR = {
+					area = champagne_area
+					area = picardy_area
+					area = lorraine_area
+					province_id = 182
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = tooltip_wip
+			add_prestige_or_monarch_power = { amount = 25 }
 			france_region = {
 				limit = {
 					NOT = { is_permanent_claim = ROOT }
@@ -2401,8 +2597,8 @@ dom_ned_flanders_2_group = {
 	
 	fla_kingdom_of_france = {
 		icon = king_of_france #centralize_france
-		required_missions = { fla_county_of_burgundy }
-		position = 3
+		required_missions = { fla_march_to_the_seine }
+		position = 4
 		
 		provinces_to_highlight = {
 			#OR = {

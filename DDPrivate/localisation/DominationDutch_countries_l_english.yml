@@ -30,3 +30,9 @@
  VOC_ADJ: "Vereenigde Oostindische Compagnie"
  ZEE: "Zeeland"
  ZEE_ADJ: "Zeelandic"
+ 
+ #RENAMES
+ MAGNA_FRISIA: "Magna Frisia"
+ MAGNA_FRISIA_ADJ: "Frisian"
+ OVERSTICHT: "Oversticht"
+ OVERSTICHT_ADJ: "Overstichtse"

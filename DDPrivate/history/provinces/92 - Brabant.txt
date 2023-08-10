@@ -8,8 +8,8 @@ capital = "Brussel"
 culture = flemish
 religion = catholic
 hre = yes
-base_tax = 7
-base_production = 7
+base_tax = 8
+base_production = 8
 trade_goods = cloth
 base_manpower = 4
 discovered_by = eastern
@@ -20,9 +20,13 @@ discovered_by = ottoman
 
 1477.1.5 = { owner = HAB controller = HAB add_core = HAB }
 1519.1.12 = { owner = SPA controller = SPA add_core = SPA } # Charles V gets total control over his Burgundian inheritance
-1549.11.4 = { owner = NED controller = NED add_core = NED remove_core = HAB }
-#1576.11.4 = { add_base_tax = -2 add_base_production = -2 add_base_manpower = -1 } #Protestants Flee North
-1579.1.23 = { controller = NED }
+#1549.11.4 = { owner = NED controller = NED add_core = NED remove_core = HAB }
+1577.1.1 = { owner = NED controller = NED add_core = NED } #Union of Brussels puts an end to the early period of dutch revolt
+1588.1.1 = { controller = SPA } #Parma reconquers the south
+1576.11.4 = { base_tax = 6 base_production = 6 base_manpower = 3 } #Protestants Flee North
+#1576.11.4 = { base_tax = 6 base_production = 6 base_manpower = 3 } #Protestants Flee North
+1600.7.2 = { controller = NED } # Maurice of Nassau beats the Spanish at Nieuwpoort, but has to retreat soon after
+1604.1.1 = { controller = SPA } # Spinola retakes Ostend and most of Flanders
 1648.1.30 = { owner = SPA add_core = SPA add_claim = NED controller = SPA unrest = 0 } # Peace of Münster/Westphalia
 #1648.10.24 = {  } # Peace of M?nster/Westphalia
 1665.9.17 = { add_claim = FRA } # Louis XIV's father-in-law, Philip IV of Spain, dies

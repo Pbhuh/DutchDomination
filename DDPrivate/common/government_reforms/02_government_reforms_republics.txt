@@ -1871,12 +1871,14 @@ dutch_republic = {
 				naval_forcelimit_modifier = 0.10
 				global_trade_power = 0.05
 				republican_tradition = 1
+				max_absolutism = -10
 			}
 
 			orangists = {
 				land_forcelimit_modifier = 0.25
 				stability_cost_modifier = -0.10
 				republican_tradition = -1
+				max_absolutism = 20
 			}
 		}
 	}

@@ -155,9 +155,11 @@
  dom_ned_league_of_augsburg_desc: "League of Augsburg - §RWIP§!"
  dom_ned_ties_in_germany_title: "Van Duitsen Bloed"
  dom_ned_ties_in_germany_desc: "'Wilhelmus van Nassouwe ben ik, van Duitsen Bloed' \nThe first line of the Anthem of the Netherlands. The father of the state, being of the German Royal Family of Nassau. It is time we once more claim this German Heritage."
+ van_oranje_dynasty_tt: "Current ruler is an §YOrangist§!"
  #dom_ned_ties_in_germany_desc: "The modern Royal House originates from the German State of [NSA.GetName], they came in possession of lands around Breda and acquired the Principality of Orange. Leading to the dynasty of Orange-Nassau. - §RWIP§!"
  dom_ned_eastern_business_title: "Eastern Business"
  dom_ned_eastern_business_desc: "We have many connections to the East with the Rhine propagating trade, our nobles marrying theirs and the constant struggles with the Balance of Powers in Europe. - §RWIP§!"
+ eastern_business_military_tt: "If we conquer our way into the Rhineland:"
  dom_ned_early_industrialization_title: "Early Industry"
  dom_ned_early_industrialization_desc: "With our vast supply of coal from the rhineland, we can easily power our furnaces and factories. This will surely help our industry."
  dom_ned_form_dutch_republic_title: "Form the Netherlands"
@@ -170,12 +172,19 @@
  dom_ned_orangist-statist_unknown2_title: "Branching Mission"
  dom_ned_orangist-statist_unknown2_desc: "Branching"
  
+ dom_ned_orangist_dynasty_title: "Erfstadhouders"
+ dom_ned_orangist_dynasty_desc: "After the Death of William III of Orange and his lack of an heir, the Statists enacted the second stadtholderless period, however their rule came to an end and William IV of Orange wanted to secure his family's hereditary status as Stadholders."
+ dom_ned_statist_republic_title: "Statist Republic"
+ dom_ned_statist_republic_desc: "It is time to finally end the Stadholder position and become a more Presidential Republic"
+ 
  #Religious Missions
  dom_ned_erasmus_starter_title: "Erasmus"
  dom_ned_erasmus_starter_desc: "The philosopher Erasmus was one of the first individuals to ponder if the Church in Rome was perhaps wrong. While not rejecting the church, his ideas were influential in the thoughts of religion in the Low Countries."
  
  dom_ned_doops2_unknown_title: "Branching Mission"
  dom_ned_doops2_unknown_desc: "Branching"
+ dom_ned_doops3_unknown_title: "Branching Mission"
+ dom_ned_doops3_unknown_desc: "Branching"
  dom_ned_mission_unknown2_title: "Branching Mission"
  dom_ned_mission_unknown2_desc: "Branching"
 
@@ -212,6 +221,7 @@
  #Republic
  dom_ned_the_true_freedom_title: "Stock Exchange"
  dom_ned_maurician_reforms_title: "Maurician Reforms"
+ dom_ned_maurician_reforms_desc: "In the 16th century, the musket (a handheld firearm) became commonplace, but they were very slow to reload. Army tacticians typically deployed musket-men in formations to maximize firepower. The muskets would thus be arranged in lines (twelve, eight or six deep). When the front rank fired, they would move away to the rear to reload, after which the next rank would fire. This maximized the firepower of the 16th century muskets and overcame their disadvantage of slow reloading. It was Maurice of Orange-Nassau who pioneered the use of these musket formations and taught it to Dutch troops in the Eighty Years' War. His development of military strategy and tactics made the Dutch army the most modern in Europe."
  dom_ned_strengthen_the_vroedschappen_title: "Strengthen the Vroedschappen"
  dom_ned_strengthen_the_vroedschappen_desc: "The 'vroedschap', the humble city council, is the foundation upon which our great system of government rests. To curry favor with it is to curry favor with the nation itself."
  dom_ned_the_glorious_revolution_title: "The Glorious Revolution"
@@ -222,6 +232,8 @@
  dom_ned_religious_unity_desc: "We must take a stand against heresy. Let us declare our allegiance to the one true faith!"
  
  #Colonial
+ dom_ned_calicut_title: "Zamorin of Calicut"
+ dom_ned_calicut_desc: "The Zamorin hearing about the Dutch Presence in Aceh sent messages promising them a Fort in Calicut if they would come and trade with him."
  dom_ned_seize_ceylon_title: "Seize Ceylon"
  dom_ned_seize_ceylon_desc: "The rich island of Ceylon is not only a lucrative source of income itself, but also a key waypoint for ships sailing further east. If we do not seize it, our enemies surely will."
  dom_ned_found_batavia_title: "Found Batavia"
@@ -230,6 +242,7 @@
  dom_ned_conquer_malacca_desc: "Malacca is an important town in the East Indies, one which we must not tolerate falling into the hands of our competitors. It must be taken!"
  dom_ned_maluku_title: "Dutch Moluccas"
  dom_ned_maluku_desc: "The VOC would gain a foothold in the Moluccas during the course of the Dutch-Portuguese War by allying with the Sultan of Ternate and expelling the Portuguese."
+ clove_cb_tt: "Gain a permanent claim on every province producing Cloves in East Indies"
  dom_ned_dutch_formosa_title: "Dutch Formosa"
  dom_ned_dutch_formosa_desc: "To better intercept our competitors' trade in the Far East, and to help our own merchants trade with China and Japan, we should establish a base on the island of Formosa."
  dom_ned_control_coromandel_trade_title: "Control Coromandel"
@@ -238,7 +251,7 @@
  dom_ned_dutch_east_indies_desc: "Our trade in the Indies flourishes, but the security of our commerce and our merchants is in jeopardy as long as our economic control of the region isn't matched by political control. For the continued prosperity of the region and our national interests, it is imperative that we bring as much of the Indies as we can under our control."
  dom_ned_charter_the_voc_title: "Charter the VOC"
  dom_ned_charter_the_voc_desc: "Consortiums of merchants such as the Heren XVII are keen to expand their portfolios and invest in overseas trade. If we supported the establishment of some sort of East India Company, the profits could be immense!"
- allow_voc_indiamen_tt: "If you do not have access to §YVOC Indiamen§! yet, you gain access to §YVOC Indiamen§!"
+ allow_voc_indiamen_tt: "Country allows §YVOC Indiamen§! special naval unit."
  dom_ned_colonize_the_cape_title: "Colonize the Cape"
  dom_ned_colonize_the_cape_desc: "With the completion of our waystation at the Cape of Good Hope, we have improved our trade dramatically, now we stand in front of a new continent, with few settlements, but enough land to exploit. It's time we take control of this land for ourselves."
  dom_ned_discover_new_holland_title: "Land in New Holland"
@@ -256,6 +269,7 @@
  dom_ned_secure_dejima_desc: "The island of Dejima sits in southern Japan, just outside the mercantile port town of Nagasaki. Japanese authorities are not keen on having us establishing a major presence everywhere in Japan, but if we were able to gain a foothold in Dejima, that alone would be enough for us to break into Japanese trade networks."
  dom_ned_clove_monopoly_title: "Monopoly on Cloves"
  dom_ned_clove_monopoly_desc: "With the control over the Clove Trade secured, we must secure a limit on other nations being able to gain access to cloves."
+ every_prov_cloves_tt: "§YSpices§! will now be produced in every province with §YCloves§!, except one"
  dom_ned_japanese_friendship_title: "Japanese Friendship"
  dom_ned_japanese_friendship_desc: "With Dutch help, the Shogunate was successful against the Catholic Preachers and in doing so, they developed a friendship. A Dutchman and an Englishman would stay in Japan and overtime would be inducted into becoming Samurai."
  japanese_triggered_mod_tt: "The Triggered Modifier: §YJapanese Friendship§! becomes available, while active we will gain the following modifier:"
@@ -320,6 +334,9 @@
  #
  dom_fla_lowlands_two_title: "Control Wallonia"
  dom_fla_lowlands_two_desc: "The southernmost territories of the Low Countries are the lands of the Walloons. Already, their wool runs through our looms, and our textiles are sold in their markets. We must protect our common bonds by bringing our lands even closer together."
+ dom_fla_fortify_ardennes_title: "Fortify the Ardennes"
+ dom_fla_fortify_ardennes_desc: "We must fortify the Ardennes. They form a natural obstacle for our enemies to enter our territory."
+ dom_fla_ardennes_tt: " provinces in the highlighted §YArdennes§! area have the most advanced fort type available at the current Military Technology level."
  dom_fla_further_urbanization_title: "Expand the Cities"
  dom_fla_further_urbanization_desc: "Flemish towns are already prosperous and populous, but our neighbors' cities are rapidly growing. We must help our cities grow further, lest [Root.GetName] become a backwater."
  dom_fla_commercial_infrastructure_title: "Chambers of Commerce"
@@ -359,6 +376,8 @@
  bur_conquered_dom_gel_tt: "If we have §Yconquered§! or a subject owns §Y[99.GetName]§! and §Y[1742.GetName]§! we will gain:"
  bur_alternative_dom_gel_tt: "\nAlternatively, we can purchase a claim on the title to the Duchy of §Y[GEL.GetName]§!, giving us:"
  ned_naval_hegemon_tt: "If we complete this mission, while being a §YNaval Hegemon§!,"
+ has_subject_elector_tt: "If we complete this mission, while having an Elector as Subject,"
+ calicut_friendship_tt: "If we have §Y100§! opinion with §YCalicut§!,"
  
  dom_fri_conquer_provinces_tt: "\nFor each seperate province we §Yconquer§! or our subject §Ycontrols§! we will get the following reward:"
  dutch_polders_development_tt: "Every coastal province owned by us in the low countries region gets 1 base production"
@@ -400,6 +419,7 @@
  bur_dom_gel_offer_gold_tt: "This event allows §Y[GEL.GetName]§! to take our offer of Ducats in return for a claim to their throne, resulting in:"
  hol_straubing_tt: "This event will allow us how to shape our Destiny. We can decide to remain as §Y[HOL.GetName]§! or become §Y[SBV.GetName]§!."
  verlatinghe_event_tt: "This event allows us to choose our government form."
+ dom_ned_clove_monopoly_tt: "This event allows us to choose to control the production and price of §YCloves§!, potentially resulting in:
  
  #dynamic mission strings 
  string_leuven: "Leuven"
@@ -426,11 +446,11 @@
  
  #Burgundian Missions
  dom_ned_bur_utrecht_title: "Bishop of Utrecht"
- dom_ned_bur_utrecht_desc: "The Bishop of Utrecht is a powerful position, it we are to appoint our own Bishop, we will be able to sway the politics of the Bishopric."
+ dom_ned_bur_utrecht_desc: "The Bishop of Utrecht is a powerful position, if we are to appoint our own Bishop, we will be able to sway the politics of the Bishopric."
  dom_ned_bur_duchy_of_gelre_title: "Duchy of Gelre"
  dom_ned_bur_duchy_of_gelre_desc: "The Duchy of Gelre was pawned off to us for 300,000 Rhenish Florins, when Arnold died, the duchy passed to us."
- dom_ned_bur_palace_of_coudenberg_title: "Palace of Coudenburg"
- dom_ned_bur_palace_of_coudenberg_desc: "The Palace of Coudenburg became the center of administration of all the Low Countries."
+ dom_ned_bur_palace_of_coudenberg_title: "Palace of Coudenberg"
+ dom_ned_bur_palace_of_coudenberg_desc: "When we finish the construction of the Palace of Coudenberg, we will be more equipped to rule the Low Countries within our new base of operation."
  dom_ned_enable_construction_palace_tt: "Enables the construction of the §YPalace of Coudenberg§!"
  
  #Gelre Missions
@@ -482,7 +502,7 @@
  dom_fri_sack_of_medemblik_desc: "In the final conflict between the Hollanders and Frisians during the Guelders Wars, Grutte Pier wanted revenge for the burning of his birth village. He set his eyes on Medemblik and after gathering some troops, landed there and burned the town to the ground."
  dom_fri_anglo_frisia_title: "Anglo-Frisia"
  dom_fri_anglo_frisia_desc: "The English have distanced themselves from their Anglosaxon heritage. It is time we remind them once more that we are brethren that should unite and form a shared nation." 
- dom_fri_promote_anglo_frisian_tt: "The §YBritish§! culture group gets converted into the §YAnglosaxon§! culture of the §YLost§! culture group."
+ dom_fri_promote_anglo_frisian_tt: "§YEnglish§! culture gets converted into the §YAnglo-Frisian§! culture of the §YGermanic§! culture group."
  dom_efr_anglo_frisia_title: "Anglo-Frisia"
  dom_efr_anglo_frisia_desc: "The English have distanced themselves from their Anglosaxon heritage. It is time we remind them once more that we are brethren that should unite and form a shared nation." 
  efr_emden_title: "Port of Emden"
@@ -494,9 +514,6 @@
  grn_hansa_title: "The Hanseatic League"
  grn_hansa_desc: "The Hanseatic League holds large influences over our small city. Our merchants are relied on their trade with them. It is time we increased our merchant navy and become just as influential."
  
- MAGNA_FRISIA: "Magna Frisia"
- MAGNA_FRISIA_ADJ: "Frisian"
- 
  #Subject Missions
  dom_ned_groot_privilege_title: "Groot Privilege"
  dom_ned_groot_privilege_desc: "On February 3, 1477, a meeting of the States General was urgently called to discuss the matter of the Burgundian Succession and Mary's Inheritance. The States were prepared to recognize Mary of Burgundy as monarch and to support her with financial resources, if certain rights were involved in return. All points were discussed and laid down by Mary in a feudal agreement, the Grand Privilege or Groot Privilege"
@@ -504,6 +521,7 @@
  dom_ned_eedverbond_der_edelen_title: "Eedverbond der Edelen"
  dom_ned_eedverbond_der_edelen_desc: "With the Protestant Reformation in full effect and conflicts on the rise, reformed and catholic nobles gathered into an alliance and begged the governoress of the low countries to be more humane towards the inhabitants. This alliance was known as the Eedverbond der Edelen. But in the end the Nobles would be remembered more as Beggars."
  dom_ned_plakaat_van_verlatinghe_title: "Plakkaat van Verlatinghe"
+ dom_ned_todo_dutch_revolt_disaster_tt: "§RTODO§!: Spawn Reworked Dutch Disaster for current §YOverlord§!"
  dom_ned_plakaat_van_verlatinghe_desc: "The Plakkaat van Verlatinghe or Act of Abjuration was a Declaration of Independence by the provinces of the Netherlands against the then ruling king of Spain. It stated that it freed the provinces of the duties it had to the King and found him unfit to rule. - §RWIP§!"
  dom_ned_the_burgundians_title: "The Burgundians"
  dom_ned_the_burgundians_desc: "For a long time, the low countries were fragmented. Now the Burgundians are expanding rapidly in our lands. We must decide how we interact with them."
@@ -553,16 +571,22 @@
  #Brabant Missions
  brb_hertog_jan_title: "Hertog Jan"
  brb_hertog_jan_desc: "Duke John I of Brabant or better known as Hertog Jan is a famous Brabantian Ruler who defeated the Gelre and conquered Limburg. It is time to honour him and once more defeat Gelre."
+ hertog_jan_tt: "Every province producing §Ygrain§! will grain the following:"
  brb_nederlotharingen_title: "Nederlotharingen"
  brb_nederlotharingen_desc: "While we may not exercise our primacy over the wayward vassals, The Duchy of Nederlotharingen is rightfully in our possession. It is time we taught these rebels who their ruler is."
  brb_united_lotharingia_title: "Unite Lotharingia"
  brb_united_lotharingia_desc: "It is time to unify both Lotharingia's together."
+ dom_ned_lotharingian_tt: "§YBurgundian§! culture gets converted into the §YLotharingian§! culture of the §YGermanic§! culture group."
  
  #Flanders Missions
- fla_gulden_sporen_title: "Gulden Sporen"
- fla_gulden_sporen_desc: "The gulden sporen refer to the guldensporenslag in which the French were soundly defeated by a peasant army of flemish citizens."
+ fla_gulden_sporen_title: "Legacy of the Gulden Sporen"
+ fla_gulden_sporen_desc: "To protect the wealth of our county we must once again prepare our citizens for an eventual defense of the homeland. It is time we reminded them of the legacy of the Guldensporenslag in which the French were soundly defeated by a peasant army of flemish citizens."
+ fla_house_of_dampierre_title: "House of Dampierre"
+ fla_house_of_dampierre_desc: "The House of Dampierre were the prominent family who ruled our county from 1224 till our county fell under control of Burgundy. Our inheritance has been shrunk significantly and we must reclaim our wallonian territories."
  fla_county_of_burgundy_title: "Free County of Burgundy"
- fla_county_of_burgundy_desc: "It's time to reclaim our inheritance. We must retake the Free County."
+ fla_county_of_burgundy_desc: "The Free County of Burgundy used to belong to the House of Dampierre, it is time we liberate the county from it's current rulers and once again establish our control over the territory."
+ fla_march_to_the_seine_title: "March to the Seine"
+ fla_march_to_the_seine_desc: "The territories north of the Seine river form a natural border that will be easy to hold on to. The wealthy lands of Picardy and Champagne form a connection to the Free County of Burgundy and lands of Nevers."
  fla_kingdom_of_france_title: "Kingdom of France"
  fla_kingdom_of_france_desc: "It is time to claim our destiny and proclaim ourselves King of France"
  

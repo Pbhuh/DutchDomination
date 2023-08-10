@@ -289,3 +289,26 @@ defined_text = {
         }
     }
 }
+
+defined_text = {
+	name = GetChurchOrBaptistName
+	
+	text = {
+		localisation_key = string_church_name
+		trigger = {
+			NOT = {
+				religion = anabaptist
+				tag = FRI
+			}
+		}
+	}
+	text = {
+		localisation_key = string_brethren_name
+		trigger = {
+			OR = {
+				religion = anabaptist
+				tag = FRI
+			}
+		}
+	}
+}

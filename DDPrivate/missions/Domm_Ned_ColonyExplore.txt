@@ -5,6 +5,7 @@ dom_ned_exploration_start_1_group = {
 	potential = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -119,7 +120,7 @@ dom_ned_exploration_start_1_group = {
 		
 		provinces_to_highlight = {
 			area = new_york_area
-			has_discovered = ROOT
+			#has_discovered = ROOT
 			NOT = { owned_by = ROOT }
 		}
 		
@@ -332,6 +333,7 @@ dom_ned_exploration_start_1_branch_group = {
 	potential = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -388,6 +390,7 @@ dom_ned_exploration_start_1_usa_group = {
 	potential = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -444,6 +447,7 @@ dom_ned_exploration_start_2_group = {
 	potential = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -828,8 +832,10 @@ dom_ned_exploration_start_2_group = {
 			else = {
 				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 					value = 3
-					area = suriname_area
-					area = guyana_area
+					OR = {
+						area = suriname_area
+						area = guyana_area
+					}
 					is_city = yes
 				}
 			}
@@ -987,6 +993,7 @@ dom_ned_exploration_start_3_group = {
 	potential = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -1055,9 +1062,16 @@ dom_ned_exploration_start_3_group = {
 						value = 3
 					}
 					molluca_area = {
-						has_trade_company_investment_in_area  = {
-							investment = company_warehouse
-							investor = ROOT
+						OR = {
+							has_trade_company_investment_in_area  = {
+								investment = company_warehouse
+								investor = ROOT
+							}
+							has_trade_company_investment_in_area  = {
+								investment = company_depot
+								investor = ROOT
+							}
+							owned_by = VOC
 						}
 					}
 				}
@@ -1078,9 +1092,23 @@ dom_ned_exploration_start_3_group = {
 				name = voc_investments_moluccas
 				duration = -1
 			}
-			custom_tooltip = country_event_burn_cloves_monopoly
-			custom_tooltip = if_allied_with_ternate_do_x_else
-			custom_tooltip = do_y
+			custom_tooltip = clove_cb_tt
+			every_province = {
+				if = {
+					limit = {
+						trade_goods = cloves
+						OR = {
+						region = indonesia_region
+						region = moluccas_region
+						}
+					}
+					add_permanent_claim = ROOT
+				}
+			}
+			custom_tooltip = tooltip_wip
+			#custom_tooltip = country_event_burn_cloves_monopoly
+			#custom_tooltip = if_allied_with_ternate_do_x_else
+			#custom_tooltip = do_y
 		}
 	}
 	
@@ -1103,9 +1131,25 @@ dom_ned_exploration_start_3_group = {
 		
 		effect = {
 			add_prestige_or_monarch_power = { amount = 20 }
-			add_treasury = 2500
+			add_treasury = 1000
+			country_event_with_insight = {
+				id = dutch_domination.24
+				insight_tooltip = dom_ned_clove_monopoly_tt
+			}
+			tooltip = {
+				change_price = {
+					trade_goods = cloves
+					key = dutch_cloves_monopoly
+					value = 4
+					duration = -1
+				}
+			}
+			custom_tooltip = every_prov_cloves_tt
+			unlock_issue = {
+				issue = the_spice_act
+			}
 			custom_tooltip = tooltip_wip
-			custom_tooltip = permanent_cb_on_clove_countries
+			#custom_tooltip = permanent_cb_on_clove_countries
 		}
 	}
 	
@@ -1284,6 +1328,7 @@ dom_ned_exploration_start_4_group = {
 	potential = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -1302,7 +1347,7 @@ dom_ned_exploration_start_4_group = {
 		icon = mission_trade_company_region_abroad
 		required_missions = { dom_ned_round_the_cape }
 		position = 10
-		completed_by = 1602.3.20 # historical date of its establishment
+		completed_by = 1609.1.1 #first province VOC - 1602.3.20 historical date of its establishment
 		
 		provinces_to_highlight = {
 			OR = {
@@ -1333,13 +1378,6 @@ dom_ned_exploration_start_4_group = {
 			}
 		}
 		effect = {
-			lanka_area = {
-				limit = {
-					NOT = { is_permanent_claim = ROOT }
-					NOT = { is_core = ROOT }
-				}
-				add_permanent_claim = ROOT
-			}
 			banten_area = {
 				limit = {
 					NOT = { is_permanent_claim = ROOT }
@@ -1560,6 +1598,7 @@ dom_ned_exploration_start_5_group = {
 	potential = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -1574,10 +1613,102 @@ dom_ned_exploration_start_5_group = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_seize_ceylon = {
-		icon = seize_ceylon
+	dom_ned_calicut = {
+		icon = mission_recover_konkan_ports
 		required_missions = { dom_ned_charter_the_voc }
 		position = 11
+		completed_by = 1640.1.1
+		
+		provinces_to_highlight = {
+			if = {
+				limit = {
+					MAB = { exists = yes }
+				}
+				is_capital_of = MAB
+			}
+			else = {
+				area = malabar_area
+				NOT = { owned_by = ROOT }
+			}
+			has_discovered = ROOT
+		}
+		
+		trigger = {
+			if = {
+				limit = {
+					MAB = { exists = yes }
+				}
+				OR = {
+					MAB = {
+						has_opinion = {
+							who = ROOT 
+							value = 100
+						}
+					}
+					malabar_area = {
+						type = all
+						owned_by = ROOT
+					}
+				}
+			}
+			else = {
+				malabar_area = {
+					type = all
+					owned_by = ROOT
+				}
+			}
+		}
+		
+		effect = {
+			#add better description
+			custom_tooltip = calicut_friendship_tt
+			if = {
+				limit = {
+					MAB = {
+						has_opinion = {
+							who = ROOT 
+							value = 100
+						}
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				vassalize = MAB				
+			}
+			custom_tooltip = alternatively_tt
+			tooltip = {			
+				add_prestige_or_monarch_power = { amount = 10 }
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_opinion = {
+							who = ROOT 
+							value = 100
+						}
+					}
+					vassalize = MAB
+				}
+				else = {
+					add_prestige_or_monarch_power = { amount = 10 }
+				}
+			}
+			lanka_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	
+	dom_ned_seize_ceylon = {
+		icon = seize_ceylon
+		required_missions = { dom_ned_calicut }
+		position = 12
 		completed_by = 1640.1.1
 		
 		provinces_to_highlight = {
@@ -1614,7 +1745,7 @@ dom_ned_exploration_start_5_group = {
 	dom_ned_control_coromandel_trade = {
 		icon = control_coromandel
 		required_missions = { dom_ned_seize_ceylon }
-		position = 12
+		position = 13
 		completed_by = 1665.1.1 # arbitrary
 		
 		provinces_to_highlight = {

@@ -136,6 +136,12 @@
  dutch_domination.23.landscape: "The beautiful landscape of the Low Countries."
  dutch_domination.23.everyday: "Everyday working people should be our focus."
  
+ dutch_domination.24.t: "Extirpation of Clove Trees"
+ dutch_domination.24.d: "Now that we have gained a monopoly on the clove production and trade it is time to burn down the excess crop and further drive up the price."
+ dutch_domination.24.a: "Burn the crops, we will make money by increasing the price"
+ dutch_domination.24.b: "Why would we destroy our own production capacity. Let the spice flow."
+ dutch_cloves_monopoly: "Cloves Monopoly"
+ 
  dom_frisian.EVTNAME1: "Skieringers en Fetkeapers"
  dom_frisian.EVTDESC1: "Since the economic downturn of the 14th Century, the Frisian lands have politically fragmented, where rich landowners have attempted to establish themselves as Nobles. This ultimately led to the Great Frisian War only a few decades ago, in which East Frisia became independant from the rest of Friesland and is now ruled by a local chieftain. \nMeanwhile, the troubles haven't ended and the factions are still at eachothers throat. If we are to restore peace and stability we must act."
  dom_frisian.EVTOPTA1: "We must deal with this." 

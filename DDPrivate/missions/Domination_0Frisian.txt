@@ -575,26 +575,26 @@ dom_ned_friesland_group = {
 						ENG = { exists = yes is_subject_of = ROOT }
 					}
 				ENG = {
-				change_primary_culture = anglosaxon
-				set_ruler_culture = anglosaxon
+				change_primary_culture = anglo_frisian
+				set_ruler_culture = anglo_frisian
 				if = {
 					limit = { has_heir = yes }
-					set_heir_culture = anglosaxon
+					set_heir_culture = anglo_frisian
 				}
 				if = {
 					limit = { has_consort = yes }
-					set_consort_culture = anglosaxon
+					set_consort_culture = anglo_frisian
 				}
 				every_subject_country = {
 					limit = {
-						culture_group = british
+						primary_culture = english
 						NOT = { primary_culture = american }
 					}
-					change_primary_culture = anglosaxon
+					change_primary_culture = anglo_frisian
 				}
 				every_province = {
 					limit = {
-						culture_group = british
+						culture = english
 						owner = {
 							OR = {
 								tag = ROOT
@@ -602,7 +602,7 @@ dom_ned_friesland_group = {
 							}
 						}
 					}
-					change_culture = anglosaxon
+					change_culture = anglo_frisian
 				}
 				}
 				}
@@ -611,26 +611,26 @@ dom_ned_friesland_group = {
 						GBR = { exists = yes is_subject_of = ROOT }
 					}
 				GBR = {
-				change_primary_culture = anglosaxon
-				set_ruler_culture = anglosaxon
+				change_primary_culture = anglo_frisian
+				set_ruler_culture = anglo_frisian
 				if = {
 					limit = { has_heir = yes }
-					set_heir_culture = anglosaxon
+					set_heir_culture = anglo_frisian
 				}
 				if = {
 					limit = { has_consort = yes }
-					set_consort_culture = anglosaxon
+					set_consort_culture = anglo_frisian
 				}
 				every_subject_country = {
 					limit = {
-						culture_group = british
+						primary_culture = english
 						NOT = { primary_culture = american }
 					}
-					change_primary_culture = anglosaxon
+					change_primary_culture = anglo_frisian
 				}
 				every_province = {
 					limit = {
-						culture_group = british
+						culture = english
 						owner = {
 							OR = {
 								tag = ROOT
@@ -638,21 +638,21 @@ dom_ned_friesland_group = {
 							}
 						}
 					}
-					change_culture = anglosaxon
+					change_culture = anglo_frisian
 				}
 				}
 				}
 				else = {
 					every_subject_country = {
 						limit = {
-							culture_group = british
+							primary_culture = english
 							NOT = { primary_culture = american }
 						}
-						change_primary_culture = anglosaxon
+						change_primary_culture = anglo_frisian
 					}
 					every_province = {
 						limit = {
-							culture_group = british
+							culture = english
 							owner = {
 								OR = {
 									tag = ROOT
@@ -660,7 +660,7 @@ dom_ned_friesland_group = {
 								}
 							}
 						}
-						change_culture = anglosaxon
+						change_culture = anglo_frisian
 					}
 				}
 			}
@@ -823,26 +823,26 @@ dom_ned_efr_group = {
 						ENG = { exists = yes is_subject_of = ROOT }
 					}
 				ENG = {
-				change_primary_culture = anglosaxon
-				set_ruler_culture = anglosaxon
+				change_primary_culture = anglo_frisian
+				set_ruler_culture = anglo_frisian
 				if = {
 					limit = { has_heir = yes }
-					set_heir_culture = anglosaxon
+					set_heir_culture = anglo_frisian
 				}
 				if = {
 					limit = { has_consort = yes }
-					set_consort_culture = anglosaxon
+					set_consort_culture = anglo_frisian
 				}
 				every_subject_country = {
 					limit = {
-						culture_group = british
+						primary_culture = english
 						NOT = { primary_culture = american }
 					}
-					change_primary_culture = anglosaxon
+					change_primary_culture = anglo_frisian
 				}
 				every_province = {
 					limit = {
-						culture_group = british
+						primary_culture = english
 						owner = {
 							OR = {
 								tag = ROOT
@@ -850,7 +850,7 @@ dom_ned_efr_group = {
 							}
 						}
 					}
-					change_culture = anglosaxon
+					change_culture = anglo_frisian
 				}
 				}
 				}
@@ -859,26 +859,26 @@ dom_ned_efr_group = {
 						GBR = { exists = yes is_subject_of = ROOT }
 					}
 				GBR = {
-				change_primary_culture = anglosaxon
-				set_ruler_culture = anglosaxon
+				change_primary_culture = anglo_frisian
+				set_ruler_culture = anglo_frisian
 				if = {
 					limit = { has_heir = yes }
-					set_heir_culture = anglosaxon
+					set_heir_culture = anglo_frisian
 				}
 				if = {
 					limit = { has_consort = yes }
-					set_consort_culture = anglosaxon
+					set_consort_culture = anglo_frisian
 				}
 				every_subject_country = {
 					limit = {
-						culture_group = british
+						primary_culture = english
 						NOT = { primary_culture = american }
 					}
-					change_primary_culture = anglosaxon
+					change_primary_culture = anglo_frisian
 				}
 				every_province = {
 					limit = {
-						culture_group = british
+						primary_culture = english
 						owner = {
 							OR = {
 								tag = ROOT
@@ -886,21 +886,21 @@ dom_ned_efr_group = {
 							}
 						}
 					}
-					change_culture = anglosaxon
+					change_culture = anglo_frisian
 				}
 				}
 				}
 				else = {
 					every_subject_country = {
 						limit = {
-							culture_group = british
+							primary_culture = english
 							NOT = { primary_culture = american }
 						}
-						change_primary_culture = anglosaxon
+						change_primary_culture = anglo_frisian
 					}
 					every_province = {
 						limit = {
-							culture_group = british
+							primary_culture = english
 							owner = {
 								OR = {
 									tag = ROOT
@@ -908,7 +908,7 @@ dom_ned_efr_group = {
 								}
 							}
 						}
-						change_culture = anglosaxon
+						change_culture = anglo_frisian
 					}
 				}
 			}

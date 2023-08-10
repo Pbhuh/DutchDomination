@@ -8,10 +8,10 @@ capital = "Lille"
 culture = wallonian
 religion = catholic
 hre = no
-base_tax = 4
+base_tax = 5
 base_production = 5
 trade_goods = cloth
-base_manpower = 2
+base_manpower = 3
 discovered_by = eastern
 discovered_by = western
 discovered_by = muslim
@@ -24,6 +24,9 @@ fort_15th = yes
 1548.6.26 = { hre = yes } # Flanders incorporated into the Holy Roman Empire
 1549.11.4 = { add_core = NED }
 1555.1.1 = { religion = reformed }
+1576.11.4 = { base_tax = 3 base_production = 3 base_manpower = 2 } #Protestants Flee North
+1577.2.12 = { unrest = 16 owner = NED controller = NED add_core = NED } # Eeuwig Edict accepted by Don Juan formation of Union of Brussels, puts an end to the early period of dutch revolt
+1579.1.6 = { owner = SPA controller = SPA add_core = SPA remove_core = NED unrest = 0 } # Union of Arras established
 1582.1.1 = { religion = catholic } # defeat of the Hurlus
 1648.1.30 = { remove_core = NED } # Peace of Münster/Westphalia
 1665.9.17 = { add_claim = FRA } # Louis XIV's father-in-law, Philip IV of Spain, dies
