@@ -200,3 +200,7 @@ antwerp_golden_age_mod = {
 groot_privilege_mod = {
 	reduced_liberty_desire = 5
 }
+
+delfts_blauw_mod = {
+	trade_goods_size = 1
+}

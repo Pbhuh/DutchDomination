@@ -40,11 +40,14 @@
  #Decisions
  
  dutch_waterlinie_inundation_title: "Inundate the Dutch Waterlinie"
+ dutch_waterlinie_inundation_desc: "By inundating the Dutch Waterlinie, our enemies will be severely hindered. The Inundation of the Waterlinie was historically a reasonably effectvie strategy that stopped the French advance into the dutch heartland."
+ flemish_river_inundation_title: "Inundate the Flemish Rivers"
+ flemish_river_inundation_desc: "By inundating our lowlying farmlands across the Yser and Scheldt rivers we will be able to hinder our enemy advance severely."
  ned_fluyt_ship_title: "Construct the Fluyt Ships"
- dutch_waterlinie_inundation_desc: "§REXPERIMENTAL ADDITION!§! \n\nInundation of the Waterlinie was a prime strategy by the Dutch Republic to avoid their heartland being invaded by foreign troops."
  ned_fluyt_ship_desc: "§REXPERIMENTAL ADDITION!§! \n\nThe Dutch sailing vessel from Hoorn is a dedicated cargo vessel. It is not built for conversion in wartime to a warship, but carries twice the cargo."
  dutch_revoke_waterlinie_inundation_title: "Revert the Inundation of the Waterlinie"
  ned_revoke_fluyt_ship_title: "Revert the transformation of Fluytships"
+ revoke_flemish_inundation_title: "Revert Flemish Inundation"
  ned_commission_art_title: "Commission Art"
  ned_commission_art_desc: "By spending some gold we can commission artists in our country to make masterpieces."
  
@@ -54,6 +57,8 @@
  not_magna_frisia_tt: "Did §RNot§! become §YMagna Frisia§!"
  ned_commission_art_tt: "This event allows us to choose what art we should commission"
  not_recently_art_tt: "Did not recently Commission Art"
+ revoke_decision_tt: "Gain ability to revoke this decision"
+ prerequisite_mission_tt: "Has completed the prerequisite mission"
  
  #Anabaptism
  anabaptist: "Anabaptist"
@@ -124,10 +129,19 @@
  estate_peasants_frisian_freedom: "Frisian Freedom"
  estate_peasants_frisian_freedom_desc: "The Frisian Freedom or in Frisian, Fryske Frijheid, was a system of heavy autonomy in the region of Friesland in the middle ages, in which peasants were not constrained by feudalism and had the their own economic interest in mind. There were local elections in which Chieftains would be elected who represented them in the Upstalbeam"
  
+ #
+ mechanic_dutch_diplo_slots_free_yes: "Any §YSubject§! from the §YLow Countries§! region does not take up a §YDiplomation Relation.§!"
+ 
  #Triggered Modifiers
  japanese_samurai_mission: "Japanese Friendship"
  exploration_modifier_1: "Dutch Domination Exploration Balancing"
  exploration_modifier_2: "Dutch Domination Exploration Balancing"
+ burgundy_dutch_subjects_1: "Free Diplomatic Relations"
+ burgundy_dutch_subjects_2: "Free Diplomatic Relations"
+ burgundy_dutch_subjects_3: "Free Diplomatic Relations"
+ burgundy_dutch_subjects_4: "Free Diplomatic Relations"
+ burgundy_dutch_subjects_5: "Free Diplomatic Relations"
+ burgundy_dutch_subjects_6: "Free Diplomatic Relations"
  
  #Aspects
  american_expedition_aspect: "American Expeditions"

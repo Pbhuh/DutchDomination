@@ -30,6 +30,13 @@
  dom_ned_dutch_cartography_desc: "The Netherlands were famous for it's cartographers and explorers, Mercator, Ortelius and Frisius as example of famous Cartographers."
  dom_ned_economy_start_mission_title: "[Root.GetEconomyStartMissionName]"
  dom_ned_economy_start_mission_desc: "[Root.GetEconomyStartMissionDesc]"
+ dom_ned_secure_art_supplies_title: "Secure Art Supplies"
+ dom_ned_secure_art_supplies_desc: "Secure Art Supplies"
+ dom_ned_delfts_blauw_title: "Delfts Blauw"
+ dom_ned_delfts_blauw_desc: "Delfts Blauw"
+ dom_ned_masters_of_trade_title: "Masters of Trade"
+ dom_ned_masters_of_trade_desc: "Masters of Trade"
+ strongest_trade_power_tt: "§Y[Root.GetName]§! is the Strongest Trade Power in a Node"
  
  #Flanders/Brabant/Belgian Missions
  fla_cartography_title: "Flemish Cartography"
@@ -452,6 +459,12 @@
  dom_ned_bur_palace_of_coudenberg_title: "Palace of Coudenberg"
  dom_ned_bur_palace_of_coudenberg_desc: "When we finish the construction of the Palace of Coudenberg, we will be more equipped to rule the Low Countries within our new base of operation."
  dom_ned_enable_construction_palace_tt: "Enables the construction of the §YPalace of Coudenberg§!"
+ dom_bur_resolve_luxemburg_title: "Luxemburgian Succession"
+ dom_bur_resolve_luxemburg_desc: "We rightfully purchased the Duchy of Luxemburg from the bad creditors of the House of Luxembourg. With the death of the male line of that House, it is ridiculous that there are still claimants to the Ducal Title. We must resolve this issue at once."
+ dom_bur_cisrhenia_title: "Cisrhenish Lands"
+ dom_bur_cisrhenia_desc: "The lands west of the Rhine are ripe for conquest. The lands historically belonged to the Lotharingian Duchy and it is time we conquered these lands as a core part of our Lotharingian Dreams."
+ dom_bur_palace_dijon_title: "Palace in Dijon"
+ dom_bur_palace_dijon_desc: "The Palace of the Dukes of Burgundy is located in Dijon. It is time we reward the citizens with handsome investments."
  
  #Gelre Missions
  dom_gel_dynastic_ties_title: "Dynastic Ties"
@@ -562,11 +575,11 @@
  hol_king_of_germany_title: "King of Germany"
  hol_king_of_germany_desc: "It is time for our county to elevate ourselves to a kingdom. In 1248 our ruler managed to gain the title of King of Germany. We must once more convince the German Princes that we are the most trustworthy to become the Imperial Leader."
  hol_amsterdamse_grachten_title: "Amsterdamse Grachten"
- hol_amsterdamse_grachten_desc: "Amsterdamse Grachten"
+ hol_amsterdamse_grachten_desc: "The City of Amsterdam being centered on the Dam on the Amstel River gives us great access to the sea. By building a collection of canals across the city which connect up to every warehouse, we are sure to dominate the World Trade."
  fla_golden_inlet_title: "Golden Inlet"
- fla_golden_inlet_desc: "Golden Inlet"
+ fla_golden_inlet_desc: "The Golden Inlet is the main way that our City of Brugge is able to reach the sea. But recent changes in nature have made the Inlet slowly become shallow. If Brugge is to succeed as a center of trade for the lowlands we must invest in its infrastructure."
  brb_port_of_antwerp_title: "Port of Antwerp"
- brb_port_of_antwerp_desc: "Port of Antwerp"
+ brb_port_of_antwerp_desc: "The Town of Antwerp is strategically located on the Scheldt Estuary, allowing us easy access to the Sea. If we are able to attract more merchants to our town, we will soon have control over most trade of the Low Countries."
  
  #Brabant Missions
  brb_hertog_jan_title: "Hertog Jan"
@@ -588,5 +601,14 @@
  fla_march_to_the_seine_title: "March to the Seine"
  fla_march_to_the_seine_desc: "The territories north of the Seine river form a natural border that will be easy to hold on to. The wealthy lands of Picardy and Champagne form a connection to the Free County of Burgundy and lands of Nevers."
  fla_kingdom_of_france_title: "Kingdom of France"
- fla_kingdom_of_france_desc: "It is time to claim our destiny and proclaim ourselves King of France"
+ fla_kingdom_of_france_desc: "The County of Flanders has long been a part of the West Francia and it's successor state of France. With our recent incursions into the North of France we have gained large influence over this region of Europe. Should we claim the title of Kings of France or instead make sure no French state is allowed to rise up again."
  
+ #Luxemburg Missions
+ dom_lux_resolve_succession_title: "Resolve Succession"
+ dom_lux_resolve_succession_desc: "Resolve Succession"
+ dom_lux_bohemian_kingdom_title: "Bohemian Kingdom"
+ dom_lux_bohemian_kingdom_desc: "Bohemian Kingdom"
+ dom_lux_hungarian_claims_title: "Hungarian Claims"
+ dom_lux_hungarian_claims_desc: "Hungarian Claims"
+ dom_lux_holy_roman_empire_title: "Holy Roman Empire"
+ dom_lux_holy_roman_empire_desc: "Holy Roman Empire"

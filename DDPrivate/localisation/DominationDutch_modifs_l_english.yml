@@ -25,6 +25,8 @@
  ned_sugar_enterprise: "Sugar Enterprise"
  ned_japanese_friend: "Japanese Friendship"
  ned_5_admiralities: "Five Admiralities"
+ dom_lux_multiple_suc_claims: "Multiple Succession Claims"
+ holland_civil_strife: "Hoekse & Kabeljauwse Twisten"
  #
  diplo_rep_neg_1: "Negative Reputation"
  diplo_rep_neg_2: "Bad Reputation"
@@ -85,3 +87,4 @@
  voc_investments_moluccas: "VOC Investments"
  demand_for_beer: "Demand for Beer"
  groot_privilege_mod: "Groot Privilege Enacted"
+ delfts_blauw_mod: "Delfts Blauw"

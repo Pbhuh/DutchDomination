@@ -1951,8 +1951,13 @@ dom_ned_holland_2_group = {
 		#}
 		
 		trigger = {	
-			NOT = {
-				average_autonomy = 10
+			OR = {
+				NOT = {
+					has_country_modifier = holland_civil_strife
+				}
+				NOT = {
+					is_subject_of = BUR
+				}
 			}
 			stability = 1
 		}
@@ -2607,10 +2612,258 @@ dom_ned_flanders_2_group = {
 		}
 		
 		trigger = {
-			france_region = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
+			OR = {
+				france_region = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				custom_trigger_tooltip = {
+					tooltip = no100devfrance_tt
+					NOT = {
+						any_country = {
+							culture_group = french
+							total_development = 100
+						}
+					}
+				}
 			}
+		}
+		effect = {
+			custom_tooltip = tooltip_wip
+			custom_tooltip = fra_destroyed_tt
+			if = {
+				limit = {
+					NOT = {
+						any_country = {
+							culture_group = french
+							total_development = 100
+						}
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			custom_tooltip = fra_conquered_tt
+			if = {
+				limit = {
+					france_region = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_accepted_culture = dutch
+				add_accepted_culture = flemish
+				#add_accepted_culture = frisian
+				change_tag = FRA
+			}
+			custom_tooltip = fire_event_to_form_france?
+			hidden_effect = {
+				if = {
+					limit = {
+						france_region = {
+							type = all
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+					}
+					add_accepted_culture = dutch
+					add_accepted_culture = flemish
+					#add_accepted_culture = frisian
+					change_tag = FRA
+				}
+			}
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+}
+
+dom_ned_luxembourg_2_group = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = LUX
+			AND = {
+				tag = NED
+				was_tag = LUX
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_lux_resolve_succession = {
+		icon = mission_noble_council
+		required_missions = { }
+		position = 1
+				
+		trigger = {	
+			OR = {
+				NOT = {
+					has_country_modifier = dom_lux_multiple_suc_claims
+				}
+				NOT = {
+					is_subject_of = BUR
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = tooltip_wip #fix later
+			add_adm_power = 100
+			change_government_reform_progress = 50
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	dom_lux_bohemian_kingdom = {
+		icon = mission_unite_home_region
+		required_missions = { dom_lux_resolve_succession }
+		position = 2
+		
+		provinces_to_highlight = {
+			OR = {
+				area = bohemia_area
+				area = moravia_area
+				area = erzgebirge_area
+			}
+		}
+		
+		trigger = {	
+			OR = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 7
+				OR = {
+					area = bohemia_area
+					area = moravia_area
+					area = erzgebirge_area
+				}
+			}
+			BOH = {
+				is_subject_of = ROOT
+			}
+			}
+		}
+		effect = {
+			custom_tooltip = tooltip_wip #fix later
+			add_prestige_or_monarch_power = { amount = 25 }
+			transdanubia_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			slovakia_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			alfold_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			transylvania_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			southern_transylvania_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			slavonia_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			croatia_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			croatia_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	dom_lux_hungarian_claims = {
+		icon = king_of_hungary
+		required_missions = { dom_lux_bohemian_kingdom }
+		position = 3
+		
+		provinces_to_highlight = {
+			OR = {
+				area = transdanubia_area
+				area = slovakia_area
+				area = alfold_area
+				area = transylvania_area
+				area = southern_transylvania_area
+				area = slavonia_area
+				area = croatia_area
+				area = east_adriatic_coast_area
+			}			
+			NOT = { owned_by = ROOT }
+		}
+		
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 15
+				OR = {
+					area = transdanubia_area
+					area = slovakia_area
+					area = alfold_area
+					area = transylvania_area
+					area = southern_transylvania_area
+					area = slavonia_area
+					area = croatia_area
+					area = east_adriatic_coast_area
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = tooltip_wip
+			add_prestige_or_monarch_power = { amount = 25 }
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	dom_lux_holy_roman_empire = {
+		icon = centralized_empire #centralize_france
+		required_missions = { dom_lux_hungarian_claims }
+		position = 4
+				
+		trigger = {
+			is_emperor = yes			
 		}
 		effect = {
 			custom_tooltip = tooltip_wip

@@ -226,3 +226,33 @@ hre_county = {
 		NOT = { total_development = 100 } #Flanders and Holland hardcoded to be longer counties
 	}
 }
+
+dutch_monarchy = {
+	rank = {
+		1 = DUCHY
+		2 = KINGDOM
+		3 = EMPIRE
+	}
+
+	ruler_male = {
+		1 = GRAND_PENSIONARY
+		2 = STADTHOLDER
+		3 = GREAT_STADTHOLDER
+	}
+
+	ruler_female = {
+		1 = GRAND_PENSIONARY_fem
+		2 = STADTHOLDERESS
+		3 = GREAT_STADTHOLDERESS
+	}
+
+	trigger = {
+		government = monarchy
+		OR = {
+			has_reform = stadthalter_monarchy_reform
+			has_reform = erfstadhouder_monarchy_reform
+		}
+		NOT = { is_revolutionary_republic_trigger = yes }
+		NOT = { has_reform = presidential_despot_reform }
+	}
+}

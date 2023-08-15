@@ -6,12 +6,6 @@ efr_cirksena = {
 	land_forcelimit_modifier = 0.25
 }
 
-dutch_inundation = {
-	local_hostile_attrition = 5
-	local_defensiveness = 0.2
-	local_hostile_movement_speed = 0.5
-}
-
 fluyt_tradeship = {
 	light_ship_power = -0.8
 	naval_forcelimit_modifier = 0.25
@@ -50,6 +44,15 @@ art_every_day = {
 	global_tax_income = 1 
 }
 
+holland_civil_strife = {
+	stability_cost_modifier = 0.25 
+}
+
+dom_lux_multiple_suc_claims = {
+	stability_cost_modifier = 0.1
+	liberty_desire = 75
+	nobles_influence_modifier = 0.1 
+}
 
 #STANDARD
 
