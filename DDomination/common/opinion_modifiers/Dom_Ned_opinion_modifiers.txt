@@ -52,3 +52,8 @@ elevated_frisia_rivals = {
 	opinion = -50
 	yearly_decay = 2.5
 }
+
+guaranteed_danish_independence = {
+	opinion = 50
+	yearly_decay = 0
+}

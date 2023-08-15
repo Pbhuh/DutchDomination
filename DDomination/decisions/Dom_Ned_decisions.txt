@@ -6,7 +6,6 @@ country_decisions = {
 		potential = {
 			OR = {
 				primary_culture = dutch
-				primary_culture = flemish
 				primary_culture = frisian
 			}
 			NOT = {
@@ -18,17 +17,19 @@ country_decisions = {
 			owned_by = ROOT
 		}
 		allow = {
-			OR = {
+			custom_trigger_tooltip = {
+				tooltip = prerequisite_mission_tt
+				OR = {
 				mission_completed = dom_ned_fixed_garrison_system_two
 				mission_completed = dom_ned_fixed_garrison_system
-				mission_completed = dom_fla_fortify_ardennes
-				
+				}
 			}
 		}
 	 	effect = {
 			every_owned_province = {
 				limit = {
 					fort_level = 1 
+					region = low_countries_region
 				}
 				add_province_modifier = {
 					name = dutch_inundation
@@ -36,6 +37,55 @@ country_decisions = {
 				}
 			}
 			set_country_flag = dutch_waterlinie_decision
+			custom_tooltip = revoke_decision_tt
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				factor = 10
+				OR = {
+					war_with = FRA
+					war_with = ENG
+					war_with = SPA
+					war_with = HAB
+				}
+			}
+		}
+		ai_importance = 400
+	}
+	
+	flemish_river_inundation = {
+		major = yes
+		color = { 255 152 45 }
+		potential = {
+			primary_culture = flemish
+			NOT = {
+				has_country_flag = flemish_inundation_decision
+			}
+		}
+		provinces_to_highlight = {
+			fort_level = 1 
+			owned_by = ROOT
+		}
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = prerequisite_mission_tt
+				mission_completed = dom_fla_fortify_ardennes
+			}
+		}
+	 	effect = {
+			every_owned_province = {
+				limit = {
+					fort_level = 1 
+					region = low_countries_region
+				}
+				add_province_modifier = {
+					name = dutch_inundation
+					duration = -1
+				}
+			}
+			set_country_flag = flemish_inundation_decision
+			custom_tooltip = revoke_decision_tt
 		}
 		ai_will_do = {
 			factor = 0
@@ -109,6 +159,31 @@ country_decisions = {
 		ai_importance = 400
 	}
 	
+	revoke_flemish_inundation = {
+		major = yes
+		color = { 255 152 45 }
+		potential = {
+			primary_culture = flemish
+			has_country_flag = flemish_inundation_decision
+		}
+		provinces_to_highlight = {
+		}
+		allow = {
+		}
+	 	effect = {
+			every_owned_province = {
+				remove_province_modifier = dutch_inundation
+			}
+			clr_country_flag = flemish_inundation_decision
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_importance = 400
+	}
+	#remove dutch_inundation
+	#
+	
 	dutch_revoke_waterlinie_inundation = {
 		major = yes
 		color = { 255 152 45 }
@@ -135,8 +210,6 @@ country_decisions = {
 		}
 		ai_importance = 400
 	}
-	#remove dutch_inundation
-	#
 	
 	dom_ned_reload_missions_update = {
 		major = yes

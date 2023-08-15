@@ -321,13 +321,14 @@ erfstadhouder_monarchy_reform = {
 		}
 		#queen = no
 		#heir = no
-		duration = 4
-		has_term_election = yes
 		states_general_mechanic = {
 			statists = {
 				naval_forcelimit_modifier = 0.10
 				global_trade_power = 0.05
 				legitimacy = -0.5
+				#crazy test - no worky
+				#duration = 4 
+				#has_term_election = yes
 			}
 
 			orangists = {

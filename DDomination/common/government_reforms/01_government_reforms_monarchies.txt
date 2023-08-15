@@ -1588,8 +1588,12 @@ burgundian_state_reform = {
 	modifiers = {
 		rival_change_cost = -1
 		rival_border_fort_maintenance = -1
-		diplomatic_upkeep = 2
+		diplomatic_upkeep = -1
+		#custom_tooltip
 		years_to_integrate_personal_union = -5
+	}
+	custom_attributes = {
+		dutch_diplo_slots_free = yes
 	}
 	ai = {
 		factor = 1
