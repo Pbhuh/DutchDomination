@@ -2494,7 +2494,7 @@ dom_ned_economy_4_group = {
 			}
 			trading_part = {
 				trade_goods = grain
-				value = 0.05
+				value = 0.025
 			}
 		}
 		effect = {

@@ -2852,9 +2852,6 @@ dom_ned_luxembourg_2_group = {
 			custom_tooltip = tooltip_wip
 			add_prestige_or_monarch_power = { amount = 25 }
 		}
-		ai_weight = {
-			factor = 500	#Historical mission
-		}
 	}
 	
 	dom_lux_holy_roman_empire = {
@@ -2869,15 +2866,6 @@ dom_ned_luxembourg_2_group = {
 			custom_tooltip = tooltip_wip
 			add_prestige_or_monarch_power = { amount = 25 }
 			#fix later
-			tooltip = {
-				add_accepted_culture = dutch
-				add_accepted_culture = flemish
-				#add_accepted_culture = frisian
-				change_tag = FRA
-			}
-		}
-		ai_weight = {
-			factor = 500	#Historical mission
 		}
 	}
 }
