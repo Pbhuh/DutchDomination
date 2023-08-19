@@ -37,6 +37,8 @@
  dom_ned_masters_of_trade_title: "Masters of Trade"
  dom_ned_masters_of_trade_desc: "Masters of Trade"
  strongest_trade_power_tt: "§Y[Root.GetName]§! is the Strongest Trade Power in a Node"
+ dom_ned_trade_competition_title: "Trade Competition"
+ dom_ned_trade_competition_desc: "Trade Competition"
  
  #Flanders/Brabant/Belgian Missions
  fla_cartography_title: "Flemish Cartography"
@@ -95,6 +97,11 @@
  dom_ned_kaapstad_desc: "The Cape of Good Hope is an important waypoint on the route to the East Indies. Establishing a station there and offering a safe harbor for our ships in the midst of the long voyage east is a prudent choice."
  dom_ned_beaver_fur_trade_title: "Beaver Fur Trade"
  dom_ned_beaver_fur_trade_desc: "The Americas produce many lucrative goods which we would be foolish to ignore. We could perhaps engage in the beaver fur trade and seek some sort of accommodation with the natives."
+ treaty_of_breda_tt: ""This event allows us to choose which mission branch of American Colonization we take:"
+ dom_ned_tobacco_plantations_title: "Tobacco Plantations"
+ dom_ned_tobacco_plantations_desc: "Tobacco Plantations"
+ dom_ned_tobacco2_plantations_title: "Tobacco Plantations"
+ dom_ned_tobacco2_plantations_desc: "Tobacco Plantations"
  dom_ned_discover_hudson_bay_title: "Northwest Passage"
  dom_ned_discover_hudson_bay_desc: "Henry Hudson was an English Explorer hired by the Dutch to explore a northern passage to the east. If we send him west, perhaps we can make a path to the East through the artic circle."
  dom_ned_settle_suriname_title: "Settle Suriname"
@@ -106,6 +113,8 @@
  ned_if_choose_america_1_tt: "Depending on our choice with how we want to colonize the Americas we will gain different missions"
  dom_ned_sugar_plantations_title: "Sugar Plantations"
  dom_ned_sugar_plantations_desc: "Sugar Plantations"
+ dom_ned_sugar_plantations2_title: "Sugar Plantations"
+ dom_ned_sugar_plantations2_desc: "Sugar Plantations"
  dom_ned_usa_title: "United States - §RWIP§!"
  dom_ned_usa_desc: "United States - §RWIP§!"
  dom_ned_canada_title: "Canada - §RWIP§!"
@@ -129,9 +138,9 @@
  dom_ned_zilvervloot_title: "Capture the Zilvervloot"
  dom_ned_zilvervloot_desc: "The Spanish Treasure fleets are filled to the brim with precious silver. With Piet Heyn's cunning, we should be well adapted to seize the Treasure Fleets for ourselves."
  dom_ned_siege_luanda_title: "Besiege Luanda"
- dom_ned_siege_luanda_desc: "Besiege Luanda" 
+ dom_ned_siege_luanda_desc: "Luanda forms a strategic location on the Central African Coast. The Portuguese historically would take control of it, but the Dutch fought over the control of the Forts. The Dutch would take control over it from 1641 to 1648, when it returned to Portuguese control." 
  dom_ned_gold_coast_title: "Dutch Gold Coast"
- dom_ned_gold_coast_desc: "Dutch Gold Coast" 
+ dom_ned_gold_coast_desc: "The Dutch would capture the Elmina Castle from the Portuguese, after some failed attempts, in 1637. Further Forts would follow later. This gave the Dutch control over the Gold Coast which it held onto until 1872." 
  dom_ned_oceania_exploration_title: "Oceania Exploration" 
  dom_ned_oceania_exploration_desc: "The VOC having learned about the location of the hypothetical southern continent Terra Australis, want to send out an expedition this place and attempt to discover new trading relations with the natives. Historically the Dutch Explorer Abel Tasman would sail eastwards and reach the coast of Tasmania, named in honor of him, afterwards he would sail north and discover the west coast of New Zealand, named after the dutch province of Zeeland." 
  
@@ -157,9 +166,9 @@
  ned_polder_bonus_tt: "\nThe §YMagnificent§! level of the §YDutch Polders§! will gain a complimentary modifier"
  ned_25_25_tt: "\nGain §Y25§! Trust and Favors from every §YAlly§! with at least §G50§! opinion"
  dom_ned_defeat_the_jacobites_title: "Defeat the Jacobites"
- dom_ned_defeat_the_jacobites_desc: "Defeat the Jacobites - §RWIP§!"
+ dom_ned_defeat_the_jacobites_desc: "With the conquest of English Lands, we are now only held back by the Northern Rebels. The Jacobites historically formed in opposition to William III of Orange and his Glorious Revolution, as they would support the Ousted King James II. They were opposed to William in the Williamite Wars in Ireland and would rise up in Scotland in 1689. - §RWIP§!"
  dom_ned_league_of_augsburg_title: "League of Augsburg"
- dom_ned_league_of_augsburg_desc: "League of Augsburg - §RWIP§!"
+ dom_ned_league_of_augsburg_desc: "William III of Orange would engineer a Grand Anti-French Alliance in 1689 to oppose the Expansionist Policies of King Louis XIV. King Louis had recently invaded the Netherlands in the Franco-Dutch War and was only narrowly held back from taking control over all of the Lowlands."
  dom_ned_ties_in_germany_title: "Van Duitsen Bloed"
  dom_ned_ties_in_germany_desc: "'Wilhelmus van Nassouwe ben ik, van Duitsen Bloed' \nThe first line of the Anthem of the Netherlands. The father of the state, being of the German Royal Family of Nassau. It is time we once more claim this German Heritage."
  van_oranje_dynasty_tt: "Current ruler is an §YOrangist§!"
@@ -170,7 +179,7 @@
  dom_ned_early_industrialization_title: "Early Industry"
  dom_ned_early_industrialization_desc: "With our vast supply of coal from the rhineland, we can easily power our furnaces and factories. This will surely help our industry."
  dom_ned_form_dutch_republic_title: "Form the Netherlands"
- dom_ned_form_dutch_republic_desc: "Form the Netherlands"
+ dom_ned_form_dutch_republic_desc: "It is time to unify the Lowlands under a single Nation. The Netherlands was historically formed as a revolt against the Catholic Habsburgs in 1579."
  dom_ned_raid_medway_title: "Raid on the Medway"
  dom_ned_raid_medway_desc: "During the Second Anglo-Dutch War, the Dutch Navy successfully landed a marine force near Chatham Dockyards in the province of Kent, dismantling the defensives so that the navy could sail up the Thames, where they'd burn and capture English ships and captured the Flagship of the English Fleet and brought it back home."
 
@@ -183,6 +192,8 @@
  dom_ned_orangist_dynasty_desc: "After the Death of William III of Orange and his lack of an heir, the Statists enacted the second stadtholderless period, however their rule came to an end and William IV of Orange wanted to secure his family's hereditary status as Stadholders."
  dom_ned_statist_republic_title: "Statist Republic"
  dom_ned_statist_republic_desc: "It is time to finally end the Stadholder position and become a more Presidential Republic"
+ dom_ned_concert_of_europe_title: "Concert of Europe"
+ dom_ned_concert_of_europe_desc: "The Concert of Europe was a general concensus among the Great Powers to maintain the Balance of Power in Europe. Our nation is small and at risk of being invaded by our larger neighbours, furthermore by maintaining some peace, we can more effectively increase our trade revenue."
  
  #Religious Missions
  dom_ned_erasmus_starter_title: "Erasmus"
@@ -219,7 +230,7 @@
  dom_ned_council_of_trent_title: "Council of Trent"
  dom_ned_council_of_trent_desc: "Concilium Tridentinum, held in Trent, were gatherings of the Church Leaders to discuss how to handle the Protestant Reformation. By taking a stance, we can push our political agenda on this council."
  dom_ned_strengthen_unity_title: "Strengthen Unity"
- dom_ned_strengthen_unity_desc: "Strengthen Unity"
+ dom_ned_strengthen_unity_desc: "With all the Religion Turmoil of the last few years, we must now come together again. Will we convert everyone to the One True Faith or shall we be compassionate with our heretical citizens."
  
  ####################
  #renames of vanilla#
@@ -280,6 +291,12 @@
  dom_ned_japanese_friendship_title: "Japanese Friendship"
  dom_ned_japanese_friendship_desc: "With Dutch help, the Shogunate was successful against the Catholic Preachers and in doing so, they developed a friendship. A Dutchman and an Englishman would stay in Japan and overtime would be inducted into becoming Samurai."
  japanese_triggered_mod_tt: "The Triggered Modifier: §YJapanese Friendship§! becomes available, while active we will gain the following modifier:"
+ dom_ned_afrika_title: "Afrika"
+ dom_ned_afrika_desc: "Afrika"
+ dom_ned_dutch_south_america_title: "Nederlands Zuid-Amerika"
+ dom_ned_dutch_south_america_desc: "Nederlands Zuid-Amerika"
+ dom_ned_develop_surinam_title: "Develop Suriname"
+ dom_ned_develop_surinam_title: "Develop Suriname"
  
 # Burgundian Missions
  dom_bur_nevers_title: "Integrate Nevers" #copied from bur_nevers
@@ -602,13 +619,14 @@
  fla_march_to_the_seine_desc: "The territories north of the Seine river form a natural border that will be easy to hold on to. The wealthy lands of Picardy and Champagne form a connection to the Free County of Burgundy and lands of Nevers."
  fla_kingdom_of_france_title: "Kingdom of France"
  fla_kingdom_of_france_desc: "The County of Flanders has long been a part of the West Francia and it's successor state of France. With our recent incursions into the North of France we have gained large influence over this region of Europe. Should we claim the title of Kings of France or instead make sure no French state is allowed to rise up again."
+ no100devfrance_tt: "No Country within the French Culture Group has more than §Y100§! Development"
  
  #Luxemburg Missions
  dom_lux_resolve_succession_title: "Resolve Succession"
- dom_lux_resolve_succession_desc: "Resolve Succession"
+ dom_lux_resolve_succession_desc: "The succession in Luxemburg is shakey. While we currently are de facto controlled by the Duke of Burgundy, mainly claimants still live who have some sway over our Nobility."
  dom_lux_bohemian_kingdom_title: "Bohemian Kingdom"
- dom_lux_bohemian_kingdom_desc: "Bohemian Kingdom"
+ dom_lux_bohemian_kingdom_desc: "The Duke of Luxembourg long held the title of Kings of Bohemia. With the Kingdom of Bohemia still in turmoil over their succession, we must act swiftly and reclaim our titles."
  dom_lux_hungarian_claims_title: "Hungarian Claims"
- dom_lux_hungarian_claims_desc: "Hungarian Claims"
+ dom_lux_hungarian_claims_desc: "Sigismund of Luxembourg, the last male member of the House of Luxembourg was King of Hungary in name of his wife. With our claims on Bohemia reclaimed, we must now also push our claim on Hungary as well."
  dom_lux_holy_roman_empire_title: "Holy Roman Empire"
- dom_lux_holy_roman_empire_desc: "Holy Roman Empire"
+ dom_lux_holy_roman_empire_desc: "Now that our heritage has been reclaimed, the entire German World will surely elect us the new Emperor of the Holy Roman Empire."

@@ -1474,6 +1474,36 @@ country_event = { #conquest missions selection
 			limit = { NOT = { owned_by = ROOT } }
 			add_permanent_claim = ROOT
 		}
+		reverse_add_opinion = {
+			who = ENG
+			modifier = traded_surinam_new_amsterdam
+		}
+	}
+	option = {
+		name = "dutch_domination.19.b" # Enact
+		ai_chance = { factor = 1 }
+		set_country_flag = mission_branch_america_surinam
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes
+		reverse_add_opinion = {
+			who = ENG
+			modifier = traded_surinam_new_amsterdam
+		}
+	}
+	option = {
+		name = "dutch_domination.19.c" # Enact
+		ai_chance = { factor = 1 }
+		set_country_flag = mission_branch_america_both
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes
+		northeast_america_region = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}
+		southeast_america_region = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}
 	}
 }
 
@@ -1914,6 +1944,966 @@ country_event = { #
 		custom_tooltip = add_opinion_to_east_indies_nations
 	}
 }
+
+country_event = { #event start
+	id = dutch_domination.25
+	title = "dutch_domination.25.t"
+	desc = "dutch_domination.25.d"
+	picture = COURT_eventPicture
+	
+	trigger = {
+		calc_true_if = {
+			all_province = {
+				region = low_countries_region				
+				OR = {
+					has_province_modifier = growing_trade_hub
+					province_has_center_of_trade_of_level = 1
+				}
+			}
+			amount = 5
+		}
+	}
+	
+	fire_only_once = yes
+	
+	mean_time_to_happen = {
+		days = 1
+	}
+	
+	immediate = {
+		random_owned_province = {
+			limit = {
+				region = low_countries_region 
+				OR = {
+					has_province_modifier = growing_trade_hub
+					has_province_modifier = declining_trade_hub
+					province_has_center_of_trade_of_level = 1
+				}			
+			}
+			save_global_event_target_as = my_province
+		}
+		every_province = {
+			limit = {
+				region = low_countries_region
+				OR = {
+					has_province_modifier = growing_trade_hub
+					province_has_center_of_trade_of_level = 1
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+					base_production = 10
+					AND = {
+						base_production = 9
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 8
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_above_10
+				tooltip = {
+					add_base_tax = 10
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 9
+					AND = {
+						base_production = 8
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 7
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_9
+				tooltip = {
+					add_base_tax = 9
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 8
+					AND = {
+						base_production = 7
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 6
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_8
+				tooltip = {
+					add_base_tax = 8
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 7
+					AND = {
+						base_production = 6
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 5
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_7
+				tooltip = {
+					add_base_tax = 7
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 6
+					AND = {
+						base_production = 5
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 4
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_6
+				tooltip = {
+					add_base_tax = 6
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 5
+					AND = {
+						base_production = 4
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 3
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_5
+				tooltip = {
+					add_base_tax = 5
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 4
+					AND = {
+						base_production = 3
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 2
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_4
+				tooltip = {
+					add_base_tax = 4
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 3
+					AND = {
+						base_production = 2
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 1
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_3
+				tooltip = {
+					add_base_tax = 3
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 2
+					AND = {
+						base_production = 1
+						has_building = marketplace
+					}
+					}
+				}
+				set_province_flag = production_2
+				tooltip = {
+					add_base_tax = 2
+				}
+			}
+			else_if = {
+				limit = {
+					base_production = 1
+				}
+				set_province_flag = production_1
+				tooltip = {
+					add_base_tax = 1
+				}
+			}
+			#trigger_switch = {
+			#	trigger = base_production
+			#	20 = {
+			#		set_province_flag = production_above_20
+			#	}
+			#	15 = {
+			#		set_province_flag = production_above_15
+			#	}
+			#	10 = {
+			#		set_province_flag = production_above_10
+			#	}
+			#	9 = {
+			#		set_province_flag = production_9
+			#	}
+			#	8 = {
+			#		set_province_flag = production_8
+			#	}
+			#	7 = {
+			#		set_province_flag = production_7
+			#	}
+			#	6 = {
+			#		set_province_flag = production_6
+			#	}
+			#	5 = {
+			#		set_province_flag = production_5
+			#	}
+			#	4 = {
+			#		set_province_flag = production_4
+			#	}
+			#	3 = {
+			#		set_province_flag = production_3
+			#	}
+			#	2 = {
+			#		set_province_flag = production_2
+			#	}
+			#	1 = {
+			#		set_province_flag = production_1
+			#	}
+			#}
+		}
+		country_event = {
+			dutch_domination.26.a
+			days = 3650
+		}
+	}
+	
+	option = {
+		name = "dutch_domination.25.a" #Fantastic
+		if = {
+			limit = {
+				any_province = {
+					has_province_flag = production_1
+				}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_1
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+			any_province = {
+				has_province_flag = production_2
+			}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_2
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+			any_province = {
+				has_province_flag = production_3
+			}	
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_3							
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+			any_province = {
+				has_province_flag = production_4
+			}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_4							
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+				any_province = {
+					has_province_flag = production_5
+				}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_5							
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+				any_province = {
+					has_province_flag = production_6
+				}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_6
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+				any_province = {
+					has_province_flag = production_7
+				}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_7
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+				any_province = {
+					has_province_flag = production_8
+				}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_8
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+				any_province = {
+					has_province_flag = production_9
+				}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_9
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+	}
+	option = {
+		name = "dutch_domination.25.a" #Fantastic
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = { #repeat
+	id = dutch_domination.26
+	title = "dutch_domination.26.t"
+	desc = "dutch_domination.26.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		country_event = {
+			dutch_domination.26.a
+			days = 3650
+		}
+		random_owned_province = {
+			limit = {
+				region = low_countries_region 
+				OR = {
+					has_province_modifier = growing_trade_hub
+					has_province_modifier = declining_trade_hub
+					province_has_center_of_trade_of_level = 1
+				}			
+			}
+			save_global_event_target_as = my_province
+		}
+		every_province = {
+			limit = {
+				region = low_countries_region
+				OR = {
+					has_province_modifier = growing_trade_hub
+					province_has_center_of_trade_of_level = 1
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+					base_production = 10
+					AND = {
+						base_production = 9
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 8
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_above_10
+				tooltip = {
+					add_base_tax = 10
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 9
+					AND = {
+						base_production = 8
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 7
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_9
+				tooltip = {
+					add_base_tax = 9
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 8
+					AND = {
+						base_production = 7
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 6
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_8
+				tooltip = {
+					add_base_tax = 8
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 7
+					AND = {
+						base_production = 6
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 5
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_7
+				tooltip = {
+					add_base_tax = 7
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 6
+					AND = {
+						base_production = 5
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 4
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_6
+				tooltip = {
+					add_base_tax = 6
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 5
+					AND = {
+						base_production = 4
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 3
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_5
+				tooltip = {
+					add_base_tax = 5
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 4
+					AND = {
+						base_production = 3
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 2
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_4
+				tooltip = {
+					add_base_tax = 4
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 3
+					AND = {
+						base_production = 2
+						has_building = marketplace
+					}
+					AND = {
+						base_production = 1
+						has_building = marketplace
+						has_building = workshop
+					}
+					}
+				}
+				set_province_flag = production_3
+				tooltip = {
+					add_base_tax = 3
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+					base_production = 2
+					AND = {
+						base_production = 1
+						has_building = marketplace
+					}
+					}
+				}
+				set_province_flag = production_2
+				tooltip = {
+					add_base_tax = 2
+				}
+			}
+			else_if = {
+				limit = {
+					base_production = 1
+				}
+				set_province_flag = production_1
+				tooltip = {
+					add_base_tax = 1
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = "dutch_domination.26.a" #Fantastic
+		if = {
+			limit = {
+				any_province = {
+					has_province_flag = production_1
+				}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_1
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+			any_province = {
+				has_province_flag = production_2
+			}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_2
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+			any_province = {
+				has_province_flag = production_3
+			}	
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_3							
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+			any_province = {
+				has_province_flag = production_4
+			}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_4							
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+				any_province = {
+					has_province_flag = production_5
+				}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_5							
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+				any_province = {
+					has_province_flag = production_6
+				}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_6
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+				any_province = {
+					has_province_flag = production_7
+				}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_7
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+				any_province = {
+					has_province_flag = production_8
+				}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_8
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+		else_if = {
+			limit = {
+				any_province = {
+					has_province_flag = production_9
+				}
+			}
+			random_province = {
+				limit = {
+					has_province_flag = production_9
+				}
+				add_province_modifier = { 
+					name = declining_trade_hub
+					duration = -1
+				}
+			}
+			event_target:my_province = {
+				center_of_trade = 1
+				remove_province_modifier = growing_trade_hub
+			}
+		}
+	}
+	option = {
+		name = "dutch_domination.25.a" #Fantastic
+		ai_chance = { factor = 1 }
+	}
+}
+
+#province_event = { #
+#	id = dutch_domination.26
+#	title = "dutch_domination.25.t"
+#	desc = "dutch_domination.25.d"
+#	picture = COURT_eventPicture
+#	
+#	trigger = {
+#		region = low_countries_region 
+#		OR = {
+#			has_province_modifier = growing_trade_hub
+#			has_province_modifier = declining_trade_hub
+#			province_has_center_of_trade_of_level = 1
+#		}
+#		any_province = {
+#			region = low_countries_region
+#			NOT = { 
+#				development = ROOT
+#			}
+#		}
+#		any_province = {
+#			region = low_countries_region
+#			NOT = { 
+#				development = 10
+#			}
+#		}
+#		any_province = {
+#			region = low_countries_region
+#			NOT = { 
+#				development = event_target:my_province
+#			}
+#		}
+#	}
+#	
+#	mean_time_to_happen = {
+#		days = 1
+#	}
+#	
+#	#immediate = {
+#	#}
+#	
+#	option = {
+#		name = "dutch_domination.25.a" #Fantastic
+#		random_province = {
+#			limit = { 
+#				region = low_countries_region 
+#				#province_has_center_of_trade_of_level = 1
+#				NOT = {
+#					development = ROOT
+#				}
+#			}
+#			add_province_modifier = { 
+#				name = declining_trade_hub
+#				duration = -1
+#			}
+#		}
+#	}
+#	option = {
+#		name = "dutch_domination.25.a" #Fantastic
+#		ai_chance = { factor = 1 }
+#		if = { 
+#			limit = { 
+#				has_province_modifier = growing_trade_hub  
+#				any_province = {
+#					region = low_countries_region
+#					NOT = { 
+#						development = ROOT
+#					}
+#				}
+#			}
+#			remove_province_modifier = growing_trade_hub
+#			center_of_trade = 1	
+#			random_province = {
+#				limit = { 
+#					region = low_countries_region 
+#					province_has_center_of_trade_of_level = 1
+#					NOT = {
+#						development = ROOT
+#					}
+#				}
+#				add_province_modifier = { 
+#					name = declining_trade_hub
+#					duration = -1
+#				}
+#			}
+#		}
+#	}
+#}
 
 country_event = { #Auto cede provinces to VOC
 	id = dutch_domination.60

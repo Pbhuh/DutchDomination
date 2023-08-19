@@ -28,7 +28,13 @@ demand_for_beer = {
 } 
 
 growing_trade_hub = {
-	trade_value = 1
+	province_trade_power_value = 2.5
+	picture = "trade_efficiency"
+}
+
+declining_trade_hub = {
+	province_trade_power_value = -2.5
+	picture = "trade_efficiency_opposite"
 }
 
 attractive_trade_hub = {

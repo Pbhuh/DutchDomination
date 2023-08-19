@@ -57,3 +57,8 @@ guaranteed_danish_independence = {
 	opinion = 50
 	yearly_decay = 0
 }
+
+traded_surinam_new_amsterdam = {
+	opinion = 50
+	yearly_decay = 0
+}

@@ -156,3 +156,6 @@
  #Religion 
  string_church_name: "Church"
  string_brethren_name: "Brethren"
+ 
+ #Test
+ test_tooltips: "   Test"

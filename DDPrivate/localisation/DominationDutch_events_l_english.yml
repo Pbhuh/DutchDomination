@@ -109,10 +109,11 @@
  dutch_domination.18.a: "Utrecht is not our problem"
  dutch_domination.18.b: "We shall defend our influence over Utrecht"
  
- dutch_domination.19.t: "American Ambitions"
- dutch_domination.19.d: "Do we colonize north or south america"
- dutch_domination.19.a: "North America"
- dutch_domination.19.b: "Canada"
+ dutch_domination.19.t: "Treaty of Breda"
+ dutch_domination.19.d: "The Treaty of Breda was signed on 31 July of 1667 to conclude the Peace between the English and it's opponents in the Second Anglo-Dutch War. It resulted in the Dutch effectively trading New Netherlands including New Amsterdam to the English and they would hold on to Surinam."
+ dutch_domination.19.a: "We must prioritize New Netherlands over Surinam."
+ dutch_domination.19.b: "New Netherlands is a lost cause, Surinam is too lucrative."
+ dutch_domination.19.c: "We shall claim both."
 
  dutch_domination.21.t: "Duchy of Bavaria-Straubing"
  dutch_domination.21.d: "The Straubing line of the Wittelbachs went extinct in male line, the territories were partioned. Holland, Zeeland and Hainaut were inherited by Jacoba, Countess of Hainaut. And after her death, the counties would fall under Burgundian control. It is time once more to decide how we shall interpret this history."

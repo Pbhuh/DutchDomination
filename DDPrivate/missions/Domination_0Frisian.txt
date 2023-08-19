@@ -459,6 +459,7 @@ dom_ned_friesland_group = {
 				was_tag = FRI
 			}
 		}
+		always = no
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -688,6 +689,7 @@ dom_ned_groningen_group = {
 				was_tag = GRN
 			}
 		}
+		always = no
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -744,6 +746,7 @@ dom_ned_efr_group = {
 				was_tag = EFR
 			}
 		}
+		always = no
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
