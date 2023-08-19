@@ -499,7 +499,12 @@ dom_ned_friesland_group = {
 			}
 		}
 		effect = {
-			100 = { center_of_trade = 1 }
+			100 = { #center_of_trade = 1 			
+				add_province_modifier = {
+					name = growing_trade_hub
+					duration = -1
+				}
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -697,7 +702,13 @@ dom_ned_groningen_group = {
 			has_reform = free_city
 		}
 		effect = {
-			4382 = { center_of_trade = 1 }
+			4382 = { 
+				#center_of_trade = 1 
+				add_province_modifier = {
+					name = growing_trade_hub
+					duration = -1
+				}
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -755,7 +766,13 @@ dom_ned_efr_group = {
 			}
 		}
 		effect = {
-			1931 = { center_of_trade = 1 }
+			1931 = { 
+				#center_of_trade = 1 				
+				add_province_modifier = {
+					name = growing_trade_hub
+					duration = -1
+				}
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission

@@ -2506,9 +2506,12 @@ dom_ned_economy_4_group = {
 					}
 				}
 				capital_scope = {
-					add_center_of_trade_level = 1
+					add_province_modifier = {
+						name = attractive_trade_hub
+						duration = 7300
+					}
 				}
-				add_treasury = 100				
+				add_treasury = 200
 			}
 			else = {
 				custom_tooltip = moedernegotie_tt
@@ -2534,7 +2537,10 @@ dom_ned_economy_4_group = {
 							province_has_center_of_trade_of_level = 1
 							culture = ROOT
 						}
-						add_center_of_trade_level = 1
+						add_province_modifier = {
+							name = attractive_trade_hub
+							duration = 7300
+						}
 					}
 				}
 				else = {
@@ -2542,7 +2548,10 @@ dom_ned_economy_4_group = {
 						limit = {
 							province_has_center_of_trade_of_level = 1
 						}
-						add_center_of_trade_level = 1
+						add_province_modifier = {
+							name = attractive_trade_hub
+							duration = 7300
+						}
 					}
 				}
 				custom_tooltip = mission_alternatively_tt

@@ -1448,7 +1448,11 @@ dom_ned_gelre_3_group = {
 		}
 		effect = {
 			99 = {
-				center_of_trade = 1
+				#center_of_trade = 1
+				add_province_modifier = {
+					name = growing_trade_hub
+					duration = -1
+				}
 			}
 		}
 		ai_weight = {
@@ -1874,7 +1878,11 @@ dom_ned_utrecht_3_group = {
 		}
 		effect = {
 			4381 = {
-				center_of_trade = 1
+				#center_of_trade = 1
+				add_province_modifier = {
+					name = growing_trade_hub
+					duration = -1
+				}
 			}
 		}
 		ai_weight = {

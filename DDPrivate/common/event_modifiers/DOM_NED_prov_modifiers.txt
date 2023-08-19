@@ -26,3 +26,12 @@ dutch_inundation = {
 demand_for_beer = {
 	trade_goods_size_modifier = 0.25
 } 
+
+growing_trade_hub = {
+	trade_value = 1 
+	province_trade_power_value = 0.5 
+}
+
+attractive_trade_hub = {
+	local_center_of_trade_upgrade_cost = -0.50
+}
