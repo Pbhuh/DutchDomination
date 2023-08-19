@@ -14,6 +14,7 @@ dom_ned_holland_1_group = {
 				}
 			}
 		}
+		always = no
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -76,6 +77,7 @@ dom_ned_flanders_1_group = {
 				was_tag = FLA
 			}
 		}
+		always = no
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -188,6 +190,7 @@ dom_ned_brabant_1_group = {
 				was_tag = BRB
 			}
 		}
+		always = no
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -247,7 +250,7 @@ dom_ned_brabant_1_group = {
 }
 
 dom_ned_slot2_group = {
-	slot = 2
+	slot = 3
 	generic = no
 	ai = yes
 	potential = {
@@ -303,7 +306,7 @@ dom_ned_slot2_group = {
 }
 
 dom_ned_subject_1_group = {
-	slot = 2
+	slot = 3
 	generic = no
 	ai = yes
 	potential = {
@@ -599,7 +602,7 @@ dom_ned_subject_1_group = {
 }
 
 domination_dutch_slot_3_branching_unknown = { 
-	slot = 3
+	slot = 4
 	generic = no
 	ai = yes	
 	potential = {
@@ -645,7 +648,7 @@ domination_dutch_slot_3_branching_unknown = {
 }
 
 domination_dutch_slot_3_branching_reject_bur = { 
-	slot = 3
+	slot = 4
 	generic = no
 	ai = yes	
 	potential = {
@@ -801,7 +804,7 @@ domination_dutch_slot_3_branching_reject_bur = {
 }
 
 domination_dutch_slot_3_branching_chose_bur = { 
-	slot = 3
+	slot = 4
 	generic = no
 	ai = yes	
 	potential = {
@@ -916,7 +919,7 @@ domination_dutch_slot_3_branching_chose_bur = {
 }
 
 dom_ned_gelre_friend_1_group = {
-	slot = 2
+	slot = 3
 	generic = no
 	ai = yes
 	potential = {
@@ -1074,7 +1077,7 @@ dom_ned_gelre_friend_1_group = {
 }
 
 dom_ned_gelre_fight_1_group = {
-	slot = 2
+	slot = 3
 	generic = no
 	ai = yes
 	potential = {
@@ -1152,7 +1155,7 @@ dom_ned_gelre_fight_1_group = {
 }
 
 dom_ned_gelre_1_group = {
-	slot = 2
+	slot = 3
 	generic = no
 	ai = yes
 	potential = {
@@ -1208,7 +1211,7 @@ dom_ned_gelre_1_group = {
 }
 
 dom_ned_gelre_2_group = {
-	slot = 3
+	slot = 2
 	generic = no
 	ai = yes
 	potential = {
@@ -1405,6 +1408,7 @@ dom_ned_gelre_3_group = {
 				was_tag = GEL
 			}
 		}
+		always = no
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = dom_ned_modded_missions
 	}
@@ -1486,7 +1490,7 @@ dom_ned_gelre_3_group = {
 }
 
 dom_ned_utrecht_branch1_group = {
-	slot = 2
+	slot = 3
 	generic = no
 	ai = yes
 	potential = {
@@ -1522,7 +1526,7 @@ dom_ned_utrecht_branch1_group = {
 }
 
 dom_ned_utrecht_branch2_group = {
-	slot = 2
+	slot = 3
 	generic = no
 	ai = yes
 	potential = {
@@ -1574,7 +1578,7 @@ dom_ned_utrecht_branch2_group = {
 }
 
 dom_ned_utrecht_branch3_group = {
-	slot = 2
+	slot = 3
 	generic = no
 	ai = yes
 	potential = {
@@ -1620,7 +1624,7 @@ dom_ned_utrecht_branch3_group = {
 }
 
 dom_ned_utrecht_1_group = {
-	slot = 2
+	slot = 3
 	generic = no
 	ai = yes
 	potential = {
@@ -1658,7 +1662,7 @@ dom_ned_utrecht_1_group = {
 }
 
 dom_ned_utrecht_2_group = {
-	slot = 3
+	slot = 2
 	generic = no
 	ai = yes
 	potential = {
@@ -1833,6 +1837,7 @@ dom_ned_utrecht_3_group = {
 				was_tag = UTR
 			}
 		}
+		always = no
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -1928,7 +1933,7 @@ dom_ned_utrecht_3_group = {
 }	
 
 dom_ned_holland_2_group = {
-	slot = 4
+	slot = 2
 	generic = no
 	ai = yes
 	potential = {
@@ -2088,7 +2093,7 @@ dom_ned_holland_2_group = {
 }
 
 dom_ned_brabant_2_group = {
-	slot = 4
+	slot = 2
 	generic = no
 	ai = yes
 	potential = {
@@ -2117,16 +2122,12 @@ dom_ned_brabant_2_group = {
 		
 		trigger = {	
 			OR = {
-			GEL = {
-				OR = {
-					exists = no
+				GEL = {
+					OR = {
+						exists = no
+					}
 				}
-			}
-			owns_core_province = 1742
-			}
-			trading_part = {
-				trade_goods = grain
-				value = 0.005
+				owns_core_province = 1742
 			}
 		}
 		effect = {
@@ -2441,7 +2442,7 @@ dom_ned_brabant_2_group = {
 }
 
 dom_ned_flanders_2_group = {
-	slot = 4
+	slot = 2
 	generic = no
 	ai = yes
 	potential = {
@@ -2691,7 +2692,7 @@ dom_ned_flanders_2_group = {
 }
 
 dom_ned_luxembourg_2_group = {
-	slot = 4
+	slot = 2
 	generic = no
 	ai = yes
 	potential = {
