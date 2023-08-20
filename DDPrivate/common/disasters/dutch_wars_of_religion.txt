@@ -29,7 +29,7 @@ dutch_wars_of_religion = {
 			is_religion_enabled = reformed
 		}
 		has_any_disaster = no
-		NOT = { religious_unity = 0.9 }
+		NOT = { religious_unity = 0.95 }
 		NOT = { full_idea_group = humanist_ideas }
 		any_owned_province = {
 			region = low_countries_region
@@ -56,7 +56,7 @@ dutch_wars_of_religion = {
 	progress = {
 		modifier = {
 			factor = 1
-			NOT = { religious_unity = 0.9 }
+			NOT = { religious_unity = 0.95 }
 			religious_unity = 0.75
 		}
 		modifier = {
@@ -89,12 +89,12 @@ dutch_wars_of_religion = {
 		}
 		OR = {
 			is_force_converted = yes
-			religious_unity = 0.9
+			religious_unity = 0.95
 			full_idea_group = humanist_ideas
 		}
 		NOT = {
 			any_owned_province = {
-				region = france_region
+				region = low_countries_region
 				has_owner_religion = no
 				unrest = 5
 			}
@@ -102,25 +102,20 @@ dutch_wars_of_religion = {
 	}
 
 	on_start = dutch_revolt_disasters.1
-	on_end = french_wars_of_religion.100
+	on_end = dutch_revolt_disasters.100
 	
 	on_monthly = {
 		events = {
-			french_wars_of_religion.14
-			french_wars_of_religion.15
-			french_wars_of_religion.17
+			dutch_revolt_disasters.6 #sack of province with army
+			dutch_revolt_disasters.7 #sack of antwerp
 		}
 		
 		random_events = { 
-			1000 = 0
-			100 = french_wars_of_religion.2
-			100 = french_wars_of_religion.3 #La Ligue Catholique
-			100 = french_wars_of_religion.4 #Day of the Barricades
-			100 = french_wars_of_religion.5 #The Assassination of Henri of Guise
-			# french_wars_of_religion.6, french_wars_of_religion.8, french_wars_of_religion.13 are province events
-			# french_wars_of_religion.7, french_wars_of_religion.9 triggered from sieges
-			# french_wars_of_religion.10-12 for foreign powers (BUR, CAS, SPA, NAV, ENG, GBR, NED)
-			#french_wars_of_religion.16 Triggers once the disaster is over.
+			60 = 0
+			1 = dutch_revolt_disasters.2 #lutheran/protestant
+			1 = dutch_revolt_disasters.3 #anabaptist
+			1 = dutch_revolt_disasters.4 #calvinist/reformed
+			1 = dutch_revolt_disasters.5 #anglican
 		}
 	}
 }

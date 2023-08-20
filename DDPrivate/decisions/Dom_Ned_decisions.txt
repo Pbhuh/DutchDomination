@@ -251,7 +251,15 @@ country_decisions = {
 				mission_completed = dom_ned_fund_artists
 			#	has_country_flag = dutch_comission_art_decision_true
 			#}
-			treasury = 250
+			if = {
+				limit = {
+					has_country_flag = ned_artist_cheaper
+				}
+				treasury = 200
+			}
+			else = {
+				treasury = 250
+			}
 			custom_trigger_tooltip = {
 				tooltip = not_recently_art_tt
 				NOT = {

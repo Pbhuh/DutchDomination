@@ -1362,7 +1362,8 @@ dom_ned_economy_2_group = {
 			}
 		}
 		effect = {
-			custom_tooltip = cheaper_to_fund_artists
+			custom_tooltip = ned_artist_cheaper_tt
+			set_country_flag = ned_artist_cheaper
 		}
 		ai_weight = {
 			factor = 500	#Historical mission

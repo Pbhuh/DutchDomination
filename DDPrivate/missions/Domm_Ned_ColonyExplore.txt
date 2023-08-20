@@ -85,7 +85,6 @@ dom_ned_exploration_start_1_group = {
 		icon = mission_invade_island #mission_rb_take_gibraltar
 		required_missions = { dom_ned_kaapstad }
 		#position = 8
-		completed_by = 1652.1.1
 		
 		provinces_to_highlight = {
 			trade_company_region = trade_company_south_africa
@@ -543,7 +542,7 @@ dom_ned_exploration_start_1_usa_group = {
 	}
 	
 	dom_ned_tobacco_plantations = {
-		icon = mission_caribbean_cn #mission_pol_develop_countryside # mission_iberian_conquistador #mission_son_own_develop_clothes_and_salt
+		icon = mission_peasantry
 		required_missions = { dom_ned_expand_eastcoast }
 		#position = 13
 		completed_by = 1660.1.1
@@ -613,13 +612,38 @@ dom_ned_exploration_start_1_surinam_group = {
 		#position = 14
 		
 		provinces_to_highlight = {
-			area = suriname_area
+			OR = {
+				area = suriname_area
+				area = guyana_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			has_discovered = yes
 		}
 		
 		trigger = { 
 			suriname_area = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
+			}
+			OR = {
+				development_in_provinces = {
+					value = 30
+					OR = {
+						area = suriname_area
+						area = guyana_area
+					}
+				}
+				any_subject_country = {
+					development_in_provinces = {
+						value = 30
+						OR = {
+							area = suriname_area
+							area = guyana_area
+						}
+					}
+				}
 			}
 		}
 		effect = { 
@@ -700,7 +724,7 @@ dom_ned_exploration_start_1_usa_surinam_group = {
 	has_country_shield = yes
 	
 	dom_ned_sugar_plantations2 = {
-		icon = mission_caribbean_cn #mission_pol_develop_countryside # mission_iberian_conquistador #mission_son_own_develop_clothes_and_salt
+		icon = mission_peasantry #mission_pol_develop_countryside # mission_iberian_conquistador #mission_son_own_develop_clothes_and_salt
 		required_missions = { dom_ned_beaver_fur_trade dom_ned_settle_suriname }
 		#position = 13
 		completed_by = 1660.1.1
@@ -839,8 +863,35 @@ dom_ned_exploration_start_2_group = {
 			}
 		}
 		effect = {
-			add_prestige = 5
-			custom_tooltip = tooltip_wip
+			if = {
+				limit = {
+					1177 = {
+						NOT = {
+							is_city = yes
+						}
+						NOT = {
+							is_colony = yes 
+						}
+					}
+				}
+				1177 = {
+					add_colonysize = 100
+				}
+			}
+			else_if = {
+				limit = {
+					1177 = {
+						owned_by = ROOT
+						is_colony = yes
+					}
+				}
+				1177 = {
+					add_colonysize = 100
+				}
+			}
+			else = {
+				add_treasury = 250
+			}
 		}
 	}
 	
@@ -908,8 +959,84 @@ dom_ned_exploration_start_2_group = {
 		}
 		
 		effect = {
-			custom_tooltip = tooltip_wip
+			custom_tooltip = maori_alliance_tt
+			if = {
+				limit = {
+					any_ally = {
+						primary_culture = maori
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				random_country = {
+					limit = { 
+						primary_culture = maori
+					}
+					add_country_modifier = { 
+						name = maori_dutch_trade
+						duration = -1
+					}
+				}
+			}
+			custom_tooltip = maori_subject_tt
+			if = {
+				limit = {
+					any_subject_country = { 
+						primary_culture = maori
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				random_country = {
+					limit = { 
+						primary_culture = maori
+					}
+					add_country_modifier = { 
+						name = maori_subject
+						duration = -1
+					}
+				}
+			}
+			#hidden_effect = {				
+				if = {
+					limit = {
+						any_ally = {
+							primary_culture = maori
+						}
+					}
+					random_ally = {
+						limit = { 
+							primary_culture = maori
+						}
+						add_country_modifier = { 
+							name = maori_dutch_trade
+							duration = -1
+						}
+					}
+				}				
+				if = {
+					limit = {
+						any_subject_country = { 
+							primary_culture = maori
+						}
+					}
+					random_subject_country = {
+						limit = { 
+							primary_culture = maori
+						}
+						add_country_modifier = { 
+							name = maori_subject
+							duration = -1
+						}
+					}
+				}
+			#}
 			#new zealand
+			custom_tooltip = fra_alternatively_tt
 			if = {
 				limit = {
 					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
@@ -921,21 +1048,21 @@ dom_ned_exploration_start_2_group = {
 				custom_tooltip = BONUS_REWARD_YES
 			}
 			else = { custom_tooltip = BONUS_REWARD_NO }
-			custom_tooltip = alternatively_tt
-			if = {
-				limit = {
-					OR = {						
-						any_ally = {
-							primary_culture = maori
-						}
-						any_subject_country = { 
-							primary_culture = maori
-						}
-					}
-				}
-				custom_tooltip = BONUS_REWARD_YES
+			tooltip = {
+				add_mil_power = 250
 			}
-			else = { custom_tooltip = BONUS_REWARD_NO }
+			hidden_effect = {
+				if = {
+					limit = {
+						num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+							colonial_region = colonial_australia
+							value = 5
+							is_city = yes
+						}					
+					}
+					add_mil_power = 250
+				}
+			}
 		}
 	}
 
@@ -962,14 +1089,27 @@ dom_ned_exploration_start_2_group = {
 		effect = {
 			#event option:
 			country_event_with_insight = { #placeholder
-				id = dutch_domination.24
-				insight_tooltip = placeholder_tt
+				id = dutch_domination.25
+				insight_tooltip = event_delfts_blauw_tt
 			}
-			4383 = {
-				change_trade_goods = chinaware
-				add_province_modifier = {
-					name = delfts_blauw_mod
-					duration = -1
+			tooltip = {
+				4383 = {
+					change_trade_goods = chinaware
+					add_province_modifier = {
+						name = delfts_blauw_mod
+						duration = -1
+					}
+				}
+			}
+			custom_tooltip = fra_alternatively_tt
+			tooltip = {
+				1371 = {
+					add_trade_modifier = {
+						who = ROOT
+						duration = 7300
+						power = 25
+						key = NED_CHINATRADE
+					}
 				}
 			}
 		}
@@ -1237,20 +1377,97 @@ dom_ned_exploration_start_2_group = {
 		}
 		
 		trigger = {
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				OR = {
-					colonial_region = colonial_brazil
-					colonial_region = colonial_la_plata
-					colonial_region = colonial_colombia
-					colonial_region = colonial_peru
+			calc_true_if = {
+				all_country = {
+					is_colonial_nation_of = ROOT
+					custom_trigger_tooltip = {
+					tooltip = south_america_tt
+					capital_scope = {
+						OR = {
+							colonial_region = colonial_brazil
+							colonial_region = colonial_la_plata
+							colonial_region = colonial_colombia
+							colonial_region = colonial_peru
+						}
+					}
+					num_of_cities = 10
+					}
 				}
-				value = 40
-				is_city = yes
+				amount = 2
 			}
 		}
 		
 		effect = {
-			custom_tooltip = tooltip_wip
+			custom_tooltip = dutch_south_america_tt
+			if = {
+				limit = {
+					any_subject_country = {
+						is_colonial_nation = yes 
+						capital_scope = {
+							colonial_region = colonial_la_plata
+						}
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_country_modifier = {
+					name = argentine_silver_mines
+					duration = -1
+				}
+			}
+			if = {
+				limit = {
+					any_subject_country = {
+						is_colonial_nation = yes 
+						capital_scope = {
+							colonial_region = colonial_colombia
+						}
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_country_modifier = {
+					name = columbian_coffee
+					duration = -1
+				}
+			}
+			if = {
+				limit = {
+					any_subject_country = {
+						is_colonial_nation = yes 
+						capital_scope = {
+							colonial_region = colonial_brazil
+						}
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_country_modifier = {
+					name = brazil_tropical_wood
+					duration = -1
+				}
+			}
+			if = {
+				limit = {
+					any_subject_country = {
+						is_colonial_nation = yes 
+						capital_scope = {
+							colonial_region = colonial_peru
+						}
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				custom_tooltip = add_country_modifier_peru_trade
+			}
 		}
 	}
 }
@@ -1538,7 +1755,7 @@ dom_ned_exploration_start_3_group = {
 		icon = mission_the_triangle_trade
 		required_missions = { dom_ned_charter_the_wic }
 		#position = 13
-		completed_by = 1623.6.3
+		#completed_by = 1623.6.3
 		
 		provinces_to_highlight = {
 			OR = {
@@ -1860,33 +2077,27 @@ dom_ned_exploration_start_4_group = {
 		}
 	}
 	
-	dom_ned_afrika = {
-		icon = mission_african_gold
-		required_missions = { dom_ned_gold_coast dom_ned_siege_luanda }
-		position = 16
-		completed_by = 1623.1.1
-		
-		provinces_to_highlight = {
-			area = west_africa_coast_area
-			NOT = { country_or_non_sovereign_subject_holds = ROOT }
-			has_discovered = ROOT
-		}
-		
-		trigger = {
-			west_africa_coast_area = {
-				owned_by = ROOT
-			}
-		}
-		
-		effect = {
-			add_prestige_or_monarch_power = { amount = 25 }
-			add_power_projection = {
-				type = ned_desseyn_powerp_gold_coast
-				amount = 10
-			}
-			clr_country_flag = dom_ned_desseyn_challenge
-		}
-	}
+	#dom_ned_afrika = {
+	#	icon = mission_african_gold
+	#	required_missions = { dom_ned_gold_coast dom_ned_siege_luanda }
+	#	position = 16
+	#	completed_by = 1623.1.1
+	#	
+	#	provinces_to_highlight = {
+	#		area = west_africa_coast_area
+	#		NOT = { country_or_non_sovereign_subject_holds = ROOT }
+	#		has_discovered = ROOT
+	#	}
+	#	
+	#	trigger = {
+	#		west_africa_coast_area = {
+	#			owned_by = ROOT
+	#		}
+	#	}
+	#	
+	#	effect = {
+	#	}
+	#}
 	
 }
 

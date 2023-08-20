@@ -204,3 +204,25 @@ groot_privilege_mod = {
 delfts_blauw_mod = {
 	trade_goods_size = 1
 }
+
+maori_dutch_trade = {
+	production_efficiency = 0.05 
+	global_institution_spread = 0.1 
+}
+
+maori_subject = {
+	production_efficiency = 0.05 
+	liberty_desire = -10 
+}
+
+argentine_silver_mines = {
+	treasure_fleet_income = 0.1 
+}
+
+brazil_tropical_wood = {
+	build_cost = -0.1 
+}
+
+columbian_coffee = {
+	global_institution_spread = 0.1 
+}
