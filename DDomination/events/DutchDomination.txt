@@ -1448,7 +1448,7 @@ country_event = { #Utrechtian Wars
 	}
 }
 
-country_event = { #conquest missions selection
+country_event = { #Treaty of Breda America Branch
 	id = dutch_domination.19
 	title = "dutch_domination.19.t"
 	desc = "dutch_domination.19.d"
@@ -1464,6 +1464,36 @@ country_event = { #conquest missions selection
 		name = "dutch_domination.19.a" # Enact
 		ai_chance = { factor = 1 }
 		set_country_flag = mission_branch_america_usa
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes
+		northeast_america_region = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}
+		southeast_america_region = {
+			limit = { NOT = { owned_by = ROOT } }
+			add_permanent_claim = ROOT
+		}
+		reverse_add_opinion = {
+			who = ENG
+			modifier = traded_surinam_new_amsterdam
+		}
+	}
+	option = {
+		name = "dutch_domination.19.b" # Enact
+		ai_chance = { factor = 1 }
+		set_country_flag = mission_branch_america_surinam
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes
+		reverse_add_opinion = {
+			who = ENG
+			modifier = traded_surinam_new_amsterdam
+		}
+	}
+	option = {
+		name = "dutch_domination.19.c" # Enact
+		ai_chance = { factor = 1 }
+		set_country_flag = mission_branch_america_both
 		custom_tooltip = pol_impact_future_missions_tt 
 		swap_non_generic_missions = yes
 		northeast_america_region = {
@@ -1748,7 +1778,15 @@ country_event = { #Commission Art
 			duration = 1825
 		}
 		#secondary event to define the quality of the painting
-		add_treasury = -250
+		if = {
+			limit = {
+				has_country_flag = ned_artist_cheaper
+			}
+			add_treasury = 200
+		}
+		else = {
+			add_treasury = 250
+		}
 		ai_chance = { factor = 1 }
 	}
 	option = {
@@ -1761,7 +1799,15 @@ country_event = { #Commission Art
 			duration = 1825
 		}
 		#secondary event to define the quality of the painting
-		add_treasury = -250
+		if = {
+			limit = {
+				has_country_flag = ned_artist_cheaper
+			}
+			add_treasury = 200
+		}
+		else = {
+			add_treasury = 250
+		}
 		ai_chance = { factor = 1 }
 	}
 	option = {
@@ -1774,7 +1820,15 @@ country_event = { #Commission Art
 			duration = 1825
 		}
 		#secondary event to define the quality of the painting
-		add_treasury = -250
+		if = {
+			limit = {
+				has_country_flag = ned_artist_cheaper
+			}
+			add_treasury = 200
+		}
+		else = {
+			add_treasury = 250
+		}
 		ai_chance = { factor = 1 }
 	}
 	option = {
@@ -1787,7 +1841,15 @@ country_event = { #Commission Art
 			duration = 1825
 		}
 		#secondary event to define the quality of the painting
-		add_treasury = -250
+		if = {
+			limit = {
+				has_country_flag = ned_artist_cheaper
+			}
+			add_treasury = 200
+		}
+		else = {
+			add_treasury = 250
+		}
 		ai_chance = { factor = 1 }
 	}
 	option = {
@@ -1800,7 +1862,15 @@ country_event = { #Commission Art
 			duration = 1825
 		}
 		#secondary event to define the quality of the painting
-		add_treasury = -250
+		if = {
+			limit = {
+				has_country_flag = ned_artist_cheaper
+			}
+			add_treasury = 200
+		}
+		else = {
+			add_treasury = 250
+		}
 		ai_chance = { factor = 1 }
 	}
 	option = {
@@ -1813,7 +1883,15 @@ country_event = { #Commission Art
 			duration = 1825
 		}
 		#secondary event to define the quality of the painting
-		add_treasury = -250
+		if = {
+			limit = {
+				has_country_flag = ned_artist_cheaper
+			}
+			add_treasury = 200
+		}
+		else = {
+			add_treasury = 250
+		}
 		ai_chance = { factor = 1 }
 	}
 	option = {
@@ -1843,7 +1921,7 @@ country_event = { #Commission Art
 	}
 }
 
-country_event = { #
+country_event = { #Clove Mission Event
 	id = dutch_domination.24
 	title = "dutch_domination.24.t"
 	desc = "dutch_domination.24.d"
@@ -1914,6 +1992,186 @@ country_event = { #
 		custom_tooltip = add_opinion_to_east_indies_nations
 	}
 }
+
+country_event = { #Delfts Blauw
+	id = dutch_domination.25
+	title = "dutch_domination.25.t"
+	desc = "dutch_domination.25.desc"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+		
+	option = {
+		name = "dutch_domination.25.a" #Change tradegoods in Den Haag
+		ai_chance = { factor = 1 }
+		4383 = {
+			change_trade_goods = chinaware
+			add_province_modifier = {
+				name = delfts_blauw_mod
+				duration = -1
+			}
+		}
+	}
+	option = {
+		name = "dutch_domination.25.b" #Chinaware trade
+		ai_chance = { factor = 1 }
+		1371 = {
+			add_trade_modifier = {
+				who = ROOT
+				duration = 7300
+				power = 25
+				key = NED_CHINATRADE
+			}
+		}
+	}
+}
+
+country_event = { #Charismatic Anabaptist Uprisings
+	id = dutch_domination.26
+	title = "dutch_domination.26.t"
+	desc = "dutch_domination.26.desc"
+	picture = COURT_eventPicture
+	
+	trigger = {
+		has_country_flag = dutch_dom5_happened
+		OR = {
+			owns_core_province = 97
+			owns_core_province = 100
+		}
+	}
+	
+	fire_only_once = yes
+	
+	mean_time_to_happen = {
+		months = 120 #10 years?
+	}
+	
+	immediate = {
+		
+		#add_reform_center = anabaptist 
+		random_owned_province = {
+			change_religion = anabaptist
+			add_reform_center = anabaptist 
+		}
+	}
+	
+	option = {
+		name = "dutch_domination.26.a"
+		ai_chance = { factor = 1 }
+		random_list = {
+			1 = {
+				97 = {
+					add_reform_center = anabaptist 
+				}
+				modifier = {
+					NOT = {
+						owns_core_province = 97
+					}
+					factor = 0
+				}
+			}
+			1 = {
+				100 = {
+					add_reform_center = anabaptist 
+				}
+				modifier = {
+					NOT = {
+						owns_core_province = 100
+					}
+					factor = 0
+				}
+			}
+		}
+	}
+}
+
+#province_event = { #
+#	id = dutch_domination.26
+#	title = "dutch_domination.25.t"
+#	desc = "dutch_domination.25.d"
+#	picture = COURT_eventPicture
+#	
+#	trigger = {
+#		region = low_countries_region 
+#		OR = {
+#			has_province_modifier = growing_trade_hub
+#			has_province_modifier = declining_trade_hub
+#			province_has_center_of_trade_of_level = 1
+#		}
+#		any_province = {
+#			region = low_countries_region
+#			NOT = { 
+#				development = ROOT
+#			}
+#		}
+#		any_province = {
+#			region = low_countries_region
+#			NOT = { 
+#				development = 10
+#			}
+#		}
+#		any_province = {
+#			region = low_countries_region
+#			NOT = { 
+#				development = event_target:my_province
+#			}
+#		}
+#	}
+#	
+#	mean_time_to_happen = {
+#		days = 1
+#	}
+#	
+#	#immediate = {
+#	#}
+#	
+#	option = {
+#		name = "dutch_domination.25.a" #Fantastic
+#		random_province = {
+#			limit = { 
+#				region = low_countries_region 
+#				#province_has_center_of_trade_of_level = 1
+#				NOT = {
+#					development = ROOT
+#				}
+#			}
+#			add_province_modifier = { 
+#				name = declining_trade_hub
+#				duration = -1
+#			}
+#		}
+#	}
+#	option = {
+#		name = "dutch_domination.25.a" #Fantastic
+#		ai_chance = { factor = 1 }
+#		if = { 
+#			limit = { 
+#				has_province_modifier = growing_trade_hub  
+#				any_province = {
+#					region = low_countries_region
+#					NOT = { 
+#						development = ROOT
+#					}
+#				}
+#			}
+#			remove_province_modifier = growing_trade_hub
+#			center_of_trade = 1	
+#			random_province = {
+#				limit = { 
+#					region = low_countries_region 
+#					province_has_center_of_trade_of_level = 1
+#					NOT = {
+#						development = ROOT
+#					}
+#				}
+#				add_province_modifier = { 
+#					name = declining_trade_hub
+#					duration = -1
+#				}
+#			}
+#		}
+#	}
+#}
 
 country_event = { #Auto cede provinces to VOC
 	id = dutch_domination.60
