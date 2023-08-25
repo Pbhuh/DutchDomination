@@ -1620,25 +1620,25 @@ dom_ned_economy_1_group = {
 		}
 	}
 	
-	dom_ned_secure_art_supplies = {
-		icon = mission_gujarati_textiles
-		required_missions = { dom_ned_fund_artists }
-		position = 7
-		#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
-		
-		trigger = {
-			trading_part = {
-				trade_goods = dyes
-				value = 0.05
-			}
-		}
-		effect = {
-			
-		}
-		ai_weight = {
-			factor = 500	#Historical mission
-		}
-	}
+	#dom_ned_secure_art_supplies = {
+	#	icon = mission_gujarati_textiles
+	#	required_missions = { dom_ned_fund_artists }
+	#	position = 7
+	#	#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
+	#	
+	#	trigger = {
+	#		trading_part = {
+	#			trade_goods = dyes
+	#			value = 0.05
+	#		}
+	#	}
+	#	effect = {
+	#		
+	#	}
+	#	ai_weight = {
+	#		factor = 500	#Historical mission
+	#	}
+	#}
 	
 	#dom_ned_find_spice_islands = { #Route to the Spice Islands
 	#	icon = mission_look_west
@@ -1900,49 +1900,49 @@ dom_ned_economy_2_group = {
 		}
 	}
 	
-	dom_ned_delfts_blauw = {
-		icon = qng_high_qing_era
-		required_missions = { dom_ned_fund_artists }
-		position = 7
-		#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
-		
-		provinces_to_highlight = {
-			province_id = 4383
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			NOT = {
-				base_production = 8
-			}
-			NOT = {
-				has_manufactory_trigger = yes					
-			}
-		}
-		
-		trigger = {
-			4383 = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			4383 = {
-				base_production = 8
-			}
-			4383 = {
-				has_manufactory_trigger = yes
-			}
-		}
-		effect = {
-			4383 = {
-				change_trade_goods = chinaware
-				add_province_modifier = {
-					name = delfts_blauw_mod
-					duration = -1
-				}
-			}
-		}
-		ai_weight = {
-			factor = 500	#Historical mission
-		}
-	}
+	#dom_ned_delfts_blauw = {
+	#	icon = qng_high_qing_era
+	#	required_missions = { dom_ned_fund_artists }
+	#	position = 7
+	#	#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
+	#	
+	#	provinces_to_highlight = {
+	#		province_id = 4383
+	#		NOT = {
+	#			country_or_non_sovereign_subject_holds = ROOT
+	#		}
+	#		NOT = {
+	#			base_production = 8
+	#		}
+	#		NOT = {
+	#			has_manufactory_trigger = yes					
+	#		}
+	#	}
+	#	
+	#	trigger = {
+	#		4383 = {
+	#			country_or_non_sovereign_subject_holds = ROOT
+	#		}
+	#		4383 = {
+	#			base_production = 8
+	#		}
+	#		4383 = {
+	#			has_manufactory_trigger = yes
+	#		}
+	#	}
+	#	effect = {
+	#		4383 = {
+	#			change_trade_goods = chinaware
+	#			add_province_modifier = {
+	#				name = delfts_blauw_mod
+	#				duration = -1
+	#			}
+	#		}
+	#	}
+	#	ai_weight = {
+	#		factor = 500	#Historical mission
+	#	}
+	#}
 	
 	#dom_ned_find_spice_islands = { #Route to the Spice Islands
 	#	icon = mission_look_west
@@ -2418,25 +2418,25 @@ dom_ned_economy_3_group = {
 		}
 	}
 	
-	dom_ned_masters_of_trade = {
-		icon = mission_dominate_home_trade_node
-		required_missions = { dom_ned_secure_art_supplies dom_ned_delfts_blauw dom_ned_the_swedes }
-		position = 9
-		
-		trigger = {
-			calc_true_if = {
-				all_trade_node = {
-					custom_trigger_tooltip = {
-						tooltip = strongest_trade_power_tt
-						is_strongest_trade_power = ROOT
-					}
-				}
-				amount = 5
-			}
-		}
-		effect = {
-		}
-	}
+	#dom_ned_masters_of_trade = {
+	#	icon = mission_dominate_home_trade_node
+	#	required_missions = { dom_ned_secure_art_supplies dom_ned_delfts_blauw dom_ned_the_swedes }
+	#	position = 9
+	#	
+	#	trigger = {
+	#		calc_true_if = {
+	#			all_trade_node = {
+	#				custom_trigger_tooltip = {
+	#					tooltip = strongest_trade_power_tt
+	#					is_strongest_trade_power = ROOT
+	#				}
+	#			}
+	#			amount = 5
+	#		}
+	#	}
+	#	effect = {
+	#	}
+	#}
 }
 
 dom_ned_economy_4_group = {

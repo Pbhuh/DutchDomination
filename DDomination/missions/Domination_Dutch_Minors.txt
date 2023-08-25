@@ -247,12 +247,12 @@ dom_ned_brabant_1_group = {
 }
 
 dom_ned_slot2_group = {
-	slot = 2
+	slot = 4
 	generic = no
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = UTR tag = GEL tag = HOL tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX 
+			tag = NED tag = UTR tag = GEL tag = HOL tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = ZEE
 		}
 		NOT = {
 			was_tag = FRI
@@ -303,7 +303,7 @@ dom_ned_slot2_group = {
 }
 
 dom_ned_subject_1_group = {
-	slot = 2
+	slot = 4
 	generic = no
 	ai = yes
 	potential = {
@@ -313,6 +313,7 @@ dom_ned_subject_1_group = {
 			tag = BRB
 			tag = HAI
 			tag = LUX
+			tag = ZEE
 			AND = {
 				tag = NED
 				OR = {
@@ -321,6 +322,7 @@ dom_ned_subject_1_group = {
 					was_tag = BRB
 					was_tag = HAI
 					was_tag = LUX
+					was_tag = ZEE
 					AND = {
 						was_tag = GEL 
 						has_country_flag = dom_gel_subject_of_burgundians
@@ -609,6 +611,7 @@ domination_dutch_slot_3_branching_unknown = {
 			tag = BRB
 			tag = HAI
 			tag = LUX
+			tag = ZEE
 			AND = {
 				tag = NED
 				OR = {
@@ -617,6 +620,7 @@ domination_dutch_slot_3_branching_unknown = {
 					was_tag = BRB
 					was_tag = HAI
 					was_tag = LUX
+					was_tag = ZEE
 				}
 			}
 		}
@@ -655,6 +659,7 @@ domination_dutch_slot_3_branching_reject_bur = {
 			tag = BRB
 			tag = HAI
 			tag = LUX
+			tag = ZEE
 			AND = {
 				tag = NED
 				NOT = {
@@ -811,6 +816,7 @@ domination_dutch_slot_3_branching_chose_bur = {
 			tag = BRB
 			tag = HAI
 			tag = LUX
+			tag = ZEE
 			AND = {
 				tag = NED
 				OR = {
@@ -820,6 +826,7 @@ domination_dutch_slot_3_branching_chose_bur = {
 					was_tag = HAI
 					was_tag = LUX
 					was_tag = BUR
+					was_tag = ZEE
 					AND = {
 						was_tag = GEL 
 						has_country_flag = dom_gel_subject_of_burgundians
@@ -916,7 +923,7 @@ domination_dutch_slot_3_branching_chose_bur = {
 }
 
 dom_ned_gelre_friend_1_group = {
-	slot = 2
+	slot = 4
 	generic = no
 	ai = yes
 	potential = {
@@ -1074,7 +1081,7 @@ dom_ned_gelre_friend_1_group = {
 }
 
 dom_ned_gelre_fight_1_group = {
-	slot = 2
+	slot = 4
 	generic = no
 	ai = yes
 	potential = {
@@ -1152,7 +1159,7 @@ dom_ned_gelre_fight_1_group = {
 }
 
 dom_ned_gelre_1_group = {
-	slot = 2
+	slot = 4
 	generic = no
 	ai = yes
 	potential = {
@@ -1394,7 +1401,7 @@ dom_ned_gelre_2_group = {
 }
 
 dom_ned_gelre_3_group = {
-	slot = 4
+	slot = 2
 	generic = no
 	ai = yes
 	potential = {
@@ -1482,7 +1489,7 @@ dom_ned_gelre_3_group = {
 }
 
 dom_ned_utrecht_branch1_group = {
-	slot = 2
+	slot = 4
 	generic = no
 	ai = yes
 	potential = {
@@ -1518,7 +1525,7 @@ dom_ned_utrecht_branch1_group = {
 }
 
 dom_ned_utrecht_branch2_group = {
-	slot = 2
+	slot = 4
 	generic = no
 	ai = yes
 	potential = {
@@ -1570,7 +1577,7 @@ dom_ned_utrecht_branch2_group = {
 }
 
 dom_ned_utrecht_branch3_group = {
-	slot = 2
+	slot = 4
 	generic = no
 	ai = yes
 	potential = {
@@ -1616,7 +1623,7 @@ dom_ned_utrecht_branch3_group = {
 }
 
 dom_ned_utrecht_1_group = {
-	slot = 2
+	slot = 4
 	generic = no
 	ai = yes
 	potential = {
@@ -1818,7 +1825,7 @@ dom_ned_utrecht_2_group = {
 }
 
 dom_ned_utrecht_3_group = {
-	slot = 4
+	slot = 2
 	generic = no
 	ai = yes
 	potential = {
@@ -1920,7 +1927,7 @@ dom_ned_utrecht_3_group = {
 }	
 
 dom_ned_holland_2_group = {
-	slot = 4
+	slot = 2
 	generic = no
 	ai = yes
 	potential = {
@@ -2080,7 +2087,7 @@ dom_ned_holland_2_group = {
 }
 
 dom_ned_brabant_2_group = {
-	slot = 4
+	slot = 2
 	generic = no
 	ai = yes
 	potential = {
@@ -2433,7 +2440,7 @@ dom_ned_brabant_2_group = {
 }
 
 dom_ned_flanders_2_group = {
-	slot = 4
+	slot = 2
 	generic = no
 	ai = yes
 	potential = {
@@ -2599,6 +2606,24 @@ dom_ned_flanders_2_group = {
 			factor = 500	#Historical mission
 		}
 	}
+}
+
+dom_ned_flanders_3_end_group = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = FLA
+			AND = {
+				tag = NED
+				was_tag = FLA
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
 	
 	fla_kingdom_of_france = {
 		icon = king_of_france #centralize_france
@@ -2683,7 +2708,7 @@ dom_ned_flanders_2_group = {
 }
 
 dom_ned_luxembourg_2_group = {
-	slot = 4
+	slot = 2
 	generic = no
 	ai = yes
 	potential = {
@@ -2853,6 +2878,24 @@ dom_ned_luxembourg_2_group = {
 			add_prestige_or_monarch_power = { amount = 25 }
 		}
 	}
+}
+
+dom_ned_luxembourg_3_end_group = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = LUX
+			AND = {
+				tag = NED
+				was_tag = LUX
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
 	
 	dom_lux_holy_roman_empire = {
 		icon = centralized_empire #centralize_france
@@ -2866,6 +2909,213 @@ dom_ned_luxembourg_2_group = {
 			custom_tooltip = tooltip_wip
 			add_prestige_or_monarch_power = { amount = 25 }
 			#fix later
+		}
+	}
+}
+
+dom_ned_zeeland_1_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = ZEE
+			AND = {
+				tag = NED
+				was_tag = ZEE
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_zee_port_of_vlissingen = {
+		icon = mission_noble_council
+		required_missions = { }
+		position = 1
+		
+		provinces_to_highlight = {
+			province_id = 96
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				has_building = dock
+			}
+		}
+				
+		trigger = {	
+			if = {
+				limit = { 
+				96 = { 
+					NOT = {
+					owned_by = ROOT
+					}
+				}
+				}
+				96 = {
+					owned_by = ROOT
+				}
+			}
+			96 = {
+				has_building = dock
+			}
+			96 = {
+				base_production = 6
+			}
+		}
+		effect = {
+			custom_tooltip = tooltip_wip #fix later
+			add_dip_power = 100
+			change_government_reform_progress = 50
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	dom_zee_colonial_ambitions = {
+		icon = mission_unknown_mission
+		required_missions = { dom_zee_port_of_vlissingen }
+		position = 2
+		
+		provinces_to_highlight = {
+			OR = {
+				area = suriname_area
+				area = guyana_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+			has_discovered = ROOT
+		}
+		
+		trigger = {	
+			if = {
+				limit = {
+					is_random_new_world = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = ned_discovered_new_world
+					new_world = {
+						has_discovered = ROOT
+					}
+				}
+			}
+			else = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 5
+					OR = {
+						area = suriname_area
+						area = guyana_area
+					}
+					is_city = yes
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = tooltip_wip
+			
+		}
+	}
+
+	dom_zee_zeelandic_slavetrade = {
+		icon = mission_unknown_mission
+		required_missions = { }
+		position = 3
+		
+		provinces_to_highlight = {
+			trade_goods = slaves
+			NOT = { owned_by = ROOT }
+			has_discovered = ROOT
+		}
+		
+		trigger = {
+			OR = {
+				trading_part = {
+					trade_goods = slaves
+					value = 0.01
+				}
+				has_country_modifier = the_abolish_slavery_act
+			}
+		}
+		effect = {
+			custom_tooltip = tooltip_wip
+			#tooltip = {
+			#add_country_modifier = {
+			# name = Middelburgsche Commercie Compagnie
+			# duration = -1
+			#}
+			#}
+			custom_tooltip = fra_alternatively_tt
+			#tooltip = {
+			#}
+			if = {
+				limit = {
+					trading_part = {
+						trade_goods = slaves
+						value = 0.01
+					}					
+				}
+				add_prestige = 10
+			}
+			if = {
+				limit = {
+					has_country_modifier = the_abolish_slavery_act
+				}
+				add_prestige = 10
+			}
+		}
+	}
+}
+
+dom_ned_zeeland_2_end_group = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = ZEE
+			AND = {
+				tag = NED
+				was_tag = ZEE
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_zee_nieuw_zeeland = {
+		icon = mission_unknown_mission
+		required_missions = { dom_zee_colonial_ambitions }
+		position = 4
+		
+		provinces_to_highlight = {
+			OR = {
+				area = te_waipounamu_area
+				area = te_ika_a_maui_waho_area
+				area = te_ika_a_maui_hauauru_area
+			}
+			NOT = { owned_by = ROOT }
+		}
+		
+		trigger = {
+			te_waipounamu_area = { 
+				type = all
+				has_discovered = ROOT
+			}
+			te_ika_a_maui_waho_area = { 
+				type = all
+				has_discovered = ROOT
+			}
+			te_ika_a_maui_hauauru_area = { 
+				type = all
+				has_discovered = ROOT
+			}
+		}
+		effect = {
+			custom_tooltip = tooltip_wip
+			add_prestige_or_monarch_power = { amount = 25 }
 		}
 	}
 }

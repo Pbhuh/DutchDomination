@@ -486,6 +486,7 @@
  dom_ned_enable_construction_palace_tt: "Enables the construction of the §YPalace of Coudenberg§!"
  dom_bur_resolve_luxemburg_title: "Luxemburgian Succession"
  dom_bur_resolve_luxemburg_desc: "We rightfully purchased the Duchy of Luxemburg from the bad creditors of the House of Luxembourg. With the death of the male line of that House, it is ridiculous that there are still claimants to the Ducal Title. We must resolve this issue at once."
+ luxemburg_succession_tt: "§YLuxembourg§! does not have the Country Modifier: §YMultiple Succession Claims§!. Will naturally expire on §Y11 November 1469§!."
  dom_bur_cisrhenia_title: "Cisrhenish Lands"
  dom_bur_cisrhenia_desc: "The lands west of the Rhine are ripe for conquest. The lands historically belonged to the Lotharingian Duchy and it is time we conquered these lands as a core part of our Lotharingian Dreams."
  dom_bur_palace_dijon_title: "Palace in Dijon"
@@ -611,7 +612,7 @@
  #Brabant Missions
  brb_hertog_jan_title: "Hertog Jan"
  brb_hertog_jan_desc: "Duke John I of Brabant or better known as Hertog Jan is a famous Brabantian Ruler who defeated the Gelre and conquered Limburg. It is time to honour him and once more defeat Gelre."
- hertog_jan_tt: "Every province producing §Ygrain§! will grain the following:"
+ hertog_jan_tt: "Every province producing §Ygrain§! will gain the following:"
  brb_nederlotharingen_title: "Nederlotharingen"
  brb_nederlotharingen_desc: "While we may not exercise our primacy over the wayward vassals, The Duchy of Nederlotharingen is rightfully in our possession. It is time we taught these rebels who their ruler is."
  brb_united_lotharingia_title: "Unite Lotharingia"
@@ -640,3 +641,13 @@
  dom_lux_hungarian_claims_desc: "Sigismund of Luxembourg, the last male member of the House of Luxembourg was King of Hungary in name of his wife. With our claims on Bohemia reclaimed, we must now also push our claim on Hungary as well."
  dom_lux_holy_roman_empire_title: "Holy Roman Empire"
  dom_lux_holy_roman_empire_desc: "Now that our heritage has been reclaimed, the entire German World will surely elect us the new Emperor of the Holy Roman Empire."
+ 
+ #Zeeland
+ dom_zee_zeelandic_slavetrade_title: "Zeelandic Slavetrade"
+ dom_zee_zeelandic_slavetrade_desc: "Zeelandic Slavetrade"
+ dom_zee_nieuw_zeeland_title: "Nieuw Zeeland"
+ dom_zee_nieuw_zeeland_desc: "Nieuw Zeeland"
+ dom_zee_colonial_ambitions_title: "Colonial Ambitions"
+ dom_zee_colonial_ambitions_desc: "Colonial Ambitions"
+ dom_zee_port_of_vlissingen_title: "Port of Vlissingen"
+ dom_zee_port_of_vlissingen_title: "Port of Vlissingen"

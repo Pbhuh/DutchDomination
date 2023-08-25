@@ -537,9 +537,12 @@ dom_ned_emp_burgundy_2 = {
 		trigger = {
 			OR = {
 				owns_core_province = 94
-				LUX = {
-					NOT = {
-						has_country_modifier = dom_lux_multiple_suc_claims
+				custom_trigger_tooltip = {
+				tooltip = luxemburg_succession_tt
+					LUX = {
+						NOT = {
+							has_country_modifier = dom_lux_multiple_suc_claims
+						}
 					}
 				}
 			}
@@ -1676,7 +1679,7 @@ dom_ned_emp_burgundy_4 = {
 		trigger = {
 			custom_trigger_tooltip = {
 				tooltip = bur_subjects.tooltip
-				any_subject_country = {
+				all_subject_country = {
 					OR = {
 						NOT = {
 							liberty_desire = 1
