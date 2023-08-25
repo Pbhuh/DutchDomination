@@ -22,7 +22,7 @@ christian = {
 		allowed_conversion = {
 			reformed
 			protestant
-			anabaptist
+			#anabaptist
 		}
 		country = {
 			tolerance_own = 1
@@ -847,7 +847,7 @@ christian = {
 		allowed_conversion = {
 			reformed
 			protestant
-			anabaptist
+			catholic
 		}
 		
 		allowed_center_conversion = {
@@ -971,7 +971,7 @@ christian = {
 		
 		heretic = { ANAHERETIC1 ANAHERETIC2 ANAHERETIC3 }
 		
-		#date = 1527.1.1
+		date = 1527.1.1
 	}
 	
 	harmonized_modifier = harmonized_christian

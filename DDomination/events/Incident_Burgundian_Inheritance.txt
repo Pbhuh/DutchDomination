@@ -363,7 +363,7 @@ country_event = {
 				emperor = {
 					army_strength = {
 						who = event_target:bur_strongest_ally
-						value = 2
+						value = 4
 					}
 				}
 			}
@@ -376,7 +376,7 @@ country_event = {
 				is_part_of_hre = yes
 			}
 			modifier = {
-				factor = 0.5
+				factor = 0.25
 				OR = {
 					is_rival = emperor
 					emperor = { is_rival = ROOT }
@@ -496,7 +496,7 @@ country_event = {
 				}
 			}
 			modifier = { #lowering the chance when the "strongest ally" isn't strong -Pete Fix
-				factor = 0.1
+				factor = 0.2
 				army_strength = {
 					who = event_target:bur_strongest_ally
 					value = 2
