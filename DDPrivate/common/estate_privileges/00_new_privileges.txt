@@ -428,7 +428,7 @@ estate_peasants_levies = {
 	}
 }
 
-estate_nobles_advisors = {
+estate_peasants_advisors = {
 	icon = privilege_recruit_minister
 	max_absolutism = -5
 	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
@@ -440,6 +440,7 @@ estate_nobles_advisors = {
 	can_select = { 
 		NOT = { has_estate_privilege = estate_maratha_advisor }
 		NOT = { has_estate_privilege = estate_rajput_advisor }
+		NOT = { has_estate_privilege = estate_nobles_advisor }
 	}
 	benefits = {
 		mil_advisor_cost = -0.15
@@ -516,6 +517,389 @@ estate_peasants_lowered_taxes = {
 		}
 	}
 }
+
+
+#DLC Privileges
+
+#estate_peasants_supremacy_over_crown = {
+#	icon = privilege_empty_throne
+#	max_absolutism = -5
+#	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+#	influence = 0.1
+#	loyalty = 0.1
+#	is_valid = {
+#		has_dlc = "Emperor"
+#		NOT = { has_government_attribute = blocked_call_diet }
+#	}
+#	can_select = { 
+#		NOT = { has_estate_privilege = estate_eunuchs_supremacy_over_crown_privilege }
+#		NOT = { has_estate_privilege = estate_nobles_supremacy_over_crown_privilege }
+#	}
+#	penalties = {
+#	}
+#	benefits = {
+#		burghers_loyalty_modifier = 0.1
+#		church_loyalty_modifier = 0.1
+#		dhimmi_loyalty_modifier = 0.1
+#		cossacks_loyalty_modifier = 0.1
+#		rajput_loyalty_modifier = 0.1
+#		brahmins_hindu_loyalty_modifier = 0.1
+#		brahmins_muslim_loyalty_modifier = 0.1
+#		brahmins_other_loyalty_modifier = 0.1
+#		maratha_loyalty_modifier = 0.1
+#		jains_loyalty_modifier = 0.1
+#		vaisyas_loyalty_modifier = 0.1
+#		nomadic_tribes_loyalty_modifier = 0.1
+#		janissaries_loyalty_modifier = 0.1
+#		burghers_influence_modifier = 0.1
+#		church_influence_modifier = 0.1
+#		dhimmi_influence_modifier = 0.1
+#		cossacks_influence_modifier = 0.1
+#		rajput_influence_modifier = 0.1
+#		brahmins_hindu_influence_modifier = 0.1
+#		brahmins_muslim_influence_modifier = 0.1
+#		brahmins_other_influence_modifier = 0.1
+#		maratha_influence_modifier = 0.1
+#		jains_influence_modifier = 0.1
+#		vaisyas_influence_modifier = 0.1
+#		nomadic_tribes_influence_modifier = 0.1
+#		janissaries_influence_modifier = 0.1
+#		peasants_influence_modifier = 0.1
+#		trade_companies_influence_modifier = 0.1
+#	}
+#	mechanics = {
+#		can_give_agendas_without_interaction
+#	}
+#	conditional_modifier = {
+#		trigger = { has_government_mechanic = russian_modernization_mechanic }
+#		modifier = { monthly_russian_modernization = -0.05 }
+#	}
+#	#conditional_modifier = {
+#	#	trigger = { has_government_mechanic = ottoman_decadence_mechanic }
+#	#	modifier = { monthly_ottoman_decadence = 0.02 }
+#	#}
+#	ai_will_do = {
+#		factor = 10
+#	}
+#}
+#
+
+estate_peasants_monopoly_of_metals = {
+	icon = privilege_monopoly_of_goods_iron
+	max_absolutism = -10
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 2 } }
+	loyalty = 0.05
+	is_valid = {
+		OR = {
+			has_dlc = "Emperor"
+			has_country_flag = buffed_monopolies
+		}
+		any_owned_province = {
+			OR = {
+				trade_goods = iron
+				trade_goods = copper
+			}
+		}
+	}
+	can_select = {
+		custom_trigger_tooltip = {
+			tooltip = unavailable_during_revolution_disaster
+			NOT = { has_disaster = revolution }
+			NOT = {
+				has_disaster_progress = {
+					disaster = revolution
+					value = 1
+				}
+			}
+			NOT = { has_disaster = french_revolution }
+			NOT = {
+				has_disaster_progress = {
+					disaster = french_revolution
+					value = 1
+				}
+			}
+		}
+	}
+	on_granted = {
+		if = {
+			limit = {
+				OR = {
+					iron = 1
+					copper = 1
+				}
+			}
+			add_mercantilism = 1
+		}
+		add_years_of_owned_provinces_production_income = {
+			years = 8
+			trigger = {
+				OR = {
+					trade_goods = iron
+					trade_goods = copper
+				}
+			}
+			custom_tooltip = MONOPOLY_INCOME_IRON_AND_COPPER_DESC
+		}
+		custom_tooltip = estate_nobles_monopoly_of_metals_effect_tooltip
+	}
+	on_granted_province = {
+		if = {
+			limit = {
+				OR = {
+					trade_goods = iron
+					trade_goods = copper
+				}
+			}
+			add_province_modifier = {
+				name = estate_nobles_monopoly_of_metals_mod
+				duration = -1
+			}
+		}
+		else_if = {
+			limit = {
+				has_province_modifier = estate_nobles_monopoly_of_metals_mod
+			}
+			remove_province_modifier = estate_nobles_monopoly_of_metals_mod
+		}
+	}
+	on_revoked = {
+		custom_tooltip = estate_nobles_monopoly_of_metals_revoke_tooltip
+	}
+	on_revoked_province = {
+		if = {
+			limit = {
+				has_province_modifier = estate_nobles_monopoly_of_metals_mod
+			}
+			remove_province_modifier = estate_nobles_monopoly_of_metals_mod
+		}
+	}
+	on_invalid = {
+		custom_tooltip = estate_nobles_monopoly_of_metals_revoke_tooltip
+	}
+	on_invalid_province = {
+		if = {
+			limit = {
+				has_province_modifier = estate_nobles_monopoly_of_metals_mod
+			}
+			remove_province_modifier = estate_nobles_monopoly_of_metals_mod
+		}
+	}
+	penalties = {
+	}
+	benefits = {
+	}
+
+	cooldown_years = 10
+	conditional_modifier = {
+		trigger = {
+			has_country_flag = buffed_monopolies
+		}
+		modifier = {
+			max_absolutism = 10
+			nobles_privilege_slots = 1
+		}
+	}
+	on_cooldown_expires = {
+		country_event = { id = monopoly_privileges.5 }
+	}
+	ai_will_do = {
+		factor = 0
+	}
+}
+
+estate_peasants_monopoly_of_livestock = {
+	icon = privilege_monopoly_of_goods_livestock
+	max_absolutism = -10
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 2 } }
+	loyalty = 0.05
+	is_valid = {
+		OR = {
+			has_dlc = "Emperor"
+			has_country_flag = buffed_monopolies
+		}
+		any_owned_province = {
+			trade_goods = livestock
+		}
+	}
+	can_select = {
+		custom_trigger_tooltip = {
+			tooltip = unavailable_during_revolution_disaster
+			NOT = { has_disaster = revolution }
+			NOT = {
+				has_disaster_progress = {
+					disaster = revolution
+					value = 1
+				}
+			}
+			NOT = { has_disaster = french_revolution }
+			NOT = {
+				has_disaster_progress = {
+					disaster = french_revolution
+					value = 1
+				}
+			}
+		}
+	}
+	on_granted = {
+		if = {
+			limit = {
+				livestock = 1
+			}
+			add_mercantilism = 1
+		}
+		add_years_of_owned_provinces_production_income = {
+			years = 8
+			trigger = {
+				trade_goods = livestock
+			}
+			custom_tooltip = MONOPOLY_INCOME_LIVESTOCK_DESC
+		}
+		custom_tooltip = estate_nobles_monopoly_of_livestock_effect_tooltip
+	}
+	on_granted_province = {
+		if = {
+			limit = {
+				trade_goods = livestock
+			}
+			add_province_modifier = {
+				name = estate_nobles_monopoly_of_livestock_mod
+				duration = -1
+			}
+		}
+		else_if = {
+			limit = {
+				has_province_modifier = estate_nobles_monopoly_of_livestock_mod
+			}
+			remove_province_modifier = estate_nobles_monopoly_of_livestock_mod
+		}
+	}
+	on_revoked = {
+		custom_tooltip = estate_nobles_monopoly_of_livestock_revoke_tooltip
+	}
+	on_revoked_province = {
+		if = {
+			limit = {
+				has_province_modifier = estate_nobles_monopoly_of_livestock_mod
+			}
+			remove_province_modifier = estate_nobles_monopoly_of_livestock_mod
+		}
+	}
+	on_invalid = {
+		custom_tooltip = estate_nobles_monopoly_of_livestock_revoke_tooltip
+	}
+	on_invalid_province = {
+		if = {
+			limit = {
+				has_province_modifier = estate_nobles_monopoly_of_livestock_mod
+			}
+			remove_province_modifier = estate_nobles_monopoly_of_livestock_mod
+		}
+	}
+	penalties = {
+	}
+	benefits = {
+	}
+	cooldown_years = 10
+	conditional_modifier = {
+		trigger = {
+			has_country_flag = buffed_monopolies
+		}
+		modifier = {
+			max_absolutism = 10
+			nobles_privilege_slots = 1
+		}
+	}
+	on_cooldown_expires = {
+		country_event = { id = monopoly_privileges.6 }
+	}
+	ai_will_do = {
+		factor = 0
+	}
+}
+
+#domination
+
+estate_peasants_diet_right = {
+	icon = privilege_government
+	loyalty = 0.0
+	influence = 0.05
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+	is_valid = {
+		has_dlc = "Domination"
+	}
+	on_granted = {
+		enable_estate_action = {
+			estate_action = CALL_DIET_NOBLES
+		}
+	}
+	on_invalid = {
+		disable_estate_action = {
+			estate_action = CALL_DIET_NOBLES
+		}
+	}
+	on_revoked = {
+		disable_estate_action = {
+			estate_action = CALL_DIET_NOBLES
+		}
+	}
+	mechanics = {
+	}
+	conditional_modifier = {
+		trigger = { has_government_mechanic = russian_modernization_mechanic }
+		modifier = { monthly_russian_modernization = -0.05 }
+	}
+	#conditional_modifier = {
+	#	trigger = { has_government_mechanic = ottoman_decadence_mechanic }
+	#	modifier = { monthly_ottoman_decadence = 0.02 }
+	#}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 0.1
+			is_absolutism_active = yes
+		}
+	}
+}
+
+estate_peasants_force_conscription = {
+	icon = privilege_land_force_limit
+	loyalty = 0
+	influence = 0.05
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+	is_valid = {
+		has_dlc = "Domination"
+	}
+	on_granted = {
+		enable_estate_action = {
+			estate_action = DEMAND_MORE_TROOPS_NOBLES
+		}
+	}
+	on_revoked = {
+		disable_estate_action = {
+			estate_action = DEMAND_MORE_TROOPS_NOBLES
+		}
+	}
+	on_invalid = {
+		disable_estate_action = {
+			estate_action = DEMAND_MORE_TROOPS_NOBLES
+		}
+	}
+	conditional_modifier = {
+		trigger = { has_government_mechanic = russian_modernization_mechanic }
+		modifier = { monthly_russian_modernization = -0.05 }
+	}
+	#conditional_modifier = {
+	#	trigger = { has_government_mechanic = ottoman_decadence_mechanic }
+	#	modifier = { monthly_ottoman_decadence = 0.02 }
+	#}
+	ai_will_do = {
+		factor = 0
+	}
+}
+
+#WIP Older Privileges
 
 estate_peasants_homeland_defense = {
 	icon = privilege_royal_authority

@@ -29,9 +29,9 @@ estate_trade_company =
 		
 		#EASY OPT. 3 Trigs
 		OR = {
-		primary_culture = dutch
-		#primary_culture = frisian
-		primary_culture = flemish
+			primary_culture = dutch
+			primary_culture = frisian
+			primary_culture = flemish
 		}
 		#has_idea = quest_for_the_new_world
 		OR = {
@@ -155,6 +155,9 @@ estate_trade_company =
 	
 	privileges = {
 		estate_trade_company_free_reign
+		estate_trade_company_land_rights
+		estate_trade_company_exploration_expedition
+		estate_trade_company_establish_the_voc_vessels
 	}
 
 	agendas = {

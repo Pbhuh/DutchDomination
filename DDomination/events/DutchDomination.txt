@@ -1004,11 +1004,11 @@ country_event = { #The Eedverbond Mission
 		if = {
 			limit = {
 				any_owned_province = {
-					is_core = LUX	
+					is_core = ARS
 				}
 			}
-			release = LUX
-			create_union = LUX
+			release = ARS
+			create_union = ARS
 		}
 		if = {
 			limit = {
