@@ -209,7 +209,7 @@ estate_burghers = {
 	}
 	
 	influence_modifier = {
-		desc = IR_Peasant_Republic_Lowered_Burghers
+		desc = DOM_NED_Peasants_Lowered_Burghers
 		trigger = {
 			has_reform = peasants_republic
 		}	

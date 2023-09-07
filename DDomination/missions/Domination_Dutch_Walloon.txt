@@ -1014,7 +1014,7 @@ dom_walloon_economy_3_group = {
 			}
 		}
 		effect = {
-			any_owned_province = {
+			random_owned_province = {
 				limit = {
 					trade_goods = iron
 				}

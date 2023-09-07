@@ -534,11 +534,21 @@ dom_ned_friesland_group = {
 			}
 		}
 		effect = {
-			add_treasury = 500
-			add_country_modifier = {
-				name = fri_zuiderzee_pirates
-				duration = 7300
-			}
+			add_treasury = 300
+			#add_country_modifier = {
+			#	name = fri_zuiderzee_pirates
+			#	duration = 7300
+			#}
+			#if = {
+			#	limit = {
+			#		
+			#	}
+			#}
+			#else = {
+			#
+			#}
+			custom_tooltip = fri_frisian_privateers_at
+			set_country_flag = unlock_frisian_naval_doctrine
 			#add country modifier 
 			#privateering efficiency
 			#looting efficiency
@@ -782,11 +792,9 @@ dom_ned_efr_group = {
 			}
 		}
 		effect = {
-			add_treasury = 500
-			add_country_modifier = {
-				name = efr_pirate_homebase
-				duration = 7300
-			}
+			add_treasury = 300
+			custom_tooltip = fri_frisian_privateers_at
+			set_country_flag = unlock_frisian_naval_doctrine
 			#add country modifier 
 			#privateering efficiency
 			#looting efficiency

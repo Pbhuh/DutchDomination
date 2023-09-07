@@ -380,7 +380,8 @@
  ned_capehorn_passed_tt: "\nIf we complete the mission while §Y[1539.GetName]§! has been charted by us,"
  ned_mauritius_passed_tt: "\nIf we complete the mission while §Y[1102.GetName]§! has been charted by us,"
  ned_hudson_bay_passed_tt: "\nIf we complete the mission while §Y[1485.GetName]§!, §Y[1487.GetName]§! and §Y[1488.GetName]§! has been charted by us, we will also gain the following reward:"
- ned_if_we_rivaled_tt: "\nIf we have §Y[HSA.GetName]§! rivaled,"
+ ned_if_we_rivaled_tt: "\nIf we have hostile relations with the hanseatic league, such as having §Y[HSA.GetName]§! rivaled,"
+ ned_hsa_friendship_tt: "\nIf we have friendly relations with the hanseatic league, by having §Y2§! members with §Y100§! opinion,"
  ned_subject_of_tt: "\nIf we are a subject of §Y[Root.Overlord.GetName]§!, the following will happen:"
  every_neighbour_province_claimed: "Gain a claim on all neighbouring provinces in the Low Countries. Currently this would claim:"
  ned_if_choose_small_netherlands_1_tt: "\nIf we choose to only reclaim the §YNorthern Netherlands§! this mission will lead us to focus on the §Yeconomy§! there."
@@ -439,6 +440,9 @@
  #NED_zilvervloot_tt: "Privateer a Treasure Fleet from any §YIberian§! nation"
  tooltip_wip: "Additional Effects §RWIP§!"
  additional_rewards_unlocked_tt: "You've unlocked additional mission rewards."
+ #swe_sca_hire_norwegian_sailors_at: "Unlock the '§YNorwegian Sailors§!' naval doctrine."
+ #swe_sca_hire_norwegian_sailors_bt: "If we have completed either §YMaritime§! or §YNaval§! ideas then we unlock the '§YNorwegian Sailors§!' naval doctrine."
+ fri_frisian_privateers_at: "Unlock the '§YFrisian Privateers§!' naval doctrine."
 
  #mission event insight
  ned_control_state_tt: "This event allows us access to different §Ymissions§! favoring §YOrangists§! or §YStatists§!"
@@ -471,6 +475,11 @@
  #
  dom_fri_westfriesland_title: "Westfriesland"
  dom_fri_westfriesland_desc: "The lands of Westfriesland have been taken over by the Hollanders for a few centuries now. It is time to return the Frisian Freedom to Westfriesland."
+ 
+ #cool new tech
+ yes_trigger_tooltip: "£yes£ The Following is true:"
+ no_trigger_tooltip: "£no£ The Following is true:" 
+ dutch_hanseatic_partners_tt: "Country is §Y[HSA.GetName]§!, §Y[BRE.GetName]§!, §Y[HAM.GetName]§!,\n            §Y[MKL.GetName]§!, §Y[WOL.GetName]§!, §Y[STE.GetName]§! \n            or is in a trade league with §Y[HSA.GetName]§!." 
  
  #################
  #Unique Missions#

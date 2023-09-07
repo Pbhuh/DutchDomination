@@ -2161,56 +2161,161 @@ dom_ned_economy_3_group = {
 		completed_by = 1500.1.1 #Decline of some Dutch Hanseatic Cities and Rise of Hollander Trade
 		
 		provinces_to_highlight = {
-			is_capital_of = HSA
+			is_capital = yes
+			owned_by = HSA
 		}
 		
 		trigger = {
-			#add opposite as well later, probably humiliate or rival hanseatic ppl
 			OR = {
-			calc_true_if = {
-				all_country = {
-					OR = {
-						tag = BRE
-						tag = HAM
-						tag = HSA
-						tag = MKL
-						tag = WOL
-						tag = STE
-						is_in_trade_league_with = HSA 
+				if = {
+					limit = {
+						calc_true_if = {
+							all_country = {
+								OR = {
+									tag = BRE
+									tag = HAM
+									tag = HSA
+									tag = MKL
+									tag = WOL
+									tag = STE
+									is_in_trade_league_with = HSA 
+								}
+								has_opinion = {
+									who = ROOT
+									value = 100
+								}
+							}
+							amount = 2
+						}
 					}
-					has_opinion = {
-						who = ROOT
-						value = 100
+					custom_trigger_tooltip = {
+						tooltip = yes_trigger_tooltip
+						#
+						#
+						#
+					}
+					calc_true_if = {
+						all_country = {
+							custom_trigger_tooltip = {
+								tooltip = dutch_hanseatic_partners_tt
+								OR = {
+									tag = BRE
+									tag = HAM
+									tag = HSA
+									tag = MKL
+									tag = WOL
+									tag = STE
+									is_in_trade_league_with = HSA 
+								}
+							}
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+						}
+						amount = 2
 					}
 				}
-				amount = 2
-			}
-			AND = {
-				is_rival = HSA				
-				custom_trigger_tooltip = {
-					tooltip = obj_humiliate_rival_tooltip
-					has_country_flag = humiliated_rival
-				}
-			}
-			HSA = {
-				OR = {
-					has_opinion_modifier = {
-						who = ROOT  
-						modifier = insulted
+				else = {
+					custom_trigger_tooltip = {
+						tooltip = no_trigger_tooltip
+						#
+						#
+						#
 					}
-					has_opinion_modifier = {
-						who = ROOT  
-						modifier = scornfully_insulted
+					calc_true_if = {
+						all_country = {
+							custom_trigger_tooltip = {
+								tooltip = dutch_hanseatic_partners_tt
+								OR = {
+									tag = BRE
+									tag = HAM
+									tag = HSA
+									tag = MKL
+									tag = WOL
+									tag = STE
+									is_in_trade_league_with = HSA 
+								}
+							}
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+						}
+						amount = 2
 					}
 				}
-			}
-			HSA = {
-				exists = no
-			}
+				if = {
+					limit = {
+						HSA = {
+							exists = yes
+						}
+					}
+					if = {
+						limit = {
+							is_rival = HSA
+							HSA = {
+								OR = {
+									has_opinion_modifier = {
+										who = ROOT  
+										modifier = insulted
+									}
+									has_opinion_modifier = {
+										who = ROOT  
+										modifier = scornfully_insulted
+									}
+								}
+							}	
+						}
+						custom_trigger_tooltip = {
+							tooltip = yes_trigger_tooltip
+							#
+							#
+							#
+						}
+						is_rival = HSA
+						HSA = {
+							OR = {
+								has_opinion_modifier = {
+									who = ROOT  
+									modifier = insulted
+								}
+								has_opinion_modifier = {
+									who = ROOT  
+									modifier = scornfully_insulted
+								}
+							}
+						}	
+					}
+					else = {
+						custom_trigger_tooltip = {
+							tooltip = no_trigger_tooltip
+							#
+							#
+							#
+						}
+						is_rival = HSA
+						HSA = {
+							OR = {
+								has_opinion_modifier = {
+									who = ROOT  
+									modifier = insulted
+								}
+								has_opinion_modifier = {
+									who = ROOT  
+									modifier = scornfully_insulted
+								}
+							}
+						}	
+					}
+				}
+				else = {
+					navy_size = 25
+				}
 			}
 		}
 		effect = {
-			add_dip_power = 100			
+			add_dip_power = 100
 			custom_tooltip = ned_if_we_rivaled_tt
 			if = {
 				limit = {
@@ -2240,6 +2345,36 @@ dom_ned_economy_3_group = {
 					months = 120
 				}
 			}
+			custom_tooltip = alternatively_tt
+			custom_tooltip = ned_hsa_friendship_tt
+			if = {
+				limit = {
+					calc_true_if = {
+						all_country = {
+							OR = {
+								tag = BRE
+								tag = HAM
+								tag = HSA
+								tag = MKL
+								tag = WOL
+								tag = STE
+								is_in_trade_league_with = HSA 
+							}
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+						}
+						amount = 2
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_treasury = 100
+				#placeholder
+			}
 			hidden_effect = {
 				if = { 
 					limit = {	
@@ -2264,6 +2399,29 @@ dom_ned_economy_3_group = {
 						type = cb_trade_conflict
 						months = 120
 					}
+				}
+				else_if = {
+					limit = {
+						calc_true_if = {
+							all_country = {
+								OR = {
+									tag = BRE
+									tag = HAM
+									tag = HSA
+									tag = MKL
+									tag = WOL
+									tag = STE
+									is_in_trade_league_with = HSA 
+								}
+								has_opinion = {
+									who = ROOT
+									value = 100
+								}
+							}
+							amount = 2
+						}
+					}
+					add_treasury = 100
 				}
 			}
 		}

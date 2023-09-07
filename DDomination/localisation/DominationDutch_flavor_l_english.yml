@@ -157,3 +157,7 @@
  string_church_name: "Church"
  string_brethren_name: "Brethren"
  anabaptist_center_of_reformation: "Center of Reformation"
+ 
+ #Naval Doctrines
+ frisian_privateers: "Frisian Privateers"
+ frisian_privateers_desc: "At the end of the era of Frisian Freedom, the naval prowess of the Frisians was a breeding ground for expert Privateers to rise up and cause havoc upon their enemies."
