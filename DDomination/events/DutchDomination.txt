@@ -2224,6 +2224,7 @@ country_event = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC tag = ZEE tag = LBG
 			tag = BUR tag = LOT
+			tag = LIE
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
