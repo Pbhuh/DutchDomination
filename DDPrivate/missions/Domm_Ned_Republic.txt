@@ -299,7 +299,11 @@ dom_ned_united_republic_slot_2_branch = {
 			}
 		}
 		effect = {
-			add_mil_power = 250
+			add_mil_power = 100
+			change_ruler_stat = {
+				stat = mil
+				amount = 2
+			}
 			if = {
 				limit = {
 					OR = {
