@@ -2458,123 +2458,123 @@ dom_ned_economy_3_group = {
 			}
 		}
 	}
-	
-	dom_ned_the_swedes = {
-		icon = mission_swedish_independence
-		required_missions = { dom_ned_nordic_lumber }
-		position = 8
-		completed_by = 1660.1.1 #Dano-Swedish War
-		
-		provinces_to_highlight = {
-			is_capital_of = SWE 
-		}
-		trigger = {
-			if = { limit = { SWE = { exists = YES } }
-				OR = {
-					AND = {
-						alliance_with = SWE				
-						4163 = {
-							owned_by = SWE
-						}
-					}
-					AND = {
-						is_rival = SWE
-						SWE = { 
-							great_power_rank = 7
-						}
-						DAN = {
-							guaranteed_by = NED
-						}
-					}
-				}
-			}
-			else = {
-				any_country = {
-					culture_group = scandinavian
-					great_power_rank = 7
-				}
-			}
-		}
-		effect = {
-			trigger_mission_award_tooltip = {
-				tooltip = ned_swedes_tt
-				trigger = alliance_with
-				triggervalue = SWE
-			}
-			tooltip = {
-				4163 = {
-					change_province_name = "Göteborg"
-					if = { limit = { ROOT = { primary_culture = dutch } }
-					change_culture = dutch
-					}
-					if = { limit = { ROOT = {primary_culture = frisian } }
-					change_culture = frisian
-					}
-					if = { limit = { ROOT = {primary_culture = flemish } }
-					change_culture = flemish
-					}
-					add_base_production = 2
-				}
-				add_country_modifier = {
-					name = ned_nordic_lumber
-					duration = -1
-				}
-			}
-			trigger_mission_award_tooltip = {
-				tooltip = ned_swedes_alt_tt
-				trigger = is_rival
-				triggervalue = SWE
-			}
-			tooltip = {
-				add_power_projection = {
-					type = mission_rewards_power_projection
-					amount = 10
-				}
-				reverse_add_opinion = {
-					who = DAN
-					modifier = guaranteed_danish_independence
-				}
-			}
-			custom_tooltip = tooltip_wip
-			hidden_effect = {
-				if = {
-					limit = {
-						alliance_with = SWE
-					}
-					4163 = {
-						change_province_name = "Göteborg"
-						if = { limit = { primary_culture = dutch } 
-						change_culture = dutch
-						}
-						if = { limit = { primary_culture = frisian } 
-						change_culture = frisian
-						}
-						if = { limit = { primary_culture = flemish } 
-						change_culture = flemish
-						}
-						add_base_production = 2
-					}
-					add_country_modifier = {
-						name = ned_nordic_lumber
-						duration = -1
-					}
-				}
-				if = {
-					limit = {
-						is_rival = SWE
-					}
-					add_power_projection = {
-						type = mission_rewards_power_projection
-						amount = 25
-					}
-					add_opinion = {
-						who = DAN
-						modifier = guaranteed_danish_independence
-					}
-				}
-			}
-		}
-	}
+	#
+	#dom_ned_the_swedes = {
+	#	icon = mission_swedish_independence
+	#	required_missions = { dom_ned_nordic_lumber }
+	#	position = 8
+	#	completed_by = 1660.1.1 #Dano-Swedish War
+	#	
+	#	provinces_to_highlight = {
+	#		is_capital_of = SWE 
+	#	}
+	#	trigger = {
+	#		if = { limit = { SWE = { exists = YES } }
+	#			OR = {
+	#				AND = {
+	#					alliance_with = SWE				
+	#					4163 = {
+	#						owned_by = SWE
+	#					}
+	#				}
+	#				AND = {
+	#					is_rival = SWE
+	#					SWE = { 
+	#						great_power_rank = 7
+	#					}
+	#					DAN = {
+	#						guaranteed_by = NED
+	#					}
+	#				}
+	#			}
+	#		}
+	#		else = {
+	#			any_country = {
+	#				culture_group = scandinavian
+	#				great_power_rank = 7
+	#			}
+	#		}
+	#	}
+	#	effect = {
+	#		trigger_mission_award_tooltip = {
+	#			tooltip = ned_swedes_tt
+	#			trigger = alliance_with
+	#			triggervalue = SWE
+	#		}
+	#		tooltip = {
+	#			4163 = {
+	#				change_province_name = "Göteborg"
+	#				if = { limit = { ROOT = { primary_culture = dutch } }
+	#				change_culture = dutch
+	#				}
+	#				if = { limit = { ROOT = {primary_culture = frisian } }
+	#				change_culture = frisian
+	#				}
+	#				if = { limit = { ROOT = {primary_culture = flemish } }
+	#				change_culture = flemish
+	#				}
+	#				add_base_production = 2
+	#			}
+	#			add_country_modifier = {
+	#				name = ned_nordic_lumber
+	#				duration = -1
+	#			}
+	#		}
+	#		trigger_mission_award_tooltip = {
+	#			tooltip = ned_swedes_alt_tt
+	#			trigger = is_rival
+	#			triggervalue = SWE
+	#		}
+	#		tooltip = {
+	#			add_power_projection = {
+	#				type = mission_rewards_power_projection
+	#				amount = 10
+	#			}
+	#			reverse_add_opinion = {
+	#				who = DAN
+	#				modifier = guaranteed_danish_independence
+	#			}
+	#		}
+	#		custom_tooltip = tooltip_wip
+	#		hidden_effect = {
+	#			if = {
+	#				limit = {
+	#					alliance_with = SWE
+	#				}
+	#				4163 = {
+	#					change_province_name = "Göteborg"
+	#					if = { limit = { primary_culture = dutch } 
+	#					change_culture = dutch
+	#					}
+	#					if = { limit = { primary_culture = frisian } 
+	#					change_culture = frisian
+	#					}
+	#					if = { limit = { primary_culture = flemish } 
+	#					change_culture = flemish
+	#					}
+	#					add_base_production = 2
+	#				}
+	#				add_country_modifier = {
+	#					name = ned_nordic_lumber
+	#					duration = -1
+	#				}
+	#			}
+	#			if = {
+	#				limit = {
+	#					is_rival = SWE
+	#				}
+	#				add_power_projection = {
+	#					type = mission_rewards_power_projection
+	#					amount = 25
+	#				}
+	#				add_opinion = {
+	#					who = DAN
+	#					modifier = guaranteed_danish_independence
+	#				}
+	#			}
+	#		}
+	#	}
+	#}
 	
 	#dom_ned_masters_of_trade = {
 	#	icon = mission_dominate_home_trade_node

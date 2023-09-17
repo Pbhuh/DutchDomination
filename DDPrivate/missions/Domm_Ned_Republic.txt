@@ -482,7 +482,7 @@ dom_ned_statists-orangist_branch_slot_2_branch = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_orangist-statist_unknown1 = {
+	dom_ned_orangist-statist_unknown3 = {
 		icon = mission_unknown_mission 
 		required_missions = { dom_ned_control_of_the_state } 
 		position = 19
@@ -498,7 +498,7 @@ dom_ned_statists-orangist_branch_slot_2_branch = {
 		}
 	}
 	
-	dom_ned_orangist-statist_unknown2 = {
+	dom_ned_orangist-statist_unknown4 = {
 		icon = mission_unknown_mission 
 		required_missions = { dom_ned_orangist-statist_unknown1 } 
 		position = 20

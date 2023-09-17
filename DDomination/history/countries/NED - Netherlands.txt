@@ -172,6 +172,8 @@ capital = 4383 #Haag
 
 1666.12.30 = { leader = { name = "Abraham Crijnssen"	type = conquistador	fire = 2	shock = 2	manuever = 3	siege = 1	death_date = 1669.1.1 } }
 
+1667.1.1 = { set_country_flag = mission_branch_america_surinam }
+
 1668.1.17 = { leader = { name = "Paulus Wirtz"		type = general	fire = 1	shock = 1	manuever = 2	siege = 0	death_date = 1675.3.26 } }
 
 1672.6.28 = {
