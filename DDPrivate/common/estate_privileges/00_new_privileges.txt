@@ -22,12 +22,12 @@ estate_peasants_frisian_freedom = {
 		OR = {
 			NOT = {
 				estate_influence = {
-					estate = estate_burghers
+					estate = estate_peasants
 					influence = 40
 				}
 			}
 			estate_loyalty = {
-				estate = estate_burghers
+				estate = estate_peasants
 				loyalty = 70
 			}
 			NOT = {
@@ -440,7 +440,7 @@ estate_peasants_advisors = {
 	can_select = { 
 		NOT = { has_estate_privilege = estate_maratha_advisor }
 		NOT = { has_estate_privilege = estate_rajput_advisor }
-		NOT = { has_estate_privilege = estate_nobles_advisor }
+		NOT = { has_estate_privilege = estate_nobles_advisors }
 	}
 	benefits = {
 		mil_advisor_cost = -0.15
@@ -830,17 +830,17 @@ estate_peasants_diet_right = {
 	}
 	on_granted = {
 		enable_estate_action = {
-			estate_action = CALL_DIET_NOBLES
+			estate_action = CALL_DIET_PEASANTS
 		}
 	}
 	on_invalid = {
 		disable_estate_action = {
-			estate_action = CALL_DIET_NOBLES
+			estate_action = CALL_DIET_PEASANTS
 		}
 	}
 	on_revoked = {
 		disable_estate_action = {
-			estate_action = CALL_DIET_NOBLES
+			estate_action = CALL_DIET_PEASANTS
 		}
 	}
 	mechanics = {
@@ -873,17 +873,17 @@ estate_peasants_force_conscription = {
 	}
 	on_granted = {
 		enable_estate_action = {
-			estate_action = DEMAND_MORE_TROOPS_NOBLES
+			estate_action = DEMAND_MORE_TROOPS_PEASANTS
 		}
 	}
 	on_revoked = {
 		disable_estate_action = {
-			estate_action = DEMAND_MORE_TROOPS_NOBLES
+			estate_action = DEMAND_MORE_TROOPS_PEASANTS
 		}
 	}
 	on_invalid = {
 		disable_estate_action = {
-			estate_action = DEMAND_MORE_TROOPS_NOBLES
+			estate_action = DEMAND_MORE_TROOPS_PEASANTS
 		}
 	}
 	conditional_modifier = {

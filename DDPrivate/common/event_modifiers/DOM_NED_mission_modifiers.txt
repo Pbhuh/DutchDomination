@@ -135,9 +135,13 @@ dom_gel_grand_dynasty = {
 }
 
 hol_straubing_heritage_mod = {
-	legitimacy = 0.1
 	diplomatic_reputation = 1
 	reasons_to_elect = 10
+}
+
+hol_king_william_mod = {
+	legitimacy = 0.1
+	diplomatic_reputation = 1
 }
 
 ned_nordic_lumber = {
@@ -225,4 +229,9 @@ brazil_tropical_wood = {
 
 columbian_coffee = {
 	global_institution_spread = 0.1 
+}
+
+dom_twente_pride = {
+	global_manpower_modifier = 0.5
+	land_morale = 0.05
 }

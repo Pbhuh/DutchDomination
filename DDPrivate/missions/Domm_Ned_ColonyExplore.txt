@@ -396,7 +396,7 @@ dom_ned_exploration_start_1_group = {
 		icon = mission_control_fur_trade #mission_iroquois_the_great_peacemaker
 		required_missions = { dom_ned_new_amsterdam }
 		#position = 12
-		completed_by = 1640.1.1
+		completed_by = 1667.1.1
 		
 		trigger = {
 			#any_ally = { 
@@ -613,13 +613,30 @@ dom_ned_exploration_start_1_surinam_group = {
 		
 		provinces_to_highlight = {
 			OR = {
-				area = suriname_area
-				area = guyana_area
+				AND = {
+					area = suriname_area
+					NOT = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					has_discovered = yes
+				}
+				AND = {
+					OR = {
+					area = suriname_area
+					area = guyana_area
+					}
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						development_in_provinces = {
+							value = 30
+							OR = {
+								area = suriname_area
+								area = guyana_area
+							}
+						}
+					}
+				}
 			}
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			has_discovered = yes
 		}
 		
 		trigger = { 
@@ -656,7 +673,7 @@ dom_ned_exploration_start_1_surinam_group = {
 		icon = mission_caribbean_cn #mission_pol_develop_countryside # mission_iberian_conquistador #mission_son_own_develop_clothes_and_salt
 		required_missions = { dom_ned_develop_surinam }
 		#position = 13
-		completed_by = 1660.1.1
+		#completed_by = 1660.1.1
 		
 		#provinces_to_highlight = {
 		#	province_id = 1975

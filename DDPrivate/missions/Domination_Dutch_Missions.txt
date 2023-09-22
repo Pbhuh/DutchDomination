@@ -1037,8 +1037,539 @@ dom_ned_fla_reconquest_group = {
 	}
 }
 
-dom_ned_economy_3_group = {
-	slot = 3
+dom_ned_big_small_slot2_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = EFR
+			tag = GRN
+			tag = IJS
+			tag = VOC
+			tag = ZEE
+			tag = LBG
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
+		}
+		NOT = {
+			was_tag = BRB
+			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
+			was_tag = BUR
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		NOT = { has_country_flag = mission_branch_conquest_small }
+		NOT = { has_country_flag = mission_branch_conquest_large }
+		NOT = { has_country_flag = EFR_join_germany }
+	}
+	has_country_shield = yes
+		
+	dom_ned_further_urbanization = {
+		icon = mission_early_game_buildings
+		required_missions = { dom_ned_mission_unknown1 }
+		position = 4
+		
+		provinces_to_highlight = {
+			owned_by = ROOT
+			region = low_countries_region
+			NOT = { development = 15 }
+		}
+		
+		trigger = {
+			NOT = {
+				any_owned_province = {
+					region = low_countries_region
+					NOT = { development = 15 }
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = fla_prosperous_burghers
+				duration = 7300
+			}
+		}
+		ai_weight = {
+			factor = 500	#Tall
+		}
+	}
+	
+	dom_ned_commercial_infrastructure = {
+		icon = mission_hanseatic_city
+		required_missions = { dom_ned_further_urbanization }
+		position = 5
+		
+		provinces_to_highlight = {
+			owned_by = ROOT
+			region = low_countries_region
+			OR = {
+				has_trade_building_trigger = no
+				has_production_building_trigger = no
+				has_tax_building_trigger = no
+			}
+		}
+		
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = fla_commercial_infrastructure_tt
+				NOT = {
+					any_owned_province = {
+						region = low_countries_region
+						OR = {
+							has_trade_building_trigger = no
+							has_production_building_trigger = no
+							has_tax_building_trigger = no
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			add_dip_power = 100
+			add_adm_power = 100
+		}
+		ai_weight = {
+			factor = 500	#Tall
+		}
+	}
+	
+	#fla_flemish_cloth = {
+	#	icon = mission_have_manufactories
+	#	required_missions = { fla_commercial_infrastructure }
+	#	position = 4
+	#	
+	#	provinces_to_highlight = {
+	#		owned_by = ROOT
+	#		region = low_countries_region
+	#		has_manufactory_trigger = no
+	#	}
+	#	
+	#	trigger = {
+	#		custom_trigger_tooltip = {
+	#			tooltip = fla_flemish_cloth_trigger_tooltip
+	#			NOT = {
+	#				any_owned_province = {
+	#					region = low_countries_region
+	#					has_manufactory_trigger = no
+	#				}
+	#			}
+	#		}
+	#	}
+	#	effect = {
+	#		add_country_modifier = {
+	#			name = "proto_industrialization"
+	#			duration = 9125
+	#		}
+	#		add_years_of_income = 1.5
+	#	}
+	#	ai_weight = {
+	#		factor = 500	#Tall
+	#	}
+	#}
+}
+
+dom_ned_big_slot2_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = EFR
+			tag = GRN
+			tag = IJS
+			tag = VOC
+			tag = ZEE
+			tag = LBG
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
+		}
+		NOT = {
+			was_tag = BRB
+			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
+			was_tag = BUR
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = mission_branch_conquest_large
+		NOT = { has_country_flag = EFR_join_germany }
+	}
+	has_country_shield = yes
+	
+	dom_ned_further_urbanization_1 = {
+		icon = mission_early_game_buildings
+		required_missions = { dom_ned_lowlands_two }
+		position = 4
+				
+		trigger = {
+			total_development = 500
+		}
+		effect = {
+			add_country_modifier = {
+				name = ned_big_prosperous_burghers
+				duration = 7300
+			}
+		}
+		ai_weight = {
+			factor = 500	#Tall
+		}
+	}
+	
+	dom_ned_commercial_infrastructure_1 = {
+		icon = mission_hanseatic_city
+		required_missions = { dom_ned_further_urbanization_1 }
+		position = 5
+				
+		trigger = {
+			marketplace = 10
+			temple = 10
+			workshop = 10
+		}
+		effect = {
+			add_dip_power = 100
+			add_adm_power = 100
+		}
+		ai_weight = {
+			factor = 500	#Tall
+		}
+	}
+	
+	#fla_flemish_cloth = {
+	#	icon = mission_have_manufactories
+	#	required_missions = { fla_commercial_infrastructure }
+	#	position = 4
+	#	
+	#	provinces_to_highlight = {
+	#		owned_by = ROOT
+	#		region = low_countries_region
+	#		has_manufactory_trigger = no
+	#	}
+	#	
+	#	trigger = {
+	#		custom_trigger_tooltip = {
+	#			tooltip = fla_flemish_cloth_trigger_tooltip
+	#			NOT = {
+	#				any_owned_province = {
+	#					region = low_countries_region
+	#					has_manufactory_trigger = no
+	#				}
+	#			}
+	#		}
+	#	}
+	#	effect = {
+	#		add_country_modifier = {
+	#			name = "proto_industrialization"
+	#			duration = 9125
+	#		}
+	#		add_years_of_income = 1.5
+	#	}
+	#	ai_weight = {
+	#		factor = 500	#Tall
+	#	}
+	#}
+}
+
+dom_ned_small_slot2_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = EFR
+			tag = GRN
+			tag = IJS
+			tag = ZEE
+			tag = LBG
+			tag = VOC
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
+		}
+		NOT = {
+			was_tag = BRB
+			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
+			was_tag = BUR
+		}
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = dom_ned_modded_missions
+		has_country_flag = mission_branch_conquest_small
+		NOT = { has_country_flag = EFR_join_germany }
+	}
+	has_country_shield = yes
+	
+	dom_ned_further_urbanization_2 = {
+		icon = mission_early_game_buildings
+		required_missions = { dom_ned_lowlands_two_small }
+		position = 4
+		
+		provinces_to_highlight = {
+			owned_by = ROOT
+			region = low_countries_region
+			NOT = { development = 20 }
+		}
+		
+		trigger = {
+			NOT = {
+				any_owned_province = {
+					region = low_countries_region
+					NOT = { development = 20 }
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = fla_prosperous_burghers
+				duration = 7300
+			}
+		}
+		ai_weight = {
+			factor = 500	#Tall
+		}
+	}
+	
+	dom_ned_commercial_infrastructure_2 = {
+		icon = mission_hanseatic_city
+		required_missions = { dom_ned_further_urbanization_2 }
+		position = 5
+		
+		provinces_to_highlight = {
+			owned_by = ROOT
+			region = low_countries_region
+			OR = {
+				has_trade_building_trigger = no
+				has_production_building_trigger = no
+				has_tax_building_trigger = no
+			}
+		}
+		
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = fla_commercial_infrastructure_tt
+				NOT = {
+					any_owned_province = {
+						region = low_countries_region
+						OR = {
+							has_trade_building_trigger = no
+							has_production_building_trigger = no
+							has_tax_building_trigger = no
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			add_dip_power = 100
+			add_adm_power = 100
+		}
+		ai_weight = {
+			factor = 500	#Tall
+		}
+	}
+	
+	#fla_flemish_cloth = {
+	#	icon = mission_have_manufactories
+	#	required_missions = { fla_commercial_infrastructure }
+	#	position = 4
+	#	
+	#	provinces_to_highlight = {
+	#		owned_by = ROOT
+	#		region = low_countries_region
+	#		has_manufactory_trigger = no
+	#	}
+	#	
+	#	trigger = {
+	#		custom_trigger_tooltip = {
+	#			tooltip = fla_flemish_cloth_trigger_tooltip
+	#			NOT = {
+	#				any_owned_province = {
+	#					region = low_countries_region
+	#					has_manufactory_trigger = no
+	#				}
+	#			}
+	#		}
+	#	}
+	#	effect = {
+	#		add_country_modifier = {
+	#			name = "proto_industrialization"
+	#			duration = 9125
+	#		}
+	#		add_years_of_income = 1.5
+	#	}
+	#	ai_weight = {
+	#		factor = 500	#Tall
+	#	}
+	#}
+}
+
+dom_ned_brb_fla_slot2_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = FLA
+			tag = BRB
+			tag = HAI
+			tag = LUX
+			AND = {
+				tag = NED
+				OR = {
+					was_tag = FLA
+					was_tag = BRB
+					was_tag = HAI
+					was_tag = LUX
+				}
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_fla_further_urbanization = {
+		icon = mission_early_game_buildings
+		required_missions = { dom_fla_lowlands_two }
+		position = 4
+		
+		provinces_to_highlight = {
+			owned_by = ROOT
+			region = low_countries_region
+			NOT = { development = 20 }
+		}
+		
+		trigger = {
+			NOT = {
+				any_owned_province = {
+					region = low_countries_region
+					NOT = { development = 20 }
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = fla_prosperous_burghers
+				duration = 7300
+			}
+		}
+		ai_weight = {
+			factor = 500	#Tall
+		}
+	}
+	
+	dom_fla_commercial_infrastructure = {
+		icon = mission_hanseatic_city
+		required_missions = { dom_fla_further_urbanization }
+		position = 5
+		
+		provinces_to_highlight = {
+			owned_by = ROOT
+			region = low_countries_region
+			OR = {
+				has_trade_building_trigger = no
+				has_production_building_trigger = no
+				has_tax_building_trigger = no
+			}
+		}
+		
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = fla_commercial_infrastructure_tt
+				NOT = {
+					any_owned_province = {
+						region = low_countries_region
+						OR = {
+							has_trade_building_trigger = no
+							has_production_building_trigger = no
+							has_tax_building_trigger = no
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			add_dip_power = 100
+			add_adm_power = 100
+		}
+		ai_weight = {
+			factor = 500	#Tall
+		}
+	}
+	
+	#fla_flemish_cloth = {
+	#	icon = mission_have_manufactories
+	#	required_missions = { fla_commercial_infrastructure }
+	#	position = 4
+	#	
+	#	provinces_to_highlight = {
+	#		owned_by = ROOT
+	#		region = low_countries_region
+	#		has_manufactory_trigger = no
+	#	}
+	#	
+	#	trigger = {
+	#		custom_trigger_tooltip = {
+	#			tooltip = fla_flemish_cloth_trigger_tooltip
+	#			NOT = {
+	#				any_owned_province = {
+	#					region = low_countries_region
+	#					has_manufactory_trigger = no
+	#				}
+	#			}
+	#		}
+	#	}
+	#	effect = {
+	#		add_country_modifier = {
+	#			name = "proto_industrialization"
+	#			duration = 9125
+	#		}
+	#		add_years_of_income = 1.5
+	#	}
+	#	ai_weight = {
+	#		factor = 500	#Tall
+	#	}
+	#}
+}
+
+dom_ned_economy_1_group = {
+	slot = 1
 	generic = no
 	ai = yes
 	potential = {
@@ -1057,51 +1588,57 @@ dom_ned_economy_3_group = {
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
-
-	dom_ned_dutch_cartography = {
-		icon = mission_sail_to_the_east_indies
+		
+	dom_ned_fund_artists = {
+		icon = commission_the_mona_lisa #mission_gujarati_textiles
 		required_missions = { dom_ned_dutch_university }
-		position = 5
+		position = 7
 		#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
 		
 		trigger = {
-			#OR = {
-				#
-			#}
-			has_idea = quest_for_the_new_world
-			navigator = 2
+			artist = 4
+			monthly_income = 100
 		}
 		effect = {
-			#add_explorer
-			if = {
-				limit = {
-					NOT = { advisor_exists = 887 }
-				}			
-				define_advisor = {
-					type = navigator
-					name = "Mercator"
-					culture = flemish
-					discount = yes
-					skill = 2
-					#location = 92 #Brabant
-				}
-				
-				#define_explorer = {
-				#	name = "Willem Barentsz"
-				#	fire = 4
-				#	shock = 2
-				#	manuever = 5
-				#}
-			}			
-			add_country_modifier = { #colonial range
-				name = "the_unknown_frontier"
-				duration = 5475
-			}
+			custom_tooltip = ned_artist_option_tt
+			#hidden_effect = {
+			set_country_flag = dutch_comission_art_decision_true
+
+
+		
+			#define_advisor = {
+			#	type = artist
+			#	name = "Johannes Vermeer"
+			#	culture = dutch
+			#	discount = yes
+			#	skill = 4
+			#	#location = 92 #Brabant
+			#}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
 		}
 	}
+	
+	#dom_ned_secure_art_supplies = {
+	#	icon = mission_gujarati_textiles
+	#	required_missions = { dom_ned_fund_artists }
+	#	position = 7
+	#	#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
+	#	
+	#	trigger = {
+	#		trading_part = {
+	#			trade_goods = dyes
+	#			value = 0.05
+	#		}
+	#	}
+	#	effect = {
+	#		
+	#	}
+	#	ai_weight = {
+	#		factor = 500	#Historical mission
+	#	}
+	#}
 	
 	#dom_ned_find_spice_islands = { #Route to the Spice Islands
 	#	icon = mission_look_west
@@ -1180,7 +1717,7 @@ dom_ned_economy_3_group = {
 }
 
 dom_ned_economy_2_group = {
-	slot = 4
+	slot = 2
 	generic = no
 	ai = yes
 	potential = {
@@ -1202,8 +1739,8 @@ dom_ned_economy_2_group = {
 	
 	dom_ned_dutch_university = {
 		icon = leiden_university
-		required_missions = { }
-		position = 4
+		required_missions = { dom_ned_economy_start_mission }
+		position = 6
 		completed_by = 1575.1.1
 		provinces_to_highlight = {
 			#OR = {
@@ -1318,57 +1855,94 @@ dom_ned_economy_2_group = {
 		}
 	}
 	
-	dom_ned_fund_artists = {
-		icon = commission_the_mona_lisa #mission_gujarati_textiles
+	dom_ned_dutch_cartography = {
+		icon = mission_sail_to_the_east_indies
 		required_missions = { dom_ned_dutch_university }
-		position = 5
+		position = 7
 		#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
 		
 		trigger = {
-			artist = 4
-			monthly_income = 100
+			#OR = {
+				#
+			#}
+			has_idea = quest_for_the_new_world
+			navigator = 2
 		}
 		effect = {
-			custom_tooltip = ned_artist_option_tt
-			#hidden_effect = {
-			set_country_flag = dutch_comission_art_decision_true
-
-
-		
-			#define_advisor = {
-			#	type = artist
-			#	name = "Johannes Vermeer"
-			#	culture = dutch
-			#	discount = yes
-			#	skill = 4
-			#	#location = 92 #Brabant
-			#}
+			#add_explorer
+			if = {
+				limit = {
+					NOT = { advisor_exists = 887 }
+				}			
+				define_advisor = {
+					type = navigator
+					name = "Mercator"
+					culture = flemish
+					discount = yes
+					skill = 2
+					#location = 92 #Brabant
+				}
+				
+				#define_explorer = {
+				#	name = "Willem Barentsz"
+				#	fire = 4
+				#	shock = 2
+				#	manuever = 5
+				#}
+			}			
+			add_country_modifier = { #colonial range
+				name = "por_brazil_colonial"
+				duration = 5475
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
 		}
 	}
 	
-	dom_ned_secure_art_supplies = {
-		icon = mission_gujarati_textiles
-		required_missions = { dom_ned_fund_artists }
-		position = 6
-		#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
-		
-		trigger = {
-			trading_part = {
-				trade_goods = dyes
-				value = 0.05
-			}
-		}
-		effect = {
-			custom_tooltip = ned_artist_cheaper_tt
-			set_country_flag = ned_artist_cheaper
-		}
-		ai_weight = {
-			factor = 500	#Historical mission
-		}
-	}
+	#dom_ned_delfts_blauw = {
+	#	icon = qng_high_qing_era
+	#	required_missions = { dom_ned_fund_artists }
+	#	position = 7
+	#	#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
+	#	
+	#	provinces_to_highlight = {
+	#		province_id = 4383
+	#		NOT = {
+	#			country_or_non_sovereign_subject_holds = ROOT
+	#		}
+	#		NOT = {
+	#			base_production = 8
+	#		}
+	#		NOT = {
+	#			has_manufactory_trigger = yes					
+	#		}
+	#	}
+	#	
+	#	trigger = {
+	#		4383 = {
+	#			country_or_non_sovereign_subject_holds = ROOT
+	#		}
+	#		4383 = {
+	#			base_production = 8
+	#		}
+	#		4383 = {
+	#			has_manufactory_trigger = yes
+	#		}
+	#	}
+	#	effect = {
+	#		4383 = {
+	#			change_trade_goods = chinaware
+	#			add_province_modifier = {
+	#				name = delfts_blauw_mod
+	#				duration = -1
+	#			}
+	#		}
+	#	}
+	#	ai_weight = {
+	#		factor = 500	#Historical mission
+	#	}
+	#}
 	
 	#dom_ned_find_spice_islands = { #Route to the Spice Islands
 	#	icon = mission_look_west
@@ -1446,6 +2020,708 @@ dom_ned_economy_2_group = {
 	#}
 }
 
+dom_ned_economy_3_group = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = LBG tag = ZEE tag = HAI tag = LUX tag = VOC
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_ned_economy_start_mission = {
+		icon = mission_entrepot_of_india
+		required_missions = { }
+		position = 5
+		completed_by = 1500.1.1 #DEFAULT DATE
+
+		provinces_to_highlight = {
+			if = { 
+				limit = {
+					ROOT = {
+					OR = {
+						tag = FLA tag = BRB tag = HAI tag = LUX 
+						AND = {
+							tag = NED
+							OR = {
+								was_tag = FLA was_tag = BRB was_tag = HAI was_tag = LUX
+							}
+						}
+					}
+					}
+				}
+				trade_goods = cloth
+				has_discovered = ROOT
+			}
+			if = {
+				limit = {
+					ROOT = {
+					OR = {
+						tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = IJS tag = VOC
+					}
+					NOT = {
+						was_tag = BRB was_tag = FLA was_tag = HAI was_tag = LUX
+					}
+					}
+				}
+				trade_goods = livestock
+				has_discovered = ROOT
+			}
+		}
+
+		trigger = {
+			if = { 
+				limit = {
+					OR = {
+						tag = FLA tag = BRB tag = HAI tag = LUX 
+						AND = {
+							tag = NED
+							OR = {
+								was_tag = FLA was_tag = BRB was_tag = HAI was_tag = LUX
+							}
+						}
+					}
+				}
+				cloth = 2 marketplace = 2
+			}
+			if = {
+				limit = {
+					OR = {
+						tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = IJS tag = VOC
+					}
+					NOT = {
+						was_tag = BRB was_tag = FLA was_tag = HAI was_tag = LUX
+					}
+				}
+				livestock = 1 marketplace = 2
+			}
+		}
+
+		effect = { 
+			if = { 
+				limit = {
+					OR = {
+						tag = FLA tag = BRB tag = HAI tag = LUX 
+						AND = {
+							tag = NED
+							OR = {
+								was_tag = FLA was_tag = BRB was_tag = HAI was_tag = LUX
+							}
+						}
+					}
+				}
+				add_mercantilism = 2
+				1269 = {
+					add_trade_modifier = {
+						who = ROOT
+						duration = 9125
+						power = 25
+						key = STRONG_MERCHANTS
+					}
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = IJS tag = VOC
+					}
+					NOT = {
+						was_tag = BRB was_tag = FLA was_tag = HAI was_tag = LUX
+					}
+				}
+				add_mercantilism = 2
+				45 = {
+					add_trade_modifier = {
+						who = ROOT
+						duration = 9125
+						power = 25
+						key = STRONG_MERCHANTS
+					}
+				}
+			}
+		}
+	}
+	
+	dom_ned_hanseatic_relations = { #Holland-Wendish Wars or just any dutch city being part of the hansa league
+		icon = mission_rb_hanseatic_east
+		required_missions = { dom_ned_economy_start_mission }
+		position = 6
+		completed_by = 1500.1.1 #Decline of some Dutch Hanseatic Cities and Rise of Hollander Trade
+		
+		provinces_to_highlight = {
+			is_capital = yes
+			owned_by = HSA
+		}
+		
+		trigger = {
+			OR = {
+				if = {
+					limit = {
+						calc_true_if = {
+							all_country = {
+								OR = {
+									tag = BRE
+									tag = HAM
+									tag = HSA
+									tag = MKL
+									tag = WOL
+									tag = STE
+									is_in_trade_league_with = HSA 
+								}
+								has_opinion = {
+									who = ROOT
+									value = 100
+								}
+							}
+							amount = 2
+						}
+					}
+					custom_trigger_tooltip = {
+						tooltip = yes_trigger_tooltip
+						#
+						#
+						#
+					}
+					calc_true_if = {
+						all_country = {
+							custom_trigger_tooltip = {
+								tooltip = dutch_hanseatic_partners_tt
+								OR = {
+									tag = BRE
+									tag = HAM
+									tag = HSA
+									tag = MKL
+									tag = WOL
+									tag = STE
+									is_in_trade_league_with = HSA 
+								}
+							}
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+						}
+						amount = 2
+					}
+				}
+				else = {
+					custom_trigger_tooltip = {
+						tooltip = no_trigger_tooltip
+						#
+						#
+						#
+					}
+					calc_true_if = {
+						all_country = {
+							custom_trigger_tooltip = {
+								tooltip = dutch_hanseatic_partners_tt
+								OR = {
+									tag = BRE
+									tag = HAM
+									tag = HSA
+									tag = MKL
+									tag = WOL
+									tag = STE
+									is_in_trade_league_with = HSA 
+								}
+							}
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+						}
+						amount = 2
+					}
+				}
+				if = {
+					limit = {
+						HSA = {
+							exists = yes
+						}
+					}
+					if = {
+						limit = {
+							is_rival = HSA
+							HSA = {
+								OR = {
+									has_opinion_modifier = {
+										who = ROOT  
+										modifier = insulted
+									}
+									has_opinion_modifier = {
+										who = ROOT  
+										modifier = scornfully_insulted
+									}
+								}
+							}	
+						}
+						custom_trigger_tooltip = {
+							tooltip = yes_trigger_tooltip
+							#
+							#
+							#
+						}
+						is_rival = HSA
+						HSA = {
+							OR = {
+								has_opinion_modifier = {
+									who = ROOT  
+									modifier = insulted
+								}
+								has_opinion_modifier = {
+									who = ROOT  
+									modifier = scornfully_insulted
+								}
+							}
+						}	
+					}
+					else = {
+						custom_trigger_tooltip = {
+							tooltip = no_trigger_tooltip
+							#
+							#
+							#
+						}
+						is_rival = HSA
+						HSA = {
+							OR = {
+								has_opinion_modifier = {
+									who = ROOT  
+									modifier = insulted
+								}
+								has_opinion_modifier = {
+									who = ROOT  
+									modifier = scornfully_insulted
+								}
+							}
+						}	
+					}
+				}
+				else = {
+					navy_size = 25
+				}
+			}
+		}
+		effect = {
+			add_dip_power = 100
+			custom_tooltip = ned_if_we_rivaled_tt
+			if = {
+				limit = {
+					OR = {
+						HSA = {
+							OR = {
+								has_opinion_modifier = {
+									who = ROOT  
+									modifier = insulted
+								}
+								has_opinion_modifier = {
+									who = ROOT  
+									modifier = scornfully_insulted
+								}
+							}
+						}
+						is_rival = HSA
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_casus_belli = {
+					target = HSA
+					type = cb_trade_conflict
+					months = 120
+				}
+			}
+			custom_tooltip = alternatively_tt
+			custom_tooltip = ned_hsa_friendship_tt
+			if = {
+				limit = {
+					calc_true_if = {
+						all_country = {
+							OR = {
+								tag = BRE
+								tag = HAM
+								tag = HSA
+								tag = MKL
+								tag = WOL
+								tag = STE
+								is_in_trade_league_with = HSA 
+							}
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+						}
+						amount = 2
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_treasury = 100
+				#placeholder
+			}
+			hidden_effect = {
+				if = { 
+					limit = {	
+						OR = {
+						HSA = {
+							OR = {
+								has_opinion_modifier = {
+									who = ROOT  
+									modifier = insulted
+								}
+								has_opinion_modifier = {
+									who = ROOT  
+									modifier = scornfully_insulted
+								}
+							}
+						}
+						is_rival = HSA
+						}
+					}
+					add_casus_belli = {
+						target = HSA
+						type = cb_trade_conflict
+						months = 120
+					}
+				}
+				else_if = {
+					limit = {
+						calc_true_if = {
+							all_country = {
+								OR = {
+									tag = BRE
+									tag = HAM
+									tag = HSA
+									tag = MKL
+									tag = WOL
+									tag = STE
+									is_in_trade_league_with = HSA 
+								}
+								has_opinion = {
+									who = ROOT
+									value = 100
+								}
+							}
+							amount = 2
+						}
+					}
+					add_treasury = 100
+				}
+			}
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	dom_ned_nordic_lumber = {
+		icon = mission_conquer_norway
+		required_missions = { dom_ned_hanseatic_relations }
+		position = 7
+		completed_by = 1550.1.1
+		
+		#provinces_to_highlight = {
+		#	province_id = 1975
+		#}
+		trigger = {
+			1975 = {
+				trade_share = {
+					country = ROOT
+					share = 15
+				}
+			}
+			trading_part = {
+				trade_goods = naval_supplies
+				value = 0.03
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = ned_nordic_lumber
+				duration = 7300
+			}
+		}
+	}
+	#
+	#dom_ned_the_swedes = {
+	#	icon = mission_swedish_independence
+	#	required_missions = { dom_ned_nordic_lumber }
+	#	position = 8
+	#	completed_by = 1660.1.1 #Dano-Swedish War
+	#	
+	#	provinces_to_highlight = {
+	#		is_capital_of = SWE 
+	#	}
+	#	trigger = {
+	#		if = { limit = { SWE = { exists = YES } }
+	#			OR = {
+	#				AND = {
+	#					alliance_with = SWE				
+	#					4163 = {
+	#						owned_by = SWE
+	#					}
+	#				}
+	#				AND = {
+	#					is_rival = SWE
+	#					SWE = { 
+	#						great_power_rank = 7
+	#					}
+	#					DAN = {
+	#						guaranteed_by = NED
+	#					}
+	#				}
+	#			}
+	#		}
+	#		else = {
+	#			any_country = {
+	#				culture_group = scandinavian
+	#				great_power_rank = 7
+	#			}
+	#		}
+	#	}
+	#	effect = {
+	#		trigger_mission_award_tooltip = {
+	#			tooltip = ned_swedes_tt
+	#			trigger = alliance_with
+	#			triggervalue = SWE
+	#		}
+	#		tooltip = {
+	#			4163 = {
+	#				change_province_name = "Göteborg"
+	#				if = { limit = { ROOT = { primary_culture = dutch } }
+	#				change_culture = dutch
+	#				}
+	#				if = { limit = { ROOT = {primary_culture = frisian } }
+	#				change_culture = frisian
+	#				}
+	#				if = { limit = { ROOT = {primary_culture = flemish } }
+	#				change_culture = flemish
+	#				}
+	#				add_base_production = 2
+	#			}
+	#			add_country_modifier = {
+	#				name = ned_nordic_lumber
+	#				duration = -1
+	#			}
+	#		}
+	#		trigger_mission_award_tooltip = {
+	#			tooltip = ned_swedes_alt_tt
+	#			trigger = is_rival
+	#			triggervalue = SWE
+	#		}
+	#		tooltip = {
+	#			add_power_projection = {
+	#				type = mission_rewards_power_projection
+	#				amount = 10
+	#			}
+	#			reverse_add_opinion = {
+	#				who = DAN
+	#				modifier = guaranteed_danish_independence
+	#			}
+	#		}
+	#		custom_tooltip = tooltip_wip
+	#		hidden_effect = {
+	#			if = {
+	#				limit = {
+	#					alliance_with = SWE
+	#				}
+	#				4163 = {
+	#					change_province_name = "Göteborg"
+	#					if = { limit = { primary_culture = dutch } 
+	#					change_culture = dutch
+	#					}
+	#					if = { limit = { primary_culture = frisian } 
+	#					change_culture = frisian
+	#					}
+	#					if = { limit = { primary_culture = flemish } 
+	#					change_culture = flemish
+	#					}
+	#					add_base_production = 2
+	#				}
+	#				add_country_modifier = {
+	#					name = ned_nordic_lumber
+	#					duration = -1
+	#				}
+	#			}
+	#			if = {
+	#				limit = {
+	#					is_rival = SWE
+	#				}
+	#				add_power_projection = {
+	#					type = mission_rewards_power_projection
+	#					amount = 25
+	#				}
+	#				add_opinion = {
+	#					who = DAN
+	#					modifier = guaranteed_danish_independence
+	#				}
+	#			}
+	#		}
+	#	}
+	#}
+	
+	#dom_ned_masters_of_trade = {
+	#	icon = mission_dominate_home_trade_node
+	#	required_missions = { dom_ned_secure_art_supplies dom_ned_delfts_blauw dom_ned_the_swedes }
+	#	position = 9
+	#	
+	#	trigger = {
+	#		calc_true_if = {
+	#			all_trade_node = {
+	#				custom_trigger_tooltip = {
+	#					tooltip = strongest_trade_power_tt
+	#					is_strongest_trade_power = ROOT
+	#				}
+	#			}
+	#			amount = 5
+	#		}
+	#	}
+	#	effect = {
+	#	}
+	#}
+}
+
+dom_ned_economy_4_group = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = EFR
+			tag = GRN
+			tag = IJS
+			tag = VOC
+			tag = ZEE
+			tag = LBG
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
+		}
+		NOT = {
+			was_tag = BRB
+			was_tag = FLA
+			was_tag = HAI
+			was_tag = LUX
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_ned_moedernegotie = {
+		icon = support_the_bulk_trades
+		required_missions = { dom_ned_hanseatic_relations }
+		position = 7
+		completed_by = 1550.1.1
+		
+		provinces_to_highlight = {
+			province_id = 45
+		}
+		trigger = {
+			45 = {
+				trade_share = {
+					country = ROOT
+					share = 15
+				}
+			}
+			trading_part = {
+				trade_goods = grain
+				value = 0.025
+			}
+		}
+		effect = {
+			#add_power_projection = 10
+			if = {
+				limit = { 
+					capital_scope = {
+						province_has_center_of_trade_of_level = 1
+					}
+				}
+				capital_scope = {
+					add_center_of_trade_level = 1
+				}
+				add_treasury = 100				
+			}
+			else = {
+				custom_tooltip = moedernegotie_tt
+				if = {
+					limit = {
+						num_of_centers_of_trade = 1
+					}
+					custom_tooltip = BONUS_REWARD_YES
+				}
+				else = { custom_tooltip = BONUS_REWARD_NO }
+				tooltip = {
+					add_treasury = 200
+				}
+				if = {
+					limit = {
+						any_owned_province = {
+							province_has_center_of_trade_of_level = 1
+							culture = ROOT
+						}
+					}
+					random_owned_province = {
+						limit = {
+							province_has_center_of_trade_of_level = 1
+							culture = ROOT
+						}
+						add_center_of_trade_level = 1
+					}
+				}
+				else = {
+					random_owned_province = {
+						limit = {
+							province_has_center_of_trade_of_level = 1
+						}
+						add_center_of_trade_level = 1
+					}
+				}
+				custom_tooltip = mission_alternatively_tt
+				tooltip = {
+					add_treasury = 500
+				}
+				hidden_effect = {
+				if = {
+					limit = {
+						NOT = { 
+						num_of_centers_of_trade = 1
+						}
+					}
+					add_treasury = 350
+				}
+				}
+			}
+		}
+	}
+}
+
 fla_economy_4_branch = {
 	slot = 4
 	generic = no
@@ -1470,7 +2746,6 @@ fla_economy_4_branch = {
 				}
 			}
 		}
-		always = no
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -1623,7 +2898,7 @@ dom_ned_naval_4_branch = {
 	dom_ned_five_admiralities = {
 		icon = imperial_navy
 		required_missions = { dom_ned_sea_beggars }
-		position = 7
+		position = 8
 		
 		provinces_to_highlight = {
 			OR = {
@@ -1700,7 +2975,7 @@ dom_ned_naval_5_branch = {
 	dom_ned_build_up_navy = {
 		icon = mission_rb_scottish_north_sea_trade
 		required_missions = { }
-		position = 4
+		position = 5
 		completed_by = 1480.1.1 #random date
 		
 		trigger = {
@@ -1722,7 +2997,7 @@ dom_ned_naval_5_branch = {
 	dom_ned_fluyt = { #
 		icon = mission_entrepot_of_india
 		required_missions = { dom_ned_build_up_navy }
-		position = 5
+		position = 6
 	
 		trigger = {
 			num_of_light_ship = 16
@@ -1749,7 +3024,7 @@ dom_ned_naval_5_branch = {
 	dom_ned_sea_beggars = {
 		icon = mission_pirate_fleet
 		required_missions = { dom_ned_fluyt }
-		position = 6
+		position = 7
 		completed_by = 1566.1.1
 		
 		trigger = { #check for war or something
@@ -1809,7 +3084,7 @@ dom_ned_naval_5_branch = {
 	dom_ned_zeemacht = {
 		icon = challenge_spanish_power
 		required_missions = { dom_ned_sea_beggars }
-		position = 7
+		position = 8
 		
 		trigger = {
 			OR = {

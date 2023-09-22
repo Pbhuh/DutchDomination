@@ -27,12 +27,16 @@
  IJS: "Overijssel"
  IJS_ADJ: "Overijsseler"
  VOC: "Vereenigde Oostindische Compagnie"
- VOC_ADJ: "Vereenigde Oostindische Compagnie"
+ VOC_ADJ: "Oostindisch"
  ZEE: "Zeeland"
  ZEE_ADJ: "Zeelandic"
+ LOO: "Loon"
+ LOO_ADJ: "Loonian"
  
  #RENAMES
  MAGNA_FRISIA: "Magna Frisia"
  MAGNA_FRISIA_ADJ: "Frisian"
  OVERSTICHT: "Oversticht"
  OVERSTICHT_ADJ: "Overstichtse"
+ REPUBLIC_OF_LIEGE: "Republic of Liège"
+ REPUBLIC_OF_LIEGE_ADJ: "Liègian"

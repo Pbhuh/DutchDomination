@@ -1004,11 +1004,11 @@ country_event = { #The Eedverbond Mission
 		if = {
 			limit = {
 				any_owned_province = {
-					is_core = LUX	
+					is_core = ARS
 				}
 			}
-			release = LUX
-			create_union = LUX
+			release = ARS
+			create_union = ARS
 		}
 		if = {
 			limit = {
@@ -2038,23 +2038,15 @@ country_event = { #Charismatic Anabaptist Uprisings
 			owns_core_province = 97
 			owns_core_province = 100
 		}
+		always = no
 	}
 	
 	fire_only_once = yes
 	
 	mean_time_to_happen = {
-		months = 120 #10 years?
+		months = 36 #3 years?
 	}
-	
-	immediate = {
 		
-		#add_reform_center = anabaptist 
-		random_owned_province = {
-			change_religion = anabaptist
-			add_reform_center = anabaptist 
-		}
-	}
-	
 	option = {
 		name = "dutch_domination.26.a"
 		ai_chance = { factor = 1 }
@@ -2075,36 +2067,6 @@ country_event = { #Charismatic Anabaptist Uprisings
 				100 = {
 					change_religion = anabaptist
 					add_reform_center = anabaptist 
-				}
-				modifier = {
-					NOT = {
-						owns_core_province = 100
-					}
-					factor = 0
-				}
-			}
-		}
-	}
-	option = {
-		name = "dutch_domination.26.a"
-		ai_chance = { factor = 1 }
-		random_list = {
-			1 = {
-				97 = {
-					change_religion = reformed
-					add_reform_center = reformed 
-				}
-				modifier = {
-					NOT = {
-						owns_core_province = 97
-					}
-					factor = 0
-				}
-			}
-			1 = {
-				100 = {
-					change_religion = reformed
-					add_reform_center = reformed 
 				}
 				modifier = {
 					NOT = {
@@ -2262,6 +2224,7 @@ country_event = {
 		OR = {
 			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC tag = ZEE tag = LBG
 			tag = BUR tag = LOT
+			tag = LIE
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {

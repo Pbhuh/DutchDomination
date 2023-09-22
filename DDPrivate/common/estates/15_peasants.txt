@@ -91,7 +91,7 @@ estate_peasants =
 	#not sure if i should do it like this....
 	
 	influence_modifier = {
-		desc = IR_freed_peasantry_influence
+		desc = DOM_NED_free_peasantry_influence
 		trigger = {
 			#IR_peasant_freedom_exceptions = yes
 		}
@@ -134,7 +134,12 @@ estate_peasants =
 	influence_modifier = {
 		desc = EST_VAL_OTHER_ESTATE_IN_POWER
 		trigger = {
-			CHO_all_estates_disasters = yes
+			OR = {
+				has_disaster = estate_nobility_disaster
+				has_disaster = estate_church_disaster
+				has_disaster = estate_brahmins_disaster
+				has_disaster = estate_jains_disaster
+			}
 		}	
 		influence = -40
 	}
@@ -142,7 +147,12 @@ estate_peasants =
 	loyalty_modifier = {
 		desc = EST_VAL_OTHER_ESTATE_IN_POWER_LOY
 		trigger = {
-			CHO_all_estates_disasters = yes
+			OR = {
+				has_disaster = estate_nobility_disaster
+				has_disaster = estate_church_disaster
+				has_disaster = estate_brahmins_disaster
+				has_disaster = estate_jains_disaster
+			}
 		}
 		loyalty = -20
 	}

@@ -190,6 +190,10 @@
  dom_ned_orangist-statist_unknown1_desc: "Branching"
  dom_ned_orangist-statist_unknown2_title: "Branching Mission"
  dom_ned_orangist-statist_unknown2_desc: "Branching"
+ dom_ned_orangist-statist_unknown3_title: "Branching Mission"
+ dom_ned_orangist-statist_unknown3_desc: "Branching"
+ dom_ned_orangist-statist_unknown4_title: "Branching Mission"
+ dom_ned_orangist-statist_unknown4_desc: "Branching"
  
  dom_ned_orangist_dynasty_title: "Erfstadhouders"
  dom_ned_orangist_dynasty_desc: "After the Death of William III of Orange and his lack of an heir, the Statists enacted the second stadtholderless period, however their rule came to an end and William IV of Orange wanted to secure his family's hereditary status as Stadholders."
@@ -380,7 +384,8 @@
  ned_capehorn_passed_tt: "\nIf we complete the mission while §Y[1539.GetName]§! has been charted by us,"
  ned_mauritius_passed_tt: "\nIf we complete the mission while §Y[1102.GetName]§! has been charted by us,"
  ned_hudson_bay_passed_tt: "\nIf we complete the mission while §Y[1485.GetName]§!, §Y[1487.GetName]§! and §Y[1488.GetName]§! has been charted by us, we will also gain the following reward:"
- ned_if_we_rivaled_tt: "\nIf we have §Y[HSA.GetName]§! rivaled,"
+ ned_if_we_rivaled_tt: "\nIf we have hostile relations with the hanseatic league, such as having §Y[HSA.GetName]§! rivaled,"
+ ned_hsa_friendship_tt: "\nIf we have friendly relations with the hanseatic league, by having §Y2§! members with §Y100§! opinion,"
  ned_subject_of_tt: "\nIf we are a subject of §Y[Root.Overlord.GetName]§!, the following will happen:"
  every_neighbour_province_claimed: "Gain a claim on all neighbouring provinces in the Low Countries. Currently this would claim:"
  ned_if_choose_small_netherlands_1_tt: "\nIf we choose to only reclaim the §YNorthern Netherlands§! this mission will lead us to focus on the §Yeconomy§! there."
@@ -439,13 +444,16 @@
  #NED_zilvervloot_tt: "Privateer a Treasure Fleet from any §YIberian§! nation"
  tooltip_wip: "Additional Effects §RWIP§!"
  additional_rewards_unlocked_tt: "You've unlocked additional mission rewards."
+ #swe_sca_hire_norwegian_sailors_at: "Unlock the '§YNorwegian Sailors§!' naval doctrine."
+ #swe_sca_hire_norwegian_sailors_bt: "If we have completed either §YMaritime§! or §YNaval§! ideas then we unlock the '§YNorwegian Sailors§!' naval doctrine."
+ fri_frisian_privateers_at: "Unlock the '§YFrisian Privateers§!' naval doctrine."
 
  #mission event insight
  ned_control_state_tt: "This event allows us access to different §Ymissions§! favoring §YOrangists§! or §YStatists§!"
  ned_establish_voc_at: "This event allows us to establish the @VOC §YVOC§! in the East Indies as our §YCommercial Enterprise§! subject."
  bur_subjectgold_accept_tt: "This event allows §Y[Root.Overlord.GetName]§! to weigh our offer of Ducats. If they are to §Yaccept§!, we will:"
  bur_subjectgold_reject_tt: "\nAlternatively, if they §Yreject§! our offer they will:"
- bur_subject_coalition_tt: "This event will force §Y[Root.Overlord.GetName]§! to decide on how to handle our unified front. If they are to accept our demands, §Y[HAI.GetName]§! and §Y[LUX.GetName]§! are released, alternatively, all subjects will gain liberty desire."
+ bur_subject_coalition_tt: "This event will force §Y[Root.Overlord.GetName]§! to decide on how to handle our unified front. If they are to accept our demands, §Y[HAI.GetName]§! and §Y[ARS.GetName]§! are released, alternatively, all subjects will gain liberty desire."
  ned_burgundians_tt: "This event allows us to choose how we interact with §Y[BUR.GetName]§!."
  dom_gel_offer_gold_tt: "This event allows §Y[BUR.GetName]§! or it's Inheritor to give us some Ducats, resulting in:"
  bur_dom_gel_offer_gold_tt: "This event allows §Y[GEL.GetName]§! to take our offer of Ducats in return for a claim to their throne, resulting in:"
@@ -472,6 +480,11 @@
  dom_fri_westfriesland_title: "Westfriesland"
  dom_fri_westfriesland_desc: "The lands of Westfriesland have been taken over by the Hollanders for a few centuries now. It is time to return the Frisian Freedom to Westfriesland."
  
+ #cool new tech
+ yes_trigger_tooltip: "£yes£ The Following is true:"
+ no_trigger_tooltip: "£no£ The Following is true:" 
+ dutch_hanseatic_partners_tt: "Country is §Y[HSA.GetName]§!, §Y[BRE.GetName]§!, §Y[HAM.GetName]§!,\n            §Y[MKL.GetName]§!, §Y[WOL.GetName]§!, §Y[STE.GetName]§! \n            or is in a trade league with §Y[HSA.GetName]§!." 
+ 
  #################
  #Unique Missions#
  #################
@@ -486,6 +499,7 @@
  dom_ned_enable_construction_palace_tt: "Enables the construction of the §YPalace of Coudenberg§!"
  dom_bur_resolve_luxemburg_title: "Luxemburgian Succession"
  dom_bur_resolve_luxemburg_desc: "We rightfully purchased the Duchy of Luxemburg from the bad creditors of the House of Luxembourg. With the death of the male line of that House, it is ridiculous that there are still claimants to the Ducal Title. We must resolve this issue at once."
+ luxemburg_succession_tt: "§YLuxembourg§! does not have the Country Modifier: §YMultiple Succession Claims§!. Will naturally expire on §Y11 November 1469§!."
  dom_bur_cisrhenia_title: "Cisrhenish Lands"
  dom_bur_cisrhenia_desc: "The lands west of the Rhine are ripe for conquest. The lands historically belonged to the Lotharingian Duchy and it is time we conquered these lands as a core part of our Lotharingian Dreams."
  dom_bur_palace_dijon_title: "Palace in Dijon"
@@ -557,7 +571,7 @@
  #Subject Missions
  dom_ned_groot_privilege_title: "Groot Privilege"
  dom_ned_groot_privilege_desc: "On February 3, 1477, a meeting of the States General was urgently called to discuss the matter of the Burgundian Succession and Mary's Inheritance. The States were prepared to recognize Mary of Burgundy as monarch and to support her with financial resources, if certain rights were involved in return. All points were discussed and laid down by Mary in a feudal agreement, the Grand Privilege or Groot Privilege"
- ned_burgundy_war_loans_tt: "§Y[Root.Overlord.GetName]§! is currently at §Ywar§! and has at least §Y1§! Loan"
+ ned_burgundy_war_loans_tt: "§Y[Root.Overlord.GetName]§! is currently at §RWar§! and has at least §Y1§! Loan"
  dom_ned_eedverbond_der_edelen_title: "Eedverbond der Edelen"
  dom_ned_eedverbond_der_edelen_desc: "With the Protestant Reformation in full effect and conflicts on the rise, reformed and catholic nobles gathered into an alliance and begged the governoress of the low countries to be more humane towards the inhabitants. This alliance was known as the Eedverbond der Edelen. But in the end the Nobles would be remembered more as Beggars."
  dom_ned_plakaat_van_verlatinghe_title: "Plakkaat van Verlatinghe"
@@ -582,7 +596,7 @@
  dom_utr_conquer_liege_title: "Conquer Liège"
  dom_utr_conquer_liege_desc: "The Bishop of Liège is weak. With the discovery of Burgundy meddling in it's election, we can weaken their claim and take control of the Bishopric ourselves. Surely they will find our rule more preferable."
  dom_utr_ijssel_cities_title: "Hanseatic IJssel Cities"
- dom_utr_ijssel_cities_desc: "The many Hanseatic IJssel Cities in the Low Countries are rich and influential. In our feudal land over in Oversticht lie Zwolle, Deventer and Kampen. If we are to satisfy the merchants, our trade income will surely improve."
+ dom_utr_ijssel_cities_desc: "The many Hanseatic IJssel Cities in the Low Countries are rich and influential. In our feudal land over in Oversticht lie cities part of the Hanseatic League, Such as: Zwolle, Deventer and Kampen. If we are to satisfy the merchants, our trade income will surely improve."
  dom_utr_domstad_title: "Domstad" 
  dom_utr_domstad_desc: "The city of Utrecht is ancient and has long been a prosperous town. We must continue to invest in improving the city and finish the construction of the church, the Dom of Utrecht."
  dom_utr_mission_unknown_title: "Branching Mission"
@@ -594,6 +608,15 @@
  dom_utr_archbishopric_title: "Dutch Archbishopric"
  dom_utr_archbishopric_desc: "The Diocese of Utrecht was elevated to the Archdiocese in 1559, while the Bishopric had lost it's worldly possessions, it remained influental. If we are to be seen as the great religious state we aspire to be, we must now also claim the Archbishop title."
 
+ #Overijssel missions
+ dom_ijs_ijssel_cities_title: "Hanseatic IJssel Cities"
+ dom_ijs_ijssel_cities_desc: "In our land lie cities part of the Hanseatic League, Such as: Zwolle, Deventer and Kampen. If we are to satisfy the merchants, our trade income will surely improve."
+ dom_ijs_imperial_recognition_title: "Imperial Recognition"
+ dom_ijs_imperial_recognition_desc: "It's time we Demand Recognition from the Emperor and establish a Free City."
+ dom_ijs_twente_pride_title: "Twente Pride"
+ dom_ijs_twente_pride_desc: "The pride of the Twentian People is very powerful. If we are able to channel this pride, we are unstoppable."
+
+
  #Holland Missions
  hol_factional_twisten_title: "Hollandse Twisten"
  hol_factional_twisten_desc: "After the last independant Count of Holland (William the IV) died, the county's succession was uncertain. Thanks to a costly spending habit of the count, the cities were owed a lot. Meanwhile the inheritance was a geopolitical struggle between powers, ultimately, his sister would inherit the county, after which she would marry the duke of bavaria."
@@ -603,6 +626,11 @@
  hol_king_of_germany_desc: "It is time for our county to elevate ourselves to a kingdom. In 1248 our ruler managed to gain the title of King of Germany. We must once more convince the German Princes that we are the most trustworthy to become the Imperial Leader."
  hol_amsterdamse_grachten_title: "Amsterdamse Grachten"
  hol_amsterdamse_grachten_desc: "The City of Amsterdam being centered on the Dam on the Amstel River gives us great access to the sea. By building a collection of canals across the city which connect up to every warehouse, we are sure to dominate the World Trade."
+ hol_reunify_with_hainaut_title: "Reunify with Hainaut"
+ hol_reunify_with_hainaut_desc: "We must once more strengthen our bond with the County of Hainaut. By reclaiming our historical lands we will grow more powerful."
+ hol_hainaut_tt: "§Y[Root.Overlord.GetName]§! owes §Y[Root.GetName]§! at least §Y50§! Favors"
+ 
+ 
  fla_golden_inlet_title: "Golden Inlet"
  fla_golden_inlet_desc: "The Golden Inlet is the main way that our City of Brugge is able to reach the sea. But recent changes in nature have made the Inlet slowly become shallow. If Brugge is to succeed as a center of trade for the lowlands we must invest in its infrastructure."
  brb_port_of_antwerp_title: "Port of Antwerp"
@@ -611,7 +639,7 @@
  #Brabant Missions
  brb_hertog_jan_title: "Hertog Jan"
  brb_hertog_jan_desc: "Duke John I of Brabant or better known as Hertog Jan is a famous Brabantian Ruler who defeated the Gelre and conquered Limburg. It is time to honour him and once more defeat Gelre."
- hertog_jan_tt: "Every province producing §Ygrain§! will grain the following:"
+ hertog_jan_tt: "Every province producing §Ygrain§! will gain the following:"
  brb_nederlotharingen_title: "Nederlotharingen"
  brb_nederlotharingen_desc: "While we may not exercise our primacy over the wayward vassals, The Duchy of Nederlotharingen is rightfully in our possession. It is time we taught these rebels who their ruler is."
  brb_united_lotharingia_title: "Unite Lotharingia"
@@ -640,3 +668,52 @@
  dom_lux_hungarian_claims_desc: "Sigismund of Luxembourg, the last male member of the House of Luxembourg was King of Hungary in name of his wife. With our claims on Bohemia reclaimed, we must now also push our claim on Hungary as well."
  dom_lux_holy_roman_empire_title: "Holy Roman Empire"
  dom_lux_holy_roman_empire_desc: "Now that our heritage has been reclaimed, the entire German World will surely elect us the new Emperor of the Holy Roman Empire."
+ 
+ #Zeeland
+ dom_zee_zeelandic_slavetrade_title: "Zeelandic Slavetrade"
+ dom_zee_zeelandic_slavetrade_desc: "Zeelandic Slavetrade"
+ dom_zee_nieuw_zeeland_title: "Nieuw Zeeland"
+ dom_zee_nieuw_zeeland_desc: "Nieuw Zeeland"
+ dom_zee_colonial_ambitions_title: "Colonial Ambitions"
+ dom_zee_colonial_ambitions_desc: "Colonial Ambitions"
+ dom_zee_port_of_vlissingen_title: "Port of Vlissingen"
+ dom_zee_port_of_vlissingen_title: "Port of Vlissingen"
+ 
+ #Liege
+ dom_lie_republic_of_liege_title: "Republic of Liège"
+ dom_lie_republic_of_liege_desc: "Republic of Liège"
+ dom_lie_satisfy_merchants_title: "Satisfy the Merchants"
+ dom_lie_satisfy_merchants_desc: "Satisfy the Merchants"
+ dom_lie_appease_nobility_title: "Appease the Nobility"
+ dom_lie_appease_nobility_desc: "Appease the Nobility"
+ dom_lie_seize_control_title: "Seize Control"
+ dom_lie_seize_control_desc: "Seize Control"
+ #bavarian mission
+ dom_lie_develop_liege_title: "Develop Liège"
+ dom_lie_develop_liege_desc: "Develop Liège"
+ dom_lie_the_burgundians_title: "The Burgundians"
+ dom_lie_the_burgundians_desc: "For a long time, the low countries were fragmented. Now the Burgundians are expanding rapidly in our lands. We must decide how we interact with them."
+ dom_lie_mission_unknown_title: "Branching Mission"
+ dom_lie_mission_unknown_desc: "Branching Mission"
+ dom_lie_burgundian_cleric_title: "Clerics of Burgundy"
+ dom_lie_burgundian_cleric_desc: "With the Burgundians pleased with us, we must demand that they should deal with all religious matters through us."
+ dom_lie_burgundian_excommunication_title: "Excommune Burgundy"
+ dom_lie_burgundian_excommunication_desc: "The nerve of the Burgundian Rulers to interfere with nearby bishoprics and install bastards of their own kind to positions of Bishops must stop. These heretical actions must be dealt with and we must do everything in our power to excommunicate them."
+ dom_walloon_assert_sovereignty_title: "Assert Our Sovereignty"
+ dom_walloon_assert_sovereignty_desc: "We cannot tolerate our wealth being siphoned off to line the pockets of some far-flung noble any longer. It is paramount that we gain full independence and the right to dictate our own future."
+ dom_walloon_expand_into_wallonia_title: "Expand into Wallonia"
+ dom_walloon_expand_into_wallonia_desc: "Expand into Wallonia"
+ dom_walloon_seize_picardy_title: "Seize Picardy"
+ dom_walloon_seize_picardy_desc: "Seize Picardy"
+ dom_walloon_fortify_ardennes_title: "Fortify the Ardennes"
+ dom_walloon_fortify_ardennes_desc: "We must fortify the Ardennes. They form a natural obstacle for our enemies to enter our territory."
+ dom_walloon_leo_belgicus_title: "Leo Belgicus"
+ dom_walloon_leo_belgicus_desc: "The Lion of the Low Countries, Leo Belgicus, was a symbolic shape of all the counties and provinces of the Netherlands united as one. It is time we take this symbol to reality and take control over all the lands that rightfully belong to us."
+ dom_walloon_flemish_conquest_title: "Flemish Conquest"
+ dom_walloon_flemish_conquest_desc: "Flemish Conquest"
+ dom_walloon_belgian_revolution_title: "Belgian Revolution"
+ dom_walloon_belgian_revolution_desc: "Belgian Revolution"
+ dom_walloon_iron_mines_mission_title: "Iron Mines"
+ dom_walloon_iron_mines_mission_desc: "Iron Mines"
+ dom_walloon_walloon_process_title: "Walloon Process"
+ dom_walloon_walloon_process_desc: "Walloon Process"

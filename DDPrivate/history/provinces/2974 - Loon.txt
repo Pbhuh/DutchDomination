@@ -3,6 +3,7 @@
 owner = LIE
 controller = LIE
 add_core = LIE
+add_core = LOO
 is_city = yes
 capital = "Loon"
 culture = flemish
