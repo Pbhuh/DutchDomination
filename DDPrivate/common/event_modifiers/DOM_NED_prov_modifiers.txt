@@ -40,3 +40,16 @@ declining_trade_hub = {
 attractive_trade_hub = {
 	local_center_of_trade_upgrade_cost = -0.50
 }
+
+southern_low_countries = {
+	min_local_autonomy = -5
+	local_development_cost = -0.025
+}
+
+estate_peasants_monopoly_of_metals_mod = {
+	local_production_efficiency = -10
+}
+
+estate_peasants_monopoly_of_livestock_mod = {
+	local_production_efficiency = -10
+}

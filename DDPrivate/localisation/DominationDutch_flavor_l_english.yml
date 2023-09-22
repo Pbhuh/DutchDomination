@@ -41,8 +41,10 @@
  
  dutch_waterlinie_inundation_title: "Inundate the Dutch Waterlinie"
  dutch_waterlinie_inundation_desc: "By inundating the Dutch Waterlinie, our enemies will be severely hindered. The Inundation of the Waterlinie was historically a reasonably effectvie strategy that stopped the French advance into the dutch heartland."
- flemish_river_inundation_title: "Inundate the Flemish Rivers"
+ flemish_river_inundation_title: "Inundate the Flemish Polders"
  flemish_river_inundation_desc: "By inundating our lowlying farmlands across the Yser and Scheldt rivers we will be able to hinder our enemy advance severely."
+ walloon_ardennes_defense_title: "Strengthen Ardennes Defenses"
+ walloon_ardennes_defense_desc: "The Ardennes already form a natural barrier against incoming troops, but by increasing these efforts, we will have an easy time ambushing enemies."
  ned_fluyt_ship_title: "Construct the Fluyt Ships"
  ned_fluyt_ship_desc: "§REXPERIMENTAL ADDITION!§! \n\nThe Dutch sailing vessel from Hoorn is a dedicated cargo vessel. It is not built for conversion in wartime to a warship, but carries twice the cargo."
  dutch_revoke_waterlinie_inundation_title: "Revert the Inundation of the Waterlinie"
@@ -59,6 +61,10 @@
  not_recently_art_tt: "Did not recently Commission Art"
  revoke_decision_tt: "Gain ability to revoke this decision"
  prerequisite_mission_tt: "Has completed the prerequisite mission"
+ 
+ belgian_nation_title: "Form Belgian Nation"
+ belgian_nation_desc: "It is time to unify the Flemish and Walloon people together and form our own unique identity in the Southern Low Countries."
+ 
  
  #Anabaptism
  anabaptist: "Anabaptist"

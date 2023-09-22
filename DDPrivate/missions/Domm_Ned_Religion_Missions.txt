@@ -35,6 +35,7 @@ dom_ned_religious_slot_5 = {
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
+		always = no
 	}
 	has_country_shield = yes
 	
@@ -91,6 +92,7 @@ dom_ned_religious_slot_5_branch_unknown = {
 		NOT = { has_country_flag = ned_chose_catholic }
 		NOT = { has_country_flag = ned_chose_protestant }
 		NOT = { has_country_flag = ned_chose_doopgsgezind }
+		always = no
 	}
 	has_country_shield = yes
 	
@@ -160,6 +162,7 @@ dom_ned_religious_slot_5_branch_protestant = {
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_protestant
+		always = no
 	}
 	has_country_shield = yes
 	
@@ -321,6 +324,7 @@ dom_ned_religious_slot_5_branch_catholic = {
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_catholic
+		always = no
 	}
 	has_country_shield = yes
 	
@@ -438,6 +442,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden = {
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_doopgsgezind
+		always = no
 	}
 	has_country_shield = yes
 	
@@ -482,6 +487,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_unknown = {
 		has_country_flag = ned_chose_doopgsgezind
 		NOT = { has_country_flag = doopsgezind_militant }
 		NOT = { has_country_flag = doopsgezind_pacifist }
+		always = no
 	}
 	has_country_shield = yes
 	
@@ -537,6 +543,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_conquer = {
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = doopsgezind_militant
+		always = no
 	}
 	has_country_shield = yes
 	
@@ -614,6 +621,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_pacifist = {
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = doopsgezind_pacifist
+		always = no
 	}
 	has_country_shield = yes
 	

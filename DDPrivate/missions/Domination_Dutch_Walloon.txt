@@ -16,7 +16,7 @@ dom_liege_3_group = {
 	has_country_shield = yes
 	
 	dom_lie_satisfy_merchants = { #
-		icon = mission_the_austrian_succession #icon wip
+		icon = mission_dominate_home_trade_node
 		required_missions = { }
 		position = 1
 				
@@ -376,7 +376,7 @@ dom_liege_2_group = {
 	has_country_shield = yes
 	
 	dom_lie_appease_nobility = { #
-		icon = mission_the_austrian_succession #icon wip
+		icon = mission_noble_council
 		required_missions = { }
 		position = 1
 				
@@ -433,7 +433,7 @@ dom_liege_2_group = {
 	}
 	
 	dom_lie_seize_control = { #
-		icon = claim_the_borderlands
+		icon = mission_subjugate_the_merchants
 		required_missions = { dom_lie_appease_nobility dom_lie_satisfy_merchants }
 		position = 2
 				
@@ -468,8 +468,44 @@ dom_liege_3_end_group = {
 	}
 	has_country_shield = yes
 	
+	dom_lie_archbishop = {
+		icon = mission_pol_negotiate_nunciature
+		required_missions = { dom_lie_seize_control }
+		position = 3
+		
+		provinces_to_highlight = {
+			province_id = 1744
+			has_building = temple
+		}
+		
+		trigger = {
+			owns_core_province = 1744
+			1744 = {
+				has_building = temple
+			}
+			if = {
+				limit = { is_part_of_hre = yes }
+				OR = {
+					is_elector = yes
+					treasury = 6000
+				}
+			}
+		}
+		effect = {
+			1744 = {
+				change_province_name = "Mechelen"
+				rename_capital = "Mechelen"
+			}
+			add_government_reform = dutch_theocracy_reform
+			set_government_rank = 2
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
 	dom_lie_republic_of_liege = {
-		icon = king_of_france #centralize_france
+		icon = french_revolution
 		required_missions = { }
 		position = 4
 		
@@ -577,16 +613,19 @@ dom_walloon_conquest_group = {
 				}
 				add_permanent_claim = ROOT
 			}
-			if = {
+			flanders_area = {
 				limit = {
-					4769 = {
-						NOT = { is_permanent_claim = ROOT }
-						NOT = { is_core = ROOT }
-					}
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
 				}
-				4769 = {
-					add_permanent_claim = ROOT
+				add_permanent_claim = ROOT
+			}
+			brabant_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
 				}
+				add_permanent_claim = ROOT
 			}
 		}
 		ai_weight = {
@@ -775,7 +814,7 @@ dom_walloon_conquest_group = {
 				name = "ned_fixed_garrisons"
 				duration = 7300
 			}
-			custom_tooltip = ned_waterlinie_option_tt
+			custom_tooltip = dom_walloon_defense_option_tt
 			#hidden_effect = {
 				set_country_flag = dutch_waterlinie_inundation_decision_true
 			#}
@@ -858,70 +897,93 @@ dom_walloon_conquest2_group = {
 			OR = {
 				area = flanders_area
 				area = brabant_area
+				area = north_brabant_area
 				province_id = 1742
 			}
 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
 		}
 		
 		trigger = {
-			flanders_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 5
+				OR = {
+					area = flanders_area
+					area = brabant_area
+					area = north_brabant_area
+				}
 			}
-			brabant_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			owns_or_non_sovereign_subject_of = 1742
 		}
 		
 		effect = {
+			custom_tooltip = dom_walloon_flemish_tt
+			every_owned_province = {
+				limit = {
+					culture = flemish
+				}
+				add_province_modifier = {
+					name = southern_low_countries
+					duration = 7300
+				}
+			}
 		}
 		ai_weight = {
 			factor = 100 #light push to force AI to focus on expanding here
 		}
 	}
 	
-	dom_walloon_belgian_revolution = {
-		icon = mission_cannons_firing
+	dom_walloon_seize_southern_netherlands = {
+		icon = mission_spanish_netherlands
 		required_missions = { dom_walloon_flemish_conquest }
 		position = 3
 		
-		trigger = {
-			if = {
-				limit = {
-					NOT = {
-						BEL = { exists = yes }
-					}
-				}
-				num_of_owned_provinces_with = {
-					value = 9					
-					OR = {
-						area = flanders_area
-						area = brabant_area
-						area = wallonia_area
-						area = picardy_area
-						province_id = 1742
-					}
-				}
-			}
-			else = {
-				is_subject_of = BEL
+		provinces_to_highlight = {
+			area = flanders_area
+			area = brabant_area
+			area = wallonia_area
+			area = picardy_area
+			area = north_brabant_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 		
-		effect = {
-			if = {
-				limit = {
-					NOT = {
-						BEL = { exists = yes }
-					}
+		trigger = {
+			#if = {
+			#	limit = {
+			#		NOT = {
+			#			BEL = { exists = yes }
+			#		}
+			#	}
+			num_of_owned_provinces_with = {
+				value = 9					
+				OR = {
+					area = flanders_area
+					area = brabant_area
+					area = wallonia_area
+					area = picardy_area
+					area = north_brabant_area
+					province_id = 1742
 				}
-				change_tag = BEL
 			}
-			else = {
-				switch_tag = BEL				
-			}		
+			#}
+			#else = {
+			#	is_subject_of = BEL
+			#}
+		}
+		
+		effect = {
+			add_prestige = 10
+			#if = {
+			#	limit = {
+			#		NOT = {
+			#			BEL = { exists = yes }
+			#		}
+			#	}
+			#	change_tag = BEL
+			#}
+			#else = {
+			#	switch_tag = BEL				
+			#}		
 		}
 		ai_weight = {
 			factor = 100 #light push to force AI to focus on expanding here
@@ -982,6 +1044,12 @@ dom_walloon_economy_3_group = {
 			#		key = STRONG_MERCHANTS
 			#	}
 			#}
+			capital_scope = {
+				add_province_modifier = {
+					name = growing_trade_hub
+					duration = -1
+				}
+			}
 		}
 	}
 	
@@ -1014,9 +1082,23 @@ dom_walloon_economy_3_group = {
 			}
 		}
 		effect = {
+			custom_tooltip = walloon_iron_tt
 			random_owned_province = {
 				limit = {
 					trade_goods = iron
+				}
+				#add_manufactory
+				add_base_production = 1
+			}
+			random_province = {
+				limit = {
+					trade_goods = iron
+					OR = {
+						owned_by = SWE
+						owned_by = NOR
+						owned_by = DAN
+						owned_by = ENG
+					}
 				}
 				#add_manufactory
 				add_base_production = 1

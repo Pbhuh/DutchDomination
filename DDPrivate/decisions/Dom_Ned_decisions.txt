@@ -17,13 +17,13 @@ country_decisions = {
 			owned_by = ROOT
 		}
 		allow = {
-			custom_trigger_tooltip = {
-				tooltip = prerequisite_mission_tt
+			#custom_trigger_tooltip = {
+			#	tooltip = prerequisite_mission_tt
 				OR = {
 				mission_completed = dom_ned_fixed_garrison_system_two
 				mission_completed = dom_ned_fixed_garrison_system
 				}
-			}
+			#}
 		}
 	 	effect = {
 			every_owned_province = {
@@ -68,10 +68,10 @@ country_decisions = {
 			owned_by = ROOT
 		}
 		allow = {
-			custom_trigger_tooltip = {
-				tooltip = prerequisite_mission_tt
+			#custom_trigger_tooltip = {
+			#	tooltip = prerequisite_mission_tt
 				mission_completed = dom_fla_fortify_ardennes
-			}
+			#}
 		}
 	 	effect = {
 			every_owned_province = {
@@ -85,6 +85,55 @@ country_decisions = {
 				}
 			}
 			set_country_flag = flemish_inundation_decision
+			custom_tooltip = revoke_decision_tt
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				factor = 10
+				OR = {
+					war_with = FRA
+					war_with = ENG
+					war_with = SPA
+					war_with = HAB
+				}
+			}
+		}
+		ai_importance = 400
+	}
+	
+	walloon_ardennes_defense = {
+		major = yes
+		color = { 255 152 45 }
+		potential = {
+			primary_culture = walloon
+			NOT = {
+				has_country_flag = ardennes_defense_decision
+			}
+		}
+		provinces_to_highlight = {
+			has_terrain = woods
+			area = wallonia_area
+			owned_by = ROOT
+		}
+		allow = {
+			#custom_trigger_tooltip = {
+			#	tooltip = prerequisite_mission_tt
+				mission_completed = dom_walloon_fortify_ardennes
+			#}
+		}
+	 	effect = {
+			every_owned_province = {
+				limit = {
+					has_terrain = woods
+					area = wallonia_area
+				}
+				add_province_modifier = {
+					name = dutch_inundation
+					duration = -1
+				}
+			}
+			set_country_flag = ardennes_defense_decision
 			custom_tooltip = revoke_decision_tt
 		}
 		ai_will_do = {
@@ -167,6 +216,7 @@ country_decisions = {
 			has_country_flag = flemish_inundation_decision
 		}
 		provinces_to_highlight = {
+			has_province_modifier = dutch_inundation
 		}
 		allow = {
 		}
@@ -190,12 +240,36 @@ country_decisions = {
 		potential = {
 			OR = {
 				primary_culture = dutch
-				primary_culture = flemish
 				primary_culture = frisian
 			}
 			has_country_flag = dutch_waterlinie_decision
 		}
 		provinces_to_highlight = {
+			has_province_modifier = dutch_inundation
+		}
+		allow = {
+		}
+	 	effect = {
+			every_owned_province = {
+				remove_province_modifier = dutch_inundation
+			}
+			clr_country_flag = dutch_waterlinie_decision
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_importance = 400
+	}
+	
+	revoke_ardennes_defense = {
+		major = yes
+		color = { 255 152 45 }
+		potential = {
+			primary_culture = walloon
+			has_country_flag = ardennes_defense_decision
+		}
+		provinces_to_highlight = {
+			has_province_modifier = dutch_inundation
 		}
 		allow = {
 		}

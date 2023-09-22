@@ -1656,6 +1656,10 @@ stadthalter_monarchy_reform = {
 	}
 	trigger = {
 		is_lesser_in_union = no
+		OR = {
+			government_rank = 2
+			tag = NED
+		}
 	}
 	valid_for_nation_designer = yes
 	nation_designer_cost = 40

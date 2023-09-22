@@ -640,7 +640,7 @@ estate_peasants_monopoly_of_metals = {
 			}
 			custom_tooltip = MONOPOLY_INCOME_IRON_AND_COPPER_DESC
 		}
-		custom_tooltip = estate_nobles_monopoly_of_metals_effect_tooltip
+		custom_tooltip = estate_peasants_monopoly_of_metals_effect_tooltip
 	}
 	on_granted_province = {
 		if = {
@@ -651,37 +651,37 @@ estate_peasants_monopoly_of_metals = {
 				}
 			}
 			add_province_modifier = {
-				name = estate_nobles_monopoly_of_metals_mod
+				name = estate_peasants_monopoly_of_metals_mod
 				duration = -1
 			}
 		}
 		else_if = {
 			limit = {
-				has_province_modifier = estate_nobles_monopoly_of_metals_mod
+				has_province_modifier = estate_peasants_monopoly_of_metals_mod
 			}
-			remove_province_modifier = estate_nobles_monopoly_of_metals_mod
+			remove_province_modifier = estate_peasants_monopoly_of_metals_mod
 		}
 	}
 	on_revoked = {
-		custom_tooltip = estate_nobles_monopoly_of_metals_revoke_tooltip
+		custom_tooltip = estate_peasants_monopoly_of_metals_revoke_tooltip
 	}
 	on_revoked_province = {
 		if = {
 			limit = {
-				has_province_modifier = estate_nobles_monopoly_of_metals_mod
+				has_province_modifier = estate_peasants_monopoly_of_metals_mod
 			}
-			remove_province_modifier = estate_nobles_monopoly_of_metals_mod
+			remove_province_modifier = estate_peasants_monopoly_of_metals_mod
 		}
 	}
 	on_invalid = {
-		custom_tooltip = estate_nobles_monopoly_of_metals_revoke_tooltip
+		custom_tooltip = estate_peasants_monopoly_of_metals_revoke_tooltip
 	}
 	on_invalid_province = {
 		if = {
 			limit = {
-				has_province_modifier = estate_nobles_monopoly_of_metals_mod
+				has_province_modifier = estate_peasants_monopoly_of_metals_mod
 			}
-			remove_province_modifier = estate_nobles_monopoly_of_metals_mod
+			remove_province_modifier = estate_peasants_monopoly_of_metals_mod
 		}
 	}
 	penalties = {
@@ -696,7 +696,7 @@ estate_peasants_monopoly_of_metals = {
 		}
 		modifier = {
 			max_absolutism = 10
-			nobles_privilege_slots = 1
+			peasants_privilege_slots = 1
 		}
 	}
 	on_cooldown_expires = {
@@ -754,7 +754,7 @@ estate_peasants_monopoly_of_livestock = {
 			}
 			custom_tooltip = MONOPOLY_INCOME_LIVESTOCK_DESC
 		}
-		custom_tooltip = estate_nobles_monopoly_of_livestock_effect_tooltip
+		custom_tooltip = estate_peasants_monopoly_of_livestock_effect_tooltip
 	}
 	on_granted_province = {
 		if = {
@@ -762,37 +762,37 @@ estate_peasants_monopoly_of_livestock = {
 				trade_goods = livestock
 			}
 			add_province_modifier = {
-				name = estate_nobles_monopoly_of_livestock_mod
+				name = estate_peasants_monopoly_of_livestock_mod
 				duration = -1
 			}
 		}
 		else_if = {
 			limit = {
-				has_province_modifier = estate_nobles_monopoly_of_livestock_mod
+				has_province_modifier = estate_peasants_monopoly_of_livestock_mod
 			}
-			remove_province_modifier = estate_nobles_monopoly_of_livestock_mod
+			remove_province_modifier = estate_peasants_monopoly_of_livestock_mod
 		}
 	}
 	on_revoked = {
-		custom_tooltip = estate_nobles_monopoly_of_livestock_revoke_tooltip
+		custom_tooltip = estate_peasants_monopoly_of_livestock_revoke_tooltip
 	}
 	on_revoked_province = {
 		if = {
 			limit = {
-				has_province_modifier = estate_nobles_monopoly_of_livestock_mod
+				has_province_modifier = estate_peasants_monopoly_of_livestock_mod
 			}
-			remove_province_modifier = estate_nobles_monopoly_of_livestock_mod
+			remove_province_modifier = estate_peasants_monopoly_of_livestock_mod
 		}
 	}
 	on_invalid = {
-		custom_tooltip = estate_nobles_monopoly_of_livestock_revoke_tooltip
+		custom_tooltip = estate_peasants_monopoly_of_livestock_revoke_tooltip
 	}
 	on_invalid_province = {
 		if = {
 			limit = {
-				has_province_modifier = estate_nobles_monopoly_of_livestock_mod
+				has_province_modifier = estate_peasants_monopoly_of_livestock_mod
 			}
-			remove_province_modifier = estate_nobles_monopoly_of_livestock_mod
+			remove_province_modifier = estate_peasants_monopoly_of_livestock_mod
 		}
 	}
 	penalties = {
@@ -806,7 +806,7 @@ estate_peasants_monopoly_of_livestock = {
 		}
 		modifier = {
 			max_absolutism = 10
-			nobles_privilege_slots = 1
+			peasants_privilege_slots = 1
 		}
 	}
 	on_cooldown_expires = {

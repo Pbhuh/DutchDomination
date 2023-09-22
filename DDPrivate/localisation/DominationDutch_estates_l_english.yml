@@ -27,8 +27,12 @@
  estate_peasants_advisors: "Rural Advisory Board"
  #estate_peasants_advisors_desc: "Rural Advisory Board"
  estate_peasants_monopoly_of_metals: "Monopoly of Metals"
+ estate_peasants_monopoly_of_metals_effect_tooltip: "§RNo income from §YIron§! or §YCopper§!§!"
+ estate_peasants_monopoly_of_metals_mod: "Monopoly on Mining and Smelting"
  #estate_peasants_monopoly_of_metals_desc: "Monopoly of Metals"
  estate_peasants_monopoly_of_livestock: "Monopoly of Livestock"
+ estate_peasants_monopoly_of_livestock_effect_tooltip: "§RNo income from §YLivestock§!§!"
+ estate_peasants_monopoly_of_livestock_mod: "Monopoly on Livestock"
  #estate_peasants_monopoly_of_metals_desc: "Monopoly of Metals"
  estate_peasants_diet_right: "Gather Upstalbeam"
  #estate_peasants_diet_right_desc: "Gather Opstalboom"
@@ -80,6 +84,8 @@
  estate_peasants_demand_more_troops_desc: "[Root.EstateDecisionDescription]"
  enable_estate_action_CALL_DIET_PEASANTS_tt: "[Root.EnableEstateDecisionText] §Y[Root.GetPeasantsName]: Gather Upstalbeam§!"
  enable_estate_action_DEMAND_MORE_TROOPS_PEASANTS_tt: "[Root.EnableEstateDecisionText] §Y[Root.GetPeasantsName]: Forced Conscription§!"
+ disable_estate_action_CALL_DIET_PEASANTS_tt: "[Root.DisableEstateDecisionText] §Y[Root.GetPeasantsName]: Gather Upstalbeam§!"
+ disable_estate_action_DEMAND_MORE_TROOPS_PEASANTS_tt: "[Root.DisableEstateDecisionText] §Y[Root.GetPeasantsName]: Forced Conscription§!"
  auto_complete_estate_agenda_estate_peasants_tt: "[Root.GetEstateAgendaAutoCompletionFirstString] §Y[Root.GetPeasantsName]§! [Root.GetEstateAgendaAutoCompletionSecondString]"
  
  #Outdated values:

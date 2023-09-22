@@ -234,14 +234,7 @@ erfstadhouder_monarchy_reform = {
 	allow_normal_conversion = yes
 	potential = {
 		OR = {
-			AND = {
-				OR = {
-					primary_culture = dutch
-					primary_culture = frisian
-					primary_culture = flemish
-				}
-				NOT = { map_setup = map_setup_random }
-			}
+			tag = NED
 			AND = {
 				is_playing_custom_nation = yes
 				have_had_reform = stadthalter_monarchy_reform
@@ -250,6 +243,7 @@ erfstadhouder_monarchy_reform = {
 	}
 	trigger = {
 		is_lesser_in_union = no
+		mission_completed = dom_ned_orangist_dynasty
 	}
 	valid_for_nation_designer = yes
 	nation_designer_cost = 40
@@ -315,13 +309,16 @@ bataafs_republiek = {
 	lock_level_when_selected = yes
 	icon = "revolutionary_republic"
 	potential = {
-		mission_completed = dom_ned_statist_republic
+		tag = NED
 	}
 	valid_for_new_country = no
 	valid_for_nation_designer = no
 	republican_name = yes
 	royal_marriage = no
 	uses_revolutionary_zeal = yes
+	trigger = {
+		mission_completed = dom_ned_statist_republic
+	}
 	#revolutionary = yes
 
 	modifiers = {

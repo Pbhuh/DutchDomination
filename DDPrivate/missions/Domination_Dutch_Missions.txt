@@ -991,7 +991,7 @@ dom_ned_fla_reconquest_group = {
 				name = "ned_fixed_garrisons"
 				duration = 7300
 			}
-			custom_tooltip = ned_waterlinie_option_tt
+			custom_tooltip = fla_waterlinie_option_tt
 			#hidden_effect = {
 				set_country_flag = dutch_waterlinie_inundation_decision_true
 			#}

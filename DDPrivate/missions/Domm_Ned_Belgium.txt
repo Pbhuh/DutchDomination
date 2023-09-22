@@ -1,0 +1,40 @@
+dom_bel_slot3a = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = LIE
+			AND = {
+				tag = BEL
+				was_tag = LIE
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_walloon_belgian_revolution = {
+		icon = strengthen_the_vroedschappen
+		required_missions = { }
+		position = 7
+		
+		trigger = {
+			tag = BEL
+		}
+		
+		effect = {
+			#country event
+			add_prestige_or_monarch_power = { amount = 5 }
+			#if = {
+			#	limit = {
+			#		tag = BEL
+			#	}
+			#	country_event = {
+			#		id = flavor_hol.3502
+			#	}
+			#}
+		}	
+	}
+}
