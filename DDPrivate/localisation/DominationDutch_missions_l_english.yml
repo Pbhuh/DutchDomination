@@ -33,12 +33,12 @@
  dom_ned_secure_art_supplies_title: "Secure Art Supplies"
  dom_ned_secure_art_supplies_desc: "Secure Art Supplies"
  dom_ned_delfts_blauw_title: "Delfts Blauw"
- dom_ned_delfts_blauw_desc: "Delfts Blauw"
+ dom_ned_delfts_blauw_desc: "The Dutch learned of the Art of producing Porcelain from their contacts in China. With this knowledge, they started producing their own Porcelain in the City of Delft called Delfts Blauw after it's iconic colour."
  dom_ned_masters_of_trade_title: "Masters of Trade"
- dom_ned_masters_of_trade_desc: "Masters of Trade"
+ dom_ned_masters_of_trade_desc: "It is time for our nation to become the quintessential masters of all trade."
  strongest_trade_power_tt: "§Y[Root.GetName]§! is the Strongest Trade Power in a Node"
  dom_ned_trade_competition_title: "Trade Competition"
- dom_ned_trade_competition_desc: "Trade Competition"
+ dom_ned_trade_competition_desc: "The Dutch are not here to compete, we are here to crush the Competition. We will dominate all the trade."
  
  #Flanders/Brabant/Belgian Missions
  fla_cartography_title: "Flemish Cartography"
@@ -89,6 +89,8 @@
  dom_ned_fixed_garrison_system_two_desc: "Our homelands are not large, which means it is all the more important to defend what we do have. We must establish a strong garrison system that can protect our beloved country."
  dom_ned_fixed_garrison_system_title: "Fixed Garrison System"
  dom_ned_fixed_garrison_system_desc: "Our homelands are not large, which means it is all the more important to defend what we do have. We must establish a strong garrison system that can protect our beloved country."
+ dom_ned_fixed_garrison_system_unknown_title: "Fixed Garrison System"
+ dom_ned_fixed_garrison_system_unknown_desc: "Our homelands are not large, which means it is all the more important to defend what we do have. We must establish a strong garrison system that can protect our beloved country."
  dom_ned_leo_belgicus_two_title: "Southern Buffer" ##Southern Buffer Barrier Traktaat
  dom_ned_leo_belgicus_two_desc: "Southern Buffer - §RWIP§!"
  
@@ -144,7 +146,7 @@
  dom_ned_siege_luanda_desc: "Luanda forms a strategic location on the Central African Coast. The Portuguese historically would take control of it, but the Dutch fought over the control of the Forts. The Dutch would take control over it from 1641 to 1648, when it returned to Portuguese control." 
  dom_ned_gold_coast_title: "Dutch Gold Coast"
  dom_ned_gold_coast_desc: "The Dutch would capture the Elmina Castle from the Portuguese, after some failed attempts, in 1637. Further Forts would follow later. This gave the Dutch control over the Gold Coast which it held onto until 1872." 
- dom_ned_oceania_exploration_title: "Oceania Exploration" 
+ dom_ned_oceania_exploration_title: "Terra Australis" 
  dom_ned_oceania_exploration_desc: "The VOC having learned about the location of the hypothetical southern continent Terra Australis, want to send out an expedition this place and attempt to discover new trading relations with the natives. Historically the Dutch Explorer Abel Tasman would sail eastwards and reach the coast of Tasmania, named in honor of him, afterwards he would sail north and discover the west coast of New Zealand, named after the dutch province of Zeeland." 
  
  #Urbanization
@@ -261,8 +263,6 @@
  dom_ned_calicut_desc: "The Zamorin hearing about the Dutch Presence in Aceh sent messages promising them a Fort in Calicut if they would come and trade with him."
  dom_ned_seize_ceylon_title: "Seize Ceylon"
  dom_ned_seize_ceylon_desc: "The rich island of Ceylon is not only a lucrative source of income itself, but also a key waypoint for ships sailing further east. If we do not seize it, our enemies surely will."
- dom_lie_archbishop_title: "Lowlands Archbishop"
- dom_lie_archbishop_desc: "With the town of Mechelen under our control, we will have the religious legitimacy to demand the title of Archbishop."
  dom_ned_found_batavia_title: "Found Batavia"
  dom_ned_found_batavia_desc: "Our growing presence in the East Indies requires a nearby administrative center, where our merchants can be protected by our guns and our ships can safely dock."
  dom_ned_conquer_malacca_title: "Conquer Malacca"
@@ -402,8 +402,10 @@
  ned_orangists_netherlands_tt: "\nIf we go down the §YOrangist§! Path, we will be able to gain a Hereditary Stadholder Government Reform"
  ned_statists_netherlands_tt: "\nIf we go down the §YStatists§! Path, we will be able to gain a Republican Government Reform"
  NED_FURTRADE: "Fur Trade"
- ned_branch_sub_tt: "\nIf we pick to side with §Y[BUR.GetName]§!, we will get an option to establish ourselves as the home base of the §Y[BUR.GetAdjective]s§!."
- ned_branch_sub_2_tt: "\nIf we pick to decide to oppose §Y[BUR.GetName]§!, we will get an option to gain §Yindependence§!."
+ ned_branch_sub_tt: "\nIf we side with §Y[BUR.GetName]§!,"
+ ned_branch_sub_2_tt: "\nIf we decide to oppose §Y[BUR.GetName]§!,"
+ ned_branch_sub_effect_tt: "We will be able to establish ourselves as the home base of the §Y[BUR.GetAdjective]s§!."
+ ned_branch_sub_2_effect_tt: "We will set into effect our journey to gain §Yindependence§!."
  side_with_burgundy_tt: "\nEvery country with the same stance on Burgundy will gain:"
  side_with_burgundy_foe_tt: "\nEvery country with opposing stance on Burgundy will gain:"
  alternatively_tt: "\nAlternatively:"
@@ -547,6 +549,9 @@
  dom_fri_schieringers_vetkopers_desc: "The Frisian lands have politically fragmented, local landowners began expressing themselves as minor nobility and aligned themselves with the skieringers, while more rural peasantry is instead in support of the Vetkeapers. The factions are at eachothers throat. If we are to restore peace and stability we must act."
  dom_fri_frisian_hero_title: "[Root.GetFrisianHeroName]"
  dom_fri_frisian_hero_desc: "[Root.GetFrisianHeroDesc]"
+ dom_fri_unify_upstalbeam_title: "Reunite the Upstalbeam"
+ dom_fri_unify_upstalbeam_desc: "With our peoples fractured, our traditional institutions have also falled apart. In the past our local conflict could be resolved by a gathering near Norden at the Upstalbeam. Now that East Frisia is seperating from us, local feuds are getting out of control."
+ fri_unlock_estate_agenda_gather_upstalbeam: "Grants access to the Estate Agenda: §YGather Upstalbeam§! for the §YPeasants§! Estate."
  dom_fri_aftermath_title: "Civil War Aftermath"
  dom_fri_aftermath_desc: "The Frisian Civil war has left our lands devastated, but now we must go onwards to a brighter future."
  dom_fri_reclaim_frisian_lands_title: "Reclaim Frisian Lands"
@@ -571,6 +576,8 @@
  grn_imperial_city_desc: "Our city has always acted on it's own. It's time we demand recognition from the Emperor of our Free City Status."
  grn_hansa_title: "The Hanseatic League"
  grn_hansa_desc: "The Hanseatic League holds large influences over our small city. Our merchants are relied on their trade with them. It is time we increased our merchant navy and become just as influential."
+ dom_grn_privateers_title: "Enlist the Privateers"
+ dom_grn_privateers_desc: "Enlist the Privateers"
  
  #Subject Missions
  dom_ned_groot_privilege_title: "Groot Privilege"
@@ -582,7 +589,8 @@
  dom_ned_todo_dutch_revolt_disaster_tt: "§RTODO§!: Spawn Reworked Dutch Disaster for current §YOverlord§!"
  dom_ned_plakaat_van_verlatinghe_desc: "The Plakkaat van Verlatinghe or Act of Abjuration was a Declaration of Independence by the provinces of the Netherlands against the then ruling king of Spain. It stated that it freed the provinces of the duties it had to the King and found him unfit to rule. - §RWIP§!"
  dom_ned_the_burgundians_title: "The Burgundians"
- dom_ned_the_burgundians_desc: "For a long time, the low countries were fragmented. Now the Burgundians are expanding rapidly in our lands. We must decide how we interact with them."
+ dom_ned_the_burgundians_desc: "The last decades have made the dukes of Burgundy a powerful actor in our region. With states like [HOL.GetName], [FLA.GetName] and [BRB.GetName] falling under it's control and it's ambitions seemingly unlimited, we must now act to make sure our nation survives the ambitions of Burgundy, by either befriending them or becoming their enemies."
+ #For a long time, the low countries were fragmented. Now the Burgundians are expanding rapidly in our lands. We must decide how we interact with them."
  dom_ned_burgundian_netherlands_title: "Burgundian Netherlands"
  dom_ned_burgundian_netherlands_desc: "The Burgundian Netherlands are the term applied to the lands in the Low Countries, held by the Duke of Burgundy. Nowadays, especially in the southern parts of the Low Countries, the term Burgundian is applied to it's lavish culture and it's more generous spending opposed to the frugal North. - §RWIP§!"
  dom_ned_mission_sub_unknown_title: "Branching Mission"
@@ -632,8 +640,9 @@
  hol_amsterdamse_grachten_desc: "The City of Amsterdam being centered on the Dam on the Amstel River gives us great access to the sea. By building a collection of canals across the city which connect up to every warehouse, we are sure to dominate the World Trade."
  hol_reunify_with_hainaut_title: "Reunify with Hainaut"
  hol_reunify_with_hainaut_desc: "We must once more strengthen our bond with the County of Hainaut. By reclaiming our historical lands we will grow more powerful."
- hol_hainaut_tt: "§Y[Root.Overlord.GetName]§! owes §Y[Root.GetName]§! at least §Y50§! Favors"
- 
+ hol_demands_hainaut_tt: "This event will give Burgundy the option of ceding Hainaut to us or face the consequences."
+ subject_demands_provinces_tt: "This event will give §Y[From.Overlord.GetName]§! the option of ceding our desired provinces to use or face the consequences."
+ overlord_50_favors_tt: "§Y[Root.Overlord.GetName]§! owes §Y[Root.GetName]§! at least §Y50§! Favors"
  
  fla_golden_inlet_title: "Golden Inlet"
  fla_golden_inlet_desc: "The Golden Inlet is the main way that our City of Brugge is able to reach the sea. But recent changes in nature have made the Inlet slowly become shallow. If Brugge is to succeed as a center of trade for the lowlands we must invest in its infrastructure."
@@ -692,7 +701,10 @@
  dom_lie_appease_nobility_desc: "Appease the Nobility"
  dom_lie_seize_control_title: "Seize Control"
  dom_lie_seize_control_desc: "We must completely dominate the Power in the Bishopric and not let dissidents stand in our way."
- #bavarian mission
+ dom_lie_archbishop_title: "Lowlands Archbishop"
+ dom_lie_archbishop_desc: "With the town of Mechelen under our control, we will have the religious legitimacy to demand the title of Archbishop."
+ dom_lie_electoral_alliance_title: "Electoral Alliance"
+ dom_lie_electoral_alliance_desc: "Forging a strong friendship with an electoral monarchy in the Holy Roman Empire will be very advantage to us."
  dom_lie_develop_liege_title: "Develop Liège"
  dom_lie_develop_liege_desc: "We must put our effort into developing the City of Liège."
  dom_lie_the_burgundians_title: "The Burgundians"
@@ -703,6 +715,8 @@
  dom_lie_burgundian_cleric_desc: "With the Burgundians pleased with us, we must demand that they should deal with all religious matters through us."
  dom_lie_burgundian_excommunication_title: "Excommune Burgundy"
  dom_lie_burgundian_excommunication_desc: "The nerve of the Burgundian Rulers to interfere with nearby bishoprics and install bastards of their own kind to positions of Bishops must stop. These heretical actions must be dealt with and we must do everything in our power to excommunicate them."
+ 
+ #Walloon Missions
  dom_walloon_assert_sovereignty_title: "Assert Our Sovereignty"
  dom_walloon_assert_sovereignty_desc: "We cannot tolerate our wealth being siphoned off to line the pockets of some far-flung noble any longer. It is paramount that we gain full independence and the right to dictate our own future."
  dom_walloon_expand_into_wallonia_title: "Expand into Wallonia"

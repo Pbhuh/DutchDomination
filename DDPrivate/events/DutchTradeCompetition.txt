@@ -273,7 +273,7 @@ country_event = { #trade competition event start
 			#}
 		}
 		country_event = {
-			id = dutch_domination.301
+			id = dutch_trade.101
 			days = 3650
 		}
 	}
@@ -477,7 +477,7 @@ country_event = { #repeat
 	
 	immediate = {
 		country_event = {
-			id = dutch_domination.301
+			id = dutch_trade.101
 			days = 3650
 		}
 		random_owned_province = {

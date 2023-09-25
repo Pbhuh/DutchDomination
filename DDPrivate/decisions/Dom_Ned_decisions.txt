@@ -106,7 +106,7 @@ country_decisions = {
 		major = yes
 		color = { 255 152 45 }
 		potential = {
-			primary_culture = walloon
+			primary_culture = wallonian
 			NOT = {
 				has_country_flag = ardennes_defense_decision
 			}
@@ -265,7 +265,7 @@ country_decisions = {
 		major = yes
 		color = { 255 152 45 }
 		potential = {
-			primary_culture = walloon
+			primary_culture = wallonian
 			has_country_flag = ardennes_defense_decision
 		}
 		provinces_to_highlight = {
@@ -289,7 +289,14 @@ country_decisions = {
 		major = yes
 		potential = {
 			OR = {
-				tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC tag = ZEE tag = LBG tag = LOT
+				tag = NED tag = BEL tag = LOT #Formables
+				tag = HOL tag = UTR tag = GEL #Dutch
+				tag = FRI tag = EFR tag = GRN #Frisian
+				tag = FLA tag = BRB tag = LOO #Flemish
+				tag = IJS tag = ZEE tag = LBG #Dutch Releasables
+				tag = HAI tag = LIE tag = LUX #Wallonian Vanilla
+				tag = NAM tag = CMB tag = ARS #Wallonian Modded
+				tag = VOC #Colonial
 			}
 			NOT = {
 				has_country_flag = update_minors_flavor_320714

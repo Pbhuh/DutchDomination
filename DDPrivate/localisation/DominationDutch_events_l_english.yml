@@ -71,7 +71,7 @@
  dutch_domination.10.d: "With our efforts to stop the Iberians in their colonial pursuit being fruitless, the West India Company is left in a vulnerable spot. We can no longer justify this project and will have to abandon it."
  dutch_domination.10.a: "The Iberians will not forgive us easily."
  
- dutch_domination.11.t: "Offers of Gold from our Subject"
+ dutch_domination.11.t: "Offers of Gold from [From.GetName]"
  dutch_domination.11.d: "Our subjects have noted our monetary mismanagement and have offered us some of their gold in return for privileges of liberty."
  dutch_domination.11.a: "Accept their offer of gold."
  dutch_domination.11.b: "Refuse their offer."
@@ -151,6 +151,12 @@
  dutch_domination.26.t: "Charismatic Preachers"
  dutch_domination.26.desc: "The Charismatic Preachers in our town have riled up the citizens. They preach about baptism and it is becoming more popular."
  dutch_domination.26.a: "Interesting."
+ 
+ dutch_domination.27.t: "[From.GetName] Demands Claimed Provinces"
+ dutch_domination.27.hol_desc: "Our subject [From.GetName] is demanding that we cede control of Hainaut to them as they are claiming it rightfully is theirs."
+ dutch_domination.27.fla_desc: "Our subject [From.GetName] is demanding that we cede control of Artois to them as they are claiming it rightfully is theirs."
+ dutch_domination.27.a: "Grant them the province."
+ dutch_domination.27.b: "Refuse to give up control of our provinces."
  
  dom_frisian.EVTNAME1: "Skieringers en Fetkeapers"
  dom_frisian.EVTDESC1: "Since the economic downturn of the 14th Century, the Frisian lands have politically fragmented, where rich landowners have attempted to establish themselves as Nobles. This ultimately led to the Great Frisian War only a few decades ago, in which East Frisia became independant from the rest of Friesland and is now ruled by a local chieftain. \nMeanwhile, the troubles haven't ended and the factions are still at eachothers throat. If we are to restore peace and stability we must act."
@@ -239,3 +245,6 @@
  
  theocracy.1.bur: "A Burgundian seems like the most appropriate"
  theocracy.1.utr: "The Bishop of Utrecht makes a strong candidate"
+ #
+ monopoly_privileges.5.d.peasants: "The monopoly on mining and smelting operations we granted to the [Root.GetPeasantsName] has expired, meaning that we are now able to reclaim the income from these operations. However, the [Root.GetPeasantsName] are keen to keep their privileges and are offering to pay us a lump sum in return for the monopoly being guaranteed for a further 10 years."
+ monopoly_privileges.6.d.peasants: "The monopoly on livestock we granted to the [Root.GetPeasantsName] has expired, meaning that we are now able to reclaim the income from livestock farming. However, the [Root.GetPeasantsName] are keen to keep their privileges and are offering to pay us a lump sum in return for the monopoly being guaranteed for a further 10 years."

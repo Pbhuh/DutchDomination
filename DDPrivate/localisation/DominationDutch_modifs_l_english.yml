@@ -20,7 +20,7 @@
  desc_ned_big_prosperous_burghers: "Prosperous Populace"
  dom_gel_grand_dynasty: "Grand Dynasty"
  hol_straubing_heritage_mod: "Straubing Heritage"
- hol_king_william_mod: "King Wiliam's Legacy"
+ hol_king_william_mod: "King William's Legacy"
  dom_fri_magna_frisia_mod: "Magna Frisia"
  ned_nordic_lumber: "Nordic Lumber"
  ned_sugar_enterprise: "Sugar Enterprise"
@@ -89,3 +89,8 @@
  demand_for_beer: "Demand for Beer"
  groot_privilege_mod: "Groot Privilege Enacted"
  delfts_blauw_mod: "Delfts Blauw"
+ 
+ 
+ dairy_production_mod: "Dairy Production"
+ desc_dairy_production_mod: "Adding in a new tradegood for Dairy would be too impactful on compatibility."
+ holland_not_granted_hainaut_mod: "Overlord refused Demands"
