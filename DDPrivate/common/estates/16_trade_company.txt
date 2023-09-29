@@ -4,43 +4,16 @@ estate_trade_company =
 
 	# If true, country will get estate
 	trigger = {	
-	
-		#OPTION 1 Triggers
-		
-		#OR = {
-		#	AND = {
-		#	culture_group = scandinavian
-		#	NOT = { tag = DAN } #maybe block tag = ICE 
-		#	}
-		#	
-		#	tag = EFR
-		#}
-		#NOT = { has_estate = estate_vaisyas }
-		#NOT = { has_estate = estate_jains }
-		
-		#OPTION 2 Triggers
-		
-		#religion_group = christian
-		#OR = {
-		#	technology_group = eastern
-		#	technology_group = western
-		#}
-		#IR_no_estate_triggers = yes
-		
-		#EASY OPT. 3 Trigs
-		OR = {
+		OR = { #keeping it just for dutch cultured nations for now
 			primary_culture = dutch
 			primary_culture = frisian
 			primary_culture = flemish
 		}
-		#has_idea = quest_for_the_new_world
 		OR = {
-		any_owned_province = {
-			is_owned_by_trade_company = yes
-		}
-		any_subject_country = {
-			has_reform = trade_company_government
-		}
+			any_owned_province = {
+				is_owned_by_trade_company = yes
+			}
+			commercial_enterprise = 1
 		}
 	}
 
@@ -91,21 +64,29 @@ estate_trade_company =
 	influence_modifier = {	
 		desc = EST_VAL_COT
 		trigger = {
-			NOT = { has_reform = free_city }
-			any_owned_province = {
-				province_has_center_of_trade_of_level = 1
+			commercial_enterprise = 1
+			NOT = {
+				commercial_enterprise = 3				
 			}
 		}
 		influence = 5
 	}
 	
-	
-	influence_modifier = {
-		desc = EST_VAL_HIGH_TRADE_INCOME
+	influence_modifier = {	
+		desc = EST_VAL_COT
 		trigger = {
-			trade_income_percentage = 0.5
-			NOT = { trade_income_percentage = 0.75 }
-		}	
+			commercial_enterprise = 3
+		}
+		influence = 15
+	}
+	
+	influence_modifier = {	
+		desc = EST_VAL_COT
+		trigger = {
+			any_owned_province = {
+				is_owned_by_trade_company = yes 
+			}
+		}
 		influence = 5
 	}
 	
@@ -137,19 +118,7 @@ estate_trade_company =
 	}
 	
 	####
-	
-	
-	influence_modifier = {	
-		desc = EST_VAL_COT
-		trigger = {
-			NOT = { has_reform = free_city }
-			any_owned_province = {
-				province_has_center_of_trade_of_level = 1
-			}
-		}
-		influence = 5
-	}
-	
+		
 	#custom_name = {
 	#	desc = estate_serfdom
 	#	trigger = {

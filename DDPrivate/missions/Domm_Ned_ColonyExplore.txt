@@ -4,7 +4,7 @@ dom_ned_exploration_start_1_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = VOC tag = ZEE tag = LBG
 			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 
@@ -437,7 +437,7 @@ dom_ned_exploration_start_1_branch_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = VOC tag = ZEE tag = LBG
 			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 
@@ -500,7 +500,7 @@ dom_ned_exploration_start_1_usa_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS	tag = VOC tag = ZEE tag = LBG
 			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 
@@ -589,7 +589,7 @@ dom_ned_exploration_start_1_surinam_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS	tag = VOC tag = ZEE tag = LBG
 			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 
@@ -723,7 +723,7 @@ dom_ned_exploration_start_1_usa_surinam_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS	tag = VOC tag = ZEE tag = LBG
 			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 
@@ -829,7 +829,7 @@ dom_ned_exploration_start_2_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS	tag = VOC tag = ZEE tag = LBG
 			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 
@@ -1495,7 +1495,7 @@ dom_ned_exploration_start_3_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS	tag = VOC tag = ZEE tag = LBG
 			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 
@@ -1880,7 +1880,7 @@ dom_ned_exploration_start_4_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS	tag = VOC tag = ZEE tag = LBG
 			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 
@@ -2124,7 +2124,7 @@ dom_ned_exploration_start_5_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX	tag = VOC tag = ZEE tag = LBG
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = VOC tag = ZEE tag = LBG
 			tag = BUR was_tag = BUR
 			AND = {
 				is_playing_custom_nation = yes 

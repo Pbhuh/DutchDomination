@@ -1011,11 +1011,13 @@ dom_walloon_conquest2_group = {
 		position = 3
 		
 		provinces_to_highlight = {
-			area = flanders_area
-			area = brabant_area
-			area = wallonia_area
-			area = picardy_area
-			area = north_brabant_area
+			OR = {
+				area = flanders_area
+				area = brabant_area
+				area = wallonia_area
+				area = picardy_area
+				area = north_brabant_area
+			}
 			NOT = {
 				country_or_non_sovereign_subject_holds = ROOT
 			}
