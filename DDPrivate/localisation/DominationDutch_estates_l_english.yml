@@ -9,6 +9,7 @@
  peasants_loyalty_modifier: "Peasantry Loyalty Equilibrium"
  peasants_influence_modifier: "Peasantry Influence"
  peasants_privilege_slots: "Peasants Max Privileges"
+ estate_peasants_ownership: "Peasantry Land Ownership"
  
  #ALT NAMES
  estate_serfdom: "Serfdom"
@@ -19,7 +20,8 @@
  estate_trade_company_desc: "Trade Companies are large enterprises focused on overseas trade. Especially in Western Europe they held a decent influence over the country."
  trade_company_loyalty_modifier: "Trade Company Loyalty Equilibrium"
  trade_company_influence_modifier: "Trade Company Influence"`
- trade_copmanies_privilege_slots: "Trade Companies Max Privileges"
+ trade_companies_privilege_slots: "Trade Companies Max Privileges"
+ estate_trade_companies_ownership: "Trade Companies Land Ownership"
  
  
  #Peasantry Privileges
@@ -62,8 +64,9 @@
  estate_trade_company_land_rights_desc: "The Trade Companies have been requesting land from the Crown to exploit the land and increase revenue."
  estate_trade_company_exploration_expedition: "Trade Company Expeditions"
  #estate_trade_company_exploration_expedition_desc: "The Trade Companies have been requesting land from the Crown to exploit the land and increase revenue."
- estate_trade_company_establish_the_voc_vessels: "Establish the VOC Vessels"
+ estate_trade_company_establish_the_voc_vessels: "Charter the VOC Vessels"
  #estate_trade_company_establish_the_voc_vessels_desc: "Establish the VOC Vessels"
+ estate_trade_company_charter_voc: "Vereenigde Oostindische Compagnie"
  
  #Agendas
  estate_peasants_hire_advisor:0 "Hire a Military Advisor"
@@ -123,3 +126,13 @@
  estate_peasants_frisian_karelsprivilege_desc: "The Karelsprivilege was an alleged legendary privilege granted by Charlemagne to the Frisians to be exempt from the Feudal Obligations."
  estate_peasants_autonomous_villagers: "Autonomous Villagers"
  estate_peasants_autonomous_villagers_desc: "Our lands are home to many villagers who act autonomously."
+ 
+ 
+ #
+ EST_VAL_Com_enterprise: "Commercial Enterprise: §Y$VAL$%§!"
+ EST_VAL_Com_enterprise3: "Three Commercial Enterprises: §Y$VAL$%§!"
+ EST_VAL_owned_CT: "Any owned Trade Companies: §Y$VAL$%§!"
+ 
+ #
+ expand_voc_regiments: "§YVOC Indiamen Ships§!"
+ exempt_from_hello: "§YVOC Indiamen Ships§!"

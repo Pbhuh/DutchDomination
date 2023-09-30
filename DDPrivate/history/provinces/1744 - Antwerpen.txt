@@ -3,6 +3,7 @@
 owner = BRB
 controller = BRB
 add_core = BRB
+add_core = ANW
 is_city = yes
 capital = "Antwerp"
 hre = yes

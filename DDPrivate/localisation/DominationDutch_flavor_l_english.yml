@@ -139,6 +139,8 @@
  #
  mechanic_dutch_diplo_slots_free_yes: "Any §YSubject§! from the §YLow Countries§! region does not take up a §YDiplomatic Relation.§!"
  
+ charter_voc_tt: "§YVereenigde Oostindische Compagnie§! will be granted to §YTrade Companies§! Estate"
+ 
  #Triggered Modifiers
  japanese_samurai_mission: "Japanese Friendship"
  exploration_modifier_1: "Dutch Domination Exploration Balancing"
@@ -168,3 +170,4 @@
  #Naval Doctrines
  frisian_privateers: "Frisian Privateers"
  frisian_privateers_desc: "At the end of the era of Frisian Freedom, the naval prowess of the Frisians was a breeding ground for expert Privateers to rise up and cause havoc upon their enemies."
+ 

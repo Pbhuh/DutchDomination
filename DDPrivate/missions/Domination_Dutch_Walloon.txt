@@ -297,7 +297,12 @@ dom_liege_branch2_group = {
 					}
 				}
 			}
-			else = {
+			else_if = {
+				limit = {
+					BUR = {
+						exists = yes
+					}
+				}				
 				OR = {
 					AND = {
 						alliance_with = BUR
@@ -305,6 +310,9 @@ dom_liege_branch2_group = {
 					}
 					is_subject_of = BUR
 				}
+			}
+			else = {
+				inquisitor = 3
 			}
 			devotion = 95
 		}

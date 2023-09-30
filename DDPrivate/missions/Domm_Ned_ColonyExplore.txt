@@ -849,6 +849,7 @@ dom_ned_exploration_start_2_group = {
 		icon = mission_look_west
 		required_missions = { }
 		position = 8
+		completed_by = 1660.1.1 #random date
 		#completed_by = around 1592 Barentz tries to find the Northeast route
 		
 		provinces_to_highlight = {

@@ -1762,7 +1762,12 @@ dom_ned_utrecht_branch2_group = {
 					}
 				}
 			}
-			else = {
+			else_if = {
+				limit = {
+					BUR = {
+						exists = yes
+					}
+				}				
 				OR = {
 					AND = {
 						alliance_with = BUR
@@ -1771,10 +1776,14 @@ dom_ned_utrecht_branch2_group = {
 					is_subject_of = BUR
 				}
 			}
+			else = {
+				inquisitor = 3
+			}
 			devotion = 95
 		}
 		effect = {
 			add_papal_influence = 10
+			#add modifier
 		}
 	}
 }
@@ -3481,7 +3490,7 @@ dom_ned_luxembourg_2_group = {
 					}
 					add_permanent_claim = ROOT
 				}
-				dalmatia_area = {
+				east_adriatic_coast_area = {
 					limit = {
 						NOT = { is_permanent_claim = ROOT }
 						NOT = { is_core = ROOT }

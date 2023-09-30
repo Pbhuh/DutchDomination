@@ -39,6 +39,10 @@
  strongest_trade_power_tt: "§Y[Root.GetName]§! is the Strongest Trade Power in a Node"
  dom_ned_trade_competition_title: "Trade Competition"
  dom_ned_trade_competition_desc: "The Dutch are not here to compete, we are here to crush the Competition. We will dominate all the trade."
+ dom_ned_lands_of_picardy2_title: "Lands of Picardy"
+ dom_ned_lands_of_picardy2_desc: "With the Lowlands conquered, it's time to expand our reach over Picardy as well. The region is naturally part of the Low Countries."
+ dom_ned_lands_of_picardy_title: "Lands of Picardy"
+ dom_ned_lands_of_picardy_desc: "With the Lowlands conquered, it's time to expand our reach over Picardy as well. The region is naturally part of the Low Countries."
  
  #Flanders/Brabant/Belgian Missions
  fla_cartography_title: "Flemish Cartography"
