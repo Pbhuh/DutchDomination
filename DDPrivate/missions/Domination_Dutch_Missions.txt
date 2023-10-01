@@ -218,17 +218,12 @@ dom_ned_reconquest_1_branching_big = {
 	}
 	
 	dom_ned_leo_belgicus = {
-		icon = mission_cannons_firing
+		icon = mission_leo_belgicus
 		required_missions = { dom_ned_lowlands_two }
 		position = 4
 		
 		provinces_to_highlight = {
-			OR = {
-				region = low_countries_region
-				province_id = 1743
-				province_id = 88		
-				#province_id = 87
-			}
+			region = low_countries_region
 			NOT = { owned_by = ROOT }
 		}
 		
@@ -237,9 +232,6 @@ dom_ned_reconquest_1_branching_big = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
 			}
-			1743 = { country_or_non_sovereign_subject_holds = ROOT }
-			88 = { country_or_non_sovereign_subject_holds = ROOT }
-			#87 = { owned_by = ROOT }
 		}
 		
 		effect = {
@@ -276,10 +268,8 @@ dom_ned_reconquest_1_branching_big = {
 		
 		effect = {
 			add_accepted_culture = wallonian
-			add_country_modifier = { #defensiveness + extra culture
-				name = "fla_belgium_nostrum"
-				duration = -1 
-			}
+			custom_tooltip = add_province_modifier_picardy_defended
+			custom_tooltip = tooltip_wip
 		}
 	}
 
@@ -367,97 +357,151 @@ dom_ned_reconquest_1_branching_small = {
 		}
 	}
 	
-	dom_ned_leo_belgicus_two = { #Southern Buffer Barrier Traktaat
+	dom_ned_prevent_rampjaar = {
 		icon = mission_conquer_50_development
 		required_missions = { dom_ned_lowlands_two_small }
 		position = 4
+				
+		trigger = {
+			OR = {
+				AND = {
+					is_year = 1700
+					low_countries_region = {
+						type = any
+						NOT = {
+							owned_by = FRA
+						}
+					}
+				}
+				army_strength = {
+					who = FRA
+					value = 0.66
+				}
+			}
+		}
+		
+		effect = {
+			custom_tooltip = tooltip_wip
+			custom_tooltip = add_stability_modifier_most_likely
+		}
+		ai_weight = {
+			factor = 300 #heavy priority for Border Gore purposes
+		}
+	}
+	
+	dom_ned_barrier_treaty = { #Southern Buffer Barrier Traktaat
+		icon = mission_conquer_50_development
+		required_missions = { dom_ned_prevent_rampjaar }
+		position = 5
 		
 		provinces_to_highlight = {
 			OR = {
 				area = flanders_area
 				area = brabant_area
+				area = wallonia_area
 			}
 		}
 		
 		trigger = {
-			OR = {
-			AND = {
-				flanders_area = {
-					type = all
-					NOT = {
-						owned_by = FRA
+			wallonia_area = {
+				type = all
+				OR = {
+				custom_trigger_tooltip = {
+					tooltip = non_sover_subject_holds_root
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = { owned_by = ROOT }							
+				}
+				AND = {
+					custom_trigger_tooltip = {
+						tooltip = not_country_or_france_holds_root
+						NOT = { owned_by = FRA }
+						NOT = { owned_by = ROOT }			
+					}
+					OWNER = {
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
 					}
 				}
-				brabant_area = {
-					type = all
-					NOT = {
-						owned_by = FRA
+				}
+			}
+			brabant_area = {
+				type = all
+				OR = {
+				custom_trigger_tooltip = {
+					tooltip = non_sover_subject_holds_root
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = { owned_by = ROOT }							
+				}
+				AND = {
+					custom_trigger_tooltip = {
+						tooltip = not_country_or_france_holds_root
+						NOT = { owned_by = FRA }
+						NOT = { owned_by = ROOT }			
+					}
+					OWNER = {
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
 					}
 				}
-				wallonia_area = {
-					type = all
-					NOT = {
-						owned_by = FRA
+				}
+			}
+			flanders_area = {
+				type = all
+				OR = {
+				custom_trigger_tooltip = {
+					tooltip = non_sover_subject_holds_root
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = { owned_by = ROOT }							
+				}
+				AND = {
+					custom_trigger_tooltip = {
+						tooltip = not_country_or_france_holds_root
+						NOT = { owned_by = FRA }
+						NOT = { owned_by = ROOT }			
+					}
+					OWNER = {
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
 					}
 				}
-				is_year = 1700
-			}
-			AND = {
-				calc_true_if = {
-				desc = emp_ned_fixed_garrison_system_tt
-				all_owned_province = {
-					is_neighbor_of = FRA
-					if = {
-						limit = {
-							ROOT = {
-								NOT = { mil_tech = 14 }
-							}
-						}
-						has_building = fort_15th
-					}
-					else_if = {
-						limit = {
-							ROOT = {
-								AND = {
-									mil_tech = 14
-									NOT = { mil_tech = 19 }
-								}
-							}
-						}
-						has_building = fort_16th
-					}
-					else_if = {
-						limit = {
-							ROOT = {
-								AND = {
-									mil_tech = 19
-									NOT = { mil_tech = 24 }
-								}
-							}
-						}
-						has_building = fort_17th
-					}
-					else_if = {
-						limit = {
-							ROOT = {
-								mil_tech = 24
-							}
-						}
-						has_building = fort_18th
-					}
 				}
-				amount = 2
 			}
-			}
-			}
-			#area = flanders not owned by France
-			#area = brabant not owned by France
-			#OR france = not power
 		}
 		
 		effect = {
-			add_dip_power = 250 #placeholder
-			custom_tooltip = tooltip_wip
+			wallonia_area = {
+				limit = {
+					fort_level = 1 
+				}
+				add_province_modifier = {
+					name = barrier_treaty_mod
+					duration = 7300
+				}
+			}
+			flanders_area = {
+				limit = {
+					fort_level = 1 
+				}
+				add_province_modifier = {
+					name = barrier_treaty_mod
+					duration = 7300
+				}
+			}
+			brabant_area = {
+				limit = {
+					fort_level = 1 
+				}
+				add_province_modifier = {
+					name = barrier_treaty_mod
+					duration = 7300
+				}
+			}
 		}
 		ai_weight = {
 			factor = 300 #heavy priority for Border Gore purposes
@@ -653,7 +697,7 @@ dom_ned_fla_reconquest_group = {
 	has_country_shield = yes
 
 	dom_fla_lowlands_two = {
-		icon = mission_cannons_firing
+		icon = mission_spanish_netherlands
 		required_missions = { dom_ned_lowlands_one }
 		position = 3
 		
@@ -705,7 +749,7 @@ dom_ned_fla_reconquest_group = {
 	}
 	
 	dom_ned_leo_belgicus_fla_brb = {
-		icon = mission_cannons_firing
+		icon = mission_leo_belgicus
 		required_missions = { dom_fla_lowlands_two }
 		position = 4
 		
@@ -758,10 +802,8 @@ dom_ned_fla_reconquest_group = {
 		
 		effect = {
 			add_accepted_culture = wallonian
-			add_country_modifier = { #defensiveness + extra culture
-				name = "fla_belgium_nostrum"
-				duration = -1 
-			}
+			custom_tooltip = add_province_modifier_picardy_defended
+			custom_tooltip = tooltip_wip
 		}
 	}
 }
@@ -1273,7 +1315,7 @@ dom_ned_brb_fla_slot2_group = {
 	dom_fla_fortify_ardennes = {
 		icon = claim_the_borderlands
 		required_missions = { dom_fla_lowlands_two }
-		position = 3
+		position = 4
 		
 		provinces_to_highlight = {
 			OR = {

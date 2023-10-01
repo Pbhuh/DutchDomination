@@ -50,14 +50,12 @@ dom_ned_holland_1_group = {
 		}
 		effect = {
 			97 = {
+				change_trade_goods = gems
 				add_province_modifier = {
 					name = hol_amsterdamse_grachten_mod
 					duration = -1
 				}
-				change_trade_goods = gems
 			}
-			custom_tooltip = tooltip_wip
-			add_prestige_or_monarch_power = { amount = 10 }
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -83,7 +81,7 @@ dom_ned_flanders_1_group = {
 	has_country_shield = yes
 	
 	fla_golden_inlet = {
-		icon = mission_advance_to_the_dnieper
+		icon = mission_golden_inlet
 		required_missions = { }
 		position = 1
 		
@@ -268,11 +266,11 @@ dom_ned_brabant_1_group = {
 		}
 		effect = {
 			1744 = {
+				change_trade_goods = glass
 				add_province_modifier = {
 					name = antwerp_golden_age_mod
 					duration = -1
 				}
-				change_trade_goods = glass
 			}
 			custom_tooltip = tooltip_wip
 			add_prestige_or_monarch_power = { amount = 10 }
@@ -329,128 +327,155 @@ dom_ned_slot2_group = {
 		}
 		
 		trigger = {
-			OR = {
-			BUR = {
-				custom_trigger_tooltip = {
-					tooltip = has_been_insulted_by_root
-					OR = {
-						has_opinion_modifier = {
-							who = ROOT
-							modifier = insulted
-						}
-						has_opinion_modifier = {
-							who = ROOT
-							modifier = scornfully_insulted
+			if = {
+				limit = {
+					BUR = {
+						exists = YES
+					}
+				}
+				OR = {
+				BUR = {
+					custom_trigger_tooltip = {
+						tooltip = has_been_insulted_by_root
+						OR = {
+							has_opinion_modifier = {
+								who = ROOT
+								modifier = insulted
+							}
+							has_opinion_modifier = {
+								who = ROOT
+								modifier = scornfully_insulted
+							}
 						}
 					}
 				}
+				BUR = {
+					has_opinion = {
+						who = root
+						value = 100
+					}				
+				}
+				}
 			}
-			BUR = {
-				has_opinion = {
-					who = root
-					value = 100
-				}				
-			}
+			else = {
+				num_of_allies = 2
 			}
 		}
 		
 		effect = {
 			if = {
 				limit = {
-					is_subject_of = BUR
+					BUR = {
+						exists = yes
+					}
 				}
-				#friendship
-				custom_tooltip = ned_branch_sub_tt
+				#1.36
 				if = {
 					limit = {
-						BUR = {
-							has_opinion = {
-								who = root
-								value = 100
-							}				
+						OR = {
+							is_subject_of = BUR
+							tag = HOL
+							tag = BRB
+							tag = FLA
+							tag = LUX
 						}
 					}
-					custom_tooltip = BONUS_REWARD_YES
-					set_country_flag = friends_with_burgundy
-				}
-				else = { custom_tooltip = BONUS_REWARD_NO }
-				custom_tooltip = ned_branch_sub_effect_tt
-				custom_tooltip = pol_impact_future_missions_tt
-				custom_tooltip = ned_branch_sub_2_tt
-				#enemies
-				if = {
-					limit = {
-						BUR = {
-							custom_trigger_tooltip = {
-								tooltip = has_been_insulted_by_root
-								OR = {
-									has_opinion_modifier = {
-										who = ROOT
-										modifier = insulted
-									}
-									has_opinion_modifier = {
-										who = ROOT
-										modifier = scornfully_insulted
+					#friendship
+					custom_tooltip = ned_branch_sub_tt
+					if = {
+						limit = {
+							BUR = {
+								has_opinion = {
+									who = root
+									value = 100
+								}				
+							}
+						}
+						custom_tooltip = BONUS_REWARD_YES
+						set_country_flag = friends_with_burgundy
+					}
+					else = { custom_tooltip = BONUS_REWARD_NO }
+					custom_tooltip = ned_branch_sub_effect_tt
+					custom_tooltip = pol_impact_future_missions_tt
+					#enemies
+					custom_tooltip = ned_branch_sub_2_tt
+					if = {
+						limit = {
+							BUR = {
+								custom_trigger_tooltip = {
+									tooltip = has_been_insulted_by_root
+									OR = {
+										has_opinion_modifier = {
+											who = ROOT
+											modifier = insulted
+										}
+										has_opinion_modifier = {
+											who = ROOT
+											modifier = scornfully_insulted
+										}
 									}
 								}
 							}
 						}
+						custom_tooltip = BONUS_REWARD_YES
 					}
-					custom_tooltip = BONUS_REWARD_YES
-				}
-				else = { custom_tooltip = BONUS_REWARD_NO }
-				custom_tooltip = ned_branch_sub_2_effect_tt
-				tooltip = {
-					add_country_modifier = {
-						name = ned_wish_for_liberty
-						duration = 9125
+					else = { custom_tooltip = BONUS_REWARD_NO }
+					custom_tooltip = ned_branch_sub_2_effect_tt
+					tooltip = {
+						add_country_modifier = {
+							name = ned_wish_for_liberty
+							duration = 9125
+						}
 					}
+					custom_tooltip = pol_impact_future_missions_tt
 				}
-				custom_tooltip = pol_impact_future_missions_tt
+				else = {
+					#friendship
+					custom_tooltip = ned_branch_border_effect_tt
+					if = {
+						limit = {
+							BUR = {
+								has_opinion = {
+									who = root
+									value = 100
+								}				
+							}
+						}
+						custom_tooltip = BONUS_REWARD_YES
+						set_country_flag = friends_with_burgundy
+					}
+					else = { custom_tooltip = BONUS_REWARD_NO }
+					custom_tooltip = ned_branch_border_missions_tt
+					custom_tooltip = pol_impact_future_missions_tt
+					#enemies
+					custom_tooltip = insulted_burgundy
+					if = {
+						limit = {
+							BUR = {
+								custom_trigger_tooltip = {
+									tooltip = has_been_insulted_by_root
+									OR = {
+										has_opinion_modifier = {
+											who = ROOT
+											modifier = insulted
+										}
+										has_opinion_modifier = {
+											who = ROOT
+											modifier = scornfully_insulted
+										}
+									}
+								}
+							}
+						}
+						custom_tooltip = BONUS_REWARD_YES
+					}
+					else = { custom_tooltip = BONUS_REWARD_NO }
+					custom_tooltip = ned_branch_border_missions_2_tt
+					custom_tooltip = pol_impact_future_missions_tt
+				}
 			}
 			else = {
-				#friendship
-				custom_tooltip = friendship_with_burgundy
-				if = {
-					limit = {
-						BUR = {
-							has_opinion = {
-								who = root
-								value = 100
-							}				
-						}
-					}
-					custom_tooltip = BONUS_REWARD_YES
-					set_country_flag = friends_with_burgundy
-				}
-				else = { custom_tooltip = BONUS_REWARD_NO }
-				custom_tooltip = gain_missions_to_improve_friendship
-				custom_tooltip = pol_impact_future_missions_tt
-				#enemies
-				custom_tooltip = insulted_burgundy
-				if = {
-					limit = {
-						BUR = {
-							custom_trigger_tooltip = {
-								tooltip = has_been_insulted_by_root
-								OR = {
-									has_opinion_modifier = {
-										who = ROOT
-										modifier = insulted
-									}
-									has_opinion_modifier = {
-										who = ROOT
-										modifier = scornfully_insulted
-									}
-								}
-							}
-						}
-					}
-					custom_tooltip = BONUS_REWARD_YES
-				}
-				else = { custom_tooltip = BONUS_REWARD_NO }
-				custom_tooltip = gain_mission_to_humiliate_burgundy
-				custom_tooltip = pol_impact_future_missions_tt
+				add_prestige = 10
 			}
 			hidden_effect = {
 				country_event = {
@@ -1720,9 +1745,9 @@ dom_ned_utrecht_branch1_group = {
 		}
 		effect = {
 			custom_tooltip = ned_branch_sub_tt
-			custom_tooltip = become_cleric_for_burgundians
+			custom_tooltip = cleric_burgundy_tt
 			custom_tooltip = ned_branch_sub_2_tt
-			custom_tooltip = seek_to_excommunicate_burgundy
+			custom_tooltip = excommune_burgundy_tt
 		}
 	}
 }
@@ -1851,7 +1876,7 @@ dom_ned_utrecht_1_group = {
 	}
 	has_country_shield = yes
 	
-	dom_utr_papal_control = {
+	dom_utr_papal_control = { 
 		icon = mission_pol_negotiate_nunciature
 		required_missions = { }
 		position = 3
@@ -1972,7 +1997,7 @@ dom_ned_utrecht_2_group = {
 		}
 	}
 	
-	dom_utr_conquer_liege = { 
+	dom_utr_conquer_liege = { #1.36 combine modifiers
 		icon = mission_cannons_firing
 		required_missions = { dom_utr_expand_into_munster }
 		position = 3
@@ -2160,7 +2185,7 @@ dom_ned_holland_2_group = {
 	has_country_shield = yes
 	
 	hol_factional_twisten = { #
-		icon = mission_the_austrian_succession #icon wip
+		icon = mission_hollandflag
 		required_missions = { }
 		position = 1
 		
@@ -2185,6 +2210,7 @@ dom_ned_holland_2_group = {
 			stability = 1
 		}
 		effect = {
+			remove_country_modifier = holland_civil_strife
 			if = {
 				limit = {
 					91 = {
@@ -2214,7 +2240,7 @@ dom_ned_holland_2_group = {
 	}
 	
 	hol_reunify_with_hainaut = { #
-		icon = claim_the_borderlands
+		icon = mission_hainautflag
 		required_missions = { hol_factional_twisten }
 		position = 2
 		
@@ -2421,19 +2447,13 @@ dom_ned_brabant_2_group = {
 			#}
 		}
 		
-		trigger = {	
-			OR = {
+		trigger = {
 			GEL = {
 				OR = {
 					exists = no
 				}
 			}
 			owns_core_province = 1742
-			}
-			trading_part = {
-				trade_goods = grain
-				value = 0.005
-			}
 		}
 		effect = {
 			1742 = {
@@ -2507,7 +2527,7 @@ dom_ned_brabant_2_group = {
 	}
 	
 	brb_nederlotharingen = {
-		icon = mission_unite_home_region
+		icon = mission_brabantflag
 		required_missions = { brb_hertog_jan }
 		position = 2
 		
@@ -2850,25 +2870,86 @@ dom_ned_flanders_2_group = {
 		}
 		effect = {
 			custom_tooltip = tooltip_wip
-			champagne_area = {
-				limit = {
-					NOT = { is_permanent_claim = ROOT }
-					NOT = { is_core = ROOT }
-				}
-				add_permanent_claim = ROOT
-			}
-			lorraine_area = {
-				limit = {
-					NOT = { is_permanent_claim = ROOT }
-					NOT = { is_core = ROOT }
-				}
-				add_permanent_claim = ROOT
+			country_event = {
+				id = dutch_domination.28
 			}
 			add_prestige_or_monarch_power = { amount = 25 }
 			#fix later
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
+		}
+	}
+}
+
+dom_ned_flanders_branch_2_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = FLA
+			AND = {
+				tag = NED
+				was_tag = FLA
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { has_country_flag = mission_branch_flanders_france }
+		NOT = { has_country_flag = mission_branch_flanders_crusader }
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	dom_fla_mission_branch_unknown_1 = {
+		icon = mission_unknown_mission  
+		required_missions = { fla_county_of_burgundy fla_house_of_dampierre } 
+		position = 3
+		trigger = { 
+			custom_trigger_tooltip = {
+				tooltip = selectable_mission_trigger_tt
+				always = no
+			}
+		}
+		effect = { 
+			custom_tooltip = fla_if_choose_france_tt
+			custom_tooltip = fla_if_choose_crusader_1_tt
+		}
+	}
+}
+
+dom_ned_flanders_branch_3_group = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = FLA
+			AND = {
+				tag = NED
+				was_tag = FLA
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { has_country_flag = mission_branch_flanders_france }
+		NOT = { has_country_flag = mission_branch_flanders_crusader }
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	dom_fla_mission_branch_unknown_2 = {
+		icon = mission_unknown_mission  
+		required_missions = { dom_fla_mission_branch_unknown_1 } 
+		position = 4
+		trigger = { 
+			custom_trigger_tooltip = {
+				tooltip = selectable_mission_trigger_tt
+				always = no
+			}
+		}
+		effect = { 
+			custom_tooltip = fla_if_choose_france_tt
+			custom_tooltip = fla_if_choose_crusader_1_tt
 		}
 	}
 }
@@ -2885,8 +2966,9 @@ dom_ned_flanders_france_2_group = {
 				was_tag = FLA
 			}
 		}
+		has_country_flag = mission_branch_flanders_france
 		has_country_flag = dom_ned_modded_missions
-		NOT = { has_country_flag = fra_papal_lap_dop_flag }
+		NOT = { has_country_flag = mission_branch_flanders_crusader }
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -2946,8 +3028,9 @@ dom_ned_flanders_france_3_group = {
 				was_tag = FLA
 			}
 		}
+		has_country_flag = mission_branch_flanders_france
 		has_country_flag = dom_ned_modded_missions
-		NOT = { has_country_flag = fra_papal_lap_dop_flag }
+		NOT = { has_country_flag = mission_branch_flanders_crusader }
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -3049,14 +3132,15 @@ dom_fla_4_crusader_kings = {
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
-		has_country_flag = fra_papal_lap_dop_flag
+		has_country_flag = mission_branch_flanders_crusader
+		NOT = { has_country_flag = mission_branch_flanders_france }
 		has_dlc = "Domination"
 	}
 	has_country_shield = yes
 	
 	dom_fla_protector_catholicism = {
 		icon = shield_of_christendom
-		required_missions = { fra_ducal_lands_avignon }
+		required_missions = { }
 		position = 4
 		trigger = { 
 			religion = catholic 
@@ -3101,7 +3185,7 @@ dom_fla_4_crusader_kings = {
 	
 	dom_fla_shield_of_outremer = { 
 		icon = kingdom_of_heaven
-		required_missions = { fra_protector_catholicism fra_pilgrimage_jerusalem } 
+		required_missions = { dom_fla_protector_catholicism dom_fla_pilgrimage_jerusalem } 
 		position = 5
 		provinces_to_highlight = { 
 			OR = { 
@@ -3220,14 +3304,15 @@ dom_fla_3_crusader_kings = {
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
-		has_country_flag = fra_papal_lap_dop_flag
+		has_country_flag = mission_branch_flanders_crusader
+		NOT = { has_country_flag = mission_branch_flanders_france }
 		has_dlc = "Domination"
 	}
 	has_country_shield = yes
 
 	dom_fla_pilgrimage_jerusalem = { 
 		icon = levantine_missions
-		required_missions = { fra_ducal_lands_avignon } 
+		required_missions = { } 
 		position = 4
 		provinces_to_highlight = { 
 			area = palestine_area 

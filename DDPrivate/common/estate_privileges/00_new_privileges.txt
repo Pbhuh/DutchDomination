@@ -23,7 +23,7 @@ estate_peasants_frisian_freedom = {
 			NOT = {
 				estate_influence = {
 					estate = estate_peasants
-					influence = 40
+					influence = 30
 				}
 			}
 			estate_loyalty = {

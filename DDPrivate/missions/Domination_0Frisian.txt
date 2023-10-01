@@ -351,7 +351,7 @@ dom_ned_frisian_2_group = {
 	}
 	
 	dom_fri_magna_frisia = {
-		icon = mission_monarch_in_throne_room
+		icon = mission_magnafrisia
 		required_missions = { dom_fri_frisian_hero dom_fri_reclaim_frisian_lands } #add split missions later for this
 		position = 4
 		#1464.1.1 = { hre = yes } # East Frisia raised to the status of Imperial Count in 1464 by Emperor Frederick III

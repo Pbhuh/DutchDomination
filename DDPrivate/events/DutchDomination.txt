@@ -1079,7 +1079,6 @@ country_event = { #The Burgundians Missions
 					is_subject_of = BUR
 				}
 			}
-			
 			if = {
 				limit = {
 					has_country_flag = friends_with_burgundy
@@ -1095,8 +1094,9 @@ country_event = { #The Burgundians Missions
 				if = {
 					limit = {
 						OR = {
-						tag = GEL
-						tag = UTR
+							tag = GEL
+							tag = UTR
+							tag = LIE
 						}
 					}
 					set_country_flag = mission_branch_bur_friend
@@ -1104,17 +1104,18 @@ country_event = { #The Burgundians Missions
 					swap_non_generic_missions = yes
 				}
 				if = {
-					limit = { OR = { tag = FLA tag = HOL tag = BRB } }
+					limit = { OR = { tag = FLA tag = HOL tag = BRB tag = LUX } }
 					swap_non_generic_missions = yes
-				}				
+				}
 			}
 			else = {
-				set_country_flag = ned_reject_burgundy
+				#set_country_flag = ned_reject_burgundy
 				if = {
 					limit = {
 						OR = {
-						tag = GEL
-						tag = UTR
+							tag = GEL
+							tag = UTR
+							tag = LIE
 						}
 					}
 					set_country_flag = mission_branch_bur_foe
@@ -1122,7 +1123,7 @@ country_event = { #The Burgundians Missions
 					swap_non_generic_missions = yes
 				}
 				if = {
-					limit = { OR = { tag = FLA tag = HOL tag = BRB } }
+					limit = { OR = { tag = FLA tag = HOL tag = BRB tag = LUX } }
 					swap_non_generic_missions = yes
 				}
 			}
@@ -2173,6 +2174,61 @@ country_event = { #subject demands provinces - reunify with hainaut
 					add_core = FLA
 				}
 			}
+		}
+	}
+}
+
+country_event = { #conquest flanders missions selection
+	id = dutch_domination.28
+	title = "dutch_domination.28.t"
+	desc = "dutch_domination.28.desc"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		
+	}
+	
+	option = {
+		name = "dutch_domination.28.a" # Enact
+		ai_chance = { factor = 1 }
+		set_country_flag = mission_branch_flanders_france
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes
+		champagne_area = {
+			limit = {
+				NOT = { is_permanent_claim = ROOT }
+				NOT = { is_core = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		lorraine_area = {
+			limit = {
+				NOT = { is_permanent_claim = ROOT }
+				NOT = { is_core = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+	}
+	option = {
+		name = "dutch_domination.28.b" # Refuse to enact
+		ai_chance = { 
+			factor = 1
+		}
+		set_country_flag = mission_branch_flanders_crusader
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes
+		add_country_modifier = { 
+			name = fra_resurgence_of_crusader_fervor_modifier
+			duration = 9125
+		}
+		palestine_area = {
+			limit = { 
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+			add_permanent_claim = ROOT 
 		}
 	}
 }

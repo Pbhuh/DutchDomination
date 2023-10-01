@@ -253,11 +253,11 @@ dom_liege_branch1_group = {
 				always = no
 			}
 		}
-		effect = { 		
+		effect = {
 			custom_tooltip = ned_branch_sub_tt
-			custom_tooltip = become_cleric_for_burgundians
+			custom_tooltip = cleric_burgundy_tt
 			custom_tooltip = ned_branch_sub_2_tt
-			custom_tooltip = seek_to_excommunicate_burgundy
+			custom_tooltip = excommune_burgundy_tt
 		}
 	}
 }
@@ -381,15 +381,13 @@ dom_liege_slot4_end_group = {
 			}
 		}
 		has_country_flag = dom_ned_modded_missions
-		NOT = { has_country_flag = mission_branch_bur_friend }
-		has_country_flag = mission_branch_bur_foe
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
 	
 	dom_lie_electoral_alliance = { #
-		icon = Mission_regal_splendour
-		required_missions = { dom_lie_appease_nobility dom_lie_satisfy_merchants }
+		icon = regal_splendour
+		required_missions = { dom_lie_seize_control }
 		position = 2
 			
 		provinces_to_highlight = {
@@ -906,7 +904,7 @@ dom_walloon_conquest_group = {
 	}
 	
 	dom_walloon_leo_belgicus = {
-		icon = mission_cannons_firing
+		icon = mission_leo_belgicus
 		required_missions = { dom_walloon_fortify_ardennes }
 		position = 5
 		

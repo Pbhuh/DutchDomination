@@ -148,6 +148,7 @@ dom_ned_united_republic_slot_1_branch = {
 			add_mercantilism = 10
 			#custom_tooltip
 			#hidden_effect
+			custom_tooltip = every_province_with_25_dev_in_low_countries
 			every_owned_province = {
 				limit = {
 					region = low_countries_region

@@ -87,7 +87,7 @@
  dom_ned_lowlands_one_desc: "While for most the Lowlands for an obstacle as the people here are resistant to outsiders and the marshes make it dangerous to invade, this is our home. With the homeground advantage, we can take control over these lands for ourselves."
  dom_ned_lowlands_two_small_title: "Secure the North"
  dom_ned_lowlands_two_small_desc: "By securing the North, we can invest in development of all our lands and increase the defensiveness, while not overextending ourselves too much. This should greatly help to improve our economic situation."
- dom_ned_lowlands_two_title: "Lowlands Reconquest"
+ dom_ned_lowlands_two_title: "Dutch Reconquest"
  dom_ned_lowlands_two_desc: "Yet more of our people are controlled by foreign masters. It is our duty to seek their freedom."
  dom_ned_fixed_garrison_system_two_title: "Fixed Garrison System" #Inundation?
  dom_ned_fixed_garrison_system_two_desc: "Our homelands are not large, which means it is all the more important to defend what we do have. We must establish a strong garrison system that can protect our beloved country."
@@ -95,8 +95,10 @@
  dom_ned_fixed_garrison_system_desc: "Our homelands are not large, which means it is all the more important to defend what we do have. We must establish a strong garrison system that can protect our beloved country."
  dom_ned_fixed_garrison_system_unknown_title: "Fixed Garrison System"
  dom_ned_fixed_garrison_system_unknown_desc: "Our homelands are not large, which means it is all the more important to defend what we do have. We must establish a strong garrison system that can protect our beloved country."
- dom_ned_leo_belgicus_two_title: "Southern Buffer" ##Southern Buffer Barrier Traktaat
- dom_ned_leo_belgicus_two_desc: "Southern Buffer - §RWIP§!"
+ dom_ned_prevent_rampjaar_title: "Prevent Rampjaar" ##Southern Buffer Barrier Traktaat
+ dom_ned_prevent_rampjaar_desc: "Prevent Rampjaar - §RWIP§! \nWith the Dutch rejecting the Expansionist Goals of Louis XIV, the French King felt personally slighted and started moving against the Republic. He aligned with multiple nations diplomatically and declared war on the Dutch Republic together with England and the Bishopric of Münster and Cologne. This would lead to the Franco-Dutch War."
+ dom_ned_barrier_treaty_title: "Barrier Treaty"
+ dom_ned_barrier_treaty_desc: "The Barrier Treaties were signed agreements regarding the Southern Netherlands that allowed the Dutch Republic to occupy a number of Fortresses to halt French Expansion."
  
  #Exploration Missions
  dom_ned_kaapstad_title: "Kaapstad"
@@ -356,7 +358,7 @@
  dom_bur_king_of_the_franks_desc: "We must break the power of the French King and take his title and domains for ourselves."
  dom_bur_influence_the_princes_title: "Influence the Princes"
  dom_bur_influence_the_princes_desc: "In the past, we have been outsiders to the Empire. This must change. We should make a concerted effort towards improving our standing among the Imperial Princes."
- emp_bur_influence_the_princes_trigger_tooltip:1 " HRE member states:\n      Opinion of §Y[Root.GetName]§! is at least §Y60§!."
+ emp_bur_influence_the_princes_trigger_tooltip: " HRE member states:\n      Opinion of §Y[Root.GetName]§! is at least §Y60§!."
  dom_bur_feast_of_pheasants_title: "Feast of Pheasants"
  dom_bur_feast_of_pheasants_desc: "The growth of Ottoman power is alarming. We must gather momentum for a fresh crusade to once again drive them from the shores of Europe."
  dom_bur_lead_the_empire_title: "Lead the Empire"
@@ -380,6 +382,18 @@
  dom_fla_european_networks_desc: "Our interests cannot be protected from [Root.GetName] alone. We must have eyes and ears everywhere, reporting about the flow of trade abroad and the welfare of our merchants. Although some in [Root.Capital.GetCapitalName] may call us 'barmy' for being so concerned about trade, it is only through meticulous records and a steady flow of knowledge that we can keep our competitive edge."
  fla_leuven_university_title: "Leuven University"
  fla_leuven_university_desc: "Leuven University"
+ dom_fla_mission_branch_unknown_1_title: "Branching Mission"
+ dom_fla_mission_branch_unknown_1_desc: "Branching"
+ dom_fla_mission_branch_unknown_2_title: "Branching Mission"
+ dom_fla_mission_branch_unknown_2_desc: "Branching"
+ fla_if_choose_france_tt: "\nIf we choose to go for §Y[FRA.GetName]§!, we will be able to either form §Y[FRA.GetName]§! or destroy it."
+ fla_if_choose_crusader_1_tt: "\nIf we choose to go down the Crusader Path, we will be able to form §Y[KOJ.GetName]§!."
+ dom_fla_pilgrimage_jerusalem_title: "Crusade for Jerusalem"
+ dom_fla_pilgrimage_jerusalem_desc: "The road to Jerusalem lays full of enemies and foreign conquerors. It falls upon our shoulders to rescue and deliver her back to the warm embrace of our religion. Deus vult!"
+ dom_fla_protector_catholicism_title: "Protector of Catholicism"
+ dom_fla_protector_catholicism_desc: "Catholicism has always been at war with hostile neighbors seeking to eradicate it. To protect our people, shield them from malicious outsiders and defend our legacy, God willing we shall protect it to the last man!"
+ dom_fla_shield_of_outremer_title: "Shield of Outremer"
+ dom_fla_shield_of_outremer_desc: "Our influence in the Levant has grown to unprecedented levels. For the first time in centuries we are able to proclaim the restoration of Outremer, the shining star of our faith in the Levant."
 
  #mission effect tooltips
  ned_fluyt_option_tt: "Enables the decision: §OConstruct the Fluyt Ships§!. Which can further expand the trade capacity of the light ship"
@@ -401,6 +415,7 @@
  ned_if_choose_small_netherlands_1_tt: "\nIf we choose to only reclaim the §YNorthern Netherlands§! this mission will lead us to focus on strengthening our Northern §YDefense§!."
  ned_if_choose_big_netherlands_1_tt: "\nIf we choose to reclaim all of the §YLow Countries§! this mission will lead us to focus to unifying the Low Countries."
  ned_if_choose_religion_tt: "\nDependent on the religious decisions we make, these missions will reflect our stance."
+ 
  ned_align_emperor_tt: "\nIf we have §Maligned§! ourselves with §Y[Emperor.GetName]§!, we will also gain the following reward:"
  ned_align_overlord_tt: "\nIf we have §Maligned§! ourselves with §Y[Root.Overlord.GetName]§!, we will also gain the following reward:"
  ned_orangists_netherlands_tt: "\nIf we go down the §YOrangist§! Path, we will be able to gain a Hereditary Stadholder Government Reform"
@@ -441,6 +456,9 @@
  dom_ned_desseyn_success_tt: "\nShould we accept this mission, we will have §Y5§! years to complete the following timed objective for the §YGroot Desseyn§! mission:\n\n§MSuccess§!:"
  dom_ned_desseyn_failure_tt: "§RFailure§!:\nWe will lose our admiral §YPiet Hein§! and suffer the following:\nAggressive Expansion: §R+15§!"
  ned_brazilconquer_tt: "Take control over §Y5§! provinces in the §YBrazilian§! Colonial Region owned by any §YIberian§! Culture Group nation."
+ 
+ non_sover_subject_holds_root: "Owned by §Y[Root.GetName]§!'s non-Tributary Subjects"
+ not_country_or_france_holds_root: "is NOT owned by [FRA.GetName] or [Root.GetName]"
  
  #Powerprojection
  ned_desseyn_powerp_brazil: "Victory in Brazil"
@@ -561,7 +579,7 @@
  dom_fri_reclaim_frisian_lands_title: "Reclaim Frisian Lands"
  dom_fri_reclaim_frisian_lands_desc: "The Frisian Lands were historically far more widespread, by expanding into them once more we can reclaim our lost lands."
  dom_fri_magna_frisia_title: "Magna Frisia"
- dom_fri_magna_frisia_desc: "Magna Frisia"
+ dom_fri_magna_frisia_desc: "The ancient Frisian Kingdom had become increasingly glorified in the later periods of the Dutch Republic. Magna Frisia, or Greater Friesland was the idea of a large Frisian Kingdom covering large chunks of the North Sea Coastline that had previously existed in the Early Middle Ages."
  impact_dutch_formable_tt: "§RThis reward will prevent us from forming§! §Y[NED.GetName]§!"
  dom_fri_lady_of_stavoren_title: "Lady of Stavoren"
  dom_fri_lady_of_stavoren_desc: "Het Vrouwtje van Stavoren is a folktale in Friesland about the hubris of a rich merchant's widow who owned more ships than any other merchant and with the day was getting richer, but she was never satisfied, thus sent her shipper to get her the most precious thing in the world. After searching for long, he returned with a ship full of grain, which she was disgusted by, ordering the man to drop it in the harbor. To this day it's explained that the prosperous town of Stavoren lost it's status to this story."
@@ -594,6 +612,10 @@
  dom_ned_plakaat_van_verlatinghe_desc: "The Plakkaat van Verlatinghe or Act of Abjuration was a Declaration of Independence by the provinces of the Netherlands against the then ruling king of Spain. It stated that it freed the provinces of the duties it had to the King and found him unfit to rule. - §RWIP§!"
  dom_ned_the_burgundians_title: "The Burgundians"
  dom_ned_the_burgundians_desc: "The last decades have made the dukes of Burgundy a powerful actor in our region. With states like [HOL.GetName], [FLA.GetName] and [BRB.GetName] falling under it's control and it's ambitions seemingly unlimited, we must now act to make sure our nation survives the ambitions of Burgundy, by either befriending them or becoming their enemies."
+ ned_branch_border_effect_tt: "If we are to seek friendship with §Y[BUR.GetName]§!,"
+ ned_branch_border_missions_tt: "We will gain missions to strengthen this friendship."
+ ned_branch_border_effect_2_tt: "If we are to insult §Y[BUR.GetName]§!," 
+ ned_branch_border_missions_2_tt: "We will gain missions to stop §Y[BUR.GetAdjective]§! expansion."
  #For a long time, the low countries were fragmented. Now the Burgundians are expanding rapidly in our lands. We must decide how we interact with them."
  dom_ned_burgundian_netherlands_title: "Burgundian Netherlands"
  dom_ned_burgundian_netherlands_desc: "The Burgundian Netherlands are the term applied to the lands in the Low Countries, held by the Duke of Burgundy. Nowadays, especially in the southern parts of the Low Countries, the term Burgundian is applied to it's lavish culture and it's more generous spending opposed to the frugal North. - §RWIP§!"
@@ -621,6 +643,8 @@
  dom_utr_burgundian_excommunication_desc: "The nerve of the Burgundian Rulers to interfere with nearby bishoprics and install bastards of their own kind to positions of Bishops must stop. These heretical actions must be dealt with and we must do everything in our power to excommunicate them."
  dom_utr_burgundian_cleric_title: "Clerics of Burgundy"
  dom_utr_burgundian_cleric_desc: "With the Burgundians pleased with us, we must demand that they should deal with all religious matters through us."
+ cleric_burgundy_tt: "This mission will involve us handling the religious matters of Burgundy for them."
+ excommune_burgundy_tt: "This mission will involve us attempting to excommune the Rulers of §Y[BUR.GetName]§!"
  dom_utr_archbishopric_title: "Dutch Archbishopric"
  dom_utr_archbishopric_desc: "The Diocese of Utrecht was elevated to the Archdiocese in 1559, while the Bishopric had lost it's worldly possessions, it remained influental. If we are to be seen as the great religious state we aspire to be, we must now also claim the Archbishop title."
 

@@ -94,3 +94,6 @@
  dairy_production_mod: "Dairy Production"
  desc_dairy_production_mod: "Adding in a new tradegood for Dairy would be too impactful on compatibility."
  holland_not_granted_hainaut_mod: "Overlord refused Demands"
+ growing_trade_hub: "Growing Trade Hub"
+ desc_growing_trade_hub: "By nurturing the trade in this province, it might become a full-fletched Center of Trade"
+ bur_denied_protection: "Denied giving Protection"
