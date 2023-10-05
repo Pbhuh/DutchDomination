@@ -40,6 +40,10 @@ country_decisions = {
 				province_id = 97 # Amsterdam
 				province_id = 98 # Utrecht
 				province_id = 99 # Gelre
+				province_id = 100 # Friesland
+				province_id = 1744 # Antwerp
+				province_id = 1865 # Gent
+				province_id = 4382 # Groningen
 				province_id = 4383 # Den Haag
 				AND = {
 					region = low_countries_region
@@ -70,13 +74,19 @@ country_decisions = {
 			is_nomad = no
 			is_at_war = no
 			NOT = { exists = NED }
-			owns_core_province = 95 # Breda
 			owns_core_province = 98 # Utrecht
-			owns_core_province = 99 # Gelre
 			owns_core_province = 4383 # Den Haag
 			owns_core_province = 97 # Amsterdam
-			97 = {
-				is_state = yes
+			OR = { owns_core_province = 95 owns_core_province = 100 } # Breda / Friesland
+			OR = { owns_core_province = 99 owns_core_province = 1865 } # Gelre / Gent
+			OR = { owns_core_province = 4382 owns_core_province = 1744 } # Groningen / Antwerp
+			OR = {
+				97 = {
+					is_state = yes
+				}
+				1744 = {
+					is_state = yes
+				}
 			}
 			num_of_owned_provinces_with = {
 				value = 10
@@ -112,14 +122,24 @@ country_decisions = {
 					}
 				}
 			}
-	  		if = {
+	  		if = { #prioritize brussels, could perhaps change it to antwerp
 	  			limit = {
 	  				tag = BUR
-	  			}
+					owns_core_province = 92
+				}
+	  			change_primary_culture = dutch
+				92 = {
+					move_capital_effect = yes
+				}
+			}
+			else_if = {
+	  			limit = {
+	  				tag = BUR
+				}
 	  			change_primary_culture = dutch
 				97 = {
 					move_capital_effect = yes
-				}
+				}				
 			}
 			if = {
 				limit = {

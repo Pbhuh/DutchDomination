@@ -486,7 +486,8 @@ country_event = { #Willem Barrentz
 	
 	trigger = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC
+			dutch_minor_tags = yes
+			tag = LOT tag = BUR
 		}
 		1263 = {
 			OR = {
@@ -542,15 +543,8 @@ country_event = { #Mauritius
 	
 	trigger = {
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = FLA
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = BRB
-			tag = EFR
-			tag = GRN
+			dutch_minor_tags = yes
+			tag = LOT tag = BUR
 		}
 		OR = {
 		1454 = {
@@ -598,15 +592,8 @@ country_event = { #Kaap Hoorn
 	
 	trigger = {
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = FLA
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = BRB
-			tag = EFR
-			tag = GRN
+			dutch_minor_tags = yes
+			tag = LOT tag = BUR
 		}
 		OR = {
 		1539 = {
@@ -649,15 +636,8 @@ country_event = { #The Cape
 	
 	trigger = {
 		OR = {
-			tag = NED
-			tag = HOL
-			tag = FLA
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = BRB
-			tag = EFR
-			tag = GRN
+			dutch_minor_tags = yes
+			tag = LOT tag = BUR
 		}
 		1460 = {
 			OR = {
@@ -677,6 +657,59 @@ country_event = { #The Cape
 		hidden_effect = {
 			set_country_flag = flag_passed_the_cape
 		}
+	}
+}
+
+country_event = { #Hudson Bay
+	id = dutch_domination.704
+	title = "dutch_domination.704.t"
+	desc = "dutch_domination.704.desc"
+	picture = COLONIZATION_eventPicture
+	goto = 1487 #western hudson
+	
+	fire_only_once = yes
+	
+	trigger = {
+		OR = {
+			dutch_minor_tags = yes
+			tag = LOT tag = BUR
+		}
+		OR = {
+			1488 = {
+				OR = {
+					 light_ships_in_province = ROOT
+					 heavy_ships_in_province = ROOT
+					 galleys_in_province = ROOT
+					 transports_in_province = ROOT
+				}
+			}
+			1487 = {
+				OR = {
+					 light_ships_in_province = ROOT
+					 heavy_ships_in_province = ROOT
+					 galleys_in_province = ROOT
+					 transports_in_province = ROOT
+				}
+			}
+			1486 = {
+				OR = {
+					 light_ships_in_province = ROOT
+					 heavy_ships_in_province = ROOT
+					 galleys_in_province = ROOT
+					 transports_in_province = ROOT
+				}
+			}
+		}
+	}
+	
+	option = { #close
+		name = "dutch_domination.704.a"
+		ai_chance = { 
+			factor = 1
+		}
+		#hidden_effect = {
+			set_country_flag = flag_passed_hudson_bay
+		#}
 	}
 }
 
@@ -2372,15 +2405,7 @@ country_event = {
 	desc = "dutch_domination.20.d"
 	desc = {
 		desc = dutch_domination.20.desc
-		trigger = {
-			OR = {
-			tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN 
-			tag = FLA tag = BRB tag = LOO
-			tag = IJS tag = HAI tag = LUX tag = VOC tag = ZEE tag = LBG
-			tag = NED tag = LOT
-			tag = LIE
-			}
-		}	
+		all_low_countries_tags = yes
 	}
 	desc = {
 		desc = dutch_domination.20.burgundy

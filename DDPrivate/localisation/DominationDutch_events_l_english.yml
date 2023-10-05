@@ -56,6 +56,10 @@
  dutch_domination.EVTDESC703: "Our ships have reached the famous Cape of Good Hope. Our spies tell us that this cape is the furthest end of the African Continent and from here on the oceans themselves change."
  dutch_domination.EVTOPTA703: "We must travel onwards towards the East Indies." 
  
+ dutch_domination.704.t: "Arctic Bay"
+ dutch_domination.704.desc: "On our way to locate a Northwestern passage, our ships have reached a nearly frozen arctic bay far north of any previously known lands. Historically it was the English Explorer Henry Hudson who explored this area in the name of the Dutch."
+ dutch_domination.704.a: "Fascinating." 
+ 
  dutch_domination.EVTNAME8: "Power Struggles in the Republic"
  dutch_domination.EVTDESC8: "The Republic is suffering from internal power struggles between the Statists and Orangists, making it harder to push through reforms and truly become a functional great power that can rival anyone. If we are to make a bid for the future, we must decide between these two factions and settle this once and for all."
  dutch_domination.EVTOPTA8: "The Orangists are the ones who have liberated our nation from the tyranny of overlords." 

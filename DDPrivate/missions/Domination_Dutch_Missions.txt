@@ -351,6 +351,42 @@ dom_ned_reconquest_1_branching_small = {
 				name = "ned_lowlands_victory"
 				duration = 5475
 			}
+			custom_tooltip = dom_fri_conquer_provinces_tt
+			trigger_mission_award_tooltip = {
+				trigger = owns_or_non_sovereign_subject_of
+				triggervalue = 95
+			}
+			tooltip = {
+				95 = { change_culture = dutch }
+			}
+			trigger_mission_award_tooltip = {
+				trigger = owns_or_non_sovereign_subject_of
+				triggervalue = 4770
+			}
+			tooltip = {
+				4770 = { change_culture = dutch }
+			}
+			trigger_mission_award_tooltip = {
+				trigger = owns_or_non_sovereign_subject_of
+				triggervalue = 1744
+			}
+			tooltip = {
+				1744 = { change_culture = dutch }
+			}
+			hidden_effect = {
+				if = {
+					limit = { owns_or_non_sovereign_subject_of = 95 }
+					95 = { change_culture = dutch }
+				}
+				if = {
+					limit = { owns_or_non_sovereign_subject_of = 4770 }
+					4770 = { change_culture = dutch }
+				}
+				if = {
+					limit = { owns_or_non_sovereign_subject_of = 1744 }
+					1744 = { change_culture = dutch }
+				}
+			}
 		}
 		ai_weight = {
 			factor = 1000	#Historical mission #added weight to see if AI truly goes for it
@@ -1176,24 +1212,12 @@ dom_ned_small_slot2_group = {
 		
 		trigger = {
 			calc_true_if = {
-				desc = emp_ned_fixed_garrison_system_tt
+				desc = dom_ned_fixed_garrison_north_tt
 				all_owned_province = {
 					OR = {
-						holland_area = {
-							type = all
-							owned_by = ROOT
-							is_core = ROOT
-						}
-						north_brabant_area = {
-							type = all
-							owned_by = ROOT
-							is_core = ROOT
-						}
-						frisia_area = {
-							type = all
-							owned_by = ROOT
-							is_core = ROOT
-						}
+						area = frisia_area
+						area = holland_area
+						area = north_brabant_area
 					}
 					if = {
 						limit = {

@@ -91,6 +91,7 @@
  dom_ned_lowlands_two_desc: "Yet more of our people are controlled by foreign masters. It is our duty to seek their freedom."
  dom_ned_fixed_garrison_system_two_title: "Fixed Garrison System" #Inundation?
  dom_ned_fixed_garrison_system_two_desc: "Our homelands are not large, which means it is all the more important to defend what we do have. We must establish a strong garrison system that can protect our beloved country."
+ dom_ned_fixed_garrison_north_tt: " in §YFrisia§!, §YHolland§! or §YNorth Brabant§! area have the most advanced fort type available at the current Military Technology level."
  dom_ned_fixed_garrison_system_title: "Fixed Garrison System"
  dom_ned_fixed_garrison_system_desc: "Our homelands are not large, which means it is all the more important to defend what we do have. We must establish a strong garrison system that can protect our beloved country."
  dom_ned_fixed_garrison_system_unknown_title: "Fixed Garrison System"

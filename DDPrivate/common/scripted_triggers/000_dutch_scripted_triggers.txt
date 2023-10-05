@@ -1,0 +1,78 @@
+all_low_countries_tags = {
+	OR = {
+		tag = UTR tag = GEL tag = HOL 
+		tag = FLA tag = BRB tag = LOO tag = ANW
+		tag = IJS tag = ZEE
+		tag = HAI tag = LUX tag = LIE
+		tag = ARS tag = NAM
+		tag = FRI tag = EFR tag = GRN
+		tag = VOC
+		tag = BUR tag = NED tag = LOT
+		tag = BEL
+		AND = {
+			is_playing_custom_nation = yes 
+			OR = {
+				primary_culture = dutch
+				primary_culture = flemish
+				primary_culture = frisian
+				primary_culture = limburgish
+			}
+		}
+	}
+}
+
+dutch_minor_tags = {
+	OR = {
+		tag = UTR tag = GEL tag = HOL 
+		tag = FLA tag = BRB tag = LOO
+		tag = IJS tag = ZEE
+		tag = FRI tag = EFR tag = GRN
+		AND = {
+			is_playing_custom_nation = yes 
+			OR = {
+				primary_culture = dutch
+				primary_culture = flemish
+				primary_culture = frisian
+				primary_culture = limburgish
+			}
+		}
+	}
+}
+
+flemish_tags = {
+	OR = {
+		tag = FLA tag = BRB tag = LOO tag = ANW
+	}
+
+}
+
+frisian_tags = {
+	OR = {
+		tag = FRI
+		tag = EFR
+		tag = GRN
+	}
+}
+
+walloon_tags = {
+	OR = {
+		tag = HAI tag = LUX tag = LIE tag = ARS tag = NAM
+	}
+}
+
+burgundian_union_tags = {
+	OR = {
+		tag = HOL
+		tag = FLA
+		tag = BRB
+		tag = HAI
+		tag = LUX
+		tag = ZEE
+	}
+}
+
+low_countries_end_tags = {
+	OR = {
+		tag = NED tag = BEL tag = LOT
+	}
+}
