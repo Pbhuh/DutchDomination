@@ -2405,7 +2405,9 @@ country_event = {
 	desc = "dutch_domination.20.d"
 	desc = {
 		desc = dutch_domination.20.desc
-		all_low_countries_tags = yes
+		trigger = { 
+			all_low_countries_tags = yes
+		}
 	}
 	desc = {
 		desc = dutch_domination.20.burgundy

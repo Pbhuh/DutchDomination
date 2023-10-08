@@ -97,7 +97,7 @@ dom_ned_exploration_start_1_group = {
 			add_treasury = 100 #diamonds?
 			tooltip = {
 				random_province = {
-					limit = { colonial_region = trade_company_south_africa }
+					limit = { trade_company_region = trade_company_south_africa }
 					change_trade_goods = gems
 					#add_province_modifier = diamond_minds_kimberley
 				}
@@ -109,7 +109,7 @@ dom_ned_exploration_start_1_group = {
 			}
 			hidden_effect = {				
 				random_owned_province = {
-					limit = { colonial_region = trade_company_south_africa }
+					limit = { trade_company_region = trade_company_south_africa }
 					change_trade_goods = gems
 					#add_province_modifier = diamond_minds_kimberley
 				}

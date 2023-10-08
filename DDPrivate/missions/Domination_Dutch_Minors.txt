@@ -2111,7 +2111,7 @@ dom_ned_utrecht_3_group = {
 	}
 	
 	dom_utr_domstad = {
-		icon = mission_european_church
+		icon = mission_domstad
 		required_missions = { dom_utr_ijssel_cities }
 		position = 3
 		
