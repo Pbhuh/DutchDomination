@@ -1703,7 +1703,7 @@ dom_ned_economy_2_group = {
 		required_missions = { dom_ned_economy_start_mission }
 		position = 6
 		completed_by = 1575.1.1
-		provinces_to_highlight = {
+		#provinces_to_highlight = {
 			#OR = {
 			#	if = {
 			#		limit = { primary_culture = dutch NOT = { tag = GEL } }
@@ -1722,12 +1722,12 @@ dom_ned_economy_2_group = {
 			#		province_id = 99
 			#	}
 			#}
-			OR = {
-				province_id = 92
-				province_id = 99
-				province_id = 100
-				province_id = 4383				
-			}
+			#OR = {
+			#	province_id = 92
+			#	province_id = 99
+			#	province_id = 100
+			#	province_id = 4383				
+			#}
 			#
 			
 			#OR = {
@@ -1743,7 +1743,7 @@ dom_ned_economy_2_group = {
 			#		}
 			#	}
 			#}
-		}
+		#}
 		
 		trigger = {
 			OR = {
@@ -1776,6 +1776,7 @@ dom_ned_economy_2_group = {
 				}
 			}
 		}
+		
 		effect = {
 			if = { limit = { primary_culture = dutch NOT = { tag = GEL } }
 			add_country_modifier = {

@@ -836,11 +836,17 @@ dom_ned_emp_burgundy_3 = {
 					has_country_flag = had_dutch_revolt
 				}
 				was_tag = NED
+				tag = NED
 			}
-			low_countries_region = {
-				type = all
-				owned_by = root
-				is_core = root
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 14 #of 18
+				OR = {
+					area = holland_area
+					area = flanders_area
+					area = brabant_area
+					area = north_brabant_area
+					area = frisia_area
+				}
 			}
 		}
 		effect = {

@@ -160,7 +160,12 @@
  anabaptist_diplomacy_aspect: "Anabaptist Diplomacy"
  desc_anabaptist_diplomacy_aspect: "Anabaptist Diplomacy"
  promote_adult_baptism_aspect: "Promote Adult Baptism"
+ promote_adult_baptism_tt: "Increase Manpower in True Faith provinces by §G10.0%§! for §Y15 years."
  desc_promote_adult_baptism_aspect: "Promote Adult Baptism"
+ icons_of_anabaptism_aspect: "Militarize Religious Icons"
+ desc_icons_of_anabaptism_aspect: "Religion not only plays a large role in our society but also in our military. The morale of our army can be increased if they are allowed to use the icons of the Church during their Campaigns."
+ anabaptist_dissolve_monasteries_aspect: "Dissolve Monasteries"
+ desc_anabaptist_dissolve_monasteries_aspect: "Papist Monasticism is outdated and heretical. We must dissolve more of the remaining nonconformist religious houses, strip them of their lands and confiscate their valuables."
  
  #Religion 
  string_church_name: "Church"

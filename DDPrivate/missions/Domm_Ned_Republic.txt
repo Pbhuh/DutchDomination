@@ -7,7 +7,10 @@ dom_ned_united_republic_slot_3a_branch = {
 	}
 	potential = {
 		has_dlc = "Emperor"
-		dutch_minor_tags = yes
+		OR = {
+			dutch_minor_tags = yes
+			was_tag = BUR
+		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}

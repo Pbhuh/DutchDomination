@@ -870,6 +870,8 @@ christian = {
 			american_expedition_aspect
 			rebaptize_ruler_aspect
 			promote_adult_baptism_aspect
+			anabaptist_dissolve_monasteries_aspect
+			icons_of_anabaptism_aspect
 		}
 		aspects_name = PROTESTANT_ASPECTS
 		
