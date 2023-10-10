@@ -16,7 +16,7 @@ dom_liege_3_group = {
 	has_country_shield = yes
 	
 	dom_lie_satisfy_merchants = { #
-		icon = mission_the_austrian_succession #icon wip
+		icon = mission_dominate_home_trade_node
 		required_missions = { }
 		position = 1
 				
@@ -124,105 +124,105 @@ dom_liege_3_group = {
 	}
 }
 
-dom_liege_4_group = {
-	slot = 4
-	generic = no
-	ai = yes
-	potential = {
-		#OR = {
-		#	tag = NED tag = UTR tag = GEL tag = HOL tag = FLA tag = BRB tag = IJS tag = ZEE tag = LBG tag = LOO tag = LUX tag = HAI tag = NAM tag = LIE tag = ARS
-		#}
-		#NOT = {
-		#	was_tag = FRI
-		#	was_tag = EFR
-		#	was_tag = GRN
-		#	was_tag = VOC
-		#	was_tag = BUR
-		#}		
-		OR = {
-			tag = LIE
-			AND = {
-				tag = BEL
-				was_tag = LIE
-			}
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-	}
-	has_country_shield = yes
-	
-	dom_lie_the_burgundians = { #dom_ned_the_burgundians = {
-		icon = conquer_burgundy
-		required_missions = { }
-		position = 1
-		completed_by = 1445.1.1 #basically after startdate of 1444
-		
-		provinces_to_highlight = {
-			is_capital = yes
-			owned_by = BUR
-			NOT = {
-				BUR = {
-					OR = {
-						has_opinion_modifier = {
-							who = ROOT
-							modifier = insulted
-						}
-						has_opinion_modifier = {
-							who = ROOT
-							modifier = scornfully_insulted
-						}
-					}
-				}
-			}
-		}
-		
-		trigger = {
-			OR = {
-			BUR = {
-				custom_trigger_tooltip = {
-					tooltip = has_been_insulted_by_root
-					OR = {
-						has_opinion_modifier = {
-							who = ROOT
-							modifier = insulted
-						}
-						has_opinion_modifier = {
-							who = ROOT
-							modifier = scornfully_insulted
-						}
-					}
-				}
-			}
-			BUR = {
-				has_opinion = {
-					who = root
-					value = 100
-				}				
-			}
-			}
-		}
-		effect = {
-			country_event_with_insight = {
-				id = dutch_domination.13
-				insight_tooltip = ned_burgundians_tt
-			}
-			if = {
-				limit = { is_subject = yes }
-				custom_tooltip = ned_branch_sub_tt
-				custom_tooltip = ned_branch_sub_2_tt
-			}
-			hidden_effect = {
-			country_event = {
-				id = dutch_domination.131
-				days = 30
-			}
-			}
-		}
-		ai_weight = {
-			factor = 500	#Historical mission
-		}
-	}
-}
+#dom_liege_4_group = {
+#	slot = 4
+#	generic = no
+#	ai = yes
+#	potential = {
+#		#OR = {
+#		#	tag = NED tag = UTR tag = GEL tag = HOL tag = FLA tag = BRB tag = IJS tag = ZEE tag = LBG tag = LOO tag = LUX tag = HAI tag = NAM tag = LIE tag = ARS
+#		#}
+#		#NOT = {
+#		#	was_tag = FRI
+#		#	was_tag = EFR
+#		#	was_tag = GRN
+#		#	was_tag = VOC
+#		#	was_tag = BUR
+#		#}		
+#		OR = {
+#			tag = LIE
+#			AND = {
+#				tag = BEL
+#				was_tag = LIE
+#			}
+#		}
+#		has_country_flag = dom_ned_modded_missions
+#		NOT = { map_setup = map_setup_random }
+#	}
+#	has_country_shield = yes
+#	
+#	dom_lie_the_burgundians = { #dom_ned_the_burgundians = {
+#		icon = conquer_burgundy
+#		required_missions = { }
+#		position = 1
+#		completed_by = 1445.1.1 #basically after startdate of 1444
+#		
+#		provinces_to_highlight = {
+#			is_capital = yes
+#			owned_by = BUR
+#			NOT = {
+#				BUR = {
+#					OR = {
+#						has_opinion_modifier = {
+#							who = ROOT
+#							modifier = insulted
+#						}
+#						has_opinion_modifier = {
+#							who = ROOT
+#							modifier = scornfully_insulted
+#						}
+#					}
+#				}
+#			}
+#		}
+#		
+#		trigger = {
+#			OR = {
+#			BUR = {
+#				custom_trigger_tooltip = {
+#					tooltip = has_been_insulted_by_root
+#					OR = {
+#						has_opinion_modifier = {
+#							who = ROOT
+#							modifier = insulted
+#						}
+#						has_opinion_modifier = {
+#							who = ROOT
+#							modifier = scornfully_insulted
+#						}
+#					}
+#				}
+#			}
+#			BUR = {
+#				has_opinion = {
+#					who = root
+#					value = 100
+#				}				
+#			}
+#			}
+#		}
+#		effect = {
+#			country_event_with_insight = {
+#				id = dutch_domination.13
+#				insight_tooltip = ned_burgundians_tt
+#			}
+#			if = {
+#				limit = { is_subject = yes }
+#				custom_tooltip = ned_branch_sub_tt
+#				custom_tooltip = ned_branch_sub_2_tt
+#			}
+#			hidden_effect = {
+#			country_event = {
+#				id = dutch_domination.131
+#				days = 30
+#			}
+#			}
+#		}
+#		ai_weight = {
+#			factor = 500	#Historical mission
+#		}
+#	}
+#}
 
 dom_liege_branch1_group = {
 	slot = 4
@@ -245,7 +245,7 @@ dom_liege_branch1_group = {
 	
 	dom_lie_mission_unknown = {
 		icon = mission_unknown_mission  
-		required_missions = { dom_lie_the_burgundians } #dom_ned_the_burgundians } 
+		required_missions = { dom_ned_the_burgundians } #dom_ned_the_burgundians } 
 		position = 2
 		trigger = {
 			custom_trigger_tooltip = {
@@ -253,9 +253,11 @@ dom_liege_branch1_group = {
 				always = no
 			}
 		}
-		effect = { 		
+		effect = {
 			custom_tooltip = ned_branch_sub_tt
+			custom_tooltip = cleric_burgundy_tt
 			custom_tooltip = ned_branch_sub_2_tt
+			custom_tooltip = excommune_burgundy_tt
 		}
 	}
 }
@@ -295,7 +297,12 @@ dom_liege_branch2_group = {
 					}
 				}
 			}
-			else = {
+			else_if = {
+				limit = {
+					BUR = {
+						exists = yes
+					}
+				}				
 				OR = {
 					AND = {
 						alliance_with = BUR
@@ -303,6 +310,9 @@ dom_liege_branch2_group = {
 					}
 					is_subject_of = BUR
 				}
+			}
+			else = {
+				inquisitor = 3
 			}
 			devotion = 95
 		}
@@ -358,6 +368,62 @@ dom_liege_branch3_group = {
 	}
 }
 
+dom_liege_slot4_end_group = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = LIE
+			AND = {
+				tag = BEL
+				was_tag = LIE
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_lie_electoral_alliance = { #
+		icon = regal_splendour
+		required_missions = { dom_lie_seize_control }
+		position = 2
+			
+		provinces_to_highlight = {
+			is_capital = yes
+			OR = {
+				owned_by = BAV
+				owned_by = LBV
+				owned_by = UBV
+				owned_by = ING
+				owned_by = PAL
+				owned_by = BRA
+				owned_by = BOH
+				owned_by = SAX
+			}
+		}
+			
+		trigger = {
+			any_country = {
+				is_elector = yes
+				has_opinion = {
+					who = ROOT
+					value = 100
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = tooltip_wip
+			add_prestige_or_monarch_power = { amount = 10 }
+			custom_tooltip = event_to_enact_secundogeniture
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+}
+
 dom_liege_2_group = {
 	slot = 2
 	generic = no
@@ -376,7 +442,7 @@ dom_liege_2_group = {
 	has_country_shield = yes
 	
 	dom_lie_appease_nobility = { #
-		icon = mission_the_austrian_succession #icon wip
+		icon = mission_noble_council
 		required_missions = { }
 		position = 1
 				
@@ -433,7 +499,7 @@ dom_liege_2_group = {
 	}
 	
 	dom_lie_seize_control = { #
-		icon = claim_the_borderlands
+		icon = mission_subjugate_the_merchants
 		required_missions = { dom_lie_appease_nobility dom_lie_satisfy_merchants }
 		position = 2
 				
@@ -443,6 +509,18 @@ dom_liege_2_group = {
 		effect = {
 			custom_tooltip = tooltip_wip
 			add_prestige_or_monarch_power = { amount = 10 }
+			change_ruler_stat = {
+				stat = adm
+				amount = 1
+			}
+			change_ruler_stat = {
+				stat = dip
+				amount = 1
+			}
+			#change_ruler_stat = {
+			#	stat = mil
+			#	amount = 1
+			#}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -468,8 +546,44 @@ dom_liege_3_end_group = {
 	}
 	has_country_shield = yes
 	
+	dom_lie_archbishop = {
+		icon = mission_pol_negotiate_nunciature
+		required_missions = { dom_lie_seize_control }
+		position = 3
+		
+		provinces_to_highlight = {
+			province_id = 1744
+			has_building = temple
+		}
+		
+		trigger = {
+			owns_core_province = 1744
+			1744 = {
+				has_building = temple
+			}
+			if = {
+				limit = { is_part_of_hre = yes }
+				OR = {
+					is_elector = yes
+					treasury = 6000
+				}
+			}
+		}
+		effect = {
+			1744 = {
+				change_province_name = "Mechelen"
+				rename_capital = "Mechelen"
+			}
+			add_government_reform = dutch_theocracy_reform
+			set_government_rank = 2
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
 	dom_lie_republic_of_liege = {
-		icon = king_of_france #centralize_france
+		icon = french_revolution
 		required_missions = { }
 		position = 4
 		
@@ -495,7 +609,7 @@ dom_walloon_conquest_group = {
 			tag = NAM
 			tag = HAI
 			tag = ARS
-			#tag = LUX
+			tag = LUX
 			AND = {
 				tag = BEL
 				OR = {
@@ -503,6 +617,7 @@ dom_walloon_conquest_group = {
 					was_tag = NAM
 					was_tag = HAI
 					was_tag = ARS
+					was_tag = LUX
 				}
 			}
 		}
@@ -577,16 +692,19 @@ dom_walloon_conquest_group = {
 				}
 				add_permanent_claim = ROOT
 			}
-			if = {
+			flanders_area = {
 				limit = {
-					4769 = {
-						NOT = { is_permanent_claim = ROOT }
-						NOT = { is_core = ROOT }
-					}
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
 				}
-				4769 = {
-					add_permanent_claim = ROOT
+				add_permanent_claim = ROOT
+			}
+			brabant_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
 				}
+				add_permanent_claim = ROOT
 			}
 		}
 		ai_weight = {
@@ -775,7 +893,7 @@ dom_walloon_conquest_group = {
 				name = "ned_fixed_garrisons"
 				duration = 7300
 			}
-			custom_tooltip = ned_waterlinie_option_tt
+			custom_tooltip = dom_walloon_defense_option_tt
 			#hidden_effect = {
 				set_country_flag = dutch_waterlinie_inundation_decision_true
 			#}
@@ -786,7 +904,7 @@ dom_walloon_conquest_group = {
 	}
 	
 	dom_walloon_leo_belgicus = {
-		icon = mission_cannons_firing
+		icon = mission_leo_belgicus
 		required_missions = { dom_walloon_fortify_ardennes }
 		position = 5
 		
@@ -831,7 +949,7 @@ dom_walloon_conquest2_group = {
 			tag = NAM
 			tag = HAI
 			tag = ARS
-			#tag = LUX
+			tag = LUX
 			AND = {
 				tag = BEL
 				OR = {
@@ -839,6 +957,7 @@ dom_walloon_conquest2_group = {
 					was_tag = NAM
 					was_tag = HAI
 					was_tag = ARS
+					was_tag = LUX
 				}
 			}
 		}
@@ -850,7 +969,7 @@ dom_walloon_conquest2_group = {
 	has_country_shield = yes
 	
 	dom_walloon_flemish_conquest = {
-		icon = mission_cannons_firing
+		icon = mission_landsknecht_soldier
 		required_missions = { dom_walloon_expand_into_wallonia }
 		position = 3
 		
@@ -858,70 +977,95 @@ dom_walloon_conquest2_group = {
 			OR = {
 				area = flanders_area
 				area = brabant_area
+				area = north_brabant_area
 				province_id = 1742
 			}
 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
 		}
 		
 		trigger = {
-			flanders_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 5
+				OR = {
+					area = flanders_area
+					area = brabant_area
+					area = north_brabant_area
+				}
 			}
-			brabant_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			owns_or_non_sovereign_subject_of = 1742
 		}
 		
 		effect = {
+			custom_tooltip = dom_walloon_flemish_tt
+			every_owned_province = {
+				limit = {
+					culture = flemish
+				}
+				add_province_modifier = {
+					name = southern_low_countries
+					duration = 7300
+				}
+			}
 		}
 		ai_weight = {
 			factor = 100 #light push to force AI to focus on expanding here
 		}
 	}
 	
-	dom_walloon_belgian_revolution = {
-		icon = mission_cannons_firing
+	dom_walloon_seize_southern_netherlands = {
+		icon = mission_spanish_netherlands
 		required_missions = { dom_walloon_flemish_conquest }
 		position = 3
 		
-		trigger = {
-			if = {
-				limit = {
-					NOT = {
-						BEL = { exists = yes }
-					}
-				}
-				num_of_owned_provinces_with = {
-					value = 9					
-					OR = {
-						area = flanders_area
-						area = brabant_area
-						area = wallonia_area
-						area = picardy_area
-						province_id = 1742
-					}
-				}
+		provinces_to_highlight = {
+			OR = {
+				area = flanders_area
+				area = brabant_area
+				area = wallonia_area
+				area = picardy_area
+				area = north_brabant_area
 			}
-			else = {
-				is_subject_of = BEL
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 		
-		effect = {
-			if = {
-				limit = {
-					NOT = {
-						BEL = { exists = yes }
-					}
+		trigger = {
+			#if = {
+			#	limit = {
+			#		NOT = {
+			#			BEL = { exists = yes }
+			#		}
+			#	}
+			num_of_owned_provinces_with = {
+				value = 9					
+				OR = {
+					area = flanders_area
+					area = brabant_area
+					area = wallonia_area
+					area = picardy_area
+					area = north_brabant_area
+					province_id = 1742
 				}
-				change_tag = BEL
 			}
-			else = {
-				switch_tag = BEL				
-			}		
+			#}
+			#else = {
+			#	is_subject_of = BEL
+			#}
+		}
+		
+		effect = {
+			add_prestige = 10
+			#if = {
+			#	limit = {
+			#		NOT = {
+			#			BEL = { exists = yes }
+			#		}
+			#	}
+			#	change_tag = BEL
+			#}
+			#else = {
+			#	switch_tag = BEL				
+			#}		
 		}
 		ai_weight = {
 			factor = 100 #light push to force AI to focus on expanding here
@@ -939,7 +1083,7 @@ dom_walloon_economy_3_group = {
 			tag = NAM
 			tag = HAI
 			tag = ARS
-			#tag = LUX
+			tag = LUX
 			AND = {
 				tag = BEL
 				OR = {
@@ -947,6 +1091,7 @@ dom_walloon_economy_3_group = {
 					was_tag = NAM
 					was_tag = HAI
 					was_tag = ARS
+					was_tag = LUX
 				}
 			}
 		}
@@ -982,6 +1127,12 @@ dom_walloon_economy_3_group = {
 			#		key = STRONG_MERCHANTS
 			#	}
 			#}
+			capital_scope = {
+				add_province_modifier = {
+					name = growing_trade_hub
+					duration = -1
+				}
+			}
 		}
 	}
 	
@@ -1014,9 +1165,23 @@ dom_walloon_economy_3_group = {
 			}
 		}
 		effect = {
+			custom_tooltip = walloon_iron_tt
 			random_owned_province = {
 				limit = {
 					trade_goods = iron
+				}
+				#add_manufactory
+				add_base_production = 1
+			}
+			random_province = {
+				limit = {
+					trade_goods = iron
+					OR = {
+						owned_by = SWE
+						owned_by = NOR
+						owned_by = DAN
+						owned_by = ENG
+					}
 				}
 				#add_manufactory
 				add_base_production = 1

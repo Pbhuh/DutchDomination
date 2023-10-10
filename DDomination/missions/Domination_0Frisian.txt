@@ -21,10 +21,39 @@ dom_ned_frisian_1_group = {
 	}
 	has_country_shield = yes
 	
+	dom_fri_unify_upstalbeam = { #
+		icon = mission_build_up_to_force_limit
+		required_missions = { }
+		position = 1
+		#completed_by = 1568.5.23 #look up groot_privilege
+		
+		provinces_to_highlight = {
+			OR = {
+				province_id = 100
+				province_id = 1931
+				province_id = 4382
+			}
+		}
+		
+		trigger = {
+			owns_or_non_sovereign_subject_of = 100
+			owns_or_non_sovereign_subject_of = 4382
+			owns_or_non_sovereign_subject_of = 1931
+		}
+		effect = {
+			add_mil_power = 50
+			custom_tooltip = fri_unlock_estate_agenda_gather_upstalbeam
+			set_country_flag = upstalbeam_unlocked
+		}
+		ai_weight = {
+			factor = 5000	#AI should strife for this - Historical mission
+		}
+	}
+	
 	dom_fri_reclaim_frisian_lands = { #
 		icon = mission_unite_home_region
-		required_missions = { dom_fri_aftermath }
-		position = 3
+		required_missions = { dom_fri_unify_upstalbeam }
+		position = 3 #move to 2 later
 		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		provinces_to_highlight = {
@@ -155,8 +184,8 @@ dom_ned_frisian_2_group = {
 			if = {
 				limit = { tag = EFR }
 				estate_loyalty = {
-					estate = estate_burghers
-					loyalty = 50
+					estate = estate_peasants
+					loyalty = 60
 				}
 			}
 			else = {
@@ -185,37 +214,14 @@ dom_ned_frisian_2_group = {
 		required_missions = { dom_fri_schieringers_vetkopers }
 		position = 2
 		#completed_by = 1568.5.23 #look up groot_privilege
-		
-		provinces_to_highlight = {
-			OR = {
-				province_id = 100
-				province_id = 1931
-				province_id = 4382
-			}
-		}
-		
+				
 		trigger = {
-			if = {
-				limit = {
-					tag = EFR
-				}
-				OR = {
-					emperor = {
-						has_opinion = {
-							who = ROOT
-							value = 100
-						}
+			OR = {
+				emperor = {
+					has_opinion = {
+						who = ROOT
+						value = 100
 					}
-					AND = {
-					owns_or_non_sovereign_subject_of = 100
-					owns_or_non_sovereign_subject_of = 4382
-					owns_or_non_sovereign_subject_of = 1931
-					}
-				}
-			}
-			else_if = {
-				limit = {
-					is_subject = yes					
 				}
 				overlord = {
 					has_opinion = {
@@ -224,19 +230,14 @@ dom_ned_frisian_2_group = {
 					}
 				}
 			}
-			else = {
-				owns_or_non_sovereign_subject_of = 100
-				owns_or_non_sovereign_subject_of = 4382
-				owns_or_non_sovereign_subject_of = 1931
-			}
 		}
 		effect = {
 			if = {
 				limit = {
 					tag = EFR
 					is_part_of_hre = no
-				}	
-			custom_tooltip = ned_align_emperor_tt
+				}
+				custom_tooltip = ned_align_emperor_tt
 			#tooltip = { 
 				emperor = {
 					add_trust = {
@@ -247,7 +248,7 @@ dom_ned_frisian_2_group = {
 				country_event = {
 					id = flavor_efr.1
 				}
-			custom_tooltip = mission_alternatively_tt
+				custom_tooltip = mission_alternatively_tt
 			}
 			if = {
 				limit = {
@@ -266,20 +267,20 @@ dom_ned_frisian_2_group = {
 				add_country_modifier = {
 					name = ned_reunited_friesland
 					duration = -1
-				}				
+				}
 			}
 			hidden_effect = {
-			if = {
-				limit = {
-					owns_or_non_sovereign_subject_of = 100
-					owns_or_non_sovereign_subject_of = 4382
-					owns_or_non_sovereign_subject_of = 1931
+				if = {
+					limit = {
+						owns_or_non_sovereign_subject_of = 100
+						owns_or_non_sovereign_subject_of = 4382
+						owns_or_non_sovereign_subject_of = 1931
+					}
+					add_country_modifier = {
+						name = ned_reunited_friesland
+						duration = -1
+					}
 				}
-				add_country_modifier = {
-					name = ned_reunited_friesland
-					duration = -1
-				}
-			}
 			}
 			#}
 			#if emperor, join HRE or add trust?
@@ -299,7 +300,7 @@ dom_ned_frisian_2_group = {
 		#1464.1.1 = { hre = yes } # East Frisia raised to the status of Imperial Count in 1464 by Emperor Frederick III
 		
 		trigger = {
-			if = { 
+			if = {
 				limit = {
 					tag = EFR
 				}
@@ -349,8 +350,8 @@ dom_ned_frisian_2_group = {
 		}
 	}
 	
-	dom_fri_magna_frisia = { 
-		icon = mission_monarch_in_throne_room
+	dom_fri_magna_frisia = {
+		icon = mission_magnafrisia
 		required_missions = { dom_fri_frisian_hero dom_fri_reclaim_frisian_lands } #add split missions later for this
 		position = 4
 		#1464.1.1 = { hre = yes } # East Frisia raised to the status of Imperial Count in 1464 by Emperor Frederick III
@@ -499,7 +500,12 @@ dom_ned_friesland_group = {
 			}
 		}
 		effect = {
-			100 = { center_of_trade = 1 }
+			100 = { #center_of_trade = 1 			
+				add_province_modifier = {
+					name = growing_trade_hub
+					duration = -1
+				}
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -511,6 +517,16 @@ dom_ned_friesland_group = {
 		required_missions = { dom_fri_lady_of_stavoren }
 		position = 3
 		
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1269
+				province_id = 97
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		
 		trigger = {
 			OR = {
 				1269 = {
@@ -521,14 +537,14 @@ dom_ned_friesland_group = {
 				}
 				97 = {
 					OR = {
-					AND = {
-					controlled_by = ROOT
-					devastation = 75
-					}
-					AND = {
-					owned_by = ROOT
-					culture = frisian
-					}
+						AND = {
+							controlled_by = ROOT
+							devastation = 75
+						}
+						AND = {
+							country_or_non_sovereign_subject_holds = ROOT
+							culture = frisian
+						}
 					}
 				}
 			}
@@ -557,6 +573,26 @@ dom_ned_friesland_group = {
 			factor = 500	#Historical mission
 		}
 	}
+	
+}
+
+dom_ned_friesland2_group = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = FRI
+			AND = {
+				tag = NED
+				was_tag = FRI
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		always = no
+	}
+	has_country_shield = yes
 	
 	dom_fri_anglo_frisia = { #
 		icon = mission_rb_angevin_kingdom
@@ -707,7 +743,13 @@ dom_ned_groningen_group = {
 			has_reform = free_city
 		}
 		effect = {
-			4382 = { center_of_trade = 1 }
+			4382 = { 
+				#center_of_trade = 1 
+				add_province_modifier = {
+					name = growing_trade_hub
+					duration = -1
+				}
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -724,6 +766,47 @@ dom_ned_groningen_group = {
 		}
 		effect = {
 			add_government_reform = hansa_free_city_reform
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	dom_grn_privateers = { #
+		icon = mission_pirate_flag
+		required_missions = { }
+		position = 3
+		
+		trigger = {
+			OR = {
+				1269 = {
+					has_privateer_share_in_trade_node = {
+						who = ROOT
+						share = 0.05
+					}
+				}
+				num_of_light_ship = 10
+			}
+		}
+		effect = {
+			add_treasury = 300
+			#add_country_modifier = {
+			#	name = fri_zuiderzee_pirates
+			#	duration = 7300
+			#}
+			#if = {
+			#	limit = {
+			#		
+			#	}
+			#}
+			#else = {
+			#
+			#}
+			custom_tooltip = fri_frisian_privateers_at
+			set_country_flag = unlock_frisian_naval_doctrine
+			#add country modifier 
+			#privateering efficiency
+			#looting efficiency
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -765,7 +848,13 @@ dom_ned_efr_group = {
 			}
 		}
 		effect = {
-			1931 = { center_of_trade = 1 }
+			1931 = { 
+				#center_of_trade = 1 				
+				add_province_modifier = {
+					name = growing_trade_hub
+					duration = -1
+				}
+			}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -803,6 +892,25 @@ dom_ned_efr_group = {
 			factor = 500	#Historical mission
 		}
 	}
+}
+
+dom_ned_efr_group = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = EFR
+			AND = {
+				tag = NED
+				was_tag = EFR
+			}
+		}
+		always = no
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
 	
 	dom_efr_anglo_frisia = { #
 		icon = mission_rb_angevin_kingdom

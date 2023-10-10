@@ -42,7 +42,7 @@ dom_ned_religious_slot_5 = {
 		icon = mission_luther_theses
 		required_missions = { }
 		position = 1
-		completed_by = 1500.1.1
+		#completed_by = 1500.1.1
 		
 		trigger = {
 			reform_desire = 0.9

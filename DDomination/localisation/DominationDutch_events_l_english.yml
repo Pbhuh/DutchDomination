@@ -56,6 +56,10 @@
  dutch_domination.EVTDESC703: "Our ships have reached the famous Cape of Good Hope. Our spies tell us that this cape is the furthest end of the African Continent and from here on the oceans themselves change."
  dutch_domination.EVTOPTA703: "We must travel onwards towards the East Indies." 
  
+ dutch_domination.704.t: "Arctic Bay"
+ dutch_domination.704.desc: "On our way to locate a Northwestern passage, our ships have reached a nearly frozen arctic bay far north of any previously known lands. Historically it was the English Explorer Henry Hudson who explored this area in the name of the Dutch."
+ dutch_domination.704.a: "Fascinating." 
+ 
  dutch_domination.EVTNAME8: "Power Struggles in the Republic"
  dutch_domination.EVTDESC8: "The Republic is suffering from internal power struggles between the Statists and Orangists, making it harder to push through reforms and truly become a functional great power that can rival anyone. If we are to make a bid for the future, we must decide between these two factions and settle this once and for all."
  dutch_domination.EVTOPTA8: "The Orangists are the ones who have liberated our nation from the tyranny of overlords." 
@@ -71,7 +75,7 @@
  dutch_domination.10.d: "With our efforts to stop the Iberians in their colonial pursuit being fruitless, the West India Company is left in a vulnerable spot. We can no longer justify this project and will have to abandon it."
  dutch_domination.10.a: "The Iberians will not forgive us easily."
  
- dutch_domination.11.t: "Offers of Gold from our Subject"
+ dutch_domination.11.t: "Offers of Gold from [From.GetName]"
  dutch_domination.11.d: "Our subjects have noted our monetary mismanagement and have offered us some of their gold in return for privileges of liberty."
  dutch_domination.11.a: "Accept their offer of gold."
  dutch_domination.11.b: "Refuse their offer."
@@ -147,6 +151,21 @@
  dutch_domination.25.desc: "The Porcelain Chinaware is a high value commodity in Europe. However some of our merchants have learned the art of creating similar style porcelain. This has become very influential in the Hollandic City of Delft, where they have called it Delfts Blauw."
  dutch_domination.25.a: "We must encourage these artisans."
  dutch_domination.25.b: "We should instead dominate the Chinaware trade ourselves and make profit this way."
+ 
+ dutch_domination.26.t: "Charismatic Preachers"
+ dutch_domination.26.desc: "The Charismatic Preachers in our town have riled up the citizens. They preach about baptism and it is becoming more popular."
+ dutch_domination.26.a: "Interesting."
+ 
+ dutch_domination.27.t: "[From.GetName] Demands Claimed Provinces"
+ dutch_domination.27.hol_desc: "Our subject [From.GetName] is demanding that we cede control of Hainaut to them as they are claiming it rightfully is theirs."
+ dutch_domination.27.fla_desc: "Our subject [From.GetName] is demanding that we cede control of Artois to them as they are claiming it rightfully is theirs."
+ dutch_domination.27.a: "Grant them the province."
+ dutch_domination.27.b: "Refuse to give up control of our provinces."
+ 
+ dutch_domination.28.t: "Flemish Heritage"
+ dutch_domination.28.desc: "Our nation has a rich history. Our ancestors were knights in France and even joined the Crusades and our rulers became Kings of Jerusalem and the Latin Empire."
+ dutch_domination.28.a: "The Kingdom of France should be our main focus"
+ dutch_domination.28.b: "We will retake the Holy Land"
  
  dom_frisian.EVTNAME1: "Skieringers en Fetkeapers"
  dom_frisian.EVTDESC1: "Since the economic downturn of the 14th Century, the Frisian lands have politically fragmented, where rich landowners have attempted to establish themselves as Nobles. This ultimately led to the Great Frisian War only a few decades ago, in which East Frisia became independant from the rest of Friesland and is now ruled by a local chieftain. \nMeanwhile, the troubles haven't ended and the factions are still at eachothers throat. If we are to restore peace and stability we must act."
@@ -235,3 +254,6 @@
  
  theocracy.1.bur: "A Burgundian seems like the most appropriate"
  theocracy.1.utr: "The Bishop of Utrecht makes a strong candidate"
+ #
+ monopoly_privileges.5.d.peasants: "The monopoly on mining and smelting operations we granted to the [Root.GetPeasantsName] has expired, meaning that we are now able to reclaim the income from these operations. However, the [Root.GetPeasantsName] are keen to keep their privileges and are offering to pay us a lump sum in return for the monopoly being guaranteed for a further 10 years."
+ monopoly_privileges.6.d.peasants: "The monopoly on livestock we granted to the [Root.GetPeasantsName] has expired, meaning that we are now able to reclaim the income from livestock farming. However, the [Root.GetPeasantsName] are keen to keep their privileges and are offering to pay us a lump sum in return for the monopoly being guaranteed for a further 10 years."

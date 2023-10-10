@@ -23,7 +23,7 @@ estate_peasants_frisian_freedom = {
 			NOT = {
 				estate_influence = {
 					estate = estate_peasants
-					influence = 40
+					influence = 30
 				}
 			}
 			estate_loyalty = {
@@ -819,7 +819,7 @@ estate_peasants_monopoly_of_livestock = {
 
 #domination
 
-estate_peasants_diet_right = {
+estate_peasants_diet_right = { #split in 2 seperate privileges later
 	icon = privilege_government
 	loyalty = 0.0
 	influence = 0.05
@@ -827,6 +827,12 @@ estate_peasants_diet_right = {
 	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
 	is_valid = {
 		has_dlc = "Domination"
+	}
+	can_select = {
+		custom_trigger_tooltip = {
+			tooltip = upstalbeam_unlocked_tt
+			has_country_flag = upstalbeam_unlocked
+		}
 	}
 	on_granted = {
 		enable_estate_action = {

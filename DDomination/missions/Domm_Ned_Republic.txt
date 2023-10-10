@@ -8,15 +8,8 @@ dom_ned_united_republic_slot_3a_branch = {
 	potential = {
 		has_dlc = "Emperor"
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC tag = ZEE tag = LBG
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
+			dutch_minor_tags = yes
+			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -148,6 +141,7 @@ dom_ned_united_republic_slot_1_branch = {
 			add_mercantilism = 10
 			#custom_tooltip
 			#hidden_effect
+			custom_tooltip = every_province_with_25_dev_in_low_countries
 			every_owned_province = {
 				limit = {
 					region = low_countries_region
@@ -833,11 +827,6 @@ dom_ned_united_republic_slot_3_branch = {
 			}
 		}
 		effect = {
-		
-			
-		
-		
-		
 			add_prestige_or_monarch_power = { amount = 10 }
 			custom_tooltip = tooltip_wip
 			#filler

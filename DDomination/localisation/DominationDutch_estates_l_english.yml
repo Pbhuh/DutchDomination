@@ -8,12 +8,23 @@
  estate_peasants_desc: "The Peasantry represents a part of the third estate that was generally not wealthy. In many nations they held no privileges and were subject to serfdom."
  peasants_loyalty_modifier: "Peasantry Loyalty Equilibrium"
  peasants_influence_modifier: "Peasantry Influence"
+ peasants_privilege_slots: "Peasants Max Privileges"
+ estate_peasants_ownership: "Peasantry Land Ownership"
  
  #ALT NAMES
  estate_serfdom: "Serfdom"
  estate_serfdom_desc: "In Feudal Societies most of the peasantry fell under Serfdom. A system where they were bound to land and worked there for their overlords."
 
- #Peasantry
+ #TRADE COMPANIES
+ estate_trade_company: "Trade Companies"
+ estate_trade_company_desc: "Trade Companies are large enterprises focused on overseas trade. Especially in Western Europe they held a decent influence over the country."
+ trade_company_loyalty_modifier: "Trade Company Loyalty Equilibrium"
+ trade_company_influence_modifier: "Trade Company Influence"`
+ trade_companies_privilege_slots: "Trade Companies Max Privileges"
+ estate_trade_companies_ownership: "Trade Companies Land Ownership"
+ 
+ 
+ #Peasantry Privileges
  estate_peasants_land_rights: "Peasant Land Rights"
  estate_peasants_land_rights_desc: "The Peasantry have been requesting land from the Crown to cultivate the land and provide for their families."
  estate_peasants_statutory_rights: "Peasant Statutory Rights"
@@ -27,10 +38,15 @@
  estate_peasants_advisors: "Rural Advisory Board"
  #estate_peasants_advisors_desc: "Rural Advisory Board"
  estate_peasants_monopoly_of_metals: "Monopoly of Metals"
+ estate_peasants_monopoly_of_metals_effect_tooltip: "§RNo income from §YIron§! or §YCopper§!§!"
+ estate_peasants_monopoly_of_metals_mod: "Monopoly on Mining and Smelting"
  #estate_peasants_monopoly_of_metals_desc: "Monopoly of Metals"
  estate_peasants_monopoly_of_livestock: "Monopoly of Livestock"
+ estate_peasants_monopoly_of_livestock_effect_tooltip: "§RNo income from §YLivestock§!§!"
+ estate_peasants_monopoly_of_livestock_mod: "Monopoly on Livestock"
  #estate_peasants_monopoly_of_metals_desc: "Monopoly of Metals"
  estate_peasants_diet_right: "Gather Upstalbeam"
+ upstalbeam_unlocked_tt: "Requires the completion of the mission: §YReunite the Upstalbeam§! "
  #estate_peasants_diet_right_desc: "Gather Opstalboom"
  estate_peasants_force_conscription: "Forced Conscription"
  #estate_peasants_force_conscription_desc: "Forced Conscription"
@@ -41,7 +57,17 @@
  #AGENDA EVENT STUFF:
  estate_privileges_and_agendas_events.3.cho.a: "The Proposal of the [Root.GetPeasantsName]"
  
-  
+ #Trade Company Privileges
+ estate_trade_company_free_reign: "Free Reign"
+ estate_trade_company_free_reign_desc: "By allowing the Trade Companies free reign in their lands, they are far more likely to be loyal."
+ estate_trade_company_land_rights: "Trade Company Land Rights"
+ estate_trade_company_land_rights_desc: "The Trade Companies have been requesting land from the Crown to exploit the land and increase revenue."
+ estate_trade_company_exploration_expedition: "Trade Company Expeditions"
+ #estate_trade_company_exploration_expedition_desc: "The Trade Companies have been requesting land from the Crown to exploit the land and increase revenue."
+ estate_trade_company_establish_the_voc_vessels: "Charter the VOC Vessels"
+ #estate_trade_company_establish_the_voc_vessels_desc: "Establish the VOC Vessels"
+ estate_trade_company_charter_voc: "Vereenigde Oostindische Compagnie"
+ 
  #Agendas
  estate_peasants_hire_advisor:0 "Hire a Military Advisor"
  estate_peasants_hire_advisor_desc:0 "The [Root.GetPeasantsName] desire the [Root.Monarch.GetTitle] to hire a new military advisor."
@@ -80,6 +106,8 @@
  estate_peasants_demand_more_troops_desc: "[Root.EstateDecisionDescription]"
  enable_estate_action_CALL_DIET_PEASANTS_tt: "[Root.EnableEstateDecisionText] §Y[Root.GetPeasantsName]: Gather Upstalbeam§!"
  enable_estate_action_DEMAND_MORE_TROOPS_PEASANTS_tt: "[Root.EnableEstateDecisionText] §Y[Root.GetPeasantsName]: Forced Conscription§!"
+ disable_estate_action_CALL_DIET_PEASANTS_tt: "[Root.DisableEstateDecisionText] §Y[Root.GetPeasantsName]: Gather Upstalbeam§!"
+ disable_estate_action_DEMAND_MORE_TROOPS_PEASANTS_tt: "[Root.DisableEstateDecisionText] §Y[Root.GetPeasantsName]: Forced Conscription§!"
  auto_complete_estate_agenda_estate_peasants_tt: "[Root.GetEstateAgendaAutoCompletionFirstString] §Y[Root.GetPeasantsName]§! [Root.GetEstateAgendaAutoCompletionSecondString]"
  
  #Outdated values:
@@ -98,3 +126,13 @@
  estate_peasants_frisian_karelsprivilege_desc: "The Karelsprivilege was an alleged legendary privilege granted by Charlemagne to the Frisians to be exempt from the Feudal Obligations."
  estate_peasants_autonomous_villagers: "Autonomous Villagers"
  estate_peasants_autonomous_villagers_desc: "Our lands are home to many villagers who act autonomously."
+ 
+ 
+ #
+ EST_VAL_Com_enterprise: "Commercial Enterprise: §Y$VAL$%§!"
+ EST_VAL_Com_enterprise3: "Three Commercial Enterprises: §Y$VAL$%§!"
+ EST_VAL_owned_CT: "Any owned Trade Companies: §Y$VAL$%§!"
+ 
+ #
+ expand_voc_regiments: "§YVOC Indiamen Ships§!"
+ exempt_from_hello: "§YVOC Indiamen Ships§!"

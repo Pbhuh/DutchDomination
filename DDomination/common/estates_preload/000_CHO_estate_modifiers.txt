@@ -15,6 +15,14 @@ estate_peasants = {
 			has_estate = estate_peasants
 		}
 	}
+	
+	modifier_definition = {
+		type = privileges
+		key = peasants_privilege_slots
+		trigger = {
+			has_estate = estate_peasants
+		}
+	}
 }
 
 estate_trade_company = {
@@ -28,6 +36,14 @@ estate_trade_company = {
 	modifier_definition = {
 		type = influence
 		key = trade_company_influence_modifier
+		trigger = {
+			has_estate = estate_trade_company
+		}
+	}
+	
+	modifier_definition = {
+		type = privileges
+		key = trade_companies_privilege_slots
 		trigger = {
 			has_estate = estate_trade_company
 		}

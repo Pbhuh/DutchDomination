@@ -58,8 +58,8 @@ estate_peasants =
 		#}
 		global_unrest = 1
 	}
-	land_ownership_modifier = { #what is this supposed to be?
-		#burghers_loyalty_modifier = 0.2
+	land_ownership_modifier = {
+		peasants_loyalty_modifier = 0.2
 	}
 	
 	province_independence_weight = {

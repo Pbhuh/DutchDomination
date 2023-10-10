@@ -12,6 +12,7 @@
  anglo_frisian: "Anglo-Frisian"
  burgundian_german: "Burgundian"
  lotharingian: "Lotharingian"
+ limburgish: "Limburgish"
  
  #Mercenaries
  
@@ -41,8 +42,10 @@
  
  dutch_waterlinie_inundation_title: "Inundate the Dutch Waterlinie"
  dutch_waterlinie_inundation_desc: "By inundating the Dutch Waterlinie, our enemies will be severely hindered. The Inundation of the Waterlinie was historically a reasonably effectvie strategy that stopped the French advance into the dutch heartland."
- flemish_river_inundation_title: "Inundate the Flemish Rivers"
+ flemish_river_inundation_title: "Inundate the Flemish Polders"
  flemish_river_inundation_desc: "By inundating our lowlying farmlands across the Yser and Scheldt rivers we will be able to hinder our enemy advance severely."
+ walloon_ardennes_defense_title: "Strengthen Ardennes Defenses"
+ walloon_ardennes_defense_desc: "The Ardennes already form a natural barrier against incoming troops, but by increasing these efforts, we will have an easy time ambushing enemies."
  ned_fluyt_ship_title: "Construct the Fluyt Ships"
  ned_fluyt_ship_desc: "§REXPERIMENTAL ADDITION!§! \n\nThe Dutch sailing vessel from Hoorn is a dedicated cargo vessel. It is not built for conversion in wartime to a warship, but carries twice the cargo."
  dutch_revoke_waterlinie_inundation_title: "Revert the Inundation of the Waterlinie"
@@ -59,6 +62,10 @@
  not_recently_art_tt: "Did not recently Commission Art"
  revoke_decision_tt: "Gain ability to revoke this decision"
  prerequisite_mission_tt: "Has completed the prerequisite mission"
+ 
+ belgian_nation_title: "Form Belgian Nation"
+ belgian_nation_desc: "It is time to unify the Flemish and Walloon people together and form our own unique identity in the Southern Low Countries."
+ 
  
  #Anabaptism
  anabaptist: "Anabaptist"
@@ -130,7 +137,9 @@
  estate_peasants_frisian_freedom_desc: "The Frisian Freedom or in Frisian, Fryske Frijheid, was a system of heavy autonomy in the region of Friesland in the middle ages, in which peasants were not constrained by feudalism and had the their own economic interest in mind. There were local elections in which Chieftains would be elected who represented them in the Upstalbeam"
  
  #
- mechanic_dutch_diplo_slots_free_yes: "Any §YSubject§! from the §YLow Countries§! region does not take up a §YDiplomation Relation.§!"
+ mechanic_dutch_diplo_slots_free_yes: "Any §YSubject§! from the §YLow Countries§! region does not take up a §YDiplomatic Relation.§!"
+ 
+ charter_voc_tt: "§YVereenigde Oostindische Compagnie§! will be granted to §YTrade Companies§! Estate"
  
  #Triggered Modifiers
  japanese_samurai_mission: "Japanese Friendship"
@@ -151,7 +160,12 @@
  anabaptist_diplomacy_aspect: "Anabaptist Diplomacy"
  desc_anabaptist_diplomacy_aspect: "Anabaptist Diplomacy"
  promote_adult_baptism_aspect: "Promote Adult Baptism"
+ promote_adult_baptism_tt: "Increase Manpower in True Faith provinces by §G10.0%§! for §Y15 years."
  desc_promote_adult_baptism_aspect: "Promote Adult Baptism"
+ icons_of_anabaptism_aspect: "Militarize Religious Icons"
+ desc_icons_of_anabaptism_aspect: "Religion not only plays a large role in our society but also in our military. The morale of our army can be increased if they are allowed to use the icons of the Church during their Campaigns."
+ anabaptist_dissolve_monasteries_aspect: "Dissolve Monasteries"
+ desc_anabaptist_dissolve_monasteries_aspect: "Papist Monasticism is outdated and heretical. We must dissolve more of the remaining nonconformist religious houses, strip them of their lands and confiscate their valuables."
  
  #Religion 
  string_church_name: "Church"
@@ -161,3 +175,4 @@
  #Naval Doctrines
  frisian_privateers: "Frisian Privateers"
  frisian_privateers_desc: "At the end of the era of Frisian Freedom, the naval prowess of the Frisians was a breeding ground for expert Privateers to rise up and cause havoc upon their enemies."
+ 

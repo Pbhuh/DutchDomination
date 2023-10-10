@@ -4,7 +4,7 @@ dom_ned_reconquest_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = VOC tag = HAI tag = LUX tag = ZEE tag = LBG
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = VOC tag = ZEE tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -217,90 +217,13 @@ dom_ned_reconquest_1_branching_big = {
 		}
 	}
 	
-	dom_ned_fixed_garrison_system = {
-		icon = fixed_garrison_system
+	dom_ned_leo_belgicus = {
+		icon = mission_leo_belgicus
 		required_missions = { dom_ned_lowlands_two }
 		position = 4
 		
 		provinces_to_highlight = {
 			region = low_countries_region
-		}
-		
-		trigger = {
-			calc_true_if = {
-				desc = emp_ned_fixed_garrison_system_tt
-				all_owned_province = {
-					region = low_countries_region
-					if = {
-						limit = {
-							ROOT = {
-								NOT = { mil_tech = 14 }
-							}
-						}
-						has_building = fort_15th
-					}
-					else_if = {
-						limit = {
-							ROOT = {
-								AND = {
-									mil_tech = 14
-									NOT = { mil_tech = 19 }
-								}
-							}
-						}
-						has_building = fort_16th
-					}
-					else_if = {
-						limit = {
-							ROOT = {
-								AND = {
-									mil_tech = 19
-									NOT = { mil_tech = 24 }
-								}
-							}
-						}
-						has_building = fort_17th
-					}
-					else_if = {
-						limit = {
-							ROOT = {
-								mil_tech = 24
-							}
-						}
-						has_building = fort_18th
-					}
-				}
-				amount = 3
-			}
-		}
-		effect = {
-			add_country_modifier = {
-				name = "ned_fixed_garrisons"
-				duration = 7300
-			}
-			custom_tooltip = ned_waterlinie_option_tt
-			#hidden_effect = {
-				set_country_flag = dutch_waterlinie_inundation_decision_true
-			#}
-			custom_tooltip = tooltip_wip
-		}
-		ai_weight = {
-			factor = 500	#Historical mission
-		}
-	}
-	
-	dom_ned_leo_belgicus = {
-		icon = mission_cannons_firing
-		required_missions = { dom_ned_fixed_garrison_system }
-		position = 5
-		
-		provinces_to_highlight = {
-			OR = {
-				region = low_countries_region
-				province_id = 1743
-				province_id = 88		
-				#province_id = 87
-			}
 			NOT = { owned_by = ROOT }
 		}
 		
@@ -309,9 +232,6 @@ dom_ned_reconquest_1_branching_big = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
 			}
-			1743 = { country_or_non_sovereign_subject_holds = ROOT }
-			88 = { country_or_non_sovereign_subject_holds = ROOT }
-			#87 = { owned_by = ROOT }
 		}
 		
 		effect = {
@@ -326,6 +246,30 @@ dom_ned_reconquest_1_branching_big = {
 		}
 		ai_weight = {
 			factor = 300 #heavy priority for Border Gore purposes
+		}
+	}
+	
+	dom_ned_lands_of_picardy2	= {
+		icon = mission_cannons_firing
+		required_missions = { dom_ned_leo_belgicus }
+		position = 5
+		
+		provinces_to_highlight = {
+			area = picardy_area
+			NOT = { owned_by = ROOT }
+		}
+		
+		trigger = {
+			picardy_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		
+		effect = {
+			add_accepted_culture = wallonian
+			custom_tooltip = add_province_modifier_picardy_defended
+			custom_tooltip = tooltip_wip
 		}
 	}
 
@@ -407,196 +351,193 @@ dom_ned_reconquest_1_branching_small = {
 				name = "ned_lowlands_victory"
 				duration = 5475
 			}
+			custom_tooltip = dom_fri_conquer_provinces_tt
+			trigger_mission_award_tooltip = {
+				trigger = owns_or_non_sovereign_subject_of
+				triggervalue = 95
+			}
+			tooltip = {
+				95 = { change_culture = dutch }
+			}
+			trigger_mission_award_tooltip = {
+				trigger = owns_or_non_sovereign_subject_of
+				triggervalue = 4770
+			}
+			tooltip = {
+				4770 = { change_culture = dutch }
+			}
+			trigger_mission_award_tooltip = {
+				trigger = owns_or_non_sovereign_subject_of
+				triggervalue = 1744
+			}
+			tooltip = {
+				1744 = { change_culture = dutch }
+			}
+			hidden_effect = {
+				if = {
+					limit = { owns_or_non_sovereign_subject_of = 95 }
+					95 = { change_culture = dutch }
+				}
+				if = {
+					limit = { owns_or_non_sovereign_subject_of = 4770 }
+					4770 = { change_culture = dutch }
+				}
+				if = {
+					limit = { owns_or_non_sovereign_subject_of = 1744 }
+					1744 = { change_culture = dutch }
+				}
+			}
 		}
 		ai_weight = {
 			factor = 1000	#Historical mission #added weight to see if AI truly goes for it
 		}
 	}
 	
-	dom_ned_fixed_garrison_system_two = { #Nine Years War? Ramp jaar?
-		icon = fixed_garrison_system
+	dom_ned_prevent_rampjaar = {
+		icon = mission_conquer_50_development
 		required_missions = { dom_ned_lowlands_two_small }
 		position = 4
-		
-		provinces_to_highlight = {
-			OR = {
-				area = holland_area
-				area = north_brabant_area
-				area = frisia_area
-			}
-		}
-		
+				
 		trigger = {
-			calc_true_if = {
-				desc = emp_ned_fixed_garrison_system_tt
-				all_owned_province = {
-					OR = {
-						holland_area = {
-							type = all
-							owned_by = ROOT
-							is_core = ROOT
+			OR = {
+				AND = {
+					is_year = 1700
+					low_countries_region = {
+						type = any
+						NOT = {
+							owned_by = FRA
 						}
-						north_brabant_area = {
-							type = all
-							owned_by = ROOT
-							is_core = ROOT
-						}
-						frisia_area = {
-							type = all
-							owned_by = ROOT
-							is_core = ROOT
-						}
-					}
-					if = {
-						limit = {
-							ROOT = {
-								NOT = { mil_tech = 14 }
-							}
-						}
-						has_building = fort_15th
-					}
-					else_if = {
-						limit = {
-							ROOT = {
-								AND = {
-									mil_tech = 14
-									NOT = { mil_tech = 19 }
-								}
-							}
-						}
-						has_building = fort_16th
-					}
-					else_if = {
-						limit = {
-							ROOT = {
-								AND = {
-									mil_tech = 19
-									NOT = { mil_tech = 24 }
-								}
-							}
-						}
-						has_building = fort_17th
-					}
-					else_if = {
-						limit = {
-							ROOT = {
-								mil_tech = 24
-							}
-						}
-						has_building = fort_18th
 					}
 				}
-				amount = 3
+				army_strength = {
+					who = FRA
+					value = 0.66
+				}
 			}
 		}
+		
 		effect = {
-			add_country_modifier = {
-				name = "ned_fixed_garrisons"
-				duration = 7300
-			}
-			custom_tooltip = ned_waterlinie_option_tt
-			#hidden_effect = {
-				set_country_flag = dutch_waterlinie_inundation_decision_true
-			#}
 			custom_tooltip = tooltip_wip
-			#can now inundate for a while to gain extra defensiveness + attrition
+			custom_tooltip = add_stability_modifier_most_likely
 		}
 		ai_weight = {
-			factor = 500	#Historical mission
+			factor = 300 #heavy priority for Border Gore purposes
 		}
 	}
 	
-	dom_ned_leo_belgicus_two = { #Southern Buffer Barrier Traktaat
+	dom_ned_barrier_treaty = { #Southern Buffer Barrier Traktaat
 		icon = mission_conquer_50_development
-		required_missions = { dom_ned_fixed_garrison_system_two }
+		required_missions = { dom_ned_prevent_rampjaar }
 		position = 5
 		
 		provinces_to_highlight = {
 			OR = {
 				area = flanders_area
 				area = brabant_area
+				area = wallonia_area
 			}
 		}
 		
 		trigger = {
-			OR = {
-			AND = {
-				flanders_area = {
-					type = all
-					NOT = {
-						owned_by = FRA
+			wallonia_area = {
+				type = all
+				OR = {
+				custom_trigger_tooltip = {
+					tooltip = non_sover_subject_holds_root
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = { owned_by = ROOT }							
+				}
+				AND = {
+					custom_trigger_tooltip = {
+						tooltip = not_country_or_france_holds_root
+						NOT = { owned_by = FRA }
+						NOT = { owned_by = ROOT }			
+					}
+					OWNER = {
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
 					}
 				}
-				brabant_area = {
-					type = all
-					NOT = {
-						owned_by = FRA
+				}
+			}
+			brabant_area = {
+				type = all
+				OR = {
+				custom_trigger_tooltip = {
+					tooltip = non_sover_subject_holds_root
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = { owned_by = ROOT }							
+				}
+				AND = {
+					custom_trigger_tooltip = {
+						tooltip = not_country_or_france_holds_root
+						NOT = { owned_by = FRA }
+						NOT = { owned_by = ROOT }			
+					}
+					OWNER = {
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
 					}
 				}
-				wallonia_area = {
-					type = all
-					NOT = {
-						owned_by = FRA
+				}
+			}
+			flanders_area = {
+				type = all
+				OR = {
+				custom_trigger_tooltip = {
+					tooltip = non_sover_subject_holds_root
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = { owned_by = ROOT }							
+				}
+				AND = {
+					custom_trigger_tooltip = {
+						tooltip = not_country_or_france_holds_root
+						NOT = { owned_by = FRA }
+						NOT = { owned_by = ROOT }			
+					}
+					OWNER = {
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
 					}
 				}
-				is_year = 1700
-			}
-			AND = {
-				calc_true_if = {
-				desc = emp_ned_fixed_garrison_system_tt
-				all_owned_province = {
-					is_neighbor_of = FRA
-					if = {
-						limit = {
-							ROOT = {
-								NOT = { mil_tech = 14 }
-							}
-						}
-						has_building = fort_15th
-					}
-					else_if = {
-						limit = {
-							ROOT = {
-								AND = {
-									mil_tech = 14
-									NOT = { mil_tech = 19 }
-								}
-							}
-						}
-						has_building = fort_16th
-					}
-					else_if = {
-						limit = {
-							ROOT = {
-								AND = {
-									mil_tech = 19
-									NOT = { mil_tech = 24 }
-								}
-							}
-						}
-						has_building = fort_17th
-					}
-					else_if = {
-						limit = {
-							ROOT = {
-								mil_tech = 24
-							}
-						}
-						has_building = fort_18th
-					}
 				}
-				amount = 2
 			}
-			}
-			}
-			#area = flanders not owned by France
-			#area = brabant not owned by France
-			#OR france = not power
 		}
 		
 		effect = {
-			add_dip_power = 250 #placeholder
-			custom_tooltip = tooltip_wip
+			wallonia_area = {
+				limit = {
+					fort_level = 1 
+				}
+				add_province_modifier = {
+					name = barrier_treaty_mod
+					duration = 7300
+				}
+			}
+			flanders_area = {
+				limit = {
+					fort_level = 1 
+				}
+				add_province_modifier = {
+					name = barrier_treaty_mod
+					duration = 7300
+				}
+			}
+			brabant_area = {
+				limit = {
+					fort_level = 1 
+				}
+				add_province_modifier = {
+					name = barrier_treaty_mod
+					duration = 7300
+				}
+			}
 		}
 		ai_weight = {
 			factor = 300 #heavy priority for Border Gore purposes
@@ -776,15 +717,13 @@ dom_ned_fla_reconquest_group = {
 		OR = {
 			tag = FLA
 			tag = BRB
-			tag = HAI
-			tag = LUX
+			tag = LOO
 			AND = {
 				tag = NED
 				OR = {
 					was_tag = FLA
 					was_tag = BRB
-					was_tag = HAI
-					was_tag = LUX
+					was_tag = LOO
 				}
 			}
 		}
@@ -794,7 +733,7 @@ dom_ned_fla_reconquest_group = {
 	has_country_shield = yes
 
 	dom_fla_lowlands_two = {
-		icon = mission_cannons_firing
+		icon = mission_spanish_netherlands
 		required_missions = { dom_ned_lowlands_one }
 		position = 3
 		
@@ -809,13 +748,15 @@ dom_ned_fla_reconquest_group = {
 		}
 		
 		trigger = {
-			wallonia_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
+			num_of_owned_provinces_with = {
+				value = 5
+				OR = {
+					area = wallonia_area
+					province_id = 1743
+					province_id = 88
+					province_id = 87
+				}
 			}
-			owns_or_non_sovereign_subject_of = 1743
-			owns_or_non_sovereign_subject_of = 88
-			owns_or_non_sovereign_subject_of = 87
 		}
 		
 		effect = {
@@ -843,10 +784,562 @@ dom_ned_fla_reconquest_group = {
 		}
 	}
 	
+	dom_ned_leo_belgicus_fla_brb = {
+		icon = mission_leo_belgicus
+		required_missions = { dom_fla_lowlands_two }
+		position = 4
+		
+		provinces_to_highlight = {
+			#OR = {
+				region = low_countries_region
+				#province_id = 1743
+				#province_id = 88		
+				#province_id = 87
+			#}
+			NOT = { owned_by = ROOT }
+		}
+		
+		trigger = {
+			low_countries_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			owns_or_non_sovereign_subject_of = 1743
+			owns_or_non_sovereign_subject_of = 88
+			#87 = { owned_by = ROOT }
+		}
+		
+		effect = {
+			add_adm_power = 100
+			add_years_of_income = 1
+			add_country_modifier = {
+				name = "fla_belgium_nostrum"
+				duration = -1
+			}
+		}
+	}
+	
+	dom_ned_lands_of_picardy = {
+		icon = mission_cannons_firing
+		required_missions = { dom_ned_leo_belgicus_fla_brb }
+		position = 5
+		
+		provinces_to_highlight = {
+			area = picardy_area
+			NOT = { owned_by = ROOT }
+		}
+		
+		trigger = {
+			picardy_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		
+		effect = {
+			add_accepted_culture = wallonian
+			custom_tooltip = add_province_modifier_picardy_defended
+			custom_tooltip = tooltip_wip
+		}
+	}
+}
+
+dom_ned_big_small_slot2_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = EFR
+			tag = GRN
+			tag = IJS
+			tag = VOC
+			tag = ZEE
+			tag = LBG
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
+		}
+		NOT = {
+			was_tag = BRB
+			was_tag = FLA
+			was_tag = LOO
+			was_tag = BUR
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		NOT = { has_country_flag = mission_branch_conquest_small }
+		NOT = { has_country_flag = mission_branch_conquest_large }
+		NOT = { has_country_flag = EFR_join_germany }
+	}
+	has_country_shield = yes
+		
+	dom_ned_fixed_garrison_system_unknown = { #Nine Years War? Ramp jaar?
+		icon = fixed_garrison_system
+		required_missions = { dom_ned_mission_unknown1 }
+		position = 4
+		
+		provinces_to_highlight = {
+			OR = {
+				area = holland_area
+				area = north_brabant_area
+				area = frisia_area
+			}
+		}
+		
+		trigger = {
+			calc_true_if = {
+				desc = emp_ned_fixed_garrison_system_tt
+				all_owned_province = {
+					OR = {
+						holland_area = {
+							type = all
+							owned_by = ROOT
+							is_core = ROOT
+						}
+						north_brabant_area = {
+							type = all
+							owned_by = ROOT
+							is_core = ROOT
+						}
+						frisia_area = {
+							type = all
+							owned_by = ROOT
+							is_core = ROOT
+						}
+					}
+					if = {
+						limit = {
+							ROOT = {
+								NOT = { mil_tech = 14 }
+							}
+						}
+						has_building = fort_15th
+					}
+					else_if = {
+						limit = {
+							ROOT = {
+								AND = {
+									mil_tech = 14
+									NOT = { mil_tech = 19 }
+								}
+							}
+						}
+						has_building = fort_16th
+					}
+					else_if = {
+						limit = {
+							ROOT = {
+								AND = {
+									mil_tech = 19
+									NOT = { mil_tech = 24 }
+								}
+							}
+						}
+						has_building = fort_17th
+					}
+					else_if = {
+						limit = {
+							ROOT = {
+								mil_tech = 24
+							}
+						}
+						has_building = fort_18th
+					}
+				}
+				amount = 3
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = "ned_fixed_garrisons"
+				duration = 7300
+			}
+			custom_tooltip = ned_waterlinie_option_tt
+			#hidden_effect = {
+				set_country_flag = dutch_waterlinie_inundation_decision_true
+			#}
+			custom_tooltip = tooltip_wip
+			#can now inundate for a while to gain extra defensiveness + attrition
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	#fla_flemish_cloth = {
+	#	icon = mission_have_manufactories
+	#	required_missions = { fla_commercial_infrastructure }
+	#	position = 4
+	#	
+	#	provinces_to_highlight = {
+	#		owned_by = ROOT
+	#		region = low_countries_region
+	#		has_manufactory_trigger = no
+	#	}
+	#	
+	#	trigger = {
+	#		custom_trigger_tooltip = {
+	#			tooltip = fla_flemish_cloth_trigger_tooltip
+	#			NOT = {
+	#				any_owned_province = {
+	#					region = low_countries_region
+	#					has_manufactory_trigger = no
+	#				}
+	#			}
+	#		}
+	#	}
+	#	effect = {
+	#		add_country_modifier = {
+	#			name = "proto_industrialization"
+	#			duration = 9125
+	#		}
+	#		add_years_of_income = 1.5
+	#	}
+	#	ai_weight = {
+	#		factor = 500	#Tall
+	#	}
+	#}
+}
+
+dom_ned_big_slot2_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = EFR
+			tag = GRN
+			tag = IJS
+			tag = VOC
+			tag = ZEE
+			tag = LBG
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
+		}
+		NOT = {
+			was_tag = BRB
+			was_tag = FLA
+			was_tag = LOO
+			was_tag = BUR
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = mission_branch_conquest_large
+		NOT = { has_country_flag = EFR_join_germany }
+	}
+	has_country_shield = yes
+	
+	dom_ned_fixed_garrison_system = {
+		icon = fixed_garrison_system
+		required_missions = { dom_ned_lowlands_two }
+		position = 4
+		
+		provinces_to_highlight = {
+			region = low_countries_region
+		}
+		
+		trigger = {
+			calc_true_if = {
+				desc = emp_ned_fixed_garrison_system_tt
+				all_owned_province = {
+					region = low_countries_region
+					if = {
+						limit = {
+							ROOT = {
+								NOT = { mil_tech = 14 }
+							}
+						}
+						has_building = fort_15th
+					}
+					else_if = {
+						limit = {
+							ROOT = {
+								AND = {
+									mil_tech = 14
+									NOT = { mil_tech = 19 }
+								}
+							}
+						}
+						has_building = fort_16th
+					}
+					else_if = {
+						limit = {
+							ROOT = {
+								AND = {
+									mil_tech = 19
+									NOT = { mil_tech = 24 }
+								}
+							}
+						}
+						has_building = fort_17th
+					}
+					else_if = {
+						limit = {
+							ROOT = {
+								mil_tech = 24
+							}
+						}
+						has_building = fort_18th
+					}
+				}
+				amount = 3
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = "ned_fixed_garrisons"
+				duration = 7300
+			}
+			custom_tooltip = ned_waterlinie_option_tt
+			#hidden_effect = {
+				set_country_flag = dutch_waterlinie_inundation_decision_true
+			#}
+			custom_tooltip = tooltip_wip
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	#fla_flemish_cloth = {
+	#	icon = mission_have_manufactories
+	#	required_missions = { fla_commercial_infrastructure }
+	#	position = 4
+	#	
+	#	provinces_to_highlight = {
+	#		owned_by = ROOT
+	#		region = low_countries_region
+	#		has_manufactory_trigger = no
+	#	}
+	#	
+	#	trigger = {
+	#		custom_trigger_tooltip = {
+	#			tooltip = fla_flemish_cloth_trigger_tooltip
+	#			NOT = {
+	#				any_owned_province = {
+	#					region = low_countries_region
+	#					has_manufactory_trigger = no
+	#				}
+	#			}
+	#		}
+	#	}
+	#	effect = {
+	#		add_country_modifier = {
+	#			name = "proto_industrialization"
+	#			duration = 9125
+	#		}
+	#		add_years_of_income = 1.5
+	#	}
+	#	ai_weight = {
+	#		factor = 500	#Tall
+	#	}
+	#}
+}
+
+dom_ned_small_slot2_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = NED
+			tag = HOL
+			tag = UTR
+			tag = GEL
+			tag = FRI
+			tag = EFR
+			tag = GRN
+			tag = IJS
+			tag = ZEE
+			tag = LBG
+			tag = VOC
+			AND = {
+				is_playing_custom_nation = yes 
+				OR = {
+					primary_culture = dutch
+					primary_culture = flemish
+					primary_culture = frisian
+				}
+			}
+		}
+		NOT = {
+			was_tag = BRB
+			was_tag = FLA
+			was_tag = LOO
+			was_tag = BUR
+		}
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = dom_ned_modded_missions
+		has_country_flag = mission_branch_conquest_small
+		NOT = { has_country_flag = EFR_join_germany }
+	}
+	has_country_shield = yes
+	
+	dom_ned_fixed_garrison_system_two = { #Nine Years War? Ramp jaar?
+		icon = fixed_garrison_system
+		required_missions = { dom_ned_lowlands_two_small }
+		position = 4
+		
+		provinces_to_highlight = {
+			OR = {
+				area = holland_area
+				area = north_brabant_area
+				area = frisia_area
+			}
+		}
+		
+		trigger = {
+			calc_true_if = {
+				desc = dom_ned_fixed_garrison_north_tt
+				all_owned_province = {
+					OR = {
+						area = frisia_area
+						area = holland_area
+						area = north_brabant_area
+					}
+					if = {
+						limit = {
+							ROOT = {
+								NOT = { mil_tech = 14 }
+							}
+						}
+						has_building = fort_15th
+					}
+					else_if = {
+						limit = {
+							ROOT = {
+								AND = {
+									mil_tech = 14
+									NOT = { mil_tech = 19 }
+								}
+							}
+						}
+						has_building = fort_16th
+					}
+					else_if = {
+						limit = {
+							ROOT = {
+								AND = {
+									mil_tech = 19
+									NOT = { mil_tech = 24 }
+								}
+							}
+						}
+						has_building = fort_17th
+					}
+					else_if = {
+						limit = {
+							ROOT = {
+								mil_tech = 24
+							}
+						}
+						has_building = fort_18th
+					}
+				}
+				amount = 3
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = "ned_fixed_garrisons"
+				duration = 7300
+			}
+			custom_tooltip = ned_waterlinie_option_tt
+			#hidden_effect = {
+				set_country_flag = dutch_waterlinie_inundation_decision_true
+			#}
+			custom_tooltip = tooltip_wip
+			#can now inundate for a while to gain extra defensiveness + attrition
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	#fla_flemish_cloth = {
+	#	icon = mission_have_manufactories
+	#	required_missions = { fla_commercial_infrastructure }
+	#	position = 4
+	#	
+	#	provinces_to_highlight = {
+	#		owned_by = ROOT
+	#		region = low_countries_region
+	#		has_manufactory_trigger = no
+	#	}
+	#	
+	#	trigger = {
+	#		custom_trigger_tooltip = {
+	#			tooltip = fla_flemish_cloth_trigger_tooltip
+	#			NOT = {
+	#				any_owned_province = {
+	#					region = low_countries_region
+	#					has_manufactory_trigger = no
+	#				}
+	#			}
+	#		}
+	#	}
+	#	effect = {
+	#		add_country_modifier = {
+	#			name = "proto_industrialization"
+	#			duration = 9125
+	#		}
+	#		add_years_of_income = 1.5
+	#	}
+	#	ai_weight = {
+	#		factor = 500	#Tall
+	#	}
+	#}
+}
+
+dom_ned_brb_fla_slot2_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = FLA
+			tag = BRB
+			tag = LOO
+			AND = {
+				tag = NED
+				OR = {
+					was_tag = FLA
+					was_tag = BRB
+					was_tag = LOO
+				}
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
 	dom_fla_fortify_ardennes = {
 		icon = claim_the_borderlands
 		required_missions = { dom_fla_lowlands_two }
-		position = 3
+		position = 4
 		
 		provinces_to_highlight = {
 			OR = {
@@ -991,545 +1484,13 @@ dom_ned_fla_reconquest_group = {
 				name = "ned_fixed_garrisons"
 				duration = 7300
 			}
-			custom_tooltip = ned_waterlinie_option_tt
+			custom_tooltip = fla_waterlinie_option_tt
 			#hidden_effect = {
 				set_country_flag = dutch_waterlinie_inundation_decision_true
 			#}
 		}
 		ai_weight = {
 			factor = 5000	#Historical conquest
-		}
-	}
-	
-	dom_ned_leo_belgicus_fla_brb = {
-		icon = mission_cannons_firing
-		required_missions = { dom_fla_fortify_ardennes }
-		position = 5
-		
-		provinces_to_highlight = {
-			OR = {
-				region = low_countries_region
-				province_id = 1743
-				province_id = 88		
-				#province_id = 87
-			}
-			NOT = { owned_by = ROOT }
-		}
-		
-		trigger = {
-			low_countries_region = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			owns_or_non_sovereign_subject_of = 1743
-			owns_or_non_sovereign_subject_of = 88
-			#87 = { owned_by = ROOT }
-		}
-		
-		effect = {
-			add_adm_power = 100
-			add_years_of_income = 1
-			add_country_modifier = {
-				name = "fla_belgium_nostrum"
-				duration = -1
-			}
-		}
-	}
-}
-
-dom_ned_big_small_slot2_group = {
-	slot = 2
-	generic = no
-	ai = yes
-	potential = {
-		OR = {
-			tag = NED
-			tag = HOL
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = EFR
-			tag = GRN
-			tag = IJS
-			tag = VOC
-			tag = ZEE
-			tag = LBG
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
-		}
-		NOT = {
-			was_tag = BRB
-			was_tag = FLA
-			was_tag = HAI
-			was_tag = LUX
-			was_tag = BUR
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-		NOT = { has_country_flag = mission_branch_conquest_small }
-		NOT = { has_country_flag = mission_branch_conquest_large }
-		NOT = { has_country_flag = EFR_join_germany }
-	}
-	has_country_shield = yes
-		
-	dom_ned_further_urbanization = {
-		icon = mission_early_game_buildings
-		required_missions = { dom_ned_mission_unknown1 }
-		position = 4
-		
-		provinces_to_highlight = {
-			owned_by = ROOT
-			region = low_countries_region
-			NOT = { development = 15 }
-		}
-		
-		trigger = {
-			NOT = {
-				any_owned_province = {
-					region = low_countries_region
-					NOT = { development = 15 }
-				}
-			}
-		}
-		effect = {
-			add_country_modifier = {
-				name = fla_prosperous_burghers
-				duration = 7300
-			}
-		}
-		ai_weight = {
-			factor = 500	#Tall
-		}
-	}
-	
-	dom_ned_commercial_infrastructure = {
-		icon = mission_hanseatic_city
-		required_missions = { dom_ned_further_urbanization }
-		position = 5
-		
-		provinces_to_highlight = {
-			owned_by = ROOT
-			region = low_countries_region
-			OR = {
-				has_trade_building_trigger = no
-				has_production_building_trigger = no
-				has_tax_building_trigger = no
-			}
-		}
-		
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = fla_commercial_infrastructure_tt
-				NOT = {
-					any_owned_province = {
-						region = low_countries_region
-						OR = {
-							has_trade_building_trigger = no
-							has_production_building_trigger = no
-							has_tax_building_trigger = no
-						}
-					}
-				}
-			}
-		}
-		effect = {
-			add_dip_power = 100
-			add_adm_power = 100
-		}
-		ai_weight = {
-			factor = 500	#Tall
-		}
-	}
-	
-	#fla_flemish_cloth = {
-	#	icon = mission_have_manufactories
-	#	required_missions = { fla_commercial_infrastructure }
-	#	position = 4
-	#	
-	#	provinces_to_highlight = {
-	#		owned_by = ROOT
-	#		region = low_countries_region
-	#		has_manufactory_trigger = no
-	#	}
-	#	
-	#	trigger = {
-	#		custom_trigger_tooltip = {
-	#			tooltip = fla_flemish_cloth_trigger_tooltip
-	#			NOT = {
-	#				any_owned_province = {
-	#					region = low_countries_region
-	#					has_manufactory_trigger = no
-	#				}
-	#			}
-	#		}
-	#	}
-	#	effect = {
-	#		add_country_modifier = {
-	#			name = "proto_industrialization"
-	#			duration = 9125
-	#		}
-	#		add_years_of_income = 1.5
-	#	}
-	#	ai_weight = {
-	#		factor = 500	#Tall
-	#	}
-	#}
-}
-
-dom_ned_big_slot2_group = {
-	slot = 2
-	generic = no
-	ai = yes
-	potential = {
-		OR = {
-			tag = NED
-			tag = HOL
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = EFR
-			tag = GRN
-			tag = IJS
-			tag = VOC
-			tag = ZEE
-			tag = LBG
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
-		}
-		NOT = {
-			was_tag = BRB
-			was_tag = FLA
-			was_tag = HAI
-			was_tag = LUX
-			was_tag = BUR
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-		has_country_flag = mission_branch_conquest_large
-		NOT = { has_country_flag = EFR_join_germany }
-	}
-	has_country_shield = yes
-	
-	dom_ned_further_urbanization_1 = {
-		icon = mission_early_game_buildings
-		required_missions = { dom_ned_lowlands_two }
-		position = 4
-				
-		trigger = {
-			total_development = 500
-		}
-		effect = {
-			add_country_modifier = {
-				name = ned_big_prosperous_burghers
-				duration = 7300
-			}
-		}
-		ai_weight = {
-			factor = 500	#Tall
-		}
-	}
-	
-	dom_ned_commercial_infrastructure_1 = {
-		icon = mission_hanseatic_city
-		required_missions = { dom_ned_further_urbanization_1 }
-		position = 5
-				
-		trigger = {
-			marketplace = 10
-			temple = 10
-			workshop = 10
-		}
-		effect = {
-			add_dip_power = 100
-			add_adm_power = 100
-		}
-		ai_weight = {
-			factor = 500	#Tall
-		}
-	}
-	
-	#fla_flemish_cloth = {
-	#	icon = mission_have_manufactories
-	#	required_missions = { fla_commercial_infrastructure }
-	#	position = 4
-	#	
-	#	provinces_to_highlight = {
-	#		owned_by = ROOT
-	#		region = low_countries_region
-	#		has_manufactory_trigger = no
-	#	}
-	#	
-	#	trigger = {
-	#		custom_trigger_tooltip = {
-	#			tooltip = fla_flemish_cloth_trigger_tooltip
-	#			NOT = {
-	#				any_owned_province = {
-	#					region = low_countries_region
-	#					has_manufactory_trigger = no
-	#				}
-	#			}
-	#		}
-	#	}
-	#	effect = {
-	#		add_country_modifier = {
-	#			name = "proto_industrialization"
-	#			duration = 9125
-	#		}
-	#		add_years_of_income = 1.5
-	#	}
-	#	ai_weight = {
-	#		factor = 500	#Tall
-	#	}
-	#}
-}
-
-dom_ned_small_slot2_group = {
-	slot = 2
-	generic = no
-	ai = yes
-	potential = {
-		OR = {
-			tag = NED
-			tag = HOL
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = EFR
-			tag = GRN
-			tag = IJS
-			tag = ZEE
-			tag = LBG
-			tag = VOC
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
-		}
-		NOT = {
-			was_tag = BRB
-			was_tag = FLA
-			was_tag = HAI
-			was_tag = LUX
-			was_tag = BUR
-		}
-		NOT = { map_setup = map_setup_random }
-		has_country_flag = dom_ned_modded_missions
-		has_country_flag = mission_branch_conquest_small
-		NOT = { has_country_flag = EFR_join_germany }
-	}
-	has_country_shield = yes
-	
-	dom_ned_further_urbanization_2 = {
-		icon = mission_early_game_buildings
-		required_missions = { dom_ned_lowlands_two_small }
-		position = 4
-		
-		provinces_to_highlight = {
-			owned_by = ROOT
-			region = low_countries_region
-			NOT = { development = 20 }
-		}
-		
-		trigger = {
-			NOT = {
-				any_owned_province = {
-					region = low_countries_region
-					NOT = { development = 20 }
-				}
-			}
-		}
-		effect = {
-			add_country_modifier = {
-				name = fla_prosperous_burghers
-				duration = 7300
-			}
-		}
-		ai_weight = {
-			factor = 500	#Tall
-		}
-	}
-	
-	dom_ned_commercial_infrastructure_2 = {
-		icon = mission_hanseatic_city
-		required_missions = { dom_ned_further_urbanization_2 }
-		position = 5
-		
-		provinces_to_highlight = {
-			owned_by = ROOT
-			region = low_countries_region
-			OR = {
-				has_trade_building_trigger = no
-				has_production_building_trigger = no
-				has_tax_building_trigger = no
-			}
-		}
-		
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = fla_commercial_infrastructure_tt
-				NOT = {
-					any_owned_province = {
-						region = low_countries_region
-						OR = {
-							has_trade_building_trigger = no
-							has_production_building_trigger = no
-							has_tax_building_trigger = no
-						}
-					}
-				}
-			}
-		}
-		effect = {
-			add_dip_power = 100
-			add_adm_power = 100
-		}
-		ai_weight = {
-			factor = 500	#Tall
-		}
-	}
-	
-	#fla_flemish_cloth = {
-	#	icon = mission_have_manufactories
-	#	required_missions = { fla_commercial_infrastructure }
-	#	position = 4
-	#	
-	#	provinces_to_highlight = {
-	#		owned_by = ROOT
-	#		region = low_countries_region
-	#		has_manufactory_trigger = no
-	#	}
-	#	
-	#	trigger = {
-	#		custom_trigger_tooltip = {
-	#			tooltip = fla_flemish_cloth_trigger_tooltip
-	#			NOT = {
-	#				any_owned_province = {
-	#					region = low_countries_region
-	#					has_manufactory_trigger = no
-	#				}
-	#			}
-	#		}
-	#	}
-	#	effect = {
-	#		add_country_modifier = {
-	#			name = "proto_industrialization"
-	#			duration = 9125
-	#		}
-	#		add_years_of_income = 1.5
-	#	}
-	#	ai_weight = {
-	#		factor = 500	#Tall
-	#	}
-	#}
-}
-
-dom_ned_brb_fla_slot2_group = {
-	slot = 2
-	generic = no
-	ai = yes
-	potential = {
-		OR = {
-			tag = FLA
-			tag = BRB
-			tag = HAI
-			tag = LUX
-			AND = {
-				tag = NED
-				OR = {
-					was_tag = FLA
-					was_tag = BRB
-					was_tag = HAI
-					was_tag = LUX
-				}
-			}
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-	}
-	has_country_shield = yes
-	
-	dom_fla_further_urbanization = {
-		icon = mission_early_game_buildings
-		required_missions = { dom_fla_lowlands_two }
-		position = 4
-		
-		provinces_to_highlight = {
-			owned_by = ROOT
-			region = low_countries_region
-			NOT = { development = 20 }
-		}
-		
-		trigger = {
-			NOT = {
-				any_owned_province = {
-					region = low_countries_region
-					NOT = { development = 20 }
-				}
-			}
-		}
-		effect = {
-			add_country_modifier = {
-				name = fla_prosperous_burghers
-				duration = 7300
-			}
-		}
-		ai_weight = {
-			factor = 500	#Tall
-		}
-	}
-	
-	dom_fla_commercial_infrastructure = {
-		icon = mission_hanseatic_city
-		required_missions = { dom_fla_further_urbanization }
-		position = 5
-		
-		provinces_to_highlight = {
-			owned_by = ROOT
-			region = low_countries_region
-			OR = {
-				has_trade_building_trigger = no
-				has_production_building_trigger = no
-				has_tax_building_trigger = no
-			}
-		}
-		
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = fla_commercial_infrastructure_tt
-				NOT = {
-					any_owned_province = {
-						region = low_countries_region
-						OR = {
-							has_trade_building_trigger = no
-							has_production_building_trigger = no
-							has_tax_building_trigger = no
-						}
-					}
-				}
-			}
-		}
-		effect = {
-			add_dip_power = 100
-			add_adm_power = 100
-		}
-		ai_weight = {
-			factor = 500	#Tall
 		}
 	}
 	
@@ -1574,7 +1535,7 @@ dom_ned_economy_1_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = LBG tag = ZEE tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = LBG tag = ZEE tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -1722,7 +1683,7 @@ dom_ned_economy_2_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = LBG tag = ZEE tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = LBG tag = ZEE tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -1742,7 +1703,7 @@ dom_ned_economy_2_group = {
 		required_missions = { dom_ned_economy_start_mission }
 		position = 6
 		completed_by = 1575.1.1
-		provinces_to_highlight = {
+		#provinces_to_highlight = {
 			#OR = {
 			#	if = {
 			#		limit = { primary_culture = dutch NOT = { tag = GEL } }
@@ -1761,12 +1722,12 @@ dom_ned_economy_2_group = {
 			#		province_id = 99
 			#	}
 			#}
-			OR = {
-				province_id = 92
-				province_id = 99
-				province_id = 100
-				province_id = 4383				
-			}
+			#OR = {
+			#	province_id = 92
+			#	province_id = 99
+			#	province_id = 100
+			#	province_id = 4383				
+			#}
 			#
 			
 			#OR = {
@@ -1782,7 +1743,7 @@ dom_ned_economy_2_group = {
 			#		}
 			#	}
 			#}
-		}
+		#}
 		
 		trigger = {
 			OR = {
@@ -1815,6 +1776,7 @@ dom_ned_economy_2_group = {
 				}
 			}
 		}
+		
 		effect = {
 			if = { limit = { primary_culture = dutch NOT = { tag = GEL } }
 			add_country_modifier = {
@@ -2026,7 +1988,7 @@ dom_ned_economy_3_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = LBG tag = ZEE tag = HAI tag = LUX tag = VOC
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = LBG tag = ZEE tag = VOC
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -2734,15 +2696,13 @@ fla_economy_4_branch = {
 		OR = {
 			tag = FLA
 			tag = BRB
-			tag = HAI
-			tag = LUX
+			tag = LOO
 			AND = {
 				tag = NED
 				OR = {
 					was_tag = FLA
 					was_tag = BRB
-					was_tag = HAI
-					was_tag = LUX
+					was_tag = LOO
 				}
 			}
 		}
@@ -2880,7 +2840,7 @@ dom_ned_naval_4_branch = {
 	potential = {
 		has_dlc = "Emperor"
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC tag = ZEE tag = LBG
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = VOC tag = ZEE tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {
@@ -2957,7 +2917,7 @@ dom_ned_naval_5_branch = {
 	potential = {
 		has_dlc = "Emperor"
 		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX tag = VOC tag = ZEE tag = LBG
+			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = VOC tag = ZEE tag = LBG
 			AND = {
 				is_playing_custom_nation = yes 
 				OR = {

@@ -337,6 +337,12 @@ estate_trade_company_establish_the_voc_vessels = {
 	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
 	influence = 0.05
 	can_select = {
+		OR = {
+			has_reform = dutch_republic
+			has_reform = stadthalter_monarchy_reform
+			has_reform = erfstadhouder_monarchy_reform
+			has_country_modifier = voc_ships_allowed
+		}
 	}
 	on_granted = {
 	}
@@ -348,7 +354,7 @@ estate_trade_company_establish_the_voc_vessels = {
 	benefits = {
 	}
 	mechanics = {
-		enables_cossack_regiments #fix later
+		#expand_voc_regiments
 		exempt_from_seize_land
 	}
 	conditional_modifier = {
@@ -374,5 +380,43 @@ estate_trade_company_establish_the_voc_vessels = {
 			}
 			NOT = { has_estate_privilege = estate_trade_company_establish_the_voc_vessels }
 		}
+	}
+}
+
+estate_trade_company_charter_voc = {
+	icon = privilege_comission_merchant_ships_for_war
+	#land_share =
+	max_absolutism = -10
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+	influence = 0.10
+	loyalty = 0.1
+	
+	is_valid = {
+		overlord_of = VOC
+	}
+	can_select = {
+	}
+	on_granted = {
+	}
+	on_revoked = {
+		
+	}
+	modifier_by_land_ownership = {
+	}
+	penalties = {
+	}
+	benefits = {
+	}
+	can_revoke = {
+		NOT = {
+			overlord_of = VOC
+		}
+	}
+	conditional_modifier = {
+		trigger = { has_government_mechanic = russian_modernization_mechanic }
+		modifier = { monthly_russian_modernization = -0.01 }
+	}
+	ai_will_do = {
+		factor = 0
 	}
 }

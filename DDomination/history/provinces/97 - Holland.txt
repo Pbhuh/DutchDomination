@@ -19,6 +19,8 @@ discovered_by = ottoman
 extra_cost = 8
 center_of_trade = 2 #change to 1 future
 
+#Another group of people who immigrated to Amsterdam from the 16th century to the 19th century was the Armenians. The Armenians were famous traders; their trading network stretched from the far east (Manila, India, Nepal, Iran) All the way to Europe and, most notably, Amsterdam. The Armenians mainly traded Iranian silk, which they had a monopoly over. Iranian silk was very popular in Amsterdam; hence, it made the Armenian community very wealthy, and the Armenians flourished in Amsterdam.[
+
 1477.1.5 = { owner = HAB controller = HAB add_core = HAB }
 1519.1.12 = { owner = SPA controller = SPA add_core = SPA remove_core = HAB }
 1549.11.4 = { owner = NED controller = NED add_core = NED remove_core = SPA }

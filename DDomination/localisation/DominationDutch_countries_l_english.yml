@@ -32,6 +32,8 @@
  ZEE_ADJ: "Zeelandic"
  LOO: "Loon"
  LOO_ADJ: "Loonian"
+ ANW: "Antwerp"
+ ANW_ADJ: "Antwerpian"
  
  #RENAMES
  MAGNA_FRISIA: "Magna Frisia"

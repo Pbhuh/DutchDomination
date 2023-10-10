@@ -1,16 +1,20 @@
 # 1742 - Upper Guelders
 
+latent_trade_goods = {
+	coal
+}
+
 owner = GEL
 controller = GEL
 add_core = GEL
 is_city = yes
 capital = "Roermond"
-culture = flemish #or dutch
+culture = limburgish #flemish or dutch
 religion = catholic
 hre = yes
 base_tax = 5
 base_production = 5
-trade_goods = cloth
+trade_goods = grain #reducing cloth, could change to wine
 base_manpower = 4
 discovered_by = eastern
 discovered_by = western

@@ -185,18 +185,18 @@ efr_pirate_homebase = {
 }
 
 golden_inlet_secured = {
-	trade_value = 5
+	#trade_value = 5
 	province_trade_power_modifier = 0.1 
 }
 
 hol_amsterdamse_grachten_mod = {
-	trade_value = 5
+	#trade_value = 5
 	local_production_efficiency = 0.1 
 	local_development_cost = -0.1
 }
 
 antwerp_golden_age_mod = {
-	trade_value = 5
+	#trade_value = 5
 	local_development_cost = -0.1
 	province_trade_power_modifier = 0.1 
 }
@@ -234,4 +234,8 @@ columbian_coffee = {
 dom_twente_pride = {
 	global_manpower_modifier = 0.5
 	land_morale = 0.05
+}
+
+holland_not_granted_hainaut_mod = {
+	liberty_desire = 25	
 }
