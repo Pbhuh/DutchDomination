@@ -3,17 +3,7 @@ dom_ned_reconquest_group = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = VOC tag = ZEE tag = LBG
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
-		}
+		dutch_minor_tags = yes
 		has_country_flag = dom_ned_modded_missions
 		NOT = { has_country_flag = EFR_join_germany }
 		NOT = { map_setup = map_setup_random }
@@ -144,30 +134,13 @@ dom_ned_reconquest_1_branching_big = {
 	potential = {
 		OR = {
 			tag = NED
-			tag = HOL
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = EFR
-			tag = GRN
-			tag = IJS
-			tag = ZEE
-			tag = LBG
-			tag = VOC
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
+			netherlands_tags = yes
 		}
 		NOT = {
 			was_tag = BRB
 			was_tag = FLA
-			was_tag = HAI
-			was_tag = LUX
+			was_tag = LOO
+			was_tag = ANW
 			was_tag = BUR
 		}
 		NOT = { map_setup = map_setup_random }
@@ -282,30 +255,13 @@ dom_ned_reconquest_1_branching_small = {
 	potential = {
 		OR = {
 			tag = NED
-			tag = HOL
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = EFR
-			tag = GRN
-			tag = IJS
-			tag = ZEE
-			tag = LBG
-			tag = VOC
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
+			netherlands_tags = yes
 		}
 		NOT = {
 			was_tag = BRB
 			was_tag = FLA
-			was_tag = HAI
-			was_tag = LUX
+			was_tag = LOO
+			was_tag = ANW
 			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -553,30 +509,13 @@ domination_dutch_slot_1_branching_big_small = {
 	potential = {
 		OR = {
 			tag = NED
-			tag = HOL
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = EFR
-			tag = GRN
-			tag = IJS
-			tag = ZEE
-			tag = LBG
-			tag = VOC
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
+			netherlands_tags = yes
 		}
 		NOT = {
 			was_tag = BRB
 			was_tag = FLA
-			was_tag = HAI
-			was_tag = LUX
+			was_tag = LOO
+			was_tag = ANW
 			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -715,16 +654,19 @@ dom_ned_fla_reconquest_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = FLA
-			tag = BRB
-			tag = LOO
+			flemish_tags = yes
 			AND = {
 				tag = NED
 				OR = {
 					was_tag = FLA
 					was_tag = BRB
 					was_tag = LOO
+					was_tag = ANW
 				}
+			}
+			AND = {
+				is_playing_custom_nation = yes 
+				primary_culture = flemish
 			}
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -804,8 +746,8 @@ dom_ned_fla_reconquest_group = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
 			}
-			owns_or_non_sovereign_subject_of = 1743
-			owns_or_non_sovereign_subject_of = 88
+			#owns_or_non_sovereign_subject_of = 1743
+			#owns_or_non_sovereign_subject_of = 88
 			#87 = { owned_by = ROOT }
 		}
 		
@@ -851,29 +793,13 @@ dom_ned_big_small_slot2_group = {
 	potential = {
 		OR = {
 			tag = NED
-			tag = HOL
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = EFR
-			tag = GRN
-			tag = IJS
-			tag = VOC
-			tag = ZEE
-			tag = LBG
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
+			netherlands_tags = yes
 		}
 		NOT = {
 			was_tag = BRB
 			was_tag = FLA
 			was_tag = LOO
+			was_tag = ANW
 			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -1019,29 +945,13 @@ dom_ned_big_slot2_group = {
 	potential = {
 		OR = {
 			tag = NED
-			tag = HOL
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = EFR
-			tag = GRN
-			tag = IJS
-			tag = VOC
-			tag = ZEE
-			tag = LBG
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
+			netherlands_tags = yes
 		}
 		NOT = {
 			was_tag = BRB
 			was_tag = FLA
 			was_tag = LOO
+			was_tag = ANW
 			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -1165,29 +1075,13 @@ dom_ned_small_slot2_group = {
 	potential = {
 		OR = {
 			tag = NED
-			tag = HOL
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = EFR
-			tag = GRN
-			tag = IJS
-			tag = ZEE
-			tag = LBG
-			tag = VOC
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
+			netherlands_tags = yes
 		}
 		NOT = {
 			was_tag = BRB
 			was_tag = FLA
 			was_tag = LOO
+			was_tag = ANW
 			was_tag = BUR
 		}
 		NOT = { map_setup = map_setup_random }
@@ -1319,16 +1213,19 @@ dom_ned_brb_fla_slot2_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = FLA
-			tag = BRB
-			tag = LOO
+			flemish_tags = yes
 			AND = {
 				tag = NED
 				OR = {
 					was_tag = FLA
 					was_tag = BRB
 					was_tag = LOO
+					was_tag = ANW
 				}
+			}
+			AND = {
+				is_playing_custom_nation = yes 
+				primary_culture = flemish
 			}
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -1534,17 +1431,7 @@ dom_ned_economy_1_group = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = LBG tag = ZEE tag = VOC
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
-		}
+		dutch_minor_tags = yes
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -1682,17 +1569,7 @@ dom_ned_economy_2_group = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = LBG tag = ZEE tag = VOC
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
-		}
+		dutch_minor_tags = yes
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -1987,17 +1864,7 @@ dom_ned_economy_3_group = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = LBG tag = ZEE tag = VOC
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
-		}
+		dutch_minor_tags = yes
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2013,15 +1880,7 @@ dom_ned_economy_3_group = {
 			if = { 
 				limit = {
 					ROOT = {
-					OR = {
-						tag = FLA tag = BRB tag = HAI tag = LUX 
-						AND = {
-							tag = NED
-							OR = {
-								was_tag = FLA was_tag = BRB was_tag = HAI was_tag = LUX
-							}
-						}
-					}
+						flemish_tags = yes
 					}
 				}
 				trade_goods = cloth
@@ -2030,12 +1889,13 @@ dom_ned_economy_3_group = {
 			if = {
 				limit = {
 					ROOT = {
-					OR = {
-						tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = IJS tag = VOC
-					}
-					NOT = {
-						was_tag = BRB was_tag = FLA was_tag = HAI was_tag = LUX
-					}
+						OR = {
+							netherlands_tags = yes
+							tag = NED
+						}
+						NOT = {
+							was_tag = FLA was_tag = BRB was_tag = LOO was_tag = ANW
+						}
 					}
 				}
 				trade_goods = livestock
@@ -2046,25 +1906,18 @@ dom_ned_economy_3_group = {
 		trigger = {
 			if = { 
 				limit = {
-					OR = {
-						tag = FLA tag = BRB tag = HAI tag = LUX 
-						AND = {
-							tag = NED
-							OR = {
-								was_tag = FLA was_tag = BRB was_tag = HAI was_tag = LUX
-							}
-						}
-					}
+					flemish_tags = yes
 				}
 				cloth = 2 marketplace = 2
 			}
 			if = {
 				limit = {
 					OR = {
-						tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = IJS tag = VOC
+						netherlands_tags = yes
+						tag = NED
 					}
 					NOT = {
-						was_tag = BRB was_tag = FLA was_tag = HAI was_tag = LUX
+						was_tag = FLA was_tag = BRB was_tag = LOO was_tag = ANW
 					}
 				}
 				livestock = 1 marketplace = 2
@@ -2074,15 +1927,7 @@ dom_ned_economy_3_group = {
 		effect = { 
 			if = { 
 				limit = {
-					OR = {
-						tag = FLA tag = BRB tag = HAI tag = LUX 
-						AND = {
-							tag = NED
-							OR = {
-								was_tag = FLA was_tag = BRB was_tag = HAI was_tag = LUX
-							}
-						}
-					}
+					flemish_tags = yes
 				}
 				add_mercantilism = 2
 				1269 = {
@@ -2097,10 +1942,11 @@ dom_ned_economy_3_group = {
 			if = {
 				limit = {
 					OR = {
-						tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = IJS tag = VOC
+						netherlands_tags = yes
+						tag = NED
 					}
 					NOT = {
-						was_tag = BRB was_tag = FLA was_tag = HAI was_tag = LUX
+						was_tag = FLA was_tag = BRB was_tag = LOO was_tag = ANW
 					}
 				}
 				add_mercantilism = 2
@@ -2566,30 +2412,14 @@ dom_ned_economy_4_group = {
 	potential = {
 		OR = {
 			tag = NED
-			tag = HOL
-			tag = UTR
-			tag = GEL
-			tag = FRI
-			tag = EFR
-			tag = GRN
-			tag = IJS
-			tag = VOC
-			tag = ZEE
-			tag = LBG
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
+			netherlands_tags = yes
 		}
 		NOT = {
 			was_tag = BRB
 			was_tag = FLA
-			was_tag = HAI
-			was_tag = LUX
+			was_tag = LOO
+			was_tag = ANW
+			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -2694,16 +2524,19 @@ fla_economy_4_branch = {
 	potential = {
 		has_dlc = "Emperor"
 		OR = {
-			tag = FLA
-			tag = BRB
-			tag = LOO
+			flemish_tags = yes
 			AND = {
 				tag = NED
 				OR = {
 					was_tag = FLA
 					was_tag = BRB
 					was_tag = LOO
+					was_tag = ANW
 				}
+			}
+			AND = {
+				is_playing_custom_nation = yes 
+				primary_culture = flemish
 			}
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -2839,17 +2672,7 @@ dom_ned_naval_4_branch = {
 	}
 	potential = {
 		has_dlc = "Emperor"
-		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = VOC tag = ZEE tag = LBG
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
-		}
+		dutch_minor_tags = yes
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2916,17 +2739,7 @@ dom_ned_naval_5_branch = {
 	}
 	potential = {
 		has_dlc = "Emperor"
-		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = VOC tag = ZEE tag = LBG
-			AND = {
-				is_playing_custom_nation = yes 
-				OR = {
-					primary_culture = dutch
-					primary_culture = flemish
-					primary_culture = frisian
-				}
-			}
-		}
+		dutch_minor_tags = yes
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}

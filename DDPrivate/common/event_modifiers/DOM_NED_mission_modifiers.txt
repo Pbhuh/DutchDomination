@@ -239,3 +239,21 @@ dom_twente_pride = {
 holland_not_granted_hainaut_mod = {
 	liberty_desire = 25	
 }
+
+clerical_influence_bur_mod = {
+	diplomatic_reputation = 1
+}
+
+clerical_justice_bur_mod = {
+	papal_influence_from_cardinals = 1.0 
+	devotion = 1
+	curia_powers_cost = -0.1 
+}
+
+zeeland_bans_slaves = {
+	diplomatic_reputation = 1
+}
+
+Middelburgsche_Commercie_Compagnie = {
+	production_efficiency = 0.0025
+}

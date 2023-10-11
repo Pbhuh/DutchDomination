@@ -5,7 +5,7 @@ dom_ned_exploration_start_1_group = {
 	potential = {
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR was_tag = BUR tag = NED
+			tag = LOT tag = BUR tag = NED
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -444,7 +444,7 @@ dom_ned_exploration_start_1_branch_group = {
 	potential = {
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR was_tag = BUR tag = NED
+			tag = LOT tag = BUR tag = NED
 		}
 		NOT = {
 			has_country_flag = mission_branch_america_usa
@@ -499,7 +499,7 @@ dom_ned_exploration_start_1_usa_group = {
 	potential = {
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR was_tag = BUR tag = NED
+			tag = LOT tag = BUR tag = NED
 		}
 		has_country_flag = mission_branch_america_usa
 		has_country_flag = dom_ned_modded_missions
@@ -580,7 +580,7 @@ dom_ned_exploration_start_1_surinam_group = {
 	potential = {
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR was_tag = BUR tag = NED
+			tag = LOT tag = BUR tag = NED
 		}
 		has_country_flag = mission_branch_america_surinam
 		has_country_flag = dom_ned_modded_missions
@@ -706,7 +706,7 @@ dom_ned_exploration_start_1_usa_surinam_group = {
 	potential = {
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR was_tag = BUR tag = NED
+			tag = LOT tag = BUR tag = NED
 		}
 		has_country_flag = mission_branch_america_both
 		has_country_flag = dom_ned_modded_missions
@@ -804,7 +804,7 @@ dom_ned_exploration_start_2_group = {
 	potential = {
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR was_tag = BUR tag = NED
+			tag = LOT tag = BUR tag = NED
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -858,8 +858,8 @@ dom_ned_exploration_start_2_group = {
 						}
 					}
 				}
-				1177 = {
-					add_colonysize = 100
+				create_colony_mission_reward = {
+					province = 1177
 				}
 			}
 			else_if = {
@@ -870,7 +870,7 @@ dom_ned_exploration_start_2_group = {
 					}
 				}
 				1177 = {
-					add_colonysize = 100
+					add_colonysize = 250
 				}
 			}
 			else = {
@@ -1463,7 +1463,7 @@ dom_ned_exploration_start_3_group = {
 	potential = {
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR was_tag = BUR tag = NED
+			tag = LOT tag = BUR tag = NED
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1840,7 +1840,7 @@ dom_ned_exploration_start_4_group = {
 	potential = {
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR was_tag = BUR tag = NED
+			tag = LOT tag = BUR tag = NED
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -2076,7 +2076,7 @@ dom_ned_exploration_start_5_group = {
 	potential = {
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR was_tag = BUR tag = NED
+			tag = LOT tag = BUR tag = NED
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }

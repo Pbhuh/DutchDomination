@@ -217,9 +217,11 @@ dom_ned_brabant_1_group = {
 	potential = {
 		OR = {
 			tag = BRB
+			tag = ANW
 			AND = {
 				tag = NED
 				was_tag = BRB
+				was_tag = ANW
 			}
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -1694,150 +1696,150 @@ dom_ned_gelre_3_group = {
 	}
 }
 
-dom_ned_utrecht_branch1_group = {
-	slot = 4
-	generic = no
-	ai = yes
-	potential = {
-		OR = {
-			tag = UTR
-			AND = {
-				tag = NED
-				was_tag = UTR
-			}
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { has_country_flag = mission_branch_bur_friend }
-		NOT = { has_country_flag = mission_branch_bur_foe }
-		NOT = { map_setup = map_setup_random }
-	}
-	has_country_shield = yes
-	
-	dom_utr_mission_unknown = {
-		icon = mission_unknown_mission  
-		required_missions = { dom_ned_the_burgundians } 
-		position = 2
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = selectable_mission_trigger_tt
-				always = no
-			}
-		}
-		effect = {
-			custom_tooltip = ned_branch_sub_tt
-			custom_tooltip = cleric_burgundy_tt
-			custom_tooltip = ned_branch_sub_2_tt
-			custom_tooltip = excommune_burgundy_tt
-		}
-	}
-}
-
-dom_ned_utrecht_branch2_group = {
-	slot = 4
-	generic = no
-	ai = yes
-	potential = {
-		OR = {
-			tag = UTR
-			AND = {
-				tag = NED
-				was_tag = UTR
-			}
-		}
-		has_country_flag = dom_ned_modded_missions
-		has_country_flag = mission_branch_bur_friend
-		NOT = { has_country_flag = mission_branch_bur_foe }
-		NOT = { map_setup = map_setup_random }
-	}
-	has_country_shield = yes
-	
-	dom_utr_burgundian_cleric = {
-		icon = mission_religious
-		required_missions = { dom_ned_the_burgundians } 
-		position = 2
-		trigger = {
-			if = {
-				limit = {
-					is_subject_of = BUR
-				}
-				BUR = {					
-					has_opinion = {
-						who = ROOT
-						value = 100
-					}
-				}
-			}
-			else_if = {
-				limit = {
-					BUR = {
-						exists = yes
-					}
-				}				
-				OR = {
-					AND = {
-						alliance_with = BUR
-						dynasty = BUR
-					}
-					is_subject_of = BUR
-				}
-			}
-			else = {
-				inquisitor = 3
-			}
-			devotion = 95
-		}
-		effect = {
-			add_papal_influence = 10
-			#add modifier
-		}
-	}
-}
-
-dom_ned_utrecht_branch3_group = {
-	slot = 4
-	generic = no
-	ai = yes
-	potential = {
-		OR = {
-			tag = UTR
-			AND = {
-				tag = NED
-				was_tag = UTR
-			}
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { has_country_flag = mission_branch_bur_friend }
-		has_country_flag = mission_branch_bur_foe
-		NOT = { map_setup = map_setup_random }
-	}
-	has_country_shield = yes
-	
-	dom_utr_burgundian_excommunication = {
-		icon = mission_religious
-		required_missions = { dom_ned_the_burgundians } 
-		position = 2
-		trigger = {
-			if = {
-				limit = {
-					BUR = { exists = yes }
-				}
-				BUR = {
-					is_excommunicated = yes 
-				}
-			}
-			else = {
-				estate_loyalty = {
-					estate = estate_church
-					loyalty = 60
-				}
-			}
-		}
-		effect = {
-			add_devotion = 25
-			add_papal_influence = 10
-		}
-	}
-}
+#dom_ned_utrecht_branch1_group = {
+#	slot = 4
+#	generic = no
+#	ai = yes
+#	potential = {
+#		OR = {
+#			tag = UTR
+#			AND = {
+#				tag = NED
+#				was_tag = UTR
+#			}
+#		}
+#		has_country_flag = dom_ned_modded_missions
+#		NOT = { has_country_flag = mission_branch_bur_friend }
+#		NOT = { has_country_flag = mission_branch_bur_foe }
+#		NOT = { map_setup = map_setup_random }
+#	}
+#	has_country_shield = yes
+#	
+#	dom_utr_mission_unknown = {
+#		icon = mission_unknown_mission  
+#		required_missions = { dom_ned_the_burgundians } 
+#		position = 2
+#		trigger = {
+#			custom_trigger_tooltip = {
+#				tooltip = selectable_mission_trigger_tt
+#				always = no
+#			}
+#		}
+#		effect = {
+#			custom_tooltip = ned_branch_sub_tt
+#			custom_tooltip = cleric_burgundy_tt
+#			custom_tooltip = ned_branch_sub_2_tt
+#			custom_tooltip = excommune_burgundy_tt
+#		}
+#	}
+#}
+#
+#dom_ned_utrecht_branch2_group = {
+#	slot = 4
+#	generic = no
+#	ai = yes
+#	potential = {
+#		OR = {
+#			tag = UTR
+#			AND = {
+#				tag = NED
+#				was_tag = UTR
+#			}
+#		}
+#		has_country_flag = dom_ned_modded_missions
+#		has_country_flag = mission_branch_bur_friend
+#		NOT = { has_country_flag = mission_branch_bur_foe }
+#		NOT = { map_setup = map_setup_random }
+#	}
+#	has_country_shield = yes
+#	
+#	dom_utr_burgundian_cleric = {
+#		icon = mission_religious
+#		required_missions = { dom_ned_the_burgundians } 
+#		position = 2
+#		trigger = {
+#			if = {
+#				limit = {
+#					is_subject_of = BUR
+#				}
+#				BUR = {					
+#					has_opinion = {
+#						who = ROOT
+#						value = 100
+#					}
+#				}
+#			}
+#			else_if = {
+#				limit = {
+#					BUR = {
+#						exists = yes
+#					}
+#				}				
+#				OR = {
+#					AND = {
+#						alliance_with = BUR
+#						dynasty = BUR
+#					}
+#					is_subject_of = BUR
+#				}
+#			}
+#			else = {
+#				inquisitor = 3
+#			}
+#			devotion = 95
+#		}
+#		effect = {
+#			add_papal_influence = 10
+#			#add modifier
+#		}
+#	}
+#}
+#
+#dom_ned_utrecht_branch3_group = {
+#	slot = 4
+#	generic = no
+#	ai = yes
+#	potential = {
+#		OR = {
+#			tag = UTR
+#			AND = {
+#				tag = NED
+#				was_tag = UTR
+#			}
+#		}
+#		has_country_flag = dom_ned_modded_missions
+#		NOT = { has_country_flag = mission_branch_bur_friend }
+#		has_country_flag = mission_branch_bur_foe
+#		NOT = { map_setup = map_setup_random }
+#	}
+#	has_country_shield = yes
+#	
+#	dom_utr_burgundian_excommunication = {
+#		icon = mission_religious
+#		required_missions = { dom_ned_the_burgundians } 
+#		position = 2
+#		trigger = {
+#			if = {
+#				limit = {
+#					BUR = { exists = yes }
+#				}
+#				BUR = {
+#					is_excommunicated = yes 
+#				}
+#			}
+#			else = {
+#				estate_loyalty = {
+#					estate = estate_church
+#					loyalty = 60
+#				}
+#			}
+#		}
+#		effect = {
+#			add_devotion = 25
+#			add_papal_influence = 10
+#		}
+#	}
+#}
 
 dom_ned_utrecht_1_group = {
 	slot = 4
@@ -1855,6 +1857,175 @@ dom_ned_utrecht_1_group = {
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
+	
+	dom_utr_religious_matters = {
+		icon = mission_religious
+		required_missions = { dom_ned_the_burgundians } 
+		position = 2
+		
+		provinces_to_highlight = {
+			is_capital = yes
+			owned_by = BUR
+		}
+		
+		trigger = {
+			if = {
+				limit = {
+					BUR = {
+						exists = yes
+					}
+				}
+				OR = {
+					if = {
+						limit = {
+							is_subject_of = BUR
+						}
+						BUR = {					
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+						}
+					}
+					else = {
+						OR = {
+							AND = {
+								alliance_with = BUR
+								dynasty = BUR
+							}
+							is_subject_of = BUR
+						}
+					}
+					BUR = {
+						is_excommunicated = yes 
+					}
+				}
+			}			
+			else = {
+				inquisitor = 3
+				estate_loyalty = {
+					estate = estate_church
+					loyalty = 60
+				}
+			}
+			devotion = 95
+		}
+		effect = {
+			if = {
+				limit = {
+					BUR = {
+						exists = yes
+					}
+				}
+				custom_tooltip = bur_excommunicated_tt
+				if = {
+					limit = {						
+						BUR = {
+							is_excommunicated = yes 
+						}
+					}
+					custom_tooltip = BONUS_REWARD_YES
+				}
+				else = {
+					custom_tooltip = BONUS_REWARD_NO
+				}
+				tooltip = {
+					add_country_modifier = {
+						name = clerical_justice_bur_mod
+						duration = 7300
+					}
+					add_devotion = 25
+				}				
+				custom_tooltip = bur_friendship_tt
+				if = {
+					limit = {						
+						if = {
+							limit = {
+								is_subject_of = BUR
+							}
+							BUR = {					
+								has_opinion = {
+									who = ROOT
+									value = 100
+								}
+							}
+						}
+						else = {
+							OR = {
+								AND = {
+									alliance_with = BUR
+									dynasty = BUR
+								}
+								is_subject_of = BUR
+							}
+						}
+					}
+					custom_tooltip = BONUS_REWARD_YES
+				}
+				else = {
+					custom_tooltip = BONUS_REWARD_NO
+				}
+				tooltip = {
+					add_country_modifier = {
+						name = clerical_influence_bur_mod
+						duration = 7300
+					}
+					reverse_add_opinion = {
+						who = BUR
+						modifier = clerical_influence_bur
+					}
+				}
+				hidden_effect = {					
+					if = {
+						limit = {						
+							BUR = {
+								is_excommunicated = yes 
+							}
+						}
+						add_country_modifier = {
+							name = clerical_justice_bur_mod
+							duration = 7300
+						}
+						add_devotion = 25
+					}
+					if = {
+						limit = {						
+							if = {
+								limit = {
+									is_subject_of = BUR
+								}
+								BUR = {					
+									has_opinion = {
+										who = ROOT
+										value = 100
+									}
+								}
+							}
+							else = {
+								OR = {
+									AND = {
+										alliance_with = BUR
+										dynasty = BUR
+									}
+									is_subject_of = BUR
+								}
+							}
+						}
+						add_country_modifier = {
+							name = clerical_influence_bur_mod
+							duration = 7300
+						}
+						reverse_add_opinion = {
+							who = BUR
+							modifier = clerical_influence_bur
+						}
+					}
+				}
+			}
+			add_papal_influence = 10
+			#add modifier
+		}
+	}
 	
 	dom_utr_papal_control = { 
 		icon = mission_pol_negotiate_nunciature
@@ -3708,7 +3879,7 @@ dom_ned_zeeland_1_group = {
 	}
 	
 	dom_zee_colonial_ambitions = {
-		icon = mission_unknown_mission
+		icon = mission_settlers_north_america
 		required_missions = { dom_zee_port_of_vlissingen }
 		position = 2
 		
@@ -3750,77 +3921,10 @@ dom_ned_zeeland_1_group = {
 		}
 	}
 
-	dom_zee_zeelandic_slavetrade = {
-		icon = mission_unknown_mission
-		required_missions = { }
-		position = 3
-		
-		provinces_to_highlight = {
-			trade_goods = slaves
-			NOT = { owned_by = ROOT }
-			has_discovered = ROOT
-		}
-		
-		trigger = {
-			OR = {
-				trading_part = {
-					trade_goods = slaves
-					value = 0.01
-				}
-				has_country_modifier = the_abolish_slavery_act
-			}
-		}
-		effect = {
-			custom_tooltip = tooltip_wip
-			#tooltip = {
-			#add_country_modifier = {
-			# name = Middelburgsche Commercie Compagnie
-			# duration = -1
-			#}
-			#}
-			custom_tooltip = fra_alternatively_tt
-			#tooltip = {
-			#}
-			if = {
-				limit = {
-					trading_part = {
-						trade_goods = slaves
-						value = 0.01
-					}					
-				}
-				add_prestige = 10
-			}
-			if = {
-				limit = {
-					has_country_modifier = the_abolish_slavery_act
-				}
-				add_prestige = 10
-			}
-		}
-	}
-}
-
-dom_ned_zeeland_2_end_group = {
-	slot = 3
-	generic = no
-	ai = yes
-	potential = {
-		OR = {
-			tag = ZEE
-			AND = {
-				tag = NED
-				was_tag = ZEE
-			}
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-	}
-	has_country_shield = yes
-	
 	dom_zee_nieuw_zeeland = {
-		icon = mission_unknown_mission
+		icon = mission_rb_conquer_wales #mission_oceania_dev_capital
 		required_missions = { dom_zee_colonial_ambitions }
-		position = 4
+		position = 3
 		
 		provinces_to_highlight = {
 			OR = {
@@ -3848,6 +3952,117 @@ dom_ned_zeeland_2_end_group = {
 		effect = {
 			custom_tooltip = tooltip_wip
 			add_prestige_or_monarch_power = { amount = 25 }
+		}
+	}
+}
+
+dom_ned_zeeland_2_end_group = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = ZEE
+			AND = {
+				tag = NED
+				was_tag = ZEE
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_zee_zeelandic_slavetrade = {
+		icon = mission_unknown_mission
+		required_missions = { }
+		position = 3
+		
+		provinces_to_highlight = {
+			trade_goods = slaves
+			NOT = { owned_by = ROOT }
+			has_discovered = ROOT
+		}
+		
+		trigger = {
+			OR = {
+				trading_part = {
+					trade_goods = slaves
+					value = 0.01
+				}
+				has_country_modifier = the_abolish_slavery_act
+			}
+		}
+		effect = {
+			custom_tooltip = tooltip_wip
+			custom_tooltip = banned_slaves
+			if = {
+				limit = {		
+					has_country_modifier = the_abolish_slavery_act
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = {
+				custom_tooltip = BONUS_REWARD_NO
+			}
+			tooltip = {
+				add_country_modifier = {
+					name = zeeland_bans_slaves
+					duration = 3650
+				}
+				add_prestige = 10				
+			}
+			#tooltip = {
+			#add_country_modifier = {
+			# name = Middelburgsche Commercie Compagnie
+			# duration = -1
+			#}
+			#}
+			custom_tooltip = fra_alternatively_tt			
+			if = {
+				limit = {
+					trading_part = {
+						trade_goods = slaves
+						value = 0.01
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = {
+				custom_tooltip = BONUS_REWARD_NO
+			}
+			tooltip = {
+				add_country_modifier = {
+					name = Middelburgsche_Commercie_Compagnie
+					duration = 3650
+				}
+				add_treasury = 100
+			}
+			#tooltip = {
+			#}
+			if = {
+				limit = {
+					trading_part = {
+						trade_goods = slaves
+						value = 0.01
+					}					
+				}
+				add_country_modifier = {
+					name = Middelburgsche_Commercie_Compagnie
+					duration = 3650
+				}
+				add_treasury = 100
+			}
+			if = {
+				limit = {
+					has_country_modifier = the_abolish_slavery_act
+				}
+				add_prestige = 10
+				add_country_modifier = {
+					name = zeeland_bans_slaves
+					duration = 3650
+				}
+			}
 		}
 	}
 }

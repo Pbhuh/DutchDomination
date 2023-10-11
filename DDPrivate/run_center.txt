@@ -1,0 +1,8 @@
+#1744 = {
+#	change_religion = anabaptist
+#	add_reform_center = anabaptist
+#}
+random_owned_province = {
+	change_religion = anabaptist
+	add_reform_center = anabaptist
+}
