@@ -97,3 +97,6 @@
  growing_trade_hub: "Growing Trade Hub"
  desc_growing_trade_hub: "By nurturing the trade in this province, it might become a full-fletched Center of Trade"
  bur_denied_protection: "Denied giving Protection"
+ 
+ clerical_justice_bur_mod: "Justice against Burgundy"
+ clerical_influence_bur_mod: "Influence over Burgundy"

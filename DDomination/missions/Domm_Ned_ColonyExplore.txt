@@ -858,8 +858,8 @@ dom_ned_exploration_start_2_group = {
 						}
 					}
 				}
-				1177 = {
-					add_colonysize = 100
+				create_colony_mission_reward = {
+					province = 1177
 				}
 			}
 			else_if = {
@@ -870,7 +870,7 @@ dom_ned_exploration_start_2_group = {
 					}
 				}
 				1177 = {
-					add_colonysize = 100
+					add_colonysize = 250
 				}
 			}
 			else = {

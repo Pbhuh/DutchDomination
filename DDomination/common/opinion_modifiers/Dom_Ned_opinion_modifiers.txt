@@ -62,3 +62,8 @@ traded_surinam_new_amsterdam = {
 	opinion = 50
 	yearly_decay = 0
 }
+
+clerical_influence_bur = {
+	opinion = 50
+	yearly_decay = 0
+}

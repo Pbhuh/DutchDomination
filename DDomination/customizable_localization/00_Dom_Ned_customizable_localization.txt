@@ -55,14 +55,18 @@ defined_text = {
 			OR = {
 				primary_culture = flemish
 				primary_culture = wallonian
+				tag = LOO
 			}
 		}
     }
     text = {
         localisation_key = string_leiden
         trigger = {
-		   primary_culture = dutch
-		   NOT = { tag = GEL }
+			OR = {
+				primary_culture = dutch
+				tag = LBG #temp
+			}
+			NOT = { tag = GEL }
         }
     }
     text = {
@@ -103,25 +107,18 @@ defined_text = {
     text = {
         localisation_key = string_flemish_cloth
         trigger = {
-			OR = {
-				tag = FLA tag = BRB tag = HAI tag = LUX 
-				AND = {
-					tag = NED
-					OR = {
-						was_tag = FLA was_tag = BRB was_tag = HAI was_tag = LUX
-					}
-				}
-			}
+			flemish_tags = yes
         }
     }
     text = {
         localisation_key = string_cheese_markets
         trigger = {
 			OR = {
-				tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = IJS tag = VOC tag = ZEE tag = LBG
+				netherlands_tags = yes
+				tag = NED
 			}
 			NOT = {
-				was_tag = BRB was_tag = FLA was_tag = HAI was_tag = LUX
+				was_tag = BRB was_tag = FLA was_tag = LOO was_tag = ANW #was_tag = HAI was_tag = LUX
 			}
         }
     }
@@ -133,25 +130,18 @@ defined_text = {
     text = {
         localisation_key = string_flemish_cloth_desc
         trigger = {
-			OR = {
-				tag = FLA tag = BRB tag = HAI tag = LUX 
-				AND = {
-					tag = NED
-					OR = {
-						was_tag = FLA was_tag = BRB was_tag = HAI was_tag = LUX
-					}
-				}
-			}
+			flemish_tags = yes
         }
     }
     text = {
         localisation_key = string_cheese_markets_desc
         trigger = {
 			OR = {
-				tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = IJS tag = VOC
+				netherlands_tags = yes
+				tag = NED
 			}
 			NOT = {
-				was_tag = BRB was_tag = FLA was_tag = HAI was_tag = LUX
+				was_tag = BRB was_tag = FLA was_tag = LOO was_tag = ANW #was_tag = HAI was_tag = LUX
 			}
         }
     }
@@ -163,97 +153,35 @@ defined_text = {
     text = {
         localisation_key = string_brabant
         trigger = {
-		   primary_culture = flemish
+			OR = {
+				primary_culture = flemish
+				primary_culture = wallonian
+				tag = LOO
+			}
         }
     }
     text = {
         localisation_key = string_den_haag
         trigger = {
-		   primary_culture = dutch
+			OR = {
+				primary_culture = dutch
+				tag = LBG #temp
+			}
 			NOT = { tag = GEL }
 		}
     }
     text = {
         localisation_key = string_fryslan
         trigger = {
-		   primary_culture = frisian
+			primary_culture = frisian
         }
     }
     text = {
         localisation_key = string_gelre
         trigger = {
-		   tag = GEL
+			tag = GEL
         }
     }
-}
-
-defined_text = {
-	name = age_siege_ability
-	
-	text = {
-		localisation_key = age_siege_tur
-		trigger = {
-			tag = TUR
-		}
-	}
-	text = {
-		localisation_key = age_siege_others
-		trigger = {
-			NOT = { tag = TUR }
-		}
-	}
-}
-
-
-defined_text = {
-	name = age_venetian_trade
-	
-	text = {
-		localisation_key = age_trade_ven
-		trigger = {
-			tag = VEN
-		}
-	}
-	text = {
-		localisation_key = age_trade_others
-		trigger = {
-			NOT = { tag = VEN }
-		}
-	}
-}
-
-defined_text = {
-	name = age_spanish_tercio
-	
-	text = {
-		localisation_key = age_spanish_tercio_spa
-		trigger = {
-			tag = SPA
-		}
-	}
-	text = {
-		localisation_key = age_spanish_tercio_others
-		trigger = {
-			NOT = { tag = SPA }
-		}
-	}
-}
-
-defined_text = {
-	name = age_mughal_artillery
-	
-	text = {
-		localisation_key = age_indian_artillery_mug
-		trigger = {
-			tag = MUG
-		}
-	}
-	text = {
-		localisation_key = age_indian_artillery_others
-		trigger = {
-			NOT = { tag = MUG }
-		}
-	}
 }
 
 defined_text = {
