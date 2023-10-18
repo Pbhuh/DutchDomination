@@ -167,6 +167,11 @@
  dutch_domination.28.a: "The Kingdom of France should be our main focus"
  dutch_domination.28.b: "We will retake the Holy Land"
  
+ dutch_domination.31.t: "The Congo Basin"
+ dutch_domination.31.desc: "Up the Congo River there is vast swaths of land which no European Nation has claimed. Our monarch has a desire to claim the land as his own dominion, while our state would like to establish a colony over there."
+ dutch_domination.31.a: "Establish a Dominion in union under our Monarch [Root.GetRuler]"
+ dutch_domination.31.b: "Create a [BEL.GetAdjective] Colony"
+ 
  dom_frisian.EVTNAME1: "Skieringers en Fetkeapers"
  dom_frisian.EVTDESC1: "Since the economic downturn of the 14th Century, the Frisian lands have politically fragmented, where rich landowners have attempted to establish themselves as Nobles. This ultimately led to the Great Frisian War only a few decades ago, in which East Frisia became independant from the rest of Friesland and is now ruled by a local chieftain. \nMeanwhile, the troubles haven't ended and the factions are still at eachothers throat. If we are to restore peace and stability we must act."
  dom_frisian.EVTOPTA1: "We must deal with this." 

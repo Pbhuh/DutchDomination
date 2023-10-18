@@ -749,26 +749,18 @@ dom_liege_3_end_group = {
 	}
 }
 
+#Walloon Belgium Missions
+
 dom_walloon_conquest_group = {
 	slot = 1
 	generic = no
 	ai = yes
 	potential = {
 		OR = {
-			tag = LIE
-			tag = NAM
-			tag = HAI
-			tag = ARS
-			tag = LUX
+			walloon_tags = yes
 			AND = {
 				tag = BEL
-				OR = {
-					was_tag = LIE
-					was_tag = NAM
-					was_tag = HAI
-					was_tag = ARS
-					was_tag = LUX
-				}
+				NOT_was_flemish_tag = yes				
 			}
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -902,14 +894,12 @@ dom_walloon_conquest_group = {
 		
 		provinces_to_highlight = {
 			OR = {
-				area = wallonia_area
 				province_id = 1742
 				province_id = 2974
 				province_id = 94
 				province_id = 181
-			}
-			NOT = {
-				province_id = 91
+				province_id = 1866
+				province_id = 93
 			}
 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
 		}
@@ -929,14 +919,12 @@ dom_walloon_conquest_group = {
 					desc = dom_fla_ardennes_tt
 					all_owned_province = {
 						OR = {
-							area = wallonia_area
 							province_id = 1742
 							province_id = 2974
 							province_id = 94
 							province_id = 181
-						}
-						NOT = {
-							province_id = 91
+							province_id = 1866
+							province_id = 93
 						}
 						if = {
 							limit = {
@@ -986,14 +974,12 @@ dom_walloon_conquest_group = {
 					desc = dom_fla_ardennes_tt
 					all_owned_province = {
 						OR = {
-							area = wallonia_area
 							province_id = 1742
 							province_id = 2974
 							province_id = 94
 							province_id = 181
-						}
-						NOT = {
-							province_id = 91
+							province_id = 1866
+							province_id = 93
 						}
 						if = {
 							limit = {
@@ -1095,20 +1081,10 @@ dom_walloon_conquest2_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = LIE
-			tag = NAM
-			tag = HAI
-			tag = ARS
-			tag = LUX
+			walloon_tags = yes
 			AND = {
 				tag = BEL
-				OR = {
-					was_tag = LIE
-					was_tag = NAM
-					was_tag = HAI
-					was_tag = ARS
-					was_tag = LUX
-				}
+				NOT_was_flemish_tag = yes				
 			}
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -1229,20 +1205,10 @@ dom_walloon_economy_3_group = {
 	ai = yes
 	potential = {
 		OR = {
-			tag = LIE
-			tag = NAM
-			tag = HAI
-			tag = ARS
-			tag = LUX
+			walloon_tags = yes
 			AND = {
 				tag = BEL
-				OR = {
-					was_tag = LIE
-					was_tag = NAM
-					was_tag = HAI
-					was_tag = ARS
-					was_tag = LUX
-				}
+				NOT_was_flemish_tag = yes				
 			}
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -1286,9 +1252,9 @@ dom_walloon_economy_3_group = {
 		}
 	}
 	
-	dom_walloon_walloon_process = {	
+	dom_walloon_leverage_knowledge = {	
 		icon = mission_rb_hanseatic_east
-		required_missions = { dom_walloon_iron_mines_mission }
+		required_missions = { dom_walloon_iron_mines_mission dom_walloon_walloon_process }
 		position = 6
 		completed_by = 1500.1.1 #Decline of some Dutch Hanseatic Cities and Rise of Hollander Trade
 		
@@ -1315,14 +1281,15 @@ dom_walloon_economy_3_group = {
 			}
 		}
 		effect = {
-			custom_tooltip = walloon_iron_tt
-			random_owned_province = {
-				limit = {
-					trade_goods = iron
-				}
-				#add_manufactory
-				add_base_production = 1
+			define_advisor = {
+				type = natural_scientist
+				name = "Louis de Geer"
+				culture = wallonian
+				discount = yes
+				skill = 3
+				location = 93 #Liège
 			}
+			custom_tooltip = walloon_iron_tt
 			random_province = {
 				limit = {
 					trade_goods = iron
@@ -1331,6 +1298,66 @@ dom_walloon_economy_3_group = {
 						owned_by = NOR
 						owned_by = DAN
 						owned_by = ENG
+					}
+				}
+				#add_manufactory
+				add_base_production = 1
+			}
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+}
+
+dom_walloon_economy_4_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			walloon_tags = yes
+			AND = {
+				tag = BEL
+				NOT_was_flemish_tag = yes				
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { has_country_flag = EFR_join_germany }
+		NOT = { map_setup = map_setup_random }
+		NOT = { was_tag = BUR }
+	}
+	has_country_shield = yes
+
+	dom_walloon_walloon_process = {	
+		icon = mission_rb_hanseatic_east
+		required_missions = { }
+		position = 5
+		completed_by = 1500.1.1 #Decline of some Dutch Hanseatic Cities and Rise of Hollander Trade
+		
+		provinces_to_highlight = {
+			is_capital_of = HSA
+		}
+		
+		trigger = {
+			OR = {
+				num_of_owned_provinces_with = {
+					value = 2
+					has_terrain = woods 
+				}
+				coal = 1
+			}
+			employed_advisor = {
+				category = ADM
+			}
+		}
+		effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						trade_goods = iron
+						trade_goods = coal
+						has_terrain = woods
 					}
 				}
 				#add_manufactory

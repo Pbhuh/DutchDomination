@@ -53,9 +53,15 @@ flemish_tags = {
 		AND = {
 			tag = NED
 			OR = {
-				tag = FLA tag = BRB tag = LOO tag = ANW
+				was_tag = FLA was_tag = BRB was_tag = LOO was_tag = ANW
 			}
 		}
+	}
+}
+
+NOT_was_flemish_tag = {
+	NOT = {
+		was_tag = FLA was_tag = BRB was_tag = LOO was_tag = ANW
 	}
 }
 

@@ -765,10 +765,19 @@
  dom_walloon_flemish_tt: "Every province with §YFlemish§! Culture will gain:"
  dom_walloon_seize_southern_netherlands_title: "Seize Southern Low Countries"
  dom_walloon_seize_southern_netherlands_desc: "The Low Countries are naturally divided in the North and the South. In the South our people are industrious and prosperous, our lands are rich in Minerals and we produce Cloth that is famous across Europe. Meanwhile the North is more agrarian and focus primarily on their dairy. It is time to seperate ourselves."
- dom_walloon_belgian_revolution_title: "Belgian Revolution"
- dom_walloon_belgian_revolution_desc: "Belgian Revolution"
+
  dom_walloon_iron_mines_mission_title: "Iron Mines"
  dom_walloon_iron_mines_mission_desc: "The Wallonian Ardennes are rich in Iron. By exploiting these iron deposits we will become a powerful player on the European stage."
  dom_walloon_walloon_process_title: "Walloon Process"
  dom_walloon_walloon_process_desc: "Our production of Steel is famed around Europe. Our industrials have developed a new method to produce higher quality Steel than anyone else, now many nations are interested in our process and are wanting to learn how this works."
  walloon_iron_tt: "A random owned province and a random friendly owned province producing Iron will gain:"
+ 
+ #Belgian 
+ dom_walloon_belgian_revolution_title: "Belgian Revolution"
+ dom_walloon_belgian_revolution_desc: "After the fall of the Napoleonic Empire, the territory of modern day Belgium was largely put under control by the Netherlands. There was a displeased group of people who rejected the Dutch Goverence, which led to riots erupting in 1830. This rebellion would lead to the birth of a new country: Belgium."
+ dom_bel_friends_in_london_title: "Friends in London"
+ dom_bel_friends_in_london_desc: "With both the French and Dutch having plenty of reasons to invade our nation, we must reach across the pond and forge a friendship with the government in London."
+ dom_bel_congo_river_title: "The Congo River"
+ dom_bel_congo_river_desc: "The Congo River forms a natural entry into the heartland of Central Africa. "
+ dom_bel_scramble_for_africa_title: "Scramble for Africa"
+ dom_bel_scramble_for_africa_desc: "The Continent is up for grabs. A multitude of European Nations are eyeing the riches on this continent. With reports of discovered diamonds and tons of land our entrepreneurs are very interested in opportunities here."

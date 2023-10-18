@@ -3,7 +3,10 @@ dom_ned_reconquest_group = {
 	generic = no
 	ai = yes
 	potential = {
-		dutch_minor_tags = yes
+		OR = {
+			dutch_minor_tags = yes
+			tag = NED
+		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { has_country_flag = EFR_join_germany }
 		NOT = { map_setup = map_setup_random }
@@ -1431,7 +1434,10 @@ dom_ned_economy_1_group = {
 	generic = no
 	ai = yes
 	potential = {
-		dutch_minor_tags = yes
+		OR = {
+			dutch_minor_tags = yes
+			tag = ned
+		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -1569,7 +1575,10 @@ dom_ned_economy_2_group = {
 	generic = no
 	ai = yes
 	potential = {
-		dutch_minor_tags = yes
+		OR = {
+			dutch_minor_tags = yes
+			tag = ned
+		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -1864,7 +1873,10 @@ dom_ned_economy_3_group = {
 	generic = no
 	ai = yes
 	potential = {
-		dutch_minor_tags = yes
+		OR = {
+			dutch_minor_tags = yes
+			tag = ned
+		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2667,11 +2679,7 @@ dom_ned_naval_4_branch = {
 	slot = 4
 	generic = no
 	ai = yes
-	potential_on_load = {
-		has_dlc = "Emperor"
-	}
 	potential = {
-		has_dlc = "Emperor"
 		dutch_minor_tags = yes
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -2734,11 +2742,7 @@ dom_ned_naval_5_branch = {
 	slot = 5
 	generic = no
 	ai = yes
-	potential_on_load = {
-		has_dlc = "Emperor"
-	}
 	potential = {
-		has_dlc = "Emperor"
 		dutch_minor_tags = yes
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -2800,6 +2804,20 @@ dom_ned_naval_5_branch = {
 		position = 7
 		completed_by = 1566.1.1
 		
+		provinces_to_highlight = {
+			owner = {
+				war_with = ROOT
+				OR = {
+					tag = BUR
+					tag = SPA
+					tag = HAB
+					is_great_power = yes
+				}
+			}
+			NOT = { is_blockaded_by = ROOT }
+			has_port = yes
+		}
+		
 		trigger = { #check for war or something
 			any_war_enemy_country = {
 				any_owned_province = {
@@ -2816,6 +2834,7 @@ dom_ned_naval_5_branch = {
 				}
 			}
 		}
+		
 		effect = {
 			tooltip = {
 				#random_owned_province = {

@@ -931,7 +931,7 @@ country_event = {
 	}
 }
 
-country_event = {
+country_event = { #clear groot_desseyn
 	id = dutch_domination.10
 	title = dutch_domination.10.t
 	desc = dutch_domination.10.d
@@ -2262,6 +2262,53 @@ country_event = { #conquest flanders missions selection
 				NOT = { is_core = ROOT }
 			}
 			add_permanent_claim = ROOT 
+		}
+	}
+}
+
+country_event = { #Free State Congo / Belgian Congo
+	id = dutch_domination.31
+	title = "dutch_domination.31.t"
+	desc = "dutch_domination.31.desc"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		OR = {
+			walloon_tags = yes
+			AND = {
+				tag = BEL
+				NOT_was_flemish_tag = yes				
+			}
+		}
+	}
+		
+	option = {
+		name = "dutch_domination.31.a" #
+		ai_chance = { 
+			factor = 1
+		}
+		set_country_flag = mission_branch_free_congo
+		swap_non_generic_missions = yes
+		tooltip = {
+			CON = { override_country_name = FREE_STATE_CONGO }
+			create_union = CON 
+		}
+	}
+	option = {
+		name = "dutch_domination.31.b" #
+		ai_chance = { 
+			factor = 1
+		}
+		set_country_flag = mission_branch_belgian_congo
+		swap_non_generic_missions = yes
+		tooltip = {
+			CON = { override_country_name = BELGIAN_CONGO }
+			create_subject = {
+				subject_type = colony
+				subject = CON	
+			}
 		}
 	}
 }

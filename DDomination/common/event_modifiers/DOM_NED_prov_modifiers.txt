@@ -65,3 +65,8 @@ barrier_treaty_mod = {
 	garrison_damage = 0.5 
 	rival_border_fort_maintenance = -0.25
 }
+
+picardish_lowlands_mod = {
+	local_unrest = -1 
+	local_years_of_nationalism = -5
+}

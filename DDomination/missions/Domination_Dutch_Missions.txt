@@ -3,7 +3,10 @@ dom_ned_reconquest_group = {
 	generic = no
 	ai = yes
 	potential = {
-		dutch_minor_tags = yes
+		OR = {
+			tag = NED
+			dutch_minor_tags = yes
+		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { has_country_flag = EFR_join_germany }
 		NOT = { map_setup = map_setup_random }
@@ -241,8 +244,37 @@ dom_ned_reconquest_1_branching_big = {
 		
 		effect = {
 			add_accepted_culture = wallonian
-			custom_tooltip = add_province_modifier_picardy_defended
-			custom_tooltip = tooltip_wip
+			if = {
+				limit = {
+					NOT = {
+						picardy_area = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+					}
+				}
+				tooltip = {
+					random_province = {
+						limit = { area = picardy_area }
+						add_province_modifier = {
+							name = picardish_lowlands_mod
+							duration = 7300
+						}
+						#add_province_modifier = diamond_minds_kimberley
+					}
+				}
+			}
+			else = {
+				every_province = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+						area = picardy_area
+					}
+					add_province_modifier = {
+						name = picardish_lowlands_mod
+						duration = 7300
+					}
+				}
+			}
 		}
 	}
 
@@ -656,15 +688,6 @@ dom_ned_fla_reconquest_group = {
 		OR = {
 			flemish_tags = yes
 			AND = {
-				tag = NED
-				OR = {
-					was_tag = FLA
-					was_tag = BRB
-					was_tag = LOO
-					was_tag = ANW
-				}
-			}
-			AND = {
 				is_playing_custom_nation = yes 
 				primary_culture = flemish
 			}
@@ -780,8 +803,37 @@ dom_ned_fla_reconquest_group = {
 		
 		effect = {
 			add_accepted_culture = wallonian
-			custom_tooltip = add_province_modifier_picardy_defended
-			custom_tooltip = tooltip_wip
+			if = {
+				limit = {
+					NOT = {
+						picardy_area = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+					}
+				}
+				tooltip = {
+					random_province = {
+						limit = { area = picardy_area }
+						add_province_modifier = {
+							name = picardish_lowlands_mod
+							duration = 7300
+						}
+						#add_province_modifier = diamond_minds_kimberley
+					}
+				}
+			}
+			else = {
+				every_province = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+						area = picardy_area
+					}
+					add_province_modifier = {
+						name = picardish_lowlands_mod
+						duration = 7300
+					}
+				}
+			}
 		}
 	}
 }
@@ -795,13 +847,8 @@ dom_ned_big_small_slot2_group = {
 			tag = NED
 			netherlands_tags = yes
 		}
-		NOT = {
-			was_tag = BRB
-			was_tag = FLA
-			was_tag = LOO
-			was_tag = ANW
-			was_tag = BUR
-		}
+		NOT_was_flemish_tag = yes
+		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		NOT = { has_country_flag = mission_branch_conquest_small }
@@ -947,13 +994,8 @@ dom_ned_big_slot2_group = {
 			tag = NED
 			netherlands_tags = yes
 		}
-		NOT = {
-			was_tag = BRB
-			was_tag = FLA
-			was_tag = LOO
-			was_tag = ANW
-			was_tag = BUR
-		}
+		NOT_was_flemish_tag = yes
+		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = mission_branch_conquest_large
@@ -1077,13 +1119,8 @@ dom_ned_small_slot2_group = {
 			tag = NED
 			netherlands_tags = yes
 		}
-		NOT = {
-			was_tag = BRB
-			was_tag = FLA
-			was_tag = LOO
-			was_tag = ANW
-			was_tag = BUR
-		}
+		NOT_was_flemish_tag = yes
+		NOT = { was_tag = BUR }
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = dom_ned_modded_missions
 		has_country_flag = mission_branch_conquest_small
@@ -1214,15 +1251,6 @@ dom_ned_brb_fla_slot2_group = {
 	potential = {
 		OR = {
 			flemish_tags = yes
-			AND = {
-				tag = NED
-				OR = {
-					was_tag = FLA
-					was_tag = BRB
-					was_tag = LOO
-					was_tag = ANW
-				}
-			}
 			AND = {
 				is_playing_custom_nation = yes 
 				primary_culture = flemish
@@ -1431,7 +1459,10 @@ dom_ned_economy_1_group = {
 	generic = no
 	ai = yes
 	potential = {
-		dutch_minor_tags = yes
+		OR = {
+			tag = NED
+			dutch_minor_tags = yes
+		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -1569,7 +1600,10 @@ dom_ned_economy_2_group = {
 	generic = no
 	ai = yes
 	potential = {
-		dutch_minor_tags = yes
+		OR = {
+			tag = NED
+			dutch_minor_tags = yes
+		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -1864,7 +1898,10 @@ dom_ned_economy_3_group = {
 	generic = no
 	ai = yes
 	potential = {
-		dutch_minor_tags = yes
+		OR = {
+			tag = NED
+			dutch_minor_tags = yes
+		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2414,13 +2451,7 @@ dom_ned_economy_4_group = {
 			tag = NED
 			netherlands_tags = yes
 		}
-		NOT = {
-			was_tag = BRB
-			was_tag = FLA
-			was_tag = LOO
-			was_tag = ANW
-			was_tag = BUR
-		}
+		NOT_was_flemish_tag = yes
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2525,15 +2556,6 @@ fla_economy_4_branch = {
 		has_dlc = "Emperor"
 		OR = {
 			flemish_tags = yes
-			AND = {
-				tag = NED
-				OR = {
-					was_tag = FLA
-					was_tag = BRB
-					was_tag = LOO
-					was_tag = ANW
-				}
-			}
 			AND = {
 				is_playing_custom_nation = yes 
 				primary_culture = flemish
@@ -2667,12 +2689,11 @@ dom_ned_naval_4_branch = {
 	slot = 4
 	generic = no
 	ai = yes
-	potential_on_load = {
-		has_dlc = "Emperor"
-	}
 	potential = {
-		has_dlc = "Emperor"
-		dutch_minor_tags = yes
+		OR = {
+			tag = NED
+			dutch_minor_tags = yes
+		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2734,12 +2755,11 @@ dom_ned_naval_5_branch = {
 	slot = 5
 	generic = no
 	ai = yes
-	potential_on_load = {
-		has_dlc = "Emperor"
-	}
 	potential = {
-		has_dlc = "Emperor"
-		dutch_minor_tags = yes
+		OR = {
+			tag = NED
+			dutch_minor_tags = yes
+		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2800,6 +2820,20 @@ dom_ned_naval_5_branch = {
 		position = 7
 		completed_by = 1566.1.1
 		
+		provinces_to_highlight = {
+			owner = {
+				war_with = ROOT
+				OR = {
+					tag = BUR
+					tag = SPA
+					tag = HAB
+					is_great_power = yes
+				}
+			}
+			NOT = { is_blockaded_by = ROOT }
+			has_port = yes
+		}
+		
 		trigger = { #check for war or something
 			any_war_enemy_country = {
 				any_owned_province = {
@@ -2816,6 +2850,7 @@ dom_ned_naval_5_branch = {
 				}
 			}
 		}
+		
 		effect = {
 			tooltip = {
 				#random_owned_province = {

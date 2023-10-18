@@ -35,6 +35,10 @@
  ANW: "Antwerp"
  ANW_ADJ: "Antwerpian"
  
+ #Colonial
+ CON: "Congo"
+ CON_ADJ: "Congolese"
+ 
  #RENAMES
  MAGNA_FRISIA: "Magna Frisia"
  MAGNA_FRISIA_ADJ: "Frisian"
@@ -42,3 +46,7 @@
  OVERSTICHT_ADJ: "Overstichtse"
  REPUBLIC_OF_LIEGE: "Republic of Liège"
  REPUBLIC_OF_LIEGE_ADJ: "Liègian"
+ FREE_STATE_CONGO: "Congo Free State"
+ FREE_STATE_CONGO_ADJ: "Congolese"
+ BELGIAN_CONGO: "Belgian Congo"
+ BELGIAN_CONGO_ADJ: "Congolese"
