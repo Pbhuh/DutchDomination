@@ -22,4 +22,4 @@ ANW = "countries/Antwerp.txt"
 
 #Colonial
 VOC = "countries/VOC.txt"
-CON = "countries/Congo.txt"
+CNG = "countries/Congo.txt"
