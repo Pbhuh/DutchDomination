@@ -70,3 +70,9 @@ picardish_lowlands_mod = {
 	local_unrest = -1 
 	local_years_of_nationalism = -5
 }
+
+gaulish_village_mod = {
+	local_religious_conversion_resistance = 1
+	local_hostile_attrition = 10
+	local_defensiveness = 1
+}

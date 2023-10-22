@@ -36,8 +36,8 @@
  ANW_ADJ: "Antwerpian"
  
  #Colonial
- CON: "Congo"
- CON_ADJ: "Congolese"
+ CNG: "Congo"
+ CNG_ADJ: "Congolese"
  
  #RENAMES
  MAGNA_FRISIA: "Magna Frisia"

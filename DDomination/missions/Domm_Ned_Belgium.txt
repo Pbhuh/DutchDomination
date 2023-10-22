@@ -41,6 +41,7 @@ dom_bel_slot3a = {
 		}	
 	}
 }
+
 dom_bel_slot1 = {
 	slot = 1
 	generic = no
@@ -96,7 +97,7 @@ dom_bel_slot1 = {
 		completed_by = 1660.1.1
 		
 		provinces_to_highlight = {			
-			area = coastal_kongo
+			region = kongo_region
 			has_discovered = ROOT
 			NOT = {
 				country_or_non_sovereign_subject_holds = ROOT
@@ -104,9 +105,9 @@ dom_bel_slot1 = {
 		}
 		
 		trigger = {
-			coastal_kongo = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
+			num_of_owned_provinces_with = {
+				value = 12
+				region = kongo_region
 			}
 		}
 		
@@ -164,6 +165,84 @@ dom_bel_slot1 = {
 	}
 }
 
+dom_bel_slot2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		tag = BEL
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_bel_grand_capital = {
+		icon = mission_early_modern_university
+		required_missions = { dom_walloon_belgian_revolution }
+		position = 8
+		
+		provinces_to_highlight = {			
+			province_id = 92
+		}
+		
+		trigger = {
+			92 = {
+				has_building = university
+			}
+			92 = {
+				development = 30
+			}
+			#91 = {
+			#	development = 30
+			#}
+		}
+		
+		effect = {
+		}
+	}
+	
+	dom_bel_gaulish_legacy = {
+		icon = mission_advance_to_the_dnieper
+		required_missions = { }
+		position = 9
+		
+		provinces_to_highlight = {
+			OR = {
+				province_id = 169
+				province_id = 177
+				province_id = 181
+				province_id = 186
+				province_id = 4384
+				area = normandy_area
+				area = ile_de_france_area
+				area = picardy_area
+			}
+			NOT = { province_id = 185 }
+			OR = {
+				is_in_capital_area = no
+				NOT = { owned_by = root }
+			}
+		}
+		
+		trigger = {
+			169 = {
+				owned_by = root
+				is_in_capital_area = yes
+			}
+		}
+		
+		effect = {
+			169 = {
+				add_province_modifier = {
+					name = gaulish_village_mod
+					duration = -1
+				}
+			}
+			#comic book industry - paper?
+		}
+	}
+}
+
 dom_bel_slot5 = {
 	slot = 5
 	generic = no
@@ -180,102 +259,11 @@ dom_bel_slot5 = {
 		required_missions = { dom_walloon_belgian_revolution }
 		position = 8
 		required_missions = { }
+		
 		provinces_to_highlight = {
-			is_capital = yes
-			OR = {
-				AND = {
-					owned_by = GBR
-					ROOT = { NOT = { alliance_with = GBR } }
-					NOT = {
-						GBR = {
-							OR = {
-								is_rival = root
-								root = { is_rival = prev }
-							}
-							OR = {
-								has_opinion_modifier = {
-									who = ROOT
-									modifier = insulted
-								}
-								has_opinion_modifier = {
-									who = ROOT
-									modifier = scornfully_insulted
-								}
-							}
-						}
-					}
-				}
-				AND = {
-					owned_by = ENG
-					NOT = { exists = GBR }
-					ROOT = { NOT = { alliance_with = ENG } }
-					NOT = {
-						ENG = {
-							OR = {
-								is_rival = root
-								root = { is_rival = prev }
-							}
-							OR = {
-								has_opinion_modifier = {
-									who = ROOT
-									modifier = insulted
-								}
-								has_opinion_modifier = {
-									who = ROOT
-									modifier = scornfully_insulted
-								}
-							}
-						}
-					}
-				}
-				AND = {
-					owned_by = SCO
-					NOT = { exists = GBR }
-					NOT = { exists = ENG }
-					ROOT = { NOT = { alliance_with = SCO } }
-					NOT = {
-						SCO = {
-							OR = {
-								is_rival = root
-								root = { is_rival = prev }
-							}
-							OR = {
-								has_opinion_modifier = {
-									who = ROOT
-									modifier = insulted
-								}
-								has_opinion_modifier = {
-									who = ROOT
-									modifier = scornfully_insulted
-								}
-							}
-						}
-					}
-				}
-				AND = {
-					owned_by = FRA
-					NOT = {
-						FRA = {
-							OR = {
-								is_rival = root
-								root = { is_rival = prev }
-							}
-							OR = {
-								has_opinion_modifier = {
-									who = ROOT
-									modifier = insulted
-								}
-								has_opinion_modifier = {
-									who = ROOT
-									modifier = scornfully_insulted
-								}
-							}
-						}
-					}
-					NOT = { FRA = { is_subject_of = ROOT } }
-				}
-			}
+			province_id = 236
 		}
+		
 		trigger = {
 			if = {
 				limit = { exists = GBR }
@@ -336,7 +324,7 @@ dom_bel_slot5 = {
 				}
 			}
 			else_if = {
-				limit = { exists = SCO 236 = { country_or_non_sovereign_subject_holds = ROOT } }
+				limit = { exists = SCO 236 = { country_or_non_sovereign_subject_holds = SCO } }
 				OR = {
 					guaranteed_by = SCO
 					alliance_with = SCO
@@ -365,12 +353,14 @@ dom_bel_slot5 = {
 				}
 			}
 		}
+		
 		effect = {
 			add_country_modifier = {
 				name = bur_english_diplomacy
 				duration = 7300
 			}
 		}
+		
 		ai_weight = {
 			factor = 500	#Natural diplomacy
 		}

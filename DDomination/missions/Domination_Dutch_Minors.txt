@@ -1672,7 +1672,7 @@ dom_ned_gelre_3_group = {
 	}
 	
 	dom_gel_nijmegen = {
-		icon = mission_early_modern_university
+		icon = mission_nijmegen
 		required_missions = { dom_gel_secure_the_trade }
 		position = 3
 		

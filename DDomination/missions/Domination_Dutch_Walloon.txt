@@ -1259,7 +1259,14 @@ dom_walloon_economy_3_group = {
 		completed_by = 1500.1.1 #Decline of some Dutch Hanseatic Cities and Rise of Hollander Trade
 		
 		provinces_to_highlight = {
-			is_capital_of = HSA
+			OR = {
+				owned_by = SWE
+				owned_by = NOR
+				owned_by = DAN
+				owned_by = ENG
+				#culture_group = french
+			}
+			is_capital = yes
 		}
 		
 		trigger = {
@@ -1336,7 +1343,11 @@ dom_walloon_economy_4_group = {
 		completed_by = 1500.1.1 #Decline of some Dutch Hanseatic Cities and Rise of Hollander Trade
 		
 		provinces_to_highlight = {
-			is_capital_of = HSA
+			has_terrain = woods
+			has_discovered = yes
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
 		}
 		
 		trigger = {

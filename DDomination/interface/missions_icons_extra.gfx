@@ -39,5 +39,8 @@ spriteTypes = {
 		name = "mission_domstad"
 		texturefile = "gfx//interface//missions//mission_domstad.dds"
 	}
-	
+	spriteType = {
+		name = "mission_nijmegen"
+		texturefile = "gfx//interface//missions//mission_nijmegen.dds"
+	}
 }
