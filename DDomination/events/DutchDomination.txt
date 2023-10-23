@@ -2292,8 +2292,8 @@ country_event = { #Free State Congo / Belgian Congo
 		set_country_flag = mission_branch_free_congo
 		swap_non_generic_missions = yes
 		tooltip = {
-			CON = { override_country_name = FREE_STATE_CONGO }
-			create_union = CON 
+			CNG = { override_country_name = FREE_STATE_CONGO }
+			create_union = CNG
 		}
 	}
 	option = {
@@ -2304,10 +2304,10 @@ country_event = { #Free State Congo / Belgian Congo
 		set_country_flag = mission_branch_belgian_congo
 		swap_non_generic_missions = yes
 		tooltip = {
-			CON = { override_country_name = BELGIAN_CONGO }
+			CNG = { override_country_name = BELGIAN_CONGO }
 			create_subject = {
 				subject_type = colony
-				subject = CON	
+				subject = CNG
 			}
 		}
 	}

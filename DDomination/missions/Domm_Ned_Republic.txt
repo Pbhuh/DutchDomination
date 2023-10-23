@@ -137,7 +137,7 @@ dom_ned_united_republic_slot_1_branch = {
 			add_mercantilism = 10
 			#custom_tooltip
 			#hidden_effect
-			custom_tooltip = every_province_with_25_dev_in_low_countries
+			custom_tooltip = 25_dev_province_tt #every_province_with_25_dev_in_low_countries
 			every_owned_province = {
 				limit = {
 					region = low_countries_region
@@ -181,9 +181,21 @@ dom_ned_united_republic_slot_1_branch = {
 				}
 				add_republican_tradition = 25
 			}
-			add_country_modifier = {
-				name = ned_statist_influences
-				duration = -1
+			if = {
+				limit = { government = republic }
+				add_country_modifier = {
+					name = ned_statist_influences
+					duration = 7300
+				}				
+			}
+			else_if = {
+				limit = {
+					has_estate = estate_burghers
+				}
+				add_country_modifier = {					
+					name = ned_burgher_influences
+					duration = 7300
+				}
 			}
 		}
 	}
@@ -980,6 +992,10 @@ dom_ned_united_republic_slot_3_branch = {
 			}
 		}
 		effect = {
+			add_prestige = 10
+			add_mercantilism = 10
+			add_treasury = 100
+			custom_tooltip = tooltip_wip
 		}
 	}
 }
@@ -1307,7 +1323,7 @@ dom_ned_big_small_slot2_group = {
 			}
 			tooltip = {
 				4163 = {
-					change_province_name = "GÃ¶teborg"
+					change_province_name = "Göteborg"
 					if = { limit = { ROOT = { primary_culture = dutch } }
 					change_culture = dutch
 					}
@@ -1319,9 +1335,9 @@ dom_ned_big_small_slot2_group = {
 					}
 					add_base_production = 2
 				}
-				add_country_modifier = {
-					name = ned_nordic_lumber
-					duration = -1
+				reverse_add_opinion = {
+					who = SWE
+					modifier = positive_swedish_relations
 				}
 			}
 			trigger_mission_award_tooltip = {
@@ -1346,7 +1362,7 @@ dom_ned_big_small_slot2_group = {
 						alliance_with = SWE
 					}
 					4163 = {
-						change_province_name = "GÃ¶teborg"
+						change_province_name = "Göteborg"
 						if = { limit = { primary_culture = dutch } 
 						change_culture = dutch
 						}
@@ -1357,6 +1373,10 @@ dom_ned_big_small_slot2_group = {
 						change_culture = flemish
 						}
 						add_base_production = 2
+					}
+					reverse_add_opinion = {
+						who = SWE
+						modifier = positive_swedish_relations
 					}
 				}
 				if = {
@@ -1382,54 +1402,58 @@ dom_ned_big_small_slot2_group = {
 		required_missions = {  }
 		position = 18
 		
-		provinces_to_highlight = {
+		provinces_to_highlight = {			
 			is_capital = yes
-			if = {
-				limit = {
-					ROOT = {
-						total_development = 1000
-						NOT = {
-							any_country = {
-								root = { is_rival = prev }
-							}
-						}
-					}
-				}
-				is_capital = yes
-				owner = {
-					army_size = root
-				}
+			OWNER = {
+				total_development = 2000
+				is_great_power = yes
 			}
-			else = {
-				OR = {
-					AND = {
-						owned_by = root
-						root = { is_great_power = no }
-					}
-					AND = {
-						NOT = { owned_by = root }
-						owner = {
-							is_great_power = yes
-							NOT = { alliance_with = root }
-							NOT = { is_rival = root }
-						}
-						root = {
-							OR = {
-								NOT = {
-									any_rival_country = {
-										is_great_power = yes
-									}
-								}
-								NOT = {
-									any_ally = {
-										is_great_power = yes
-									}
-								}
-							}
-						}
-					}
-				}
-			}
+			#if = {
+			#	limit = {
+			#		ROOT = {
+			#			total_development = 2000
+			#			NOT = {
+			#				any_country = {
+			#					root = { is_rival = prev }
+			#				}
+			#			}
+			#		}
+			#	}
+			#	is_capital = yes
+			#	owner = {
+			#		army_size = root
+			#	}
+			#}
+			#else = {
+			#	OR = {
+			#		AND = {
+			#			owned_by = root
+			#			root = { is_great_power = no }
+			#		}
+			#		AND = {
+			#			NOT = { owned_by = root }
+			#			owner = {
+			#				is_great_power = yes
+			#				NOT = { alliance_with = root }
+			#				NOT = { is_rival = root }
+			#			}
+			#			root = {
+			#				OR = {
+			#					NOT = {
+			#						any_rival_country = {
+			#							is_great_power = yes
+			#						}
+			#					}
+			#					NOT = {
+			#						any_ally = {
+			#							is_great_power = yes
+			#						}
+			#					}
+			#				}
+			#			}
+			#		}
+			#	}
+			#}
 		}
 		
 		trigger = {
@@ -1439,15 +1463,115 @@ dom_ned_big_small_slot2_group = {
 						continent = europe
 					}
 					technology_group = western
-					total_development = 2500
+					total_development = 2000
 				}
+				
+				custom_trigger_tooltip = {
+					tooltip = rival_of_or_a_threat_root						
+					any_country = {
+						capital_scope = {
+							continent = europe
+						}
+						technology_group = western
+						total_development = 2000
+						OR = { 
+							is_rival = ROOT
+							ROOT = { is_threat = PREV }
+						}
+					}
+				}
+				#any_country = {
+				#		is_rival = ROOT
+				#}
+				#any_country = {
+				#		ROOT = { is_threat = PREV }
+				#	
+				#}
 			#}
 		}
 		
 		effect = {
-			custom_tooltip = add_opinion_trust
+			if = {
+				limit = {
+					any_country = {
+						capital_scope = {
+							continent = europe
+						}
+						technology_group = western
+						total_development = 2000
+						#OR = { 
+						#	is_rival = ROOT
+						#	is_threat = ROOT
+						#}
+					}
+				}
+				random_country = {
+					limit = {
+						capital_scope = {
+							continent = europe
+						}
+						technology_group = western
+						total_development = 2000
+						#OR = { 
+						#	is_rival = ROOT
+						#	is_threat = ROOT
+						#}
+					}
+
+					custom_tooltip = 30_ae_tt
+					every_country = {
+						limit = {
+							is_great_power = yes
+							is_rival = PREV
+							NOT = { tag = PREV }
+						}
+						add_opinion = {
+							who = PREV
+							modifier = aggressive_expansion
+							multiplier = 30
+						}
+						add_opinion = {
+							who = ROOT
+							modifier = league_of_augsburg
+						}
+						add_trust = {
+							who = ROOT
+							value = 10
+							mutual = yes
+						}
+					}
+				}
+			}
+			else = {
+				FRA = {
+					custom_tooltip = 30_ae_tt
+					every_country = {
+						limit = {
+							capital_scope = {
+								continent = europe
+							}
+							is_great_power = yes
+							is_rival = root
+							NOT = { tag = PREV }
+						}
+						add_opinion = {
+							who = PREV
+							modifier = aggressive_expansion
+							multiplier = 30
+						}
+						add_opinion = {
+							who = ROOT
+							modifier = league_of_augsburg
+						}
+						add_trust = {
+							who = ROOT
+							value = 10
+							mutual = yes
+						}
+					}
+				}
+			}
 		}
-		
 	}
 	
 	dom_ned_concert_of_europe = {
@@ -1459,7 +1583,7 @@ dom_ned_big_small_slot2_group = {
 			if = {
 				limit = {
 					ROOT = {
-						total_development = 1000
+						total_development = 2000
 						NOT = {
 							any_country = {
 								root = { is_rival = prev }

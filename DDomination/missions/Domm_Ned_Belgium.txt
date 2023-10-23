@@ -76,15 +76,15 @@ dom_bel_slot1 = {
 				insight_tooltip = dom_bel_congo_river_tt
 			}
 			tooltip = {
-				CON = { override_country_name = FREE_STATE_CONGO }
-				create_union = CON 
+				CNG = { override_country_name = FREE_STATE_CONGO }
+				create_union = CNG
 			}
 			custom_tooltip = alternatively_tt
 			tooltip = {
-				CON = { override_country_name = BELGIAN_CONGO }
+				CNG = { override_country_name = BELGIAN_CONGO }
 				create_subject = {
 					subject_type = colony
-					subject = CON	
+					subject = CNG
 				}
 			}
 		}
@@ -116,9 +116,9 @@ dom_bel_slot1 = {
 				limit = {
 					region = kongo_region
 				}
-				cede_province = CON
+				cede_province = CNG
 			}
-			CON = {
+			CNG = {
 				add_government_reform = autocracy_reform
 			}
 			if = {
@@ -129,8 +129,8 @@ dom_bel_slot1 = {
 				custom_tooltip = BONUS_REWARD_NO
 			}
 			tooltip = {
-				CON = { override_country_name = FREE_STATE_CONGO }
-				create_union = CON
+				CNG = { override_country_name = FREE_STATE_CONGO }
+				create_union = CNG
 			}
 			if = {
 				limit = { has_country_flag = mission_branch_belgian_congo }
@@ -140,24 +140,24 @@ dom_bel_slot1 = {
 				custom_tooltip = BONUS_REWARD_NO
 			}
 			tooltip = {
-				CON = { override_country_name = BELGIAN_CONGO }
+				CNG = { override_country_name = BELGIAN_CONGO }
 				create_subject = {
 					subject_type = colony
-					subject = CON	
+					subject = CNG
 				}
 			}
 			hidden_effect = {
 				if = {
 					limit = { has_country_flag = mission_branch_free_congo }
-					CON = { override_country_name = FREE_STATE_CONGO }
-					create_union = CON
+					CNG = { override_country_name = FREE_STATE_CONGO }
+					create_union = CNG
 				}
 				if = {
 					limit = { has_country_flag = mission_branch_belgian_congo }
-					CON = { override_country_name = BELGIAN_CONGO }
+					CNG = { override_country_name = BELGIAN_CONGO }
 					create_subject = {
 						subject_type = colony
-						subject = CON	
+						subject = CNG
 					}
 				}
 			}

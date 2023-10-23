@@ -55,6 +55,11 @@ ned_statist_influences = {
 	#statists = 1
 }
 
+ned_burgher_influences = {
+	burghers_influence_modifier = 0.1 
+	burghers_loyalty_modifier = 0.1 
+}
+
 ned_orangist_influences = {
 	prestige = 0.5
 	#orangists_influence = 1 #dont know if exists

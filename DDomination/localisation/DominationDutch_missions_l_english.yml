@@ -181,6 +181,7 @@
  dom_ned_defeat_the_jacobites_desc: "With the conquest of English Lands, we are now only held back by the Northern Rebels. The Jacobites historically formed in opposition to William III of Orange and his Glorious Revolution, as they would support the Ousted King James II. They were opposed to William in the Williamite Wars in Ireland and would rise up in Scotland in 1689. - §RWIP§!"
  dom_ned_league_of_augsburg_title: "League of Augsburg"
  dom_ned_league_of_augsburg_desc: "William III of Orange would engineer a Grand Anti-French Alliance in 1689 to oppose the Expansionist Policies of King Louis XIV. King Louis had recently invaded the Netherlands in the Franco-Dutch War and was only narrowly held back from taking control over all of the Lowlands."
+ rival_of_or_a_threat_root: "[Root.GetName] is a rival of or threatened by any country meeting the previous requirements"
  dom_ned_ties_in_germany_title: "Van Duitsen Bloed"
  dom_ned_ties_in_germany_desc: "'Wilhelmus van Nassouwe ben ik, van Duitsen Bloed' \nThe first line of the Anthem of the Netherlands. The father of the state, being of the German Royal Family of Nassau. It is time we once more claim this German Heritage."
  van_oranje_dynasty_tt: "Current ruler is an §YOrangist§!"
@@ -258,6 +259,7 @@
  dom_ned_maurician_reforms_desc: "In the 16th century, the musket (a handheld firearm) became commonplace, but they were very slow to reload. Army tacticians typically deployed musket-men in formations to maximize firepower. The muskets would thus be arranged in lines (twelve, eight or six deep). When the front rank fired, they would move away to the rear to reload, after which the next rank would fire. This maximized the firepower of the 16th century muskets and overcame their disadvantage of slow reloading. It was Maurice of Orange-Nassau who pioneered the use of these musket formations and taught it to Dutch troops in the Eighty Years' War. His development of military strategy and tactics made the Dutch army the most modern in Europe."
  dom_ned_strengthen_the_vroedschappen_title: "Strengthen the Vroedschappen"
  dom_ned_strengthen_the_vroedschappen_desc: "The 'vroedschap', the humble city council, is the foundation upon which our great system of government rests. To curry favor with it is to curry favor with the nation itself."
+ 25_dev_province_tt: "Every province which matches the requirements of the trigger:"
  dom_ned_the_glorious_revolution_title: "The Glorious Revolution"
  dom_ned_the_glorious_revolution_desc: "The British Isles have long been a source of competition for our country. Happily for us, the British have their own internal problems, and given the right opportunity we could use one of their domestic grievances to justify our own... intervention in British affairs."
  dom_ned_je_maintiendrai_title: "Je Maintiendrai"
@@ -458,6 +460,8 @@
  dom_ned_desseyn_success_tt: "\nShould we accept this mission, we will have §Y5§! years to complete the following timed objective for the §YGroot Desseyn§! mission:\n\n§MSuccess§!:"
  dom_ned_desseyn_failure_tt: "§RFailure§!:\nWe will lose our admiral §YPiet Hein§! and suffer the following:\nAggressive Expansion: §R+15§!"
  ned_brazilconquer_tt: "Take control over §Y5§! provinces in the §YBrazilian§! Colonial Region owned by any §YIberian§! Culture Group nation."
+ 
+ 30_ae_tt: "Will suffer the following:\n    Aggressive Expansion: §R+30§!"
  
  non_sover_subject_holds_root: "Owned by §Y[Root.GetName]§!'s non-Tributary Subjects"
  not_country_or_france_holds_root: "is NOT owned by [FRA.GetName] or [Root.GetName]"

@@ -385,7 +385,12 @@ dom_ned_reconquest_1_branching_small = {
 		icon = mission_conquer_50_development
 		required_missions = { dom_ned_lowlands_two_small }
 		position = 4
-				
+		
+		provinces_to_highlight = {
+			region = low_countries_region
+			owned_by = FRA
+		}
+		
 		trigger = {
 			OR = {
 				AND = {

@@ -67,3 +67,13 @@ clerical_influence_bur = {
 	opinion = 50
 	yearly_decay = 0
 }
+
+positive_swedish_relations = {
+	opinion = 50
+	yearly_decay = 0
+}
+
+league_of_augsburg = {
+	opinion = 50
+	yearly_decay = 1
+}
