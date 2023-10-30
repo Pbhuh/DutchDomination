@@ -29,13 +29,25 @@ vassal = { #Death of Mary
 	start_date = 1482.3.27
 	end_date = 1519.1.12
 }
+union = {
+	first = SPA
+	second = BUR
+	start_date = 1519.1.12
+	end_date = 1549.11.4
+}
 vassal = {
 	first = SPA
 	second = BUR
 	start_date = 1549.11.4
-	end_date = 1579.1.23
+	end_date = 1577.2.12
 }
 
+vassal = { #union of brussels
+	first = SPA
+	second = NED
+	start_date = 1577.2.12
+	end_date = 1579.1.23
+}
 #union = {
 #	first = BUR
 #	second = HAI

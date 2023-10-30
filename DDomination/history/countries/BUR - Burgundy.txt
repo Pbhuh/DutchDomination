@@ -205,6 +205,9 @@ add_army_professionalism = 0.1
 	}
 }
 
+#Queen
+#Joanna of Castille
+
 1500.2.24 = {
 	heir = {
 		name = "Charles"
