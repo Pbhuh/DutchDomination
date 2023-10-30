@@ -365,6 +365,7 @@ dom_ned_slot2_group = {
 		}
 		
 		effect = {
+			custom_tooltip = fra_revolving_missions_based_on_choice
 			if = {
 				limit = {
 					BUR = {
@@ -398,7 +399,6 @@ dom_ned_slot2_group = {
 					}
 					else = { custom_tooltip = BONUS_REWARD_NO }
 					custom_tooltip = ned_branch_sub_effect_tt
-					custom_tooltip = pol_impact_future_missions_tt
 					#enemies
 					custom_tooltip = ned_branch_sub_2_tt
 					if = {
@@ -429,7 +429,6 @@ dom_ned_slot2_group = {
 							duration = 9125
 						}
 					}
-					custom_tooltip = pol_impact_future_missions_tt
 				}
 				else = {
 					#friendship
@@ -473,7 +472,6 @@ dom_ned_slot2_group = {
 					}
 					else = { custom_tooltip = BONUS_REWARD_NO }
 					custom_tooltip = ned_branch_border_missions_2_tt
-					custom_tooltip = pol_impact_future_missions_tt
 				}
 			}
 			else = {

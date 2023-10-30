@@ -419,7 +419,7 @@ dom_ned_reconquest_1_branching_small = {
 	}
 	
 	dom_ned_barrier_treaty = { #Southern Buffer Barrier Traktaat
-		icon = mission_conquer_50_development
+		icon = mission_fort_build
 		required_missions = { dom_ned_prevent_rampjaar }
 		position = 5
 		

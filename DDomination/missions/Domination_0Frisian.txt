@@ -350,23 +350,33 @@ dom_ned_frisian_2_group = {
 		}
 	}
 	
-	dom_fri_magna_frisia = {
-		icon = mission_magnafrisia
+	dom_fri_mare_frisicum = {
+		icon = mission_frisian_sea
 		required_missions = { dom_fri_frisian_hero dom_fri_reclaim_frisian_lands } #add split missions later for this
 		position = 4
 		#1464.1.1 = { hre = yes } # East Frisia raised to the status of Imperial Count in 1464 by Emperor Frederick III
 		
 		provinces_to_highlight = {
+			#OR = {
+			#	province_id = 100
+			#	province_id = 1931
+			#	province_id = 4382
+			#	area = holland_area
+			#}
+			#OR = {
+			#	NOT = { culture = frisian }
+			#	NOT = { country_or_non_sovereign_subject_holds = ROOT }
+			#}
+			has_port = yes
 			OR = {
-				province_id = 100
-				province_id = 1931
-				province_id = 4382
 				area = holland_area
+				area = flanders_area
+				area = frisia_area
+				area = weser_area
+				area = picardy_area
 			}
-			OR = {
-				NOT = { culture = frisian }
-				NOT = { country_or_non_sovereign_subject_holds = ROOT }
-			}
+			NOT = { culture = frisian }
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
 		}
 		
 		trigger = {
@@ -380,14 +390,18 @@ dom_ned_frisian_2_group = {
 				}
 			}
 			else = {
-				holland_area = {
-					type = all
-					country_or_non_sovereign_subject_holds = ROOT
+				num_of_owned_provinces_with = {
+					value = 8
+					has_port = yes
+					OR = {
+						area = holland_area
+						area = flanders_area
+						area = frisia_area
+						area = weser_area
+						area = picardy_area
+					}
 					culture = frisian
 				}
-				owns_or_non_sovereign_subject_of = 100
-				owns_or_non_sovereign_subject_of = 1931
-				owns_or_non_sovereign_subject_of = 4382
 				if = {
 					limit = { is_part_of_hre = yes }
 					OR = {
@@ -416,25 +430,16 @@ dom_ned_frisian_2_group = {
 				}
 			}
 			else = {
-			custom_tooltip = impact_dutch_formable_tt 
-			override_country_name = MAGNA_FRISIA
 			#set_government_rank = 2
-			set_country_flag = magna_frisia_formed
+			custom_tooltip = impact_dutch_formable_tt 
+			set_country_flag = dom_fri_magna_frisia_flag
+			swap_non_generic_missions = yes 
 			#change_country_color = { 
 			#	color = { 79 185 255 }
 			#}
 			add_country_modifier = {
 				name = dom_fri_magna_frisia_mod
 				duration = -1
-			}
-			country_event = {
-				id = dom_frisian.8
-			}
-			if = {
-				limit = { is_part_of_hre = yes }
-				tooltip = {
-					set_imperial_incident = incident_king_in_frisia
-				}
 			}
 			#hidden_effect = {
 			#}
@@ -466,7 +471,7 @@ dom_ned_friesland_group = {
 	has_country_shield = yes
 
 	dom_fri_lady_of_stavoren = { #
-		icon = mission_pol_breadbasket_europe
+		icon = mission_fryskeskutjes
 		required_missions = { }
 		position = 1
 		
@@ -894,7 +899,7 @@ dom_ned_efr_group = {
 	}
 }
 
-dom_ned_efr_group = {
+dom_ned_efr2_group = {
 	slot = 4
 	generic = no
 	ai = yes
@@ -1032,5 +1037,55 @@ dom_ned_efr_group = {
 		ai_weight = {
 			factor = 500	#Historical mission
 		}
+	}
+}
+
+dom_ned_magna_frisia_group = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = FRI
+			tag = EFR
+			tag = GRN
+			AND = {
+				tag = NED
+				OR = {
+					was_tag = FRI
+					was_tag = EFR
+					was_tag = GRN
+				}
+			}
+		}
+		has_country_flag = dom_fri_magna_frisia_flag
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_fri_magna_frisia = {
+		icon = mission_magnafrisia
+		required_missions = { }
+		position = 16
+		
+		trigger = {
+			has_country_flag = dom_fri_magna_frisia_flag
+		}
+		
+		effect = {
+			#country event
+			add_prestige_or_monarch_power = { amount = 5 }
+			override_country_name = MAGNA_FRISIA
+			country_event = {
+				id = dom_frisian.8
+			}
+			if = {
+				limit = { is_part_of_hre = yes }
+				tooltip = {
+					set_imperial_incident = incident_king_in_frisia
+				}
+			}
+		}	
 	}
 }

@@ -2,15 +2,12 @@ dom_ned_united_republic_slot_3a_branch = {
 	slot = 3
 	generic = no
 	ai = yes
-	potential_on_load = {
-		has_dlc = "Emperor"
-	}
 	potential = {
-		has_dlc = "Emperor"
 		OR = {
 			dutch_minor_tags = yes
 			tag = NED
 		}
+		NOT = { has_country_flag = dom_fri_magna_frisia_flag }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -23,34 +20,16 @@ dom_ned_united_republic_slot_3a_branch = {
 		completed_by = 1581.7.26 #plakaat van verlatinghe
 		
 		trigger = {
-			if = {
-				limit = {
-					NOT = {
-						mission_completed = dom_fri_magna_frisia
-					}
-				}
-				tag = NED
-			}
-			if = {
-				limit = {
-						mission_completed = dom_fri_magna_frisia
-				}
-				legitimacy_equivalent = 99
-			}
+			tag = NED
 		}
 		
 		effect = {
 			#country event
 			add_prestige_or_monarch_power = { amount = 5 }
-			if = {
-				limit = {
-					tag = NED
-				}
-				country_event = {
-					id = flavor_hol.3502
-				}
+			country_event = {
+				id = flavor_hol.3502
 			}
-		}	
+		}
 	}
 }
 
