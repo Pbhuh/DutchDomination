@@ -703,10 +703,27 @@ dom_ned_subject_1_group = {
 				}
 		}
 		effect = {
-			add_dip_power = 25
 			if = {
 			limit = { is_subject = yes }
 			custom_tooltip = ned_subject_of_tt
+			if = { limit = { NOT = { tag = FLA } FLA = { exists = yes }  } 
+				reverse_add_opinion = {
+					who = FLA
+					modifier = united_low_countries_front
+				}
+			}
+			if = { limit = { NOT = { tag = HOL } HOL = { exists = yes }  } 
+				reverse_add_opinion = {
+					who = HOL
+					modifier = united_low_countries_front
+				}
+			}
+			if = { limit = { NOT = { tag = BRB } BRB = { exists = yes }  } 
+				reverse_add_opinion = {
+					who = BRB
+					modifier = united_low_countries_front
+				}
+			}
 			overlord = {
 			country_event_with_insight = {
 				id = dutch_domination.12
@@ -761,7 +778,7 @@ dom_ned_subject_1_group = {
 				}
 			}
 			hidden_effect = {
-			if = {
+				if = {
 				limit = { is_subject = no }
 					if = { limit = { NOT = { tag = FLA }  } 
 					if = { limit = { FLA = { exists = yes }  } 
@@ -806,7 +823,7 @@ dom_ned_subject_1_group = {
 						add_permanent_claim = 97
 					}
 					}
-				}
+				}				
 			}
 		}
 		ai_weight = {
@@ -936,7 +953,8 @@ domination_dutch_slot_3_branching_reject_bur = {
 			}
 		}
 		effect = {
-			add_manpower = 5
+			add_manpower = 5 #flavor_bur.10, flavor_bur.16 the dutch rebellion hre incident
+			custom_tooltip = dom_ned_unlock_revolt_tt
 			custom_tooltip = dom_ned_todo_dutch_revolt_disaster_tt
 			# = {
 			country_event_with_insight = {

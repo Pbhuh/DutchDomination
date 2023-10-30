@@ -1,3 +1,20 @@
+set_trade_income = {
+	export_to_variable = {
+		which = TradeIncomeVar               # e.g., stabilityVar
+		value = monthly_income           # e.g., stability
+		who = ROOT
+	}
+	export_to_variable = {
+		which = TradePercVar
+		value = trade_income_percentage
+		who = ROOT
+	}
+	multiply_variable = {            
+		which = TradeIncomeVar
+		which = TradePercVar
+	}
+}
+
 switch_missions_with = {
 	set_country_flag = mission_branch_$flag$_$option$
 	custom_tooltip = pol_impact_future_missions_tt

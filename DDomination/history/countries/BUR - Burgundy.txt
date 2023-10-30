@@ -176,6 +176,10 @@ add_army_professionalism = 0.1
 
 1477.8.19 = {
 	override_country_name = BURGUNDIAN_NETHERLANDS
+	change_country_color = { 
+		color = { 220 210 200 }
+		#color = { 184 176 165 }
+	}
 }
 
 # Burgundy is owned by the Habsburgs at this point, represented as HAB ownership
@@ -236,6 +240,50 @@ add_government_reform = autocracy_reform }
 	}
 }
 
+1519.1.12 = {
+	change_country_color = {
+		color = { 240 180 66 }
+	}
+}
+
+1527.5.21 = {
+	heir = {
+		name = "Felipe"
+		monarch_name = "Felipe II"
+		dynasty = "von Habsburg"
+		birth_date = 1527.5.21
+		death_date = 1598.9.13
+		claim = 95
+		adm = 4
+		dip = 3
+		mil = 4
+	}
+}
+1556.1.16 = {
+	monarch = {
+		name = "Felipe II"
+		dynasty = "von Habsburg"
+		adm = 4
+		dip = 3
+		mil = 4
+	}
+	queen = {
+		country_of_origin = ENG
+		name = "Mary"
+		dynasty = "Tudor"
+		birth_date = 1516.2.18
+		death_date = 1558.12.17
+		female = yes
+		adm = 1
+		dip = 1
+		mil = 0
+	}
+}
+
+1577.2.12 = { 
+	restore_country_name = yes 
+	restore_country_color = yes 
+}
 
 1589.8.3 = { set_legacy_government = administrative_monarchy }
 

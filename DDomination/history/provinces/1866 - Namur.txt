@@ -38,9 +38,8 @@ discovered_by = ottoman
 1572.5.24 = { revolt = { type = nationalist_rebels size = 2 } controller = REB } # Louis of Nassau captures Mons
 1572.8.1 = { revolt = {} controller = BUR } # Don Felipé takes back Mons
 1576.11.4 = { base_tax = 5 base_production = 5 } #Protestants Flee North
-#1577.2.12 = { unrest = 16 owner = NED controller = NED add_core = NED } # Eeuwig Edict accepted by Don Juan formation of Union of Brussels, puts an end to the early period of dutch revolt
 #1579.1.6 = { owner = SPA controller = SPA add_core = SPA remove_core = NED unrest = 0 } # Union of Arras established
-1577.2.12 = { controller = SPA unrest = 5 } # The 'Perpetual Edict' (Eeuwig Edict) is accepted by Don Juan
+1577.2.12 = { owner = NED controller = SPA unrest = 5 } # The 'Perpetual Edict' (Eeuwig Edict) is accepted by Don Juan
 1579.1.6 = { owner = SPA add_core = SPA unrest = 0 } # The Union of Arras is formed
 1583.1.1 = { fort_15th = no fort_16th = yes }
 1635.5.1 = { controller = FRA } # French troops capture parts of the Southern Lowlands

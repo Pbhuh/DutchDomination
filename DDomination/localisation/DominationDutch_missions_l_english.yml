@@ -36,6 +36,9 @@
  dom_ned_delfts_blauw_desc: "The Dutch learned of the Art of producing Porcelain from their contacts in China. With this knowledge, they started producing their own Porcelain in the City of Delft called Delfts Blauw after it's iconic colour."
  dom_ned_masters_of_trade_title: "Masters of Trade"
  dom_ned_masters_of_trade_desc: "It is time for our nation to become the quintessential masters of all trade."
+ trade_income_tt: "Trade income at least §Y100.0§!¤ (currently: §Y[Root.TradeIncomeVar.GetValue]§!¤)"
+ masters_of_trade_effect_tt: "5 Random Trade Nodes meeting the trigger condition will gain:"
+ DUTCH_MASTERY: "Dutch Mastery"
  strongest_trade_power_tt: "§Y[Root.GetName]§! is the Strongest Trade Power in a Node"
  dom_ned_trade_competition_title: "Trade Competition"
  dom_ned_trade_competition_desc: "The Dutch are not here to compete, we are here to crush the Competition. We will dominate all the trade."
@@ -402,6 +405,7 @@
  #mission effect tooltips
  ned_fluyt_option_tt: "Enables the decision: §OConstruct the Fluyt Ships§!. Which can further expand the trade capacity of the light ship"
  ned_waterlinie_option_tt: "Enables the decision: §OInundate the Dutch Waterlinie§!. Which can increase our nations defense against enemies." 
+ dom_ned_unlock_revolt_tt: "Enables the decision: §OStage Dutch Revolt§!. Which allows us to declare an independance war.\n§YOther Countries may join our revolt.§!"
  fla_waterlinie_option_tt: "Enables the decision: §OInundate the Flemish Polders§!. Which can increase our nations defense against enemies." 
  dom_walloon_defense_option_tt: "Enables the decision: §OStrengthen Ardennes Defenses§!. Which can increase our nations defense against enemies." 
  ned_artist_option_tt: "Enables the decision: §OCommission Art§!. Which gives us a yearly option to commission art."

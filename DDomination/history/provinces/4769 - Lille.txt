@@ -29,7 +29,7 @@ fort_15th = yes
 1579.1.6 = { owner = SPA controller = SPA add_core = SPA remove_core = NED unrest = 0 } # Union of Arras established
 1582.1.1 = { religion = catholic } # defeat of the Hurlus
 1635.5.1 = { controller = FRA } # French troops capture parts of the Southern Lowlands
-1648.1.30 = { remove_core = NED } # Peace of Münster/Westphalia
+1648.1.30 = { controller = SPA remove_core = NED } # Peace of Münster/Westphalia
 1665.9.17 = { add_claim = FRA } # Louis XIV's father-in-law, Philip IV of Spain, dies
 1667.1.1 = { controller = FRA }
 1668.5.2 = { owner = FRA remove_claim = FRA add_core = FRA remove_core = SPA hre = no } # Treaty of Aix-la-Chapelle (1668)

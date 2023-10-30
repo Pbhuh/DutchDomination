@@ -3,6 +3,8 @@
 
 #Real religious stuff
 
+#synod of dort flavor_hol.2
+
 dom_ned_religious_slot_5 = {
 	slot = 5
 	generic = no

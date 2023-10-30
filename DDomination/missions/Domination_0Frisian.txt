@@ -344,6 +344,7 @@ dom_ned_frisian_2_group = {
 				merc_company = merc_arumer_zwarte_hoop
 				free_merc = yes
 			}
+			#flavor_hol.22
 		}
 		ai_weight = {
 			factor = 500	#Historical mission

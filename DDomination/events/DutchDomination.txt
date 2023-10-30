@@ -2719,3 +2719,68 @@ country_event = {
 		}
 	}
 }
+
+country_event = {
+	id = dutch_domination.999
+	title = "dutch_domination.999.t"
+	desc = "dutch_domination.999.desc"
+	picture = COURT_eventPicture
+	
+	hidden = yes
+	#major = yes
+
+	trigger = {
+		is_month = 11
+		NOT = { has_country_flag = checked_trade_income_start }
+		all_low_countries_tags = yes
+	}
+	
+	mean_time_to_happen = {
+		days = 1
+	}
+	
+	immediate = {
+		country_event = {
+			id = dutch_domination.9999
+			days = 30
+		}
+		set_trade_income = yes
+		set_country_flag = checked_trade_income_start
+	}
+	
+	option = {
+		name = "dutch_domination.99.a"
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = dutch_domination.9999
+	title = "dutch_domination.999.t"
+	desc = "dutch_domination.999.desc"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	hidden = yes
+
+	trigger = {
+		all_low_countries_tags = yes
+	}
+	
+	mean_time_to_happen = {
+		days = 0
+	}
+	
+	immediate = {
+		country_event = {
+			id = dutch_domination.9999
+			days = 30
+		}
+		set_trade_income = yes
+	}
+	
+	option = {
+		name = "dutch_domination.99.a"
+		ai_chance = { factor = 1 }
+	}
+}

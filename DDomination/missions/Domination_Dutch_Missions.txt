@@ -2797,6 +2797,8 @@ dom_ned_naval_5_branch = {
 		required_missions = { dom_ned_build_up_navy }
 		position = 6
 	
+		#flavor_hol.9
+	
 		trigger = {
 			num_of_light_ship = 16
 			shipyard = 2

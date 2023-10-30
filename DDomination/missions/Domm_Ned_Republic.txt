@@ -969,12 +969,99 @@ dom_ned_united_republic_slot_3_branch = {
 				}
 				amount = 5
 			}
+			custom_trigger_tooltip = {
+			tooltip = trade_income_tt
+				check_variable = {
+					which = TradeIncomeVar
+					value = 100
+				}
+			}
+			#gold_income = 5
 		}
 		effect = {
 			add_prestige = 10
-			add_mercantilism = 10
-			add_treasury = 100
-			custom_tooltip = tooltip_wip
+			custom_tooltip = masters_of_trade_effect_tt
+			if = {
+				limit = {
+					calc_true_if = {
+						all_trade_node = {
+							custom_trigger_tooltip = {
+								tooltip = strongest_trade_power_tt
+								is_strongest_trade_power = ROOT
+							}
+						}
+						amount = 5
+					}
+				}
+				random_trade_node = {
+					limit = {
+						is_strongest_trade_power = ROOT
+					}
+					#	trade_node_value = 50
+					add_trade_modifier = {
+						who = ROOT
+						duration = -1
+						power = 10
+						key = DUTCH_MASTERY
+					}
+				}
+				random_trade_node = {
+					limit = {
+						is_strongest_trade_power = ROOT
+					}
+					add_trade_modifier = {
+						who = ROOT
+						duration = -1
+						power = 10
+						key = DUTCH_MASTERY
+					}
+				}
+				random_trade_node = {
+					limit = {
+						is_strongest_trade_power = ROOT
+					}
+					add_trade_modifier = {
+						who = ROOT
+						duration = -1
+						power = 10
+						key = DUTCH_MASTERY
+					}
+				}
+				random_trade_node = {
+					limit = {
+						is_strongest_trade_power = ROOT
+					}
+					add_trade_modifier = {
+						who = ROOT
+						duration = -1
+						power = 10
+						key = DUTCH_MASTERY
+					}
+				}
+				random_trade_node = {
+					limit = {
+						is_strongest_trade_power = ROOT
+					}
+					add_trade_modifier = {
+						who = ROOT
+						duration = -1
+						power = 10
+						key = DUTCH_MASTERY
+					}
+				}
+			}
+			else = {			
+				tooltip = {
+					1269 = {
+						add_trade_modifier = {
+							who = ROOT
+							duration = -1
+							power = 10
+							key = DUTCH_MASTERY
+						}
+					}
+				}
+			}			
 		}
 	}
 }
@@ -1469,7 +1556,7 @@ dom_ned_big_small_slot2_group = {
 			#}
 		}
 		
-		effect = {
+		effect = { #flavor_hol.18
 			if = {
 				limit = {
 					any_country = {

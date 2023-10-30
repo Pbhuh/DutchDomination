@@ -6,7 +6,7 @@ war_goal = {
 }
 
 1502.1.1 = {
-	add_attacker = HAB
+	add_attacker = BUR
 	add_attacker = UTR
 	add_defender = GEL
 }
@@ -46,7 +46,7 @@ war_goal = {
 
 
 1517.1.1 = {
-	rem_attacker = HAB
+	rem_attacker = BUR
 	rem_attacker = UTR
 	rem_defender = GEL
 	rem_defender = EFR
@@ -103,13 +103,13 @@ war_goal = {
 1538.1.2 = { #succession war - part of the larger italian wars
 	add_attacker = SPA
 	add_defender = GEL
-	add_defender = CLE
+	add_defender = KLE
 	add_defender = FRA
 }
 
 1543.9.7 = { #treaty of venlo
 	rem_attacker = SPA
 	rem_defender = GEL
-	rem_defender = CLE
+	rem_defender = KLE
 	rem_defender = FRA
 }

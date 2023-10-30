@@ -77,3 +77,8 @@ league_of_augsburg = {
 	opinion = 50
 	yearly_decay = 1
 }
+
+united_low_countries_front = {
+	opinion = 50
+	yearly_decay = 1
+}

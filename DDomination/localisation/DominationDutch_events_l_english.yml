@@ -262,3 +262,9 @@
  #
  monopoly_privileges.5.d.peasants: "The monopoly on mining and smelting operations we granted to the [Root.GetPeasantsName] has expired, meaning that we are now able to reclaim the income from these operations. However, the [Root.GetPeasantsName] are keen to keep their privileges and are offering to pay us a lump sum in return for the monopoly being guaranteed for a further 10 years."
  monopoly_privileges.6.d.peasants: "The monopoly on livestock we granted to the [Root.GetPeasantsName] has expired, meaning that we are now able to reclaim the income from livestock farming. However, the [Root.GetPeasantsName] are keen to keep their privileges and are offering to pay us a lump sum in return for the monopoly being guaranteed for a further 10 years."
+ 
+ 
+ dutch_domination.999.t: "Test"
+ dutch_domination.999.desc: "[Root.TradeIncomeVar.GetValue]"
+ dutch_domination.999.a: "Ok."
+ 
