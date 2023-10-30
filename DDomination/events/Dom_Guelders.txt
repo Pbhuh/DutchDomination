@@ -24,16 +24,15 @@ country_event = {
 	
 	option = {
 		name = "dom_guelders.1.a"
-		
 		add_stability = -2
 		
-		define_general = {
-			shock = 3
-			fire = 2
-			manuever = 4
-			siege = 4
-			name = "Maarten van Rossum"
-		}
+		#define_general = {
+		#	shock = 3
+		#	fire = 2
+		#	manuever = 4
+		#	siege = 4
+		#	name = "Maarten van Rossum"
+		#}
 		
 		99 = {
 			spawn_rebels = {
