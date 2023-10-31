@@ -283,3 +283,5 @@ on_country_creation = {
 	#}
 	#}
 }
+
+#on_explore_coast

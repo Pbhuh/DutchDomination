@@ -97,7 +97,7 @@ hre_county = {
 	trigger = {
 		has_reform = monarchy_mechanic
 		is_part_of_hre = yes
-		NOT = { OR = { tag = GEL tag = LUX tag = LBG tag = BRG tag = LBV tag = UBV tag = ING tag = SBV tag = LOR tag = KLE } } #historical duchies
+		NOT = { OR = { tag = GEL tag = LUX tag = BRG tag = LBV tag = UBV tag = ING  tag = LOR tag = KLE } } #tag = LBG tag = SBV } } #historical duchies
 		OR = {
 			NOT = { total_development = 50 }
 			#historical counties
