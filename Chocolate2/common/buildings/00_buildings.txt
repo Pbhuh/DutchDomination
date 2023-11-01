@@ -90,12 +90,46 @@ workshop = {
 	}
 }
 
+heathen_temple = {
+	cost = 50
+	time = 12
+	#indestructible = yes
+	potential = {
+		always = no #testing
+    }
+	modifier = {
+		local_tax_modifier = 0.1
+		local_tolerance_of_heathens = 3 
+		local_missionary_strength = -0.05
+	}
+	on_built = {
+	}
+	on_destroyed = {
+		FROM = {
+			random_owned_province = {
+				spawn_rebels = {
+					spawn_rebels = {
+						size = 2
+						type = religious_rebels
+					}
+				}
+			}
+		}
+	}
+	on_obsolete = {
+	}
+	ai_will_do = {
+		factor = 0
+	}
+}
+
 temple = {
 	cost = 100
 	time = 12
+	make_obsolete = heathen_temple
 	modifier = {
 		local_tax_modifier = 0.3
-		local_missionary_strength = 0.25
+		local_missionary_strength = 0.02
 	}
 	on_built = {
 		on_province_tax_building_built_estate_privileges_effect = yes
@@ -125,9 +159,6 @@ temple = {
 				duration = -1
 			}
 		}
-		THIS = {
-			remove_building = heathen_temple
-		}
 	}
 	on_destroyed = {
 		on_province_tax_building_destroyed_estate_privileges_effect = yes
@@ -153,39 +184,6 @@ temple = {
 	}
 	ai_will_do = {
 		factor = 1
-	}
-}
-
-heathen_temple = {
-	cost = 100
-	time = 12
-	indestructible = yes
-	potential = {
-		always = no #testing
-    }
-	modifier = {
-		local_tax_modifier = 0.1
-		local_tolerance_of_heathens = 3 
-		local_missionary_strength = -0.50
-	}
-	on_built = {
-	}
-	on_destroyed = {
-		FROM = {
-			random_owned_province = {
-				spawn_rebels = {
-					spawn_rebels = {
-						size = 2
-						type = religious_rebels
-					}
-				}
-			}
-		}
-	}
-	on_obsolete = {
-	}
-	ai_will_do = {
-		factor = 0
 	}
 }
 
@@ -828,7 +826,7 @@ cathedral = {
 	cost = 300
 	time = 12
 	modifier = {
-		local_missionary_strength = 0.03
+		local_missionary_strength = 0.05
 		local_tax_modifier = 0.6
 	}
 	on_built = {

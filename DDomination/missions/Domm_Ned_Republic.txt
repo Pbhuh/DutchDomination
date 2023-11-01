@@ -1345,7 +1345,7 @@ dom_ned_big_small_slot2_group = {
 	has_country_shield = yes
 	
 	
-	dom_ned_the_swedes = {
+	dom_ned_the_swedes = { #https://en.wikipedia.org/wiki/Scanian_War
 		icon = mission_swedish_independence
 		required_missions = { dom_ned_form_dutch_republic }
 		position = 17
