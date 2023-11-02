@@ -15,36 +15,18 @@ defined_text = {
     #}
 }
 defined_text = {
-    name = GetGuildsName
+    name = GetTradeCompanyName
 
     text = {
-        localisation_key = string_guilds
-        trigger = {
-		   always = yes
-        }
+        localisation_key = string_trade_company
     }
+	#text = {
+    #   localisation_key = string_serfdom
+    #    trigger = {
+	#		#has_estate_privilege = estate_peasants_serfdom
+	#	}
+    #}
 }
-defined_text = {
-    name = GetTradersName
-
-    text = {
-        localisation_key = string_traders
-        trigger = {
-		   always = yes
-        }
-    }
-}
-defined_text = {
-    name = GetAristocratsName
-
-    text = {
-        localisation_key = string_aristocrats
-        trigger = {
-		   always = yes
-        }
-    }
-}
-
 
 defined_text = {
     name = GetUniNameNetherlands

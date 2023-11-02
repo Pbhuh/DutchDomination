@@ -268,3 +268,6 @@
  dutch_domination.999.desc: "[Root.TradeIncomeVar.GetValue]"
  dutch_domination.999.a: "Ok."
  
+ #AGENDA EVENT STUFF:
+ estate_privileges_and_agendas_events.3.cho.b: "The Proposal of the [Root.GetTradeCompanyName]"
+ 

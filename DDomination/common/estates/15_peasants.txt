@@ -273,16 +273,22 @@ estate_peasants =
 	}
 
 	agendas = {
+		estate_peasants_develop_x
+		estate_peasants_build_army_building_in_y
 		estate_peasants_build_fort_building_in_y
-		estate_peasants_build_trade_building_in_y
 		estate_peasants_build_manufactory_in_y
-		estate_peasants_hire_advisor
-		estate_peasants_fire_advisor
+		estate_peasants_get_allies
+		estate_peasants_befriend_rival_of_rival
+		estate_peasants_relations_with_X
 		estate_peasants_support_independence
 		estate_peasants_retake_core
 		estate_peasants_regain_liberty
 		estate_peasants_protect_our_culture
 		estate_peasants_build_up_manpower_reserves
+		estate_peasants_build_an_army
+		estate_peasants_bigger_army_than_rival		
+		estate_peasants_hire_advisor
+		estate_peasants_fire_advisor
 	}
 	
 	influence_from_dev_modifier = 1.0

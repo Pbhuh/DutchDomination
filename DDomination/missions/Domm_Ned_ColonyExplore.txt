@@ -1721,6 +1721,7 @@ dom_ned_exploration_start_3_group = {
 	#			duration = 7300
 	#		}
 		effect = {
+			custom_tooltip = wic_unlock_estate_agenda
 			add_country_modifier = {
 					name = ned_west_indies_charter
 					duration = 7300
@@ -1915,6 +1916,10 @@ dom_ned_exploration_start_4_group = {
 			}
 		}
 		effect = {
+			add_country_modifier = {
+				name = malacca_voc_boost_mod
+				duration = -1
+			}
 			malacca_area = { #placeholder
 				add_base_production = 1
 			}

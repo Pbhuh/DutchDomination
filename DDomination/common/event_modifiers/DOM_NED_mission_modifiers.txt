@@ -262,3 +262,9 @@ zeeland_bans_slaves = {
 Middelburgsche_Commercie_Compagnie = {
 	production_efficiency = 0.0025
 }
+
+malacca_voc_boost_mod = {
+	naval_attrition = -0.1 
+	naval_morale = 0.1 
+	is_voc_indiamen_modifier = yes 
+}

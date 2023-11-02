@@ -50,12 +50,11 @@
  #estate_peasants_diet_right_desc: "Gather Opstalboom"
  estate_peasants_force_conscription: "Forced Conscription"
  #estate_peasants_force_conscription_desc: "Forced Conscription"
+ estate_trade_company_monopoly_of_wic_effect_tooltip: "§RNo income from §YSlaves§!, §YSugar§!, §YTobacco§! §YCoffee§! or §YTropical Wood§!§!"
+ MONOPOLY_INCOME_WIC_DESC: "from slaves, sugar, tobacco, coffee or tropical wood production."
  #UNIQUES
  estate_peasants_frisian_freedom: "Frisian Freedom"
  estate_peasants_frisian_freedom_desc: "The Frisian Freedom or in Frisian, Fryske Frijheid, was a system of heavy autonomy in the region of Friesland in the middle ages, in which peasants were not constrained by feudalism and had the their own economic interest in mind. There were local elections in which Chieftains would be elected who represented them in the Upstalbeam"
- 
- #AGENDA EVENT STUFF:
- estate_privileges_and_agendas_events.3.cho.a: "The Proposal of the [Root.GetPeasantsName]"
  
  #Trade Company Privileges
  estate_trade_company_free_reign: "Free Reign"
@@ -67,6 +66,7 @@
  estate_trade_company_establish_the_voc_vessels: "Charter the VOC Vessels"
  #estate_trade_company_establish_the_voc_vessels_desc: "Establish the VOC Vessels"
  estate_trade_company_charter_voc: "Vereenigde Oostindische Compagnie"
+ estate_trade_company_charter_wic: "Westindische Compagnie"
  
  #Agendas
  estate_peasants_hire_advisor:0 "Hire a Military Advisor"
@@ -91,6 +91,28 @@
  estate_peasants_build_trade_building_in_y_desc:0 "The [Root.GetPeasantsName] claim that the marketplace in [agenda_province.GetName] is too small to suit their needs. They request that we invest in a larger market, which they say will greatly increase the prosperity of the province and the country as a whole."
  estate_peasants_build_manufactory_in_y_desc:0 "The [Root.GetPeasantsName] of [agenda_province.GetName] request that we fund the construction of a new [agenda_province.GetManufactory]. They claim that it will be a highly profitable investment, doubling the province's output of [agenda_province.GetTradeGoodsName]."
  
+ #estate_burghers_build_a_fleet
+ estate_trade_company_build_a_fleet: "Build a Navy for our Nation"
+ estate_trade_company_bigger_fleet_than_rival: "Protect against the [agenda_country.GetAdjective] Fleet"
+ estate_trade_company_discover_X_in_america: "Discover [agenda_province.GetAreaName]"
+ estate_trade_company_colonise_X: "Settle [agenda_province.GetAreaName]"
+ estate_trade_company_colonise_more_X: "Colonize [agenda_province.GetAreaName] Area"
+ estate_trade_company_colonial_nation: "Expand our Colony in [agenda_province.GetColonialRegionName]"
+ estate_trade_company_expand_trade_company: "Expand the [agenda_province.TradeCompany.GetName]"
+ estate_trade_company_trade_post_in_india: "Establish a Trade Post in India"
+ estate_trade_company_trade_post_in_malacca: "Establish a Trade Post in the East Indies"
+ estate_trade_company_trade_post_in_china: "Establish a Trade Post in China"
+ estate_trade_company_spice_trade: "Control the Spice Trade"
+ estate_trade_company_tea_trade: "Control the Tea Trade"
+ estate_trade_company_protect_against_piracy: "Protect against Piracy"
+
+ #estate_burghers_colonise_X_requirements:1 "Colonize or have a colonial subject fully colonize any province in the §Y[agenda_province.GetAreaName]§! area."
+ #estate_burghers_colonise_more_X_requirements:0 "Colonize or have a subject fully colonize all provinces in the §Y[agenda_province.GetAreaName]§! area."
+ #estate_burghers_colonial_nation_requirements_tooltip:1 "§Y[Root.GetName]§! is the overlord of a colonial nation with at least §Y5§! cities in §Y[agenda_province.GetColonialRegionName]§!."
+ #estate_burghers_trade_post_in_india_reward_tooltip:1 "A province owned by §Y[Root.GetUsableName]§! in §YIndia§! with the trade good §YSilk§! or §YSpices§! will gain the modifier "§YMajor Trading Post§!", granting §G+1§! local goods produced."
+ #estate_burghers_trade_post_in_malacca_reward_tooltip:1 "A province owned by §Y[Root.GetUsableName]§! in the §YIndonesia Trade Company§! region with the trade good §YSpices§! will gain the modifier "§YMajor Trading Post§!", granting §G+1§! local goods produced."
+ #estate_burghers_trade_post_in_china_reward_tooltip:2 "A province owned by §Y[Root.GetUsableName]§! in §YChina§! with the trade good §YChinaware§! will gain the modifier "§YMajor Trading Post§!", granting §G+1§! local goods produced."
+
  #Influence
  DOM_NED_free_peasantry_influence: "Peasantry are not bound by Feudalism: §Y$VAL$%§!"
  DOM_NED_Peasants_Lowered_Burghers: "Lowered Influence from the Burgher Class: §Y$VAL$%§!"
@@ -98,6 +120,7 @@
  #Custom Localisation
  string_peasants: "Peasants"
  string_serfdom: "Serfs"
+ string_trade_company: "Trade Companies"
  
  #
  estate_peasants_call_diet_title: "[Root.GetPeasantsName]: Call Diet"

@@ -138,9 +138,23 @@ estate_trade_company =
 		estate_trade_company_exploration_expedition
 		estate_trade_company_establish_the_voc_vessels
 		estate_trade_company_charter_voc
+		estate_trade_company_charter_wic
 	}
 
 	agendas = {
+		estate_trade_company_build_a_fleet
+		estate_trade_company_bigger_fleet_than_rival
+		estate_trade_company_discover_X_in_america
+		estate_trade_company_colonise_X
+		estate_trade_company_colonise_more_X
+		estate_trade_company_colonial_nation
+		estate_trade_company_expand_trade_company
+		estate_trade_company_trade_post_in_india
+		estate_trade_company_trade_post_in_malacca
+		estate_trade_company_trade_post_in_china
+		estate_trade_company_spice_trade
+		estate_trade_company_tea_trade
+		estate_trade_company_protect_against_piracy
 	}
 	
 	influence_from_dev_modifier = 1.0

@@ -393,6 +393,9 @@ country_event = {
 		NOT = {
 			has_country_flag = dutch_dom5_happened
 		}
+		any_owned_province = {
+			region = low_countries_region
+		}
 	}
 	
 	mean_time_to_happen = {
@@ -2435,6 +2438,7 @@ country_event = { #Auto cede provinces to VOC
 					trade_company_region = trade_company_east_india
 					trade_company_region = trade_company_moluccas
 				}
+				is_city = yes
 			}
 			cede_province = VOC
 		}		
