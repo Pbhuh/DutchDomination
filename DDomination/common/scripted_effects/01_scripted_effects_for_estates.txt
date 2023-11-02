@@ -2922,6 +2922,21 @@ scaled_estate_eunuchs = {
 	scaled_estate_land_share_reduce_effect = { estate = estate_eunuchs }
 }
 
+scaled_estate_peasants_land_share_effect = {
+	scaled_estate_land_share_add_effect = { estate = estate_peasants }
+}
+
+scaled_estate_peasants = {
+	scaled_estate_land_share_reduce_effect = { estate = estate_peasants }
+}
+
+scaled_estate_trade_company_land_share_effect = {
+	scaled_estate_land_share_add_effect = { estate = estate_trade_company }
+}
+
+scaled_estate_trade_company = {
+	scaled_estate_land_share_reduce_effect = { estate = estate_trade_company }
+}
 
 #Based on those above, but you can choose which estate you use
 #example of usage: scaled_estate_land_share_add_effect = { estate = estate_nobles }

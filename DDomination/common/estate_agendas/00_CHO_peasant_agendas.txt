@@ -988,7 +988,6 @@ estate_peasants_get_allies = {
     }
 }
 
-
 #Befriend Rival of Rival
 estate_peasants_befriend_rival_of_rival = {
 	can_select = {
@@ -1182,6 +1181,218 @@ estate_peasants_befriend_rival_of_rival = {
 		clr_auto_complete_flag = yes
         add_estate_loyalty_modifier = {
             estate = estate_peasants
+			desc = EST_VAL_AGENDA_DENIED
+			loyalty = -5
+			duration = 7300
+        }
+    }
+}
+
+#Improve Relations with X
+estate_peasants_relations_with_X = {
+	can_select = {
+		any_known_country = {
+			NOT = { is_rival = root }
+			ROOT = { NOT = { is_rival = prev } }
+			OR = {
+				is_free_or_tributary_trigger = yes
+				is_subject_of = root
+			}
+			NOT = { war_with = root }
+			NOT = { has_opinion = { who = root value = 50 } }
+			has_opinion = { who = root value = -50 }
+			religion_group = root
+			NOT = {
+				any_owned_province = {
+					is_core = root
+				}
+			}
+			NOT = {
+				border_distance = {
+					who = root
+					distance = 200
+				}
+			}
+		}
+	}
+	selection_weight = {
+		factor = 1
+		modifier = {
+			factor = 1.5
+			any_known_country = {
+				OR = {
+					army_size = root
+					alliance_with = root
+				}
+				NOT = { is_rival = root }
+				ROOT = { NOT = { is_rival = prev } }
+				OR = {
+					is_free_or_tributary_trigger = yes
+					is_subject_of = root
+				}
+				NOT = { war_with = root }
+				NOT = { has_opinion = { who = root value = 50 } }
+				has_opinion = { who = root value = -50 }
+				religion_group = root
+				NOT = {
+					any_owned_province = {
+						is_core = root
+					}
+				}
+				NOT = {
+					border_distance = {
+						who = root
+						distance = 200
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 0.5
+			NOT = { num_of_free_diplomatic_relations = 1 }
+		}
+	}
+	fail_if = {
+		event_target:agenda_country = {
+			OR = {
+				NOT = { num_of_cities = 1 }
+				war_with = root
+				NOT = { has_opinion = { who = root value = -100 } }
+			}
+		}
+	}
+	pre_effect = {
+		set_variable = {
+			which = estate_nobles_relations_with_X
+			value = 0
+		}
+		random_known_country = {
+			limit = {
+				NOT = { is_rival = root }
+				ROOT = { NOT = { is_rival = prev } }
+				OR = {
+					is_free_or_tributary_trigger = yes
+					is_subject_of = root
+				}
+				NOT = { war_with = root }
+				NOT = { has_opinion = { who = root value = 50 } }
+				has_opinion = { who = root value = -50 }
+				religion_group = root
+				NOT = {
+					any_owned_province = {
+						is_core = root
+					}
+				}
+				NOT = {
+					border_distance = {
+						who = root
+						distance = 200
+					}
+				}
+			}
+			save_event_target_as = agenda_country
+		}
+		random_known_country = {
+			limit = {
+				OR = {
+					army_size = root
+					alliance_with = root
+				}
+				NOT = { is_rival = root }
+				ROOT = { NOT = { is_rival = prev } }
+				OR = {
+					is_free_or_tributary_trigger = yes
+					is_subject_of = root
+				}
+				NOT = { war_with = root }
+				NOT = { has_opinion = { who = root value = 50 } }
+				has_opinion = { who = root value = -50 }
+				religion_group = root
+				NOT = {
+					any_owned_province = {
+						is_core = root
+					}
+				}
+				NOT = {
+					border_distance = {
+						who = root
+						distance = 200
+					}
+				}
+			}
+			save_event_target_as = agenda_country
+		}
+		if = {
+			limit = {
+				event_target:agenda_country = {
+					NOT = { has_opinion = { who = root value = 0 } }
+				}
+			}
+			set_variable = {
+				which = estate_nobles_relations_with_X
+				value = 1
+			}
+		}
+		else = {
+			set_variable = {
+				which = estate_nobles_relations_with_X
+				value = 2
+			}
+		}
+	}
+	provinces_to_highlight = {
+		is_capital_of = event_target:agenda_country
+	}
+	task_requirements = {
+		if = {
+			limit = {
+				has_estate_agenda_auto_completion = {
+					estate = estate_nobles
+				}
+			}
+			has_estate_agenda_auto_completion = {
+				estate = estate_nobles
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					check_variable = {
+						which = estate_nobles_relations_with_X
+						value = 2
+					}
+				}
+				event_target:agenda_country = {
+					has_opinion = {
+						who = root
+						value = 100
+					}
+				}
+			}
+			else = {
+				event_target:agenda_country = {
+					has_opinion = {
+						who = root
+						value = 50
+					}
+				}
+			}
+		}
+	}
+    task_completed_effect = {
+		on_completed_agenda_effect = {
+			estate = estate_nobles
+		}
+		add_estate_loyalty = {
+			estate = estate_nobles
+			loyalty = 15
+		}
+	}
+    failing_effect = {
+		on_failed_agenda_effect = yes
+		clr_auto_complete_flag = yes
+        add_estate_loyalty_modifier = {
+            estate = estate_nobles
 			desc = EST_VAL_AGENDA_DENIED
 			loyalty = -5
 			duration = 7300

@@ -98,6 +98,10 @@
  dutch_domination.14.b: "Make vague promises"
  dutch_domination.14.c: "Ignore their plea"
  
+ dutch_domination.15.t: "[Root.GetName] joins the Republic"
+ dutch_domination.15.desc: "Rather than to succumb to oppressors from outside the Low Countries, [Root.GetName] has decided to join the republic of the Netherlands."
+ dutch_domination.15.a: "A wise choice"
+ 
  dutch_domination.16.t: "[Root.GetAdjective] Influence Grows"
  dutch_domination.16.d: "We have successfully influenced the election of a bishop of our family in a nearby state." #[FROM.GetName] 
  dutch_domination.16.a: "Perfect"
@@ -269,5 +273,8 @@
  dutch_domination.999.a: "Ok."
  
  #AGENDA EVENT STUFF:
+ estate_privileges_and_agendas_events.3.cho.a: "The Proposal of the [Root.GetPeasantsName]"
  estate_privileges_and_agendas_events.3.cho.b: "The Proposal of the [Root.GetTradeCompanyName]"
  
+ #
+ flavor_bur.16.b: "Not today"

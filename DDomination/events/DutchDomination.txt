@@ -1302,6 +1302,92 @@ country_event = { #create guarantees
 	}
 }
 
+# Dutch state joins the Netherlands
+country_event = {
+	id = dutch_domination.15
+	title = "dutch_domination.15.t"
+	desc = "dutch_domination.15.desc"
+	picture = DIPLOMACY_eventPicture
+	
+	major = yes
+	
+	trigger = {
+		ai = yes
+		was_player = no
+		NOT = { tag = NED }
+		NED = {
+			exists = yes
+			OR = {
+				AND = {
+					ai = yes
+					was_player = no
+				}
+				has_country_flag = swapped_to_dutch_republic
+			}
+			NOT = { truce_with = ROOT }
+			is_subject = no
+		}
+		OR = {
+			is_subject_of = BUR
+			is_subject_of = SPA
+			is_subject_of = HAB
+		}
+		has_opinion_modifier = {
+			who = NED
+			modifier united_low_countries_front
+		}
+		NOT = { num_of_cities = 5 }
+		any_owned_province = {
+			region = low_countries_region
+		}
+		OR = {
+			primary_culture = dutch
+			primary_culture = flemish
+			primary_culture = frisian
+		}
+		NOT = {
+			has_country_flag = state_joined_netherlands
+		}
+	}
+	
+	mean_time_to_happen = {
+		months = 12
+	}
+	
+	option = {
+		name = "dutch_domination.15.a"
+		ai_chance = { 
+			factor = 1 
+			modifier = {
+				factor = 10
+				has_opinion = {
+					who = NED
+					value = 50
+				}
+			}
+		}
+		NED = {
+			country_event = { id = flavor_bur.17 days = 1 }
+		}
+		set_country_flag = state_joined_netherlands
+	}
+	
+	option = {
+		name = "dutch_domination.15.b"
+		ai_chance = { 
+			factor = 1 
+			modifier = {
+				factor = 10
+				has_opinion = {
+					who = NED
+					value = -50
+				}
+			}
+		}
+	}
+	
+}
+
 country_event = { #Bur election
 	id = dutch_domination.16
 	title = "dutch_domination.16.t"
