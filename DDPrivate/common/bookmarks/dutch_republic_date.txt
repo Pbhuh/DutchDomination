@@ -1,0 +1,8 @@
+bookmark =
+{
+	name = "DUTCH_REPUBLIC_NAME"
+	desc = "DUTCH_REPUBLIC_DESC"
+	date = 1655.1.1
+	
+	country = NED
+}
