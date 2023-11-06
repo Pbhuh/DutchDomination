@@ -1097,97 +1097,124 @@ country_event = { #The Burgundians Missions
 	desc = "dutch_domination.13.desc"
 	picture = COURT_eventPicture
 	
-	is_triggered_only = yes
-	hidden = yes
+	#is_triggered_only = yes
 	#major = yes
 	#major_trigger = {
 	#	is_neighbor_of = BUR
 	#}
+	#hidden = yes
+	fire_only_once = yes
 	
 	trigger = {
-		
+		ai = yes
+		all_low_countries_tags = yes
+		is_subject_of = BUR
+		NOT = {
+			is_year = 1446
+		}
 	}
 	
-	immediate = {
-		if = {
-			limit = {
-				NOT = {
-					is_subject_of = BUR
-				}
-			}
-			if = {
-				limit = {
-					has_country_flag = friends_with_burgundy
-				}
-				set_country_flag = ned_join_burgundy
-				BUR = { 
-					country_event = { 
-						id = dutch_domination.14
-						days = 30
-						random = 15
-					}
-				}
-				if = {
-					limit = {
-						OR = {
-							tag = GEL
-							tag = UTR
-							tag = LIE
-						}
-					}
-					set_country_flag = mission_branch_bur_friend
-					custom_tooltip = pol_impact_future_missions_tt
-					swap_non_generic_missions = yes
-				}
-				if = {
-					limit = { OR = { tag = FLA tag = HOL tag = BRB tag = LUX } }
-					swap_non_generic_missions = yes
-				}
-			}
-			else = {
-				#set_country_flag = ned_reject_burgundy
-				if = {
-					limit = {
-						OR = {
-							tag = GEL
-							tag = UTR
-							tag = LIE
-						}
-					}
-					set_country_flag = mission_branch_bur_foe
-					custom_tooltip = pol_impact_future_missions_tt
-					swap_non_generic_missions = yes
-				}
-				if = {
-					limit = { OR = { tag = FLA tag = HOL tag = BRB tag = LUX } }
-					swap_non_generic_missions = yes
-				}
-			}
-		}
-		else = {
-			if = {
-				limit = {
-					has_country_flag = friends_with_burgundy
-				}
-				set_country_flag = ned_join_burgundy
-				custom_tooltip = pol_impact_future_missions_tt
-				swap_non_generic_missions = yes
-			}
-			else = {
-				set_country_flag = ned_reject_burgundy
-				custom_tooltip = pol_impact_future_missions_tt
-				swap_non_generic_missions = yes
-				add_country_modifier = {
-					name = ned_wish_for_liberty
-					duration = 9125
-				}
-			}
-		}
+	mean_time_to_happen = {
+		days = 1
 	}
 	
 	option = {
 		name = "dutch_domination.13.a" # Enact
-		#ai skip
+		trigger = { 
+			NOT = {
+				is_subject_of = BUR
+			}
+		}
+		#ai_chance = { 
+		#	factor = 1
+		#	modifier = {
+		#		factor = 0.01
+		#		OR = {
+		#			tag = FRI
+		#			tag = EFR
+		#		}
+		#	}
+		#}
+		BUR = { 
+			country_event = { 
+				id = dutch_domination.14
+				days = 30
+				random = 15
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+				tag = GEL
+				tag = UTR
+				}
+			}
+			set_country_flag = mission_branch_bur_friend
+			custom_tooltip = pol_impact_future_missions_tt
+			complete_mission = dom_ned_the_burgundians
+			swap_non_generic_missions = yes
+		}
+		if = {
+			limit = { OR = { tag = FLA tag = HOL tag = BRB } }
+			set_country_flag = ned_join_burgundy
+			complete_mission = dom_ned_the_burgundians
+			swap_non_generic_missions = yes
+		}
+	}
+	option = {
+		name = "dutch_domination.13.b" # Refuse to enact
+		trigger = { 
+			NOT = {
+				is_subject_of = BUR
+			}
+		}
+		ai_chance = { 
+			factor = 1 
+		}
+		set_country_flag = ned_reject_burgundy
+		if = {
+			limit = {
+				OR = {
+				tag = GEL
+				tag = UTR
+				}
+			}
+			set_country_flag = mission_branch_bur_foe
+			custom_tooltip = pol_impact_future_missions_tt
+			complete_mission = dom_ned_the_burgundians
+			swap_non_generic_missions = yes
+		}
+		if = {
+			limit = { OR = { tag = FLA tag = HOL tag = BRB } }
+			complete_mission = dom_ned_the_burgundians
+			swap_non_generic_missions = yes
+		}
+	}
+	option = {
+		name = "dutch_domination.13.c" #join
+		trigger = {
+			is_subject_of = BUR
+		}
+		ai_chance = { factor = 1 }
+		set_country_flag = ned_join_burgundy
+		complete_mission = dom_ned_the_burgundians
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes
+	}
+	option = {
+		name = "dutch_domination.13.d" #Seek liberty
+		trigger = {
+			is_subject_of = BUR
+		}
+		ai_chance = { factor = 1 }
+		set_country_flag = ned_reject_burgundy
+		complete_mission = dom_ned_the_burgundians
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes
+		add_country_modifier = {
+			name = ned_wish_for_liberty
+			duration = 9125
+		}
 	}
 }
 

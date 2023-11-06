@@ -1406,6 +1406,13 @@ dom_ned_gelre_fight_1_group = {
 		position = 3
 		#completed_by = 1568.5.23 #look up groot_privilege
 		
+		provinces_to_highlight = {
+			OWNER = {
+				total_development = 250
+				war_with = ROOT
+			}
+		}
+		
 		trigger = {
 			any_war_enemy_country = {
 				total_development = 250
