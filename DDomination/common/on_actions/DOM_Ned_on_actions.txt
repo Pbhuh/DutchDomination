@@ -50,7 +50,14 @@ on_create_vassal = {
 
 on_monthly_pulse = {
 	every_country = {
-		limit = { all_low_countries_tag = yes }
+		limit = { 
+			OR = {
+				primary_culture = dutch
+				primary_culture = flemish
+				primary_culture = frisian
+				primary_culture = limburgish
+			}
+		}
 		set_trade_income = yes
 	}
 }

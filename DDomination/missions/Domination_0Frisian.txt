@@ -327,7 +327,7 @@ dom_ned_frisian_2_group = {
 					swap_non_generic_missions = yes
 				}
 				change_ruler_stat = {
-					stat = mil
+					type = mil
 					amount = 2
 				}
 			}

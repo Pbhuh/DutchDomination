@@ -241,7 +241,7 @@ dom_liege_branch1_group = {
 	}
 	has_country_shield = yes
 	
-	dom_utr_religious_matters = {
+	dom_liege_religious_matters = {
 		icon = mission_religious
 		required_missions = { dom_ned_the_burgundians } 
 		position = 2
@@ -660,11 +660,11 @@ dom_liege_2_group = {
 			custom_tooltip = tooltip_wip
 			add_prestige_or_monarch_power = { amount = 10 }
 			change_ruler_stat = {
-				stat = adm
+				type = adm
 				amount = 1
 			}
 			change_ruler_stat = {
-				stat = dip
+				type = dip
 				amount = 1
 			}
 			#change_ruler_stat = {

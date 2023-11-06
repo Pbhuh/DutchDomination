@@ -1,8 +1,8 @@
-estate_nobility_disaster = {
+estate_trade_company_disaster = {
 	potential = {
-		has_estate = estate_nobles
+		has_estate = estate_trade_company
 		estate_influence = {
-			estate = estate_nobles
+			estate = estate_trade_company
 			influence = 80
 		}
 		NOT = { has_disaster = tur_disaster_ottoman_power_struggle }
@@ -12,7 +12,7 @@ estate_nobility_disaster = {
 	can_start = {
 		has_any_disaster = no
 		estate_influence = {
-			estate = estate_nobles
+			estate = estate_trade_company
 			influence = 100
 		}
 		is_at_war = no
@@ -23,7 +23,7 @@ estate_nobility_disaster = {
 			has_any_disaster = yes
 			NOT = {
 				estate_influence = {
-					estate = estate_nobles
+					estate = estate_trade_company
 					influence = 100
 				}		
 			}
@@ -36,7 +36,7 @@ estate_nobility_disaster = {
 			factor = 1
 			NOT = {
 				estate_influence = {
-					estate = estate_nobles
+					estate = estate_trade_company
 					influence = 100
 				}
 			}
@@ -48,7 +48,7 @@ estate_nobility_disaster = {
 			factor = 0.5
 			NOT = {
 				estate_loyalty = {
-					estate = estate_nobles
+					estate = estate_trade_company
 					loyalty = 60
 				}
 			}
@@ -58,7 +58,7 @@ estate_nobility_disaster = {
 			factor = 0.5
 			NOT = {
 				estate_loyalty = {
-					estate = estate_nobles
+					estate = estate_trade_company
 					loyalty = 50
 				}
 			}
@@ -68,7 +68,7 @@ estate_nobility_disaster = {
 			factor = 0.5
 			NOT = {
 				estate_loyalty = {
-					estate = estate_nobles
+					estate = estate_trade_company
 					loyalty = 40
 				}
 			}
@@ -78,7 +78,7 @@ estate_nobility_disaster = {
 			factor = 1
 			NOT = {
 				estate_loyalty = {
-					estate = estate_nobles
+					estate = estate_trade_company
 					loyalty = 30
 				}
 			}
@@ -88,7 +88,7 @@ estate_nobility_disaster = {
 			factor = 1
 			NOT = {
 				estate_loyalty = {
-					estate = estate_nobles
+					estate = estate_trade_company
 					loyalty = 20
 				}
 			}
@@ -96,11 +96,11 @@ estate_nobility_disaster = {
 		}
 	}
 	
-	can_end = {
+	can_end = { #fix later
 		custom_trigger_tooltip = {
-			tooltip = EST_CRUSHED_NOBLES
+			tooltip = EST_CRUSHED_TRADECOMPANY
 			NOT = {
-				has_country_flag = estate_nobles_in_power
+				has_country_flag = estate_trade_company_in_power
 			}
 		}
 	}
@@ -111,7 +111,7 @@ estate_nobility_disaster = {
 		trade_efficiency = -0.25
 	}
 
-	on_start = estate_disasters.1
+	on_start = estate_disasters.1 #fix later
 	on_end = estate_disasters.2
 	
 	on_monthly = {
