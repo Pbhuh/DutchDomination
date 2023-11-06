@@ -1,6 +1,6 @@
 estate_peasants =
 {
-	icon = 15
+	icon = 20
 
 	# If true, country will get estate
 	trigger = {	

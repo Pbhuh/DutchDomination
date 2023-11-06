@@ -1,6 +1,6 @@
 estate_trade_company =
 {
-	icon = 16
+	icon = 21
 
 	# If true, country will get estate
 	trigger = {	
