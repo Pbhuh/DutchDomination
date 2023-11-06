@@ -395,7 +395,7 @@ dom_ned_slot2_group = {
 							}
 						}
 						custom_tooltip = BONUS_REWARD_YES
-						set_country_flag = friends_with_burgundy
+						set_country_flag = ned_join_burgundy
 					}
 					else = { custom_tooltip = BONUS_REWARD_NO }
 					custom_tooltip = ned_branch_sub_effect_tt
@@ -419,9 +419,17 @@ dom_ned_slot2_group = {
 								}
 							}
 						}
+						set_country_flag = ned_reject_burgundy
+						hidden_effect = {
+							add_country_modifier = {
+								name = ned_wish_for_liberty
+								duration = 9125
+							}
+						}
 						custom_tooltip = BONUS_REWARD_YES
 					}
 					else = { custom_tooltip = BONUS_REWARD_NO }
+					swap_non_generic_missions = yes
 					custom_tooltip = ned_branch_sub_2_effect_tt
 					tooltip = {
 						add_country_modifier = {
@@ -443,7 +451,17 @@ dom_ned_slot2_group = {
 							}
 						}
 						custom_tooltip = BONUS_REWARD_YES
-						set_country_flag = friends_with_burgundy
+						set_country_flag = ned_join_burgundy
+						set_country_flag = mission_branch_bur_friend
+						hidden_effect = {
+							BUR = { 
+								country_event = { 
+									id = dutch_domination.14
+									days = 30
+									random = 15
+								}
+							}
+						}
 					}
 					else = { custom_tooltip = BONUS_REWARD_NO }
 					custom_tooltip = ned_branch_border_missions_tt
@@ -468,10 +486,12 @@ dom_ned_slot2_group = {
 								}
 							}
 						}
+						set_country_flag = mission_branch_bur_foe
 						custom_tooltip = BONUS_REWARD_YES
 					}
 					else = { custom_tooltip = BONUS_REWARD_NO }
 					custom_tooltip = ned_branch_border_missions_2_tt
+					swap_non_generic_missions = yes
 				}
 			}
 			else = {
@@ -1316,11 +1336,11 @@ dom_ned_gelre_fight_1_group = {
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
-		
-	dom_gel_guelders_wars = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
+	
+	dom_gel_powerful_friends = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
 		icon = mission_conquer_50_development
 		required_missions = { dom_ned_the_burgundians }
-		position = 3
+		position = 2
 		#completed_by = 1568.5.23 #look up groot_privilege
 		
 		trigger = {		
@@ -1364,6 +1384,41 @@ dom_ned_gelre_fight_1_group = {
 				}
 			}
 			army_size = 25
+			}
+		}
+		effect = {
+			define_general = {
+				shock = 3
+				fire = 2
+				manuever = 4
+				siege = 4
+				name = "Maarten van Rossum"
+			}
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	dom_gel_guelders_wars = {  #historical mission related to wars regarding gelre independance against Burgundy/Austria/Spain
+		icon = mission_conquer_50_development
+		required_missions = { dom_gel_powerful_friends }
+		position = 3
+		#completed_by = 1568.5.23 #look up groot_privilege
+		
+		trigger = {
+			any_war_enemy_country = {
+				total_development = 250
+			}
+			custom_trigger_tooltip = {
+				tooltip = control_3_enemy_provinces
+				any_war_enemy_country = {
+					total_development = 250
+					num_of_owned_provinces_with = {
+						value = 3
+						controlled_by = ROOT
+					}
+				}
 			}
 		}
 		effect = {
