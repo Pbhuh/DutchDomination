@@ -80,3 +80,190 @@ any_estate_loyalty = {
 		if = { limit = { has_estate = estate_ghulams }			estate_loyalty = { estate = estate_ghulams			loyalty = $loyalty$ } }
 	}
 }
+
+#
+
+has_branching_missions = {
+	OR = {
+		#Origins
+		#Lions of the North
+		has_mission = teu_defeat_the_poles
+		has_mission = teu_pru_teutonic_order_and_the_empire
+		has_mission = liv_strengthen_ruling_authority
+		#Domination
+		#king of Kings
+		has_mission = BYZ_theme_system
+		has_mission = per_our_religious_direction
+		has_mission = per_the_islamic_teachings
+		#Dutch Domination MOD
+		has_mission = dom_ned_lowlands_one
+		has_mission = dom_ned_erasmus_starter
+		#has_mission = dom_ned_the_burgundians
+		has_mission = dom_ned_beaver_fur_trade
+		has_mission = dom_ned_settle_suriname
+	}
+}
+
+can_preview_missions = {
+	custom_trigger_tooltip = {
+		tooltip = preview_missions_decision_ct
+		OR = {
+			#Origins
+			can_preview_mission_of_key = { key = MAL }
+			can_preview_mission_of_key = { key = SON }
+			#Lions of the North
+			can_preview_mission_of_key = { key = DAN }
+			can_preview_mission_of_key = { key = SWE }
+			can_preview_mission_of_key = { key = NOR }
+			can_preview_mission_of_key = { key = TEU }
+			can_preview_mission_of_key = { key = TEU_PRU }
+			can_preview_mission_of_key = { key = LIV }
+			can_preview_mission_of_key = { key = POL }
+			#Domination
+			can_preview_mission_of_key = { key = TUR }
+			can_preview_mission_of_key = { key = ENG }
+			can_preview_mission_of_key = { key = FRA }
+			can_preview_mission_of_key = { key = MNG }
+			#King of Kings
+			can_preview_mission_of_key = { key = BYZ }
+			can_preview_mission_of_key = { key = PER }
+			#Dutch Domination
+			can_preview_mission_of_key = { key = NED }
+		}
+	}
+}
+
+has_selected_a_branch = {
+	custom_trigger_tooltip = {
+		tooltip = has_selected_a_branch_tt
+		OR = {
+			#Origins
+			#Lions of the North
+			AND = {
+				OR = {
+					has_country_flag = teu_prussian_path
+					has_country_flag = teu_crusader_path
+				}
+				can_preview_mission_of_key = { key = TEU }
+			}
+			AND = {
+				OR = {
+					has_country_flag = teu_conquest_hre_path
+					has_country_flag = teu_diplomacy_hre_path
+					has_country_flag = teu_kingdom_prussia_path
+				}
+				can_preview_mission_of_key = { key = TEU_PRU }
+			}
+			AND = {
+				OR = {
+					has_country_flag = liv_livonian_path
+					has_country_flag = liv_crusader_path
+				}
+				can_preview_mission_of_key = { key = LIV }
+			}
+			#Domination
+			#King of Kings
+			AND = {
+				OR = {
+					has_country_flag = BYZ_decentralized
+					has_country_flag = BYZ_centralized
+				}
+				can_preview_mission_of_key = { key = BYZ }
+			}
+			AND = {
+				OR = {
+					has_country_flag = per_shia_missions
+					has_country_flag = per_sunni_missions
+					has_country_flag = per_zoroastrian_missions
+				}
+				can_preview_mission_of_key = { key = PER }
+			}
+			#Dutch Domination
+			AND = {
+				OR = {
+					has_country_flag = mission_branch_conquest_small
+					has_country_flag = mission_branch_conquest_large
+				}
+				can_preview_mission_of_key = { key = NED }
+			}
+		}
+	}
+}
+
+
+currently_selected_branch_1 = {
+	OR = {
+		#TEU
+		AND = {
+			can_preview_mission_of_key = { key = TEU }
+			has_country_flag = teu_prussian_path
+		}
+		#TEU-PRU
+		AND = {
+			can_preview_mission_of_key = { key = TEU_PRU }
+			has_country_flag = teu_conquest_hre_path
+		}
+		#LIV
+		AND = {
+			can_preview_mission_of_key = { key = LIV }
+			has_country_flag = liv_livonian_path
+		}
+		#BYZ
+		AND = {
+			can_preview_mission_of_key = { key = BYZ }
+			has_country_flag = BYZ_centralized
+		}
+		#PER
+		AND = {
+			can_preview_mission_of_key = { key = PER }
+			has_country_flag = per_shia_missions
+		}
+		#NED
+		AND = {
+			can_preview_mission_of_key = { key = NED }
+			has_country_flag = mission_branch_conquest_large1
+		}
+	}
+}
+currently_selected_branch_2 = {
+	OR = {
+		#TEU
+		AND = {
+			can_preview_mission_of_key = { key = TEU }
+			has_country_flag = teu_crusader_path
+		}
+		#TEU-PRU
+		AND = {
+			can_preview_mission_of_key = { key = TEU_PRU }
+			has_country_flag = teu_diplomacy_hre_path
+		}
+		#LIV
+		AND = {
+			can_preview_mission_of_key = { key = LIV }
+			has_country_flag = liv_crusader_path
+		}
+		#BYZ
+		AND = {
+			can_preview_mission_of_key = { key = BYZ }
+			has_country_flag = BYZ_decentralized
+		}
+		#PER
+		AND = {
+			can_preview_mission_of_key = { key = PER }
+			has_country_flag = per_sunni_missions
+		}
+		#NED
+		AND = {
+			can_preview_mission_of_key = { key = NED }
+			has_country_flag = mission_branch_conquest_small
+		}
+	}
+}
+
+#num_of_mission_branches_3 = {
+#	OR = {
+#		can_preview_mission_of_key = { key = PER }
+#		can_preview_mission_of_key = { key = TEU_PRU }
+#	}
+#}
+

@@ -463,7 +463,7 @@
  #pru_access_franconian_conquest_success_tt: "\nShould we accept the union with Ansbach in the '§YFranconian Hohenzollerns§!' event, we will have §Y5§! years to complete the following timed objective for the §YFranconian Conquest§! mission:\n\n§MSuccess§!:"
  #pru_access_franconian_conquest_failure_tt: "\n§RFailure§!:\nWe will lose our lands in §YUpper§! and §YLower Franconia§! and suffer the following:\nAggressive Expansion: §R+15§!"
 
- dom_ned_desseyn_success_tt: "\nShould we accept this mission, we will have §Y5§! years to complete the following timed objective for the §YGroot Desseyn§! mission:\n\n§MSuccess§!:"
+ dom_ned_desseyn_success_tt: "\nShould we accept this mission, we will have §Y5§! years to complete the following timed objective for the §YGroot Desseyn§! mission:\nComplete either the missions: §YBrazilian Expansion§!, §YBesiege Luanda§! or §YDutch Gold Coast§!\n\n§MSuccess§!:"
  dom_ned_desseyn_failure_tt: "§RFailure§!:\nWe will lose our admiral §YPiet Hein§! and suffer the following:\nAggressive Expansion: §R+15§!"
  ned_brazilconquer_tt: "Take control over §Y5§! provinces in the §YBrazilian§! Colonial Region owned by any §YIberian§! Culture Group nation."
  
@@ -500,6 +500,14 @@
  hol_straubing_tt: "This event will allow us how to shape our Destiny. We can decide to remain as §Y[HOL.GetName]§! or become §Y[SBV.GetName]§!."
  verlatinghe_event_tt: "This event allows us to choose our government form."
  dom_ned_clove_monopoly_tt: "This event allows us to choose to control the production and price of §YCloves§!, potentially resulting in:
+ 
+ ########################
+ #  mission branches    #
+ ########################
+ 
+ ned_preview_united_ned_missions: "Preview the '§OUnited Netherlands§!' Mission Tree."
+ ned_preview_northern_ned_missions: "Preview the '§ONorthern Netherlands§!' Mission Tree."
+ 
  
  #dynamic mission strings 
  string_leuven: "Leuven"

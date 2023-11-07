@@ -21,6 +21,7 @@ dom_ned_reconquest_group = {
 		completed_by = 1568.5.23 # Battle of Heiligerlee, first Dutch victory of the Eighty Years' War, could probably find a better date, but it's fine
 		
 		trigger = {
+			#not_in_mission_preview_mode = { key = TEU }
 			is_subject = no
 			custom_trigger_tooltip = {
 				tooltip = emp_ned_assert_dutch_sovereignty_tt
@@ -119,8 +120,9 @@ dom_ned_reconquest_group = {
 			}
 			}
 			else = {
-				country_event = { 
-					id = dutch_domination.1
+				enable_branching_mission_review = {
+					key = NED
+					ai_event_id = dutch_domination.1
 				}
 			}
 		}
@@ -170,6 +172,7 @@ dom_ned_reconquest_1_branching_big = {
 		}
 		
 		trigger = {
+			not_in_mission_preview_mode = { key = NED }
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 14 #of 18
 				OR = {
@@ -204,6 +207,7 @@ dom_ned_reconquest_1_branching_big = {
 		}
 		
 		trigger = {
+			not_in_mission_preview_mode = { key = NED }
 			low_countries_region = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
@@ -236,6 +240,7 @@ dom_ned_reconquest_1_branching_big = {
 		}
 		
 		trigger = {
+			not_in_mission_preview_mode = { key = NED }
 			picardy_area = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
@@ -318,6 +323,7 @@ dom_ned_reconquest_1_branching_small = {
 		}
 		
 		trigger = {
+			not_in_mission_preview_mode = { key = NED }
 			holland_area = {
 				type = all
 				owned_by = ROOT
@@ -392,6 +398,7 @@ dom_ned_reconquest_1_branching_small = {
 		}
 		
 		trigger = {
+			not_in_mission_preview_mode = { key = NED }
 			OR = {
 				AND = {
 					is_year = 1700
@@ -432,6 +439,7 @@ dom_ned_reconquest_1_branching_small = {
 		}
 		
 		trigger = {
+			not_in_mission_preview_mode = { key = NED }
 			wallonia_area = {
 				type = all
 				OR = {
@@ -1018,6 +1026,7 @@ dom_ned_big_slot2_group = {
 		}
 		
 		trigger = {
+			not_in_mission_preview_mode = { key = NED }
 			calc_true_if = {
 				desc = emp_ned_fixed_garrison_system_tt
 				all_owned_province = {
@@ -1147,6 +1156,7 @@ dom_ned_small_slot2_group = {
 		}
 		
 		trigger = {
+			not_in_mission_preview_mode = { key = NED }
 			calc_true_if = {
 				desc = dom_ned_fixed_garrison_north_tt
 				all_owned_province = {
