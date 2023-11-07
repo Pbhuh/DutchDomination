@@ -437,10 +437,14 @@ dom_ned_exploration_start_1_group = {
 					key = NED_FURTRADE
 				}
 			}
-			country_event_with_insight = { 
-				id = dutch_domination.19
-				insight_tooltip = treaty_of_breda_tt
+			enable_branching_mission_review = {
+				key = NED_COL
+				ai_event_id = dutch_domination.19
 			}
+			#country_event_with_insight = { 
+			#	id = 
+			#	insight_tooltip = treaty_of_breda_tt
+			#}
 		}
 	}
 }
@@ -527,6 +531,7 @@ dom_ned_exploration_start_1_usa_group = {
 		}
 		
 		trigger = { 
+			not_in_mission_preview_mode = { key = NED_COL }
 			colonial_eastern_america = {
 				type = all
 				is_city = yes
@@ -549,6 +554,7 @@ dom_ned_exploration_start_1_usa_group = {
 		#	province_id = 1975
 		#}
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_COL }
 			1500 = {
 				trade_share = {
 					country = ROOT
@@ -574,7 +580,7 @@ dom_ned_exploration_start_1_usa_group = {
 		}
 		effect = {
 			add_country_modifier = {
-				name = ned_sugar_enterprise
+				name = ned_tobacco_enterprise
 				duration = -1
 			}
 		}
@@ -597,7 +603,7 @@ dom_ned_exploration_start_1_surinam_group = {
 	has_country_shield = yes
 	
 	dom_ned_develop_surinam = {
-		icon = mission_rb_conquer_wales
+		icon = mission_hills_of_gondwana
 		required_missions = { dom_ned_beaver_fur_trade dom_ned_settle_suriname } 
 		#position = 14
 		
@@ -630,6 +636,7 @@ dom_ned_exploration_start_1_surinam_group = {
 		}
 		
 		trigger = { 
+			not_in_mission_preview_mode = { key = NED_COL }
 			suriname_area = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
@@ -669,6 +676,7 @@ dom_ned_exploration_start_1_surinam_group = {
 		#	province_id = 1975
 		#}
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_COL }
 			colonial_eastern_america = {
 				type = all
 				is_city = yes
@@ -732,6 +740,7 @@ dom_ned_exploration_start_1_usa_surinam_group = {
 		#	province_id = 1975
 		#}
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_COL }
 			1516 = {
 				trade_share = {
 					country = ROOT
@@ -773,6 +782,7 @@ dom_ned_exploration_start_1_usa_surinam_group = {
 		#	province_id = 1975
 		#}
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_COL }
 			1500 = {
 				trade_share = {
 					country = ROOT
@@ -798,7 +808,7 @@ dom_ned_exploration_start_1_usa_surinam_group = {
 		}
 		effect = {
 			add_country_modifier = {
-				name = ned_sugar_enterprise
+				name = ned_tobacco_enterprise
 				duration = -1
 			}
 		}

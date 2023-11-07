@@ -45,6 +45,72 @@ select_current_missions_NED = {
 	}
 }
 
+select_current_missions_NED_REL = {
+	if = {
+		limit = { has_country_flag = ned_chose_catholic }
+		hidden_effect = {
+			clr_country_flag = ned_chose_protestant
+			clr_country_flag = ned_chose_doopgsgezind 
+		}
+		add_country_modifier = {
+			name = "ned_erasmus_catholic"
+			duration = 18250
+		}
+	}
+	if = {
+		limit = { has_country_flag = ned_chose_protestant }
+		hidden_effect = {
+			clr_country_flag = ned_chose_catholic
+			clr_country_flag = ned_chose_doopgsgezind
+		}
+		add_country_modifier = {
+			name = "ned_erasmus_protestant"
+			duration = 18250
+		}
+	}
+	if = {
+		limit = { has_country_flag = ned_chose_doopgsgezind }
+		hidden_effect = {
+			clr_country_flag = ned_chose_catholic
+			clr_country_flag = ned_chose_protestant
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_doopgsgezind
+		add_country_modifier = {
+			name = "ned_doopsgezind"
+			duration = 18250
+		}
+		change_religion = anabaptist
+		capital_scope = {
+			change_religion = anabaptist
+		}
+	}
+}
+
+select_current_missions_NED_COL = {
+	if = {
+		limit = { has_country_flag = mission_branch_america_usa }
+		hidden_effect = {
+			clr_country_flag = mission_branch_america_both
+			clr_country_flag = mission_branch_america_surinam 
+		}
+	}
+	if = {
+		limit = { has_country_flag = mission_branch_america_surinam }
+		hidden_effect = {
+			clr_country_flag = mission_branch_america_both
+			clr_country_flag = mission_branch_america_usa
+		}
+	}
+	if = {
+		limit = { has_country_flag = mission_branch_america_both }
+		hidden_effect = {
+			clr_country_flag = mission_branch_america_surinam
+			clr_country_flag = mission_branch_america_usa
+		}
+	}
+}
+
 select_current_missions = {
 	hidden_effect = {
 		clr_country_flag = can_choose_$key$_branching_missions
@@ -80,6 +146,30 @@ select_current_branch = {
 	if = {
 		limit = { can_preview_mission_of_key = { key = NED } }
 		select_current_missions = { key = NED }
+	}
+	if = {
+		limit = { can_preview_mission_of_key = { key = NED_REL } }
+		select_current_missions = { key = NED_REL }
+	}
+	if = {
+		limit = { can_preview_mission_of_key = { key = NED_COL } }
+		select_current_missions = { key = NED_COL }
+	}
+}
+
+select_dutch_branch = {
+	custom_tooltip = BYZ_end_preview
+	if = {
+		limit = { can_preview_mission_of_key = { key = NED } }
+		select_current_missions = { key = NED }
+	}
+	if = {
+		limit = { can_preview_mission_of_key = { key = NED_REL } }
+		select_current_missions = { key = NED_REL }
+	}
+	if = {
+		limit = { can_preview_mission_of_key = { key = NED_COL } }
+		select_current_missions = { key = NED_COL }
 	}
 }
 
@@ -122,6 +212,20 @@ clear_all_branching_flags = {
 		clr_country_flag = mission_branch_conquest_large
 		clr_country_flag = mission_branch_conquest_small
 	}
+	#NED_REL
+	if = {
+		limit = { can_preview_mission_of_key = { key = NED_REL } }
+		clr_country_flag = ned_chose_catholic
+		clr_country_flag = ned_chose_protestant
+		clr_country_flag = ned_chose_doopgsgezind
+	}
+	#NED_COL
+	if = {
+		limit = { can_preview_mission_of_key = { key = NED_COL } }
+		clr_country_flag = mission_branch_america_both
+		clr_country_flag = mission_branch_america_surinam
+		clr_country_flag = mission_branch_america_usa
+	}
 }
 
 preview_mission_branch_1 = {
@@ -160,6 +264,18 @@ preview_mission_branch_1 = {
 		limit = { can_preview_mission_of_key = { key = NED } }
 		set_country_flag = mission_branch_conquest_large
 		custom_tooltip = ned_preview_united_ned_missions
+	}
+	#NED_REL
+	if = {
+		limit = { can_preview_mission_of_key = { key = NED_REL } }
+		set_country_flag = ned_chose_catholic
+		custom_tooltip = ned_preview_catholic_missions
+	}
+	#NED_COL
+	if = {
+		limit = { can_preview_mission_of_key = { key = NED_COL } }
+		set_country_flag = mission_branch_america_usa
+		custom_tooltip = ned_preview_usa_missions
 	}
 }
 preview_mission_branch_2 = {
@@ -206,8 +322,54 @@ preview_mission_branch_2 = {
 		set_country_flag = mission_branch_conquest_small
 		custom_tooltip = ned_preview_northern_ned_missions
 	}
+	#NED_REL
+	if = {
+		limit = { can_preview_mission_of_key = { key = NED_REL } }
+		set_country_flag = ned_chose_protestant
+		custom_tooltip = ned_preview_protestant_missions
+	}
+	#NED_COL
+	if = {
+		limit = { can_preview_mission_of_key = { key = NED_COL } }
+		set_country_flag = mission_branch_america_surinam
+		custom_tooltip = ned_preview_surinam_missions
+	}
 }
-
+preview_mission_branch_3 = {
+	#TEU_PRU
+	if = {
+		limit = { can_preview_mission_of_key = { key = TEU_PRU } }
+		set_country_flag = teu_kingdom_prussia_path
+		custom_tooltip = TEU_PRU_preview_prussian_kingdom
+	}
+	#PER
+	if = {
+		limit = { can_preview_mission_of_key = { key = PER } }
+		set_country_flag = per_zoroastrian_missions
+		custom_tooltip = per_preview_zoroastrian_missions
+	}
+	#NED_REL
+	if = {
+		limit = { can_preview_mission_of_key = { key = NED_REL } }
+		set_country_flag = ned_chose_doopgsgezind
+		custom_tooltip = ned_preview_anabaptist_missions
+	}
+	#NED_COL
+	if = {
+		limit = { can_preview_mission_of_key = { key = NED_COL } }
+		set_country_flag = mission_branch_america_both
+		custom_tooltip = ned_preview_both_missions
+	}
+}
+preview_mission_branch_4 = {
+}
+preview_mission_branch_5 = {
+}
+preview_dutch_branch = {
+	clear_all_branching_flags = yes
+	preview_mission_branch_$branch$ = yes
+	hidden_effect = { swap_non_generic_missions = yes }
+}
 #
 
 set_trade_income = {

@@ -44,10 +44,6 @@
  strongest_trade_power_tt: "§Y[Root.GetName]§! is the Strongest Trade Power in a Node"
  dom_ned_trade_competition_title: "Trade Competition"
  dom_ned_trade_competition_desc: "The Dutch are not here to compete, we are here to crush the Competition. We will dominate all the trade."
- dom_ned_lands_of_picardy2_title: "Lands of Picardy"
- dom_ned_lands_of_picardy2_desc: "With the Lowlands conquered, it's time to expand our reach over Picardy as well. The region is naturally part of the Low Countries."
- dom_ned_lands_of_picardy_title: "Lands of Picardy"
- dom_ned_lands_of_picardy_desc: "With the Lowlands conquered, it's time to expand our reach over Picardy as well. The region is naturally part of the Low Countries."
  
  #Flanders/Brabant/Belgian Missions
  fla_cartography_title: "Flemish Cartography"
@@ -68,7 +64,7 @@
  dom_ned_sea_beggars_desc: "The Sea Beggars or Watergeuzen took their name from the Geuzen, a confederation of nobles who asked the lady-protector of the netherlands to grant them more religious freedoms. Instead this lead to outright conflict. The Watergeuzen operated from the Sea and privateered against the Spanish. Originally sailing from the English Harbours, they gained fame by seizing the Town of Brielle."
  
  #Conquest Missions 
- dom_ned_leo_belgicus_title: "Leo Belgicus"
+ dom_ned_leo_belgicus_title: "[Root.GetPreviewColorDOMNED]Leo Belgicus[Root.GetPreviewColorDOMNED_end]"
  dom_ned_leo_belgicus_desc: "The Lion of the Low Countries, Leo Belgicus, was a symbolic shape of all the counties and provinces of the Netherlands united as one. It is time we take this symbol to reality and take control over all the lands that rightfully belong to us."
  dom_ned_leo_belgicus_fla_brb_title: "Leo Belgicus"
  dom_ned_leo_belgicus_fla_brb_desc: "The Lion of the Low Countries, Leo Belgicus, was a symbolic shape of all the counties and provinces of the low countries united as one. It is time we take this symbol to reality and take control over all the lands that rightfully belong to us."
@@ -90,9 +86,9 @@
  dom_ned_assert_dutch_sovereignty_desc: "We cannot tolerate our wealth being siphoned off to line the pockets of some far-flung noble any longer. It is paramount that we gain full independence and the right to dictate our own future."
  dom_ned_lowlands_one_title: "Expand into Lowlands"
  dom_ned_lowlands_one_desc: "While for most the Lowlands for an obstacle as the people here are resistant to outsiders and the marshes make it dangerous to invade, this is our home. With the homeground advantage, we can take control over these lands for ourselves."
- dom_ned_lowlands_two_small_title: "Secure the North"
+ dom_ned_lowlands_two_small_title: "[Root.GetPreviewColorDOMNED]Secure the North[Root.GetPreviewColorDOMNED_end]"
  dom_ned_lowlands_two_small_desc: "By securing the North, we can invest in development of all our lands and increase the defensiveness, while not overextending ourselves too much. This should greatly help to improve our economic situation."
- dom_ned_lowlands_two_title: "Dutch Reconquest"
+ dom_ned_lowlands_two_title: "[Root.GetPreviewColorDOMNED]Dutch Reconquest[Root.GetPreviewColorDOMNED_end]"
  dom_ned_lowlands_two_desc: "Yet more of our people are controlled by foreign masters. It is our duty to seek their freedom."
  dom_ned_fixed_garrison_system_two_title: "Fixed Garrison System" #Inundation?
  dom_ned_fixed_garrison_system_two_desc: "Our homelands are not large, which means it is all the more important to defend what we do have. We must establish a strong garrison system that can protect our beloved country."
@@ -101,10 +97,14 @@
  dom_ned_fixed_garrison_system_desc: "Our homelands are not large, which means it is all the more important to defend what we do have. We must establish a strong garrison system that can protect our beloved country."
  dom_ned_fixed_garrison_system_unknown_title: "Fixed Garrison System"
  dom_ned_fixed_garrison_system_unknown_desc: "Our homelands are not large, which means it is all the more important to defend what we do have. We must establish a strong garrison system that can protect our beloved country."
- dom_ned_prevent_rampjaar_title: "Prevent Rampjaar" ##Southern Buffer Barrier Traktaat
+ dom_ned_prevent_rampjaar_title: "[Root.GetPreviewColorDOMNED]Prevent Rampjaar[Root.GetPreviewColorDOMNED_end]" ##Southern Buffer Barrier Traktaat
  dom_ned_prevent_rampjaar_desc: "Prevent Rampjaar - §RWIP§! \nWith the Dutch rejecting the Expansionist Goals of Louis XIV, the French King felt personally slighted and started moving against the Republic. He aligned with multiple nations diplomatically and declared war on the Dutch Republic together with England and the Bishopric of Münster and Cologne. This would lead to the Franco-Dutch War."
- dom_ned_barrier_treaty_title: "Barrier Treaty"
+ dom_ned_barrier_treaty_title: "[Root.GetPreviewColorDOMNED]Barrier Treaty[Root.GetPreviewColorDOMNED_end]"
  dom_ned_barrier_treaty_desc: "The Barrier Treaties were signed agreements regarding the Southern Netherlands that allowed the Dutch Republic to occupy a number of Fortresses to halt French Expansion."
+ dom_ned_lands_of_picardy2_title: "[Root.GetPreviewColorDOMNED]Lands of Picardy[Root.GetPreviewColorDOMNED_end]"
+ dom_ned_lands_of_picardy2_desc: "With the Lowlands conquered, it's time to expand our reach over Picardy as well. The region is naturally part of the Low Countries."
+ dom_ned_lands_of_picardy_title: "[Root.GetPreviewColorDOMNED]Lands of Picardy[Root.GetPreviewColorDOMNED_end]"
+ dom_ned_lands_of_picardy_desc: "With the Lowlands conquered, it's time to expand our reach over Picardy as well. The region is naturally part of the Low Countries."
  
  #Exploration Missions
  dom_ned_kaapstad_title: "Kaapstad"
@@ -112,10 +112,10 @@
  dom_ned_beaver_fur_trade_title: "Beaver Fur Trade"
  dom_ned_beaver_fur_trade_desc: "The Americas produce many lucrative goods which we would be foolish to ignore. We could perhaps engage in the beaver fur trade and seek some sort of accommodation with the natives."
  treaty_of_breda_tt: "This event allows us to choose which mission branch of American Colonization we take:"
- dom_ned_tobacco_plantations_title: "Tobacco Plantations"
+ dom_ned_tobacco_plantations_title: "[Root.GetPreviewColorDOMNED]Tobacco Plantations[Root.GetPreviewColorDOMNED_end]"
  dom_ned_tobacco_plantations_desc: "The East Coast of America form a great place to grow large fields of Tobacco."
- dom_ned_tobacco2_plantations_title: "Tobacco Plantations"
- dom_ned_tobacco2_plantations_desc: "The East Coast of America form a great place to grow large fields of Tobacco."
+ dom_ned_tobacco_plantations2_title: "[Root.GetPreviewColorDOMNED]Tobacco Plantations[Root.GetPreviewColorDOMNED_end]"
+ dom_ned_tobacco_plantations2_desc: "The East Coast of America form a great place to grow large fields of Tobacco."
  dom_ned_discover_hudson_bay_title: "Northwest Passage"
  dom_ned_discover_hudson_bay_desc: "Henry Hudson was an English Explorer hired by the Dutch to explore a northern passage to the east. If we send him west, perhaps we can make a path to the East through the artic circle."
  dom_ned_settle_suriname_title: "Settle Suriname"
@@ -125,11 +125,11 @@
  dom_ned_mission_unknown_america_2_title: "Branching Mission"
  dom_ned_mission_unknown_america_2_desc: "Branching Mission"
  ned_if_choose_america_1_tt: "Depending on our choice with how we want to colonize the Americas we will gain different missions"
- dom_ned_sugar_plantations_title: "Sugar Plantations"
+ dom_ned_sugar_plantations_title: "[Root.GetPreviewColorDOMNED]Sugar Plantations[Root.GetPreviewColorDOMNED_end]"
  dom_ned_sugar_plantations_desc: "Sugar has become a lucrative commodity in Europe. By constructing a few plantations we are sure to become very wealthy."
- dom_ned_sugar_plantations2_title: "Sugar Plantations"
+ dom_ned_sugar_plantations2_title: "[Root.GetPreviewColorDOMNED]Sugar Plantations[Root.GetPreviewColorDOMNED_end]"
  dom_ned_sugar_plantations2_desc: "Sugar has become a lucrative commodity in Europe. By constructing a few plantations we are sure to become very wealthy."
- dom_ned_expand_eastcoast_title: "Expand Eastcoast"
+ dom_ned_expand_eastcoast_title: "[Root.GetPreviewColorDOMNED]Expand Eastcoast[Root.GetPreviewColorDOMNED_end]"
  dom_ned_expand_eastcoast_desc: "The American Eastcoast is in our grasp. By expanding our holdings around New Amsterdam, we will form a strong colony."
  #dom_ned_usa_title: "United States - §RWIP§!"
  #dom_ned_usa_desc: "United States - §RWIP§!"
@@ -228,31 +228,34 @@
  dom_ned_mission_unknown2_title: "Branching Mission"
  dom_ned_mission_unknown2_desc: "Branching"
 
- dom_ned_hagenpreek_title: "Hagenpreek"
+ dom_ned_hagenpreek_title: "[Root.GetPreviewColorDOMNED]Hagenpreek[Root.GetPreviewColorDOMNED_end]"
  dom_ned_hagenpreek_desc: "The Hagenpreek were a practice of Preaching in a field in the beginning of the Reformation. These sermons will be a great way to propagate our faith to the people."
- dom_ned_beeldenstorm_title: "Beeldenstorm"
+ dom_ned_beeldenstorm_title: "[Root.GetPreviewColorDOMNED]Beeldenstorm[Root.GetPreviewColorDOMNED_end]"
  dom_ned_beeldenstorm_desc: "It is time to undo ourselves of the lavish iconography of the catholics. We must burn and destroy these to be true believers."
- ned_religious_unity_2_title: "Religious Unity"
+ ned_religious_unity_2_title: "[Root.GetPreviewColorDOMNED]Religious Unity[Root.GetPreviewColorDOMNED_end]"
  ned_religious_unity_2_desc: "The time has come to find unity once more. These Religious struggles must end."
  
- dom_ned_anabaptists_title: "The Anabaptists"
+ dom_ned_anabaptists_title: "[Root.GetPreviewColorDOMNED]The Anabaptists[Root.GetPreviewColorDOMNED_end]"
  dom_ned_anabaptists_desc: "The Anabaptists were"
- dom_ned_munster_title: "The City of Münster"
+ dom_ned_munster_title: "[Root.GetPreviewColorDOMNED]The City of Münster[Root.GetPreviewColorDOMNED_end]"
  dom_ned_munster_desc: "With the Peasant War in full swing, we can now act and spread the ideals of our belief. The City of Münster lies in front of us, if we are to take control of it, we can create the foundations of a Religious Empire."
- dom_ned_war_against_the_world_title: "War against the World"
+ dom_ned_war_against_the_world_title: "[Root.GetPreviewColorDOMNED]War against the World[Root.GetPreviewColorDOMNED_end]"
  dom_ned_war_against_the_world_desc: "The sinners must all bow down to our new Religious Empire. New Jerusalem shall be the foundation of our new empire and from there, we will take control of the World."
- dom_ned_menno_simons_title: "Menno Simons"
+ dom_ned_menno_simons_title: "[Root.GetPreviewColorDOMNED]Menno Simons[Root.GetPreviewColorDOMNED_end]"
  dom_ned_menno_simons_desc: "Menno Simons was a religious leader who came to believe in the Anabaptist Cause. He rejected the Violence shown in Münster, which was not scriptual and instead focused on baptism by repetance and seperation from this world."
- dom_ned_settle_the_world_title: "Settle the World"
+ dom_ned_settle_the_world_title: "[Root.GetPreviewColorDOMNED]Settle the World[Root.GetPreviewColorDOMNED_end]"
  dom_ned_settle_the_world_desc: "Many around us question our beliefs, perhaps it is time we spread out around the world and found a new place to call home, avoiding the bloodshed from the past."
  #dom_ned_anabaptists_desc: "The Anabaptists"
  #dom_ned_anabaptists_title: "The Anabaptists"
  #dom_ned_anabaptists_desc: "The Anabaptists"
  
- dom_ned_council_of_trent_title: "Council of Trent"
+ dom_ned_council_of_trent_title: "[Root.GetPreviewColorDOMNED]Council of Trent[Root.GetPreviewColorDOMNED_end]"
  dom_ned_council_of_trent_desc: "Concilium Tridentinum, held in Trent, were gatherings of the Church Leaders to discuss how to handle the Protestant Reformation. By taking a stance, we can push our political agenda on this council."
- dom_ned_strengthen_unity_title: "Strengthen Unity"
+ dom_ned_strengthen_unity_title: "[Root.GetPreviewColorDOMNED]Strengthen Unity[Root.GetPreviewColorDOMNED_end]"
  dom_ned_strengthen_unity_desc: "With all the Religion Turmoil of the last few years, we must now come together again. Will we convert everyone to the One True Faith or shall we be compassionate with our heretical citizens."
+ dom_ned_religious_unity_title: "[Root.GetPreviewColorDOMNED]Religious Unity[Root.GetPreviewColorDOMNED_end]"
+ dom_ned_religious_unity_desc: "We must take a stand against heresy. Let us declare our allegiance to the one true faith!"
+ 
  
  ####################
  #renames of vanilla#
@@ -269,8 +272,6 @@
  dom_ned_the_glorious_revolution_desc: "The British Isles have long been a source of competition for our country. Happily for us, the British have their own internal problems, and given the right opportunity we could use one of their domestic grievances to justify our own... intervention in British affairs."
  dom_ned_je_maintiendrai_title: "Je Maintiendrai"
  dom_ned_je_maintiendrai_desc: "Our successes are truly glorious, and our leadership second to none. Our people and the nations of the world need to know how truly great we are."
- dom_ned_religious_unity_title: "Religious Unity"
- dom_ned_religious_unity_desc: "We must take a stand against heresy. Let us declare our allegiance to the one true faith!"
  
  #Colonial
  dom_ned_calicut_title: "Zamorin of Calicut"
@@ -317,7 +318,7 @@
  dom_ned_afrika_desc: "Afrika"
  dom_ned_dutch_south_america_title: "Nederlands Zuid-Amerika"
  dom_ned_dutch_south_america_desc: "The continent of South America is in front of us. With our dealings in Brazil, we should now go ahead and take control over the rest of the Continent."
- dom_ned_develop_surinam_title: "Develop Suriname"
+ dom_ned_develop_surinam_title: "[Root.GetPreviewColorDOMNED]Develop Suriname[Root.GetPreviewColorDOMNED_end]"
  dom_ned_develop_surinam_title: "We should develop our holdings in Suriname."
  
 # Burgundian Missions
@@ -507,8 +508,23 @@
  
  ned_preview_united_ned_missions: "Preview the '§OUnited Netherlands§!' Mission Tree."
  ned_preview_northern_ned_missions: "Preview the '§ONorthern Netherlands§!' Mission Tree."
+ ned_preview_catholic_missions: "Preview the '§OCatholic§!' Mission Tree."
+ ned_preview_protestant_missions: "Preview the '§OProtestant§!' Mission Tree."
+ ned_preview_anabaptist_missions: "Preview the '§OAnabaptist§!' Mission Tree."
+ ned_preview_usa_missions: "Preview the '§ONew Netherlands Colony§!' Mission Tree."
+ ned_preview_surinam_missions: "Preview the '§OSurinam Colony§!' Mission Tree."
+ ned_preview_both_missions: "Preview the '§OClaim All of America§!' Mission Tree."
  
+ mission_branch_conquest_large: "United Netherlands Path"
+ mission_branch_conquest_small: "Northern Netherlands Path"
+ ned_chose_catholic: "Catholic Path"
+ ned_chose_protestant: "Protestant Path"
+ ned_chose_doopsgezind: "Anabaptist Path"
+ mission_branch_america_usa: "New Netherlands Path"
+ mission_branch_america_surinam: "Surinam Path"
+ mission_branch_america_both: "All of America Path"
  
+ ########################
  #dynamic mission strings 
  string_leuven: "Leuven"
  string_leiden: "Leiden"

@@ -201,6 +201,109 @@ defined_text = {
 }
 
 defined_text = {
+	name = GetCurrentSelectedMissionBranch
+	text = {
+		localisation_key = teu_prussian_path
+		trigger = { 
+			has_country_flag = teu_prussian_path
+			not = { has_country_flag = teu_conquest_hre_path }
+			not = { has_country_flag = teu_diplomacy_hre_path }
+			not = { has_country_flag = teu_kingdom_prussia_path }
+		}
+	}
+	text = {
+		localisation_key = teu_crusader_path
+		trigger = { has_country_flag = teu_crusader_path }
+	}
+	text = {
+		localisation_key = teu_conquest_hre_path
+		trigger = { has_country_flag = teu_conquest_hre_path }
+	}
+	text = {
+		localisation_key = teu_diplomacy_hre_path
+		trigger = { has_country_flag = teu_diplomacy_hre_path }
+	}
+	text = {
+		localisation_key = teu_kingdom_prussia_path
+		trigger = { has_country_flag = teu_kingdom_prussia_path }
+	}
+	text = {
+		localisation_key = liv_livonian_path
+		trigger = { has_country_flag = liv_livonian_path }
+	}
+	text = {
+		localisation_key = liv_crusader_path
+		trigger = { has_country_flag = liv_crusader_path }
+	}
+	text = {
+		localisation_key = BYZ_centralized
+		trigger = { has_country_flag = BYZ_centralized }
+	}
+	text = {
+		localisation_key = per_shia_missions
+		trigger = { has_country_flag = per_shia_missions }
+	}
+	text = {
+		localisation_key = BYZ_decentralized
+		trigger = { has_country_flag = BYZ_decentralized }
+	}
+	text = {
+		localisation_key = per_zoroastrian_missions
+		trigger = { has_country_flag = per_zoroastrian_missions }
+	}
+	text = {
+		localisation_key = per_sunni_missions
+		trigger = { has_country_flag = per_sunni_missions }
+	}
+	text = {
+		localisation_key = mission_branch_conquest_large
+		trigger = { has_country_flag = mission_branch_conquest_large }
+	}
+	text = {
+		localisation_key = mission_branch_conquest_small
+		trigger = { has_country_flag = mission_branch_conquest_small }
+	}
+	text = {
+		localisation_key = ned_chose_catholic
+		trigger = { has_country_flag = ned_chose_catholic }
+	}
+	text = {
+		localisation_key = ned_chose_protestant
+		trigger = { has_country_flag = ned_chose_protestant }
+	}
+	text = {
+		localisation_key = ned_chose_doopgsgezind
+		trigger = { has_country_flag = ned_chose_doopgsgezind }
+	}
+	text = {
+		localisation_key = mission_branch_america_usa
+		trigger = { has_country_flag = mission_branch_america_usa }
+	}
+	text = {
+		localisation_key = mission_branch_america_surinam
+		trigger = { has_country_flag = mission_branch_america_surinam }
+	}
+	text = {
+		localisation_key = mission_branch_america_both
+		trigger = { has_country_flag = mission_branch_america_both }
+	}
+	text = {
+		localisation_key = NO_MISSIONS_SELECTED
+	}
+}
+
+defined_text = {
+	name = GetPreviewColorDOMNED
+	text = { localisation_key = PREVIEW_COLOR trigger = { can_preview_mission_of_key = { all = yes } has_preview_mission_flag = yes } }
+	text = { localisation_key = empty_text trigger = { OR = { NOT = { can_preview_mission_of_key = { all = yes } } NOT = { has_preview_mission_flag = yes } } } }
+}
+defined_text = {
+	name = GetPreviewColorDOMNED_end
+	text = { localisation_key = COLOR_END trigger = { can_preview_mission_of_key = { all = yes } has_preview_mission_flag = yes } }
+	text = { localisation_key = empty_text trigger = { OR = { NOT = { can_preview_mission_of_key = { all = yes } } NOT = { has_preview_mission_flag = yes } } } }
+}
+
+defined_text = {
 	name = GetChurchOrBaptistName
 	
 	text = {

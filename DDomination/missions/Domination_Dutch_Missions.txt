@@ -229,7 +229,7 @@ dom_ned_reconquest_1_branching_big = {
 		}
 	}
 	
-	dom_ned_lands_of_picardy2	= {
+	dom_ned_lands_of_picardy2 = {
 		icon = mission_cannons_firing
 		required_missions = { dom_ned_leo_belgicus }
 		position = 5

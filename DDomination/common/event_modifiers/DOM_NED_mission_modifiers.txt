@@ -161,6 +161,10 @@ ned_sugar_enterprise = {
 	#reduced_stab_impacts = yes 
 }
 
+ned_tobacco_enterprise = {
+	reduced_stab_impacts = yes 
+}
+
 voc_investments_moluccas = {
 	trade_company_investment_cost = -0.1
 	center_of_trade_upgrade_cost = -0.1 
