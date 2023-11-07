@@ -195,29 +195,29 @@ has_selected_a_branch = {
 				can_preview_mission_of_key = { key = PER }
 			}
 			#Dutch Domination
-			AND = {
-				OR = {
-					has_country_flag = mission_branch_conquest_small
-					has_country_flag = mission_branch_conquest_large
-				}
-				can_preview_mission_of_key = { key = NED }
-			}
-			AND = {
-				OR = {
-					has_country_flag = ned_chose_catholic
-					has_country_flag = ned_chose_protestant
-					has_country_flag = ned_chose_doopgsgezind
-				}
-				can_preview_mission_of_key = { key = NED_REL }
-			}
-			AND = {
-				OR = {
-					has_country_flag = mission_branch_america_usa
-					has_country_flag = mission_branch_america_both
-					has_country_flag = mission_branch_america_surinam
-				}
-				can_preview_mission_of_key = { key = NED_COL }
-			}
+			#AND = {
+			#	OR = {
+			#		has_country_flag = mission_branch_conquest_small
+			#		has_country_flag = mission_branch_conquest_large
+			#	}
+			#	can_preview_mission_of_key = { key = NED }
+			#}
+			#AND = {
+			#	OR = {
+			#		has_country_flag = ned_chose_catholic
+			#		has_country_flag = ned_chose_protestant
+			#		has_country_flag = ned_chose_doopgsgezind
+			#	}
+			#	can_preview_mission_of_key = { key = NED_REL }
+			#}
+			#AND = {
+			#	OR = {
+			#		has_country_flag = mission_branch_america_usa
+			#		has_country_flag = mission_branch_america_both
+			#		has_country_flag = mission_branch_america_surinam
+			#	}
+			#	can_preview_mission_of_key = { key = NED_COL }
+			#}
 		}
 	}
 }

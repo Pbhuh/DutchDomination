@@ -143,18 +143,18 @@ select_current_branch = {
 		limit = { can_preview_mission_of_key = { key = PER } }
 		select_current_missions = { key = PER }
 	}
-	if = {
-		limit = { can_preview_mission_of_key = { key = NED } }
-		select_current_missions = { key = NED }
-	}
-	if = {
-		limit = { can_preview_mission_of_key = { key = NED_REL } }
-		select_current_missions = { key = NED_REL }
-	}
-	if = {
-		limit = { can_preview_mission_of_key = { key = NED_COL } }
-		select_current_missions = { key = NED_COL }
-	}
+	#if = {
+	#	limit = { can_preview_mission_of_key = { key = NED } }
+	#	select_current_missions = { key = NED }
+	#}
+	#if = {
+	#	limit = { can_preview_mission_of_key = { key = NED_REL } }
+	#	select_current_missions = { key = NED_REL }
+	#}
+	#if = {
+	#	limit = { can_preview_mission_of_key = { key = NED_COL } }
+	#	select_current_missions = { key = NED_COL }
+	#}
 }
 
 select_dutch_branch = {
