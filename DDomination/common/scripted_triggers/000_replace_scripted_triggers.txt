@@ -149,75 +149,16 @@ can_preview_missions = {
 	}
 }
 
+#simplified
 has_selected_a_branch = {
 	custom_trigger_tooltip = {
 		tooltip = has_selected_a_branch_tt
 		OR = {
-			#Origins
-			#Lions of the North
-			AND = {
-				OR = {
-					has_country_flag = teu_prussian_path
-					has_country_flag = teu_crusader_path
-				}
-				can_preview_mission_of_key = { key = TEU }
-			}
-			AND = {
-				OR = {
-					has_country_flag = teu_conquest_hre_path
-					has_country_flag = teu_diplomacy_hre_path
-					has_country_flag = teu_kingdom_prussia_path
-				}
-				can_preview_mission_of_key = { key = TEU_PRU }
-			}
-			AND = {
-				OR = {
-					has_country_flag = liv_livonian_path
-					has_country_flag = liv_crusader_path
-				}
-				can_preview_mission_of_key = { key = LIV }
-			}
-			#Domination
-			#King of Kings
-			AND = {
-				OR = {
-					has_country_flag = BYZ_decentralized
-					has_country_flag = BYZ_centralized
-				}
-				can_preview_mission_of_key = { key = BYZ }
-			}
-			AND = {
-				OR = {
-					has_country_flag = per_shia_missions
-					has_country_flag = per_sunni_missions
-					has_country_flag = per_zoroastrian_missions
-				}
-				can_preview_mission_of_key = { key = PER }
-			}
-			#Dutch Domination
-			AND = {
-				OR = {
-					has_country_flag = mission_branch_conquest_small
-					has_country_flag = mission_branch_conquest_large
-				}
-				can_preview_mission_of_key = { key = NED }
-			}
-			AND = {
-				OR = {
-					has_country_flag = ned_chose_catholic
-					has_country_flag = ned_chose_protestant
-					has_country_flag = ned_chose_doopgsgezind
-				}
-				can_preview_mission_of_key = { key = NED_REL }
-			}
-			AND = {
-				OR = {
-					has_country_flag = mission_branch_america_usa
-					has_country_flag = mission_branch_america_both
-					has_country_flag = mission_branch_america_surinam
-				}
-				can_preview_mission_of_key = { key = NED_COL }
-			}
+			currently_selected_branch_1 = yes
+			currently_selected_branch_2 = yes
+			currently_selected_branch_3 = yes
+			currently_selected_branch_4 = yes
+			currently_selected_branch_5 = yes
 		}
 	}
 }
