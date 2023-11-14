@@ -319,7 +319,7 @@
  dom_ned_dutch_south_america_title: "Nederlands Zuid-Amerika"
  dom_ned_dutch_south_america_desc: "The continent of South America is in front of us. With our dealings in Brazil, we should now go ahead and take control over the rest of the Continent."
  dom_ned_develop_surinam_title: "[Root.GetPreviewColorDOMNED]Develop Suriname[Root.GetPreviewColorDOMNED_end]"
- dom_ned_develop_surinam_title: "We should develop our holdings in Suriname."
+ dom_ned_develop_surinam_desc: "We should develop our holdings in Suriname."
  
 # Burgundian Missions
  dom_bur_nevers_title: "Integrate Nevers" #copied from bur_nevers
