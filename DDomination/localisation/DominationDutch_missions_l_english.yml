@@ -256,6 +256,13 @@
  dom_ned_religious_unity_title: "[Root.GetPreviewColorDOMNED]Religious Unity[Root.GetPreviewColorDOMNED_end]"
  dom_ned_religious_unity_desc: "We must take a stand against heresy. Let us declare our allegiance to the one true faith!"
  
+ ned_cat_branch_conciliatory_tt: "If we take a more conciliatory stance, we will be able to reach a hand out to our heretic brethren."
+ ned_cat_branch_conciliatory_effect_tt: "We will gain new tools to convert the heretics on one hand and tolerate others, reducing the unrest in our nation."
+ ned_cat_branch_harsh_tt: "Alternatively, by taking a harsh stance, we will instil fear into the heretics and avoid the spread of it."
+ ned_cat_branch_harsh_effect_tt: "We will gain the vigor needed to crush the heretics."
+ 
+ ned_catholic_concil_stance_tt: "If we chose a Conciliatory Stance in the Council of Trent, we will gain the following reward:"
+ ned_catholic_harsh_stance_tt: "If we chose a Harsh Stance in the Council of Trent, we will instead gain:"
  
  ####################
  #renames of vanilla#

@@ -272,3 +272,15 @@ malacca_voc_boost_mod = {
 	naval_morale = 0.1 
 	is_voc_indiamen_modifier = yes 
 }
+
+conciliatory_trent_mod = {
+	religious_unity = 0.10
+	tolerance_heretic = 1 
+	relation_with_heretics = 10
+}
+
+harsh_trent_mod = {
+	tolerance_heretic = -1 
+	warscore_cost_vs_other_religion = -0.10
+	manpower_in_true_faith_provinces= 0.10 
+}

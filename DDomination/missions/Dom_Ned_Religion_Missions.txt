@@ -11,7 +11,7 @@ dom_ned_religious_slot_5 = {
 	ai = yes
 	potential = {
 		all_low_countries_tags = yes
-		NOT = { tag = LIE }
+		NOT = { tag = LIE tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -56,7 +56,7 @@ dom_ned_religious_slot_5_branch_unknown = {
 	ai = yes
 	potential = {
 		all_low_countries_tags = yes
-		NOT = { tag = LIE }
+		NOT = { tag = LIE tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		NOT = { has_country_flag = ned_chose_catholic }
@@ -118,7 +118,7 @@ dom_ned_religious_slot_5_branch_protestant = {
 	ai = yes
 	potential = {
 		all_low_countries_tags = yes
-		NOT = { tag = LIE }
+		NOT = { tag = LIE tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_protestant
@@ -273,7 +273,7 @@ dom_ned_religious_slot_5_branch_catholic = {
 	ai = yes
 	potential = {
 		all_low_countries_tags = yes
-		NOT = { tag = LIE }
+		NOT = { tag = LIE tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_catholic
@@ -294,29 +294,82 @@ dom_ned_religious_slot_5_branch_catholic = {
 		}
 		
 		effect = {
-			
-		}
-	}
-
-	dom_ned_strengthen_unity = { #placeholder
-		icon = catholic_volunteers  #icon broke
-		required_missions = { dom_ned_council_of_trent } 
-		position = 3
-		trigger = {
-			not_in_mission_preview_mode = { key = NED_REL }
-			religious_unity = 0.90
-		}
-		effect = { 
-			#either country_id or based on trigger completion
-			country_event = {
-				id = dutch_domination.3
+			#friendship
+			custom_tooltip = ned_cat_branch_conciliatory_tt
+			if = {
+				limit = {
+					council_position = concilatory
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_country_modifier = {
+					name = concilatory_trent_mod
+					duration = 3650
+				}
+			}
+			custom_tooltip = ned_cat_branch_conciliatory_effect_tt
+			#enemies
+			custom_tooltip = ned_cat_branch_harsh_tt
+			if = {
+				limit = {
+					council_position = harsh
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}			
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			custom_tooltip = ned_cat_branch_harsh_effect_tt
+			tooltip = {
+				add_country_modifier = {
+					name = harsh_trent_mod
+					duration = 3650
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						council_position = concilatory
+					}
+					add_country_modifier = {
+						name = concilatory_trent_mod
+						duration = 3650
+					}
+				}
+				if = {
+					limit = {
+						council_position = harsh
+					}
+					add_country_modifier = {
+						name = harsh_trent_mod
+						duration = 3650
+					}
+				}
 			}
 		}
 	}
+
+	#dom_ned_strengthen_unity = { #placeholder
+	#	icon = catholic_volunteers  #icon broke
+	#	required_missions = { dom_ned_council_of_trent } 
+	#	position = 3
+	#	trigger = {
+	#		not_in_mission_preview_mode = { key = NED_REL }
+	#		religious_unity = 0.90
+	#	}
+	#	effect = { 
+	#		#either country_id or based on trigger completion
+	#		country_event = {
+	#			id = dutch_domination.3
+	#		}
+	#		#get rid of event
+	#		#reduce chance of disaster
+	#	}
+	#}
 	
 	dom_ned_religious_unity = {
 		icon = mission_hands_praying
-		required_missions = { dom_ned_strengthen_unity }
+		required_missions = { dom_ned_council_of_trent }
 		position = 4
 		
 		trigger = {
@@ -339,34 +392,64 @@ dom_ned_religious_slot_5_branch_catholic = {
 			}
 		}
 		
-		effect = {			
-			custom_tooltip = ned_choose_persecution_tt
-			tooltip = {				
-					add_adm_power = 100
-					add_country_modifier = {
-						name = ned_religious_persecution
-						duration = 7300
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = ned_chose_tolerance
+						has_country_flag = ned_chose_persecution
 					}
-			}
-			custom_tooltip = pol_alternatively_tt
-			tooltip = {				
+				}
+				custom_tooltip = ned_catholic_concil_stance_tt
+				tooltip = {
 					add_stability = 1
 					add_country_modifier = {
-						name = ned_religious_tolerance
-						duration = 7300
+						name = conciliatory_trent_mod
+						duration = -1
 					}
-			}
-			hidden_effect = {
-				if = {
-					limit = { has_country_flag = ned_chose_persecution }
+				}
+				custom_tooltip = ned_catholic_harsh_stance_tt
+				tooltip = {				
 					add_adm_power = 100
 					add_country_modifier = {
-						name = ned_religious_persecution
-						duration = 7300
+						name = harsh_trent_mod
+						duration = -1
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						has_country_flag = ned_chose_tolerance
+					}
+					add_stability = 1
+					add_country_modifier = {
+						name = conciliatory_trent_mod
+						duration = -1
 					}
 				}
 				if = {
+					limit = {
+						has_country_flag = ned_chose_persecution
+					}
+					add_adm_power = 100
+					add_country_modifier = {
+						name = harsh_trent_mod
+						duration = -1
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
 					limit = { has_country_flag = ned_chose_tolerance }
+					add_adm_power = 100
+					add_country_modifier = {
+						name = concilatory_trent_mod
+						duration = 3650
+					}
+				}
+				if = {
+					limit = { has_country_flag = ned_chose_persecution }
 					add_stability = 1
 					add_country_modifier = {
 						name = ned_religious_tolerance
@@ -384,7 +467,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden = {
 	ai = yes
 	potential = {
 		all_low_countries_tags = yes
-		NOT = { tag = LIE }
+		NOT = { tag = LIE tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_doopgsgezind
@@ -417,7 +500,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_unknown = {
 	ai = yes
 	potential = {
 		all_low_countries_tags = yes
-		NOT = { tag = LIE }
+		NOT = { tag = LIE tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_doopgsgezind
@@ -465,7 +548,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_conquer = {
 	ai = yes
 	potential = {
 		all_low_countries_tags = yes
-		NOT = { tag = LIE }
+		NOT = { tag = LIE tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = doopsgezind_militant
@@ -535,7 +618,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_pacifist = {
 	ai = yes
 	potential = {
 		all_low_countries_tags = yes
-		NOT = { tag = LIE }
+		NOT = { tag = LIE tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = doopsgezind_pacifist
