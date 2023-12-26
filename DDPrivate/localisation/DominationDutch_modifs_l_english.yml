@@ -100,3 +100,15 @@
  
  clerical_justice_bur_mod: "Justice against Burgundy"
  clerical_influence_bur_mod: "Influence over Burgundy"
+ 
+ maori_dutch_trade: "Maori Trade Contacts"
+ maori_subject: "Dutch Overlords"
+ southern_low_countries: "Flemish Integration"
+ 
+ argentine_silver_mines: "Argentine Silver Mines"
+ columbian_coffee: "Columbian Coffee Beans"
+ brazil_tropical_wood: "Brazilian Tropical Wood"
+ 
+ #Opinion Modifiers
+ 
+ positive_swedish_relations: "Positive Swedish Relations"

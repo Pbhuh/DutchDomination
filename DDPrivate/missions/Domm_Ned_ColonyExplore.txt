@@ -48,26 +48,26 @@ dom_ned_exploration_start_1_group = {
 				name = ned_kaapstad
 			}
 			tooltip = {
-				1177 = { add_base_tax = 2 add_base_production = 2 add_base_manpower = 2 }
+				1177 = { add_base_production = 2 add_base_manpower = 2 }
 			}
 			hidden_effect = {
 			if = {
 				limit = {
 					1177 = { country_or_non_sovereign_subject_holds = ROOT }
 				}
-				1177 = { add_base_tax = 2 add_base_production = 2 add_base_manpower = 2 }
+				1177 = { add_base_production = 2 add_base_manpower = 2 }
 			}
 			else_if = {				
 				limit = {
 					1179 = { country_or_non_sovereign_subject_holds = ROOT }
 				}
-				1179 = { add_base_tax = 1 add_base_production = 1 add_base_manpower = 1 }
+				1179 = { add_base_production = 1 add_base_manpower = 1 }
 			}
 			else_if = {				
 				limit = {
 					833 = { country_or_non_sovereign_subject_holds = ROOT }
 				}
-				833 = { add_base_tax = 1 add_base_production = 1 add_base_manpower = 1 }
+				833 = { add_base_production = 1 add_base_manpower = 1 }
 			}
 			}
 		}
@@ -94,7 +94,14 @@ dom_ned_exploration_start_1_group = {
 		}
 		
 		effect = {
-			add_treasury = 100 #diamonds?
+			if = {
+				limit = {
+					NOT = {
+						trade_company_south_africa = {
+							owned_by = ROOT
+						}
+					}
+				}
 			tooltip = {
 				random_province = {
 					limit = { trade_company_region = trade_company_south_africa }
@@ -102,17 +109,18 @@ dom_ned_exploration_start_1_group = {
 					#add_province_modifier = diamond_minds_kimberley
 				}
 			}
-			custom_tooltip = every_province_in_south_africa_gains_1_manpower
-			trade_company_south_africa = {
-				limit = { country_or_non_sovereign_subject_holds = ROOT }
-				add_base_manpower = 1
 			}
-			hidden_effect = {				
+			else = {
 				random_owned_province = {
 					limit = { trade_company_region = trade_company_south_africa }
 					change_trade_goods = gems
 					#add_province_modifier = diamond_minds_kimberley
-				}
+				}				
+			}
+			custom_tooltip = colonize_cape_tt
+			trade_company_south_africa = {
+				limit = { country_or_non_sovereign_subject_holds = ROOT }
+				add_base_manpower = 1
 			}
 		}
 	}
@@ -429,10 +437,14 @@ dom_ned_exploration_start_1_group = {
 					key = NED_FURTRADE
 				}
 			}
-			country_event_with_insight = { 
-				id = dutch_domination.19
-				insight_tooltip = treaty_of_breda_tt
+			enable_branching_mission_review = {
+				key = NED_COL
+				ai_event_id = dutch_domination.19
 			}
+			#country_event_with_insight = { 
+			#	id = 
+			#	insight_tooltip = treaty_of_breda_tt
+			#}
 		}
 	}
 }
@@ -519,6 +531,7 @@ dom_ned_exploration_start_1_usa_group = {
 		}
 		
 		trigger = { 
+			not_in_mission_preview_mode = { key = NED_COL }
 			colonial_eastern_america = {
 				type = all
 				is_city = yes
@@ -541,6 +554,7 @@ dom_ned_exploration_start_1_usa_group = {
 		#	province_id = 1975
 		#}
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_COL }
 			1500 = {
 				trade_share = {
 					country = ROOT
@@ -566,7 +580,7 @@ dom_ned_exploration_start_1_usa_group = {
 		}
 		effect = {
 			add_country_modifier = {
-				name = ned_sugar_enterprise
+				name = ned_tobacco_enterprise
 				duration = -1
 			}
 		}
@@ -589,7 +603,7 @@ dom_ned_exploration_start_1_surinam_group = {
 	has_country_shield = yes
 	
 	dom_ned_develop_surinam = {
-		icon = mission_rb_conquer_wales
+		icon = mission_hills_of_gondwana
 		required_missions = { dom_ned_beaver_fur_trade dom_ned_settle_suriname } 
 		#position = 14
 		
@@ -622,6 +636,7 @@ dom_ned_exploration_start_1_surinam_group = {
 		}
 		
 		trigger = { 
+			not_in_mission_preview_mode = { key = NED_COL }
 			suriname_area = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
@@ -661,6 +676,7 @@ dom_ned_exploration_start_1_surinam_group = {
 		#	province_id = 1975
 		#}
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_COL }
 			colonial_eastern_america = {
 				type = all
 				is_city = yes
@@ -724,6 +740,7 @@ dom_ned_exploration_start_1_usa_surinam_group = {
 		#	province_id = 1975
 		#}
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_COL }
 			1516 = {
 				trade_share = {
 					country = ROOT
@@ -765,6 +782,7 @@ dom_ned_exploration_start_1_usa_surinam_group = {
 		#	province_id = 1975
 		#}
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_COL }
 			1500 = {
 				trade_share = {
 					country = ROOT
@@ -790,7 +808,7 @@ dom_ned_exploration_start_1_usa_surinam_group = {
 		}
 		effect = {
 			add_country_modifier = {
-				name = ned_sugar_enterprise
+				name = ned_tobacco_enterprise
 				duration = -1
 			}
 		}
@@ -1713,6 +1731,7 @@ dom_ned_exploration_start_3_group = {
 	#			duration = 7300
 	#		}
 		effect = {
+			custom_tooltip = wic_unlock_estate_agenda
 			add_country_modifier = {
 					name = ned_west_indies_charter
 					duration = 7300
@@ -1732,6 +1751,8 @@ dom_ned_exploration_start_3_group = {
 		required_missions = { dom_ned_charter_the_wic }
 		#position = 13
 		#completed_by = 1623.6.3
+		
+		#flavor_hol.8
 		
 		provinces_to_highlight = {
 			OR = {
@@ -1905,6 +1926,10 @@ dom_ned_exploration_start_4_group = {
 			}
 		}
 		effect = {
+			add_country_modifier = {
+				name = malacca_voc_boost_mod
+				duration = -1
+			}
 			malacca_area = { #placeholder
 				add_base_production = 1
 			}

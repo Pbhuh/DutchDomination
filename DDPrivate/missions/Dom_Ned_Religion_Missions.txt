@@ -3,16 +3,15 @@
 
 #Real religious stuff
 
+#synod of dort flavor_hol.2
+
 dom_ned_religious_slot_5 = {
 	slot = 5
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			dutch_minor_tags = yes
-			tag = HAI
-			tag = LUX
-		}
+		all_low_countries_tags = yes
+		NOT = { tag = LIE }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -28,9 +27,10 @@ dom_ned_religious_slot_5 = {
 			reform_desire = 0.9
 		}
 		
-		effect = {
-			country_event = {
-				id = dutch_domination.2
+		effect = {		
+			enable_branching_mission_review = {
+				key = NED_REL
+				ai_event_id = dutch_domination.2
 			}
 			if = {
 				limit = {
@@ -55,11 +55,8 @@ dom_ned_religious_slot_5_branch_unknown = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			dutch_minor_tags = yes
-			tag = HAI
-			tag = LUX
-		}
+		all_low_countries_tags = yes
+		NOT = { tag = LIE }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		NOT = { has_country_flag = ned_chose_catholic }
@@ -120,11 +117,8 @@ dom_ned_religious_slot_5_branch_protestant = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			dutch_minor_tags = yes
-			tag = HAI
-			tag = LUX
-		}
+		all_low_countries_tags = yes
+		NOT = { tag = LIE }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_protestant
@@ -137,6 +131,7 @@ dom_ned_religious_slot_5_branch_protestant = {
 		required_missions = { dom_ned_erasmus_starter } 
 		position = 2
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_REL }
 			#num_of_owned_provinces_with religion = protestant religion = hussite religion = reformed
 			OR = {
 				num_of_religion = {
@@ -170,6 +165,7 @@ dom_ned_religious_slot_5_branch_protestant = {
 		required_missions = { dom_ned_hagenpreek } 
 		position = 3
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_REL }
 			OR = {
 				any_owned_province = {
 					has_rebel_faction = religious_rebels
@@ -206,6 +202,7 @@ dom_ned_religious_slot_5_branch_protestant = {
 		position = 4
 		
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_REL }
 			if = { 
 				limit = {
 					has_country_flag = ned_chose_persecution					
@@ -275,11 +272,8 @@ dom_ned_religious_slot_5_branch_catholic = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			dutch_minor_tags = yes
-			tag = HAI
-			tag = LUX
-		}
+		all_low_countries_tags = yes
+		NOT = { tag = LIE }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_catholic
@@ -292,6 +286,7 @@ dom_ned_religious_slot_5_branch_catholic = {
 		position = 2
 		
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_REL }
 			OR = {
 				 council_position = concilatory
 				 council_position = harsh
@@ -308,6 +303,7 @@ dom_ned_religious_slot_5_branch_catholic = {
 		required_missions = { dom_ned_council_of_trent } 
 		position = 3
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_REL }
 			religious_unity = 0.90
 		}
 		effect = { 
@@ -324,6 +320,7 @@ dom_ned_religious_slot_5_branch_catholic = {
 		position = 4
 		
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_REL }
 			if = { 
 				limit = {
 					has_country_flag = ned_chose_persecution					
@@ -386,11 +383,8 @@ dom_ned_religious_slot_5_branch_doopsgezinden = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			dutch_minor_tags = yes
-			tag = HAI
-			tag = LUX
-		}
+		all_low_countries_tags = yes
+		NOT = { tag = LIE }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_doopgsgezind
@@ -422,11 +416,8 @@ dom_ned_religious_slot_5_branch_doopsgezinden_unknown = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			dutch_minor_tags = yes
-			tag = HAI
-			tag = LUX
-		}
+		all_low_countries_tags = yes
+		NOT = { tag = LIE }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_doopgsgezind
@@ -473,11 +464,8 @@ dom_ned_religious_slot_5_branch_doopsgezinden_conquer = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			dutch_minor_tags = yes
-			tag = HAI
-			tag = LUX
-		}
+		all_low_countries_tags = yes
+		NOT = { tag = LIE }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = doopsgezind_militant
@@ -494,6 +482,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_conquer = {
 		}
 		
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_REL }
 			86 = {
 				controlled_by = ROOT
 			}
@@ -529,6 +518,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_conquer = {
 		position = 4
 		
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_REL }
 			army_size = 100
 			religious_unity = 0.95
 		}
@@ -544,11 +534,8 @@ dom_ned_religious_slot_5_branch_doopsgezinden_pacifist = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			dutch_minor_tags = yes
-			tag = HAI
-			tag = LUX
-		}
+		all_low_countries_tags = yes
+		NOT = { tag = LIE }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = doopsgezind_pacifist
@@ -565,6 +552,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_pacifist = {
 		}
 		
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_REL }
 			OR = {
 				owns_or_non_sovereign_subject_of = 86
 				86 = {
@@ -590,6 +578,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_pacifist = {
 		position = 4
 		
 		trigger = {
+			not_in_mission_preview_mode = { key = NED_REL }
 			any_trade_node = {
 				NOT = { 
 					home_trade_node = {

@@ -139,6 +139,8 @@ guelders_wars = {
 		random_events = { 
 			120 = 0
 			#1 = dom_guelders.3 #Conflict flares up
+			#Duke of Gelre Dies (Charles II dies, successor William Duke of Julich-Cleves-Berg
+			#grant gelren independence and seek alliances with France and Denmark
 		}
 	}
 }

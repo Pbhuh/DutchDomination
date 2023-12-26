@@ -393,6 +393,9 @@ country_event = {
 		NOT = {
 			has_country_flag = dutch_dom5_happened
 		}
+		any_owned_province = {
+			region = low_countries_region
+		}
 	}
 	
 	mean_time_to_happen = {
@@ -931,7 +934,7 @@ country_event = {
 	}
 }
 
-country_event = {
+country_event = { #clear groot_desseyn
 	id = dutch_domination.10
 	title = dutch_domination.10.t
 	desc = dutch_domination.10.d
@@ -1094,97 +1097,124 @@ country_event = { #The Burgundians Missions
 	desc = "dutch_domination.13.desc"
 	picture = COURT_eventPicture
 	
-	is_triggered_only = yes
-	hidden = yes
+	#is_triggered_only = yes
 	#major = yes
 	#major_trigger = {
 	#	is_neighbor_of = BUR
 	#}
+	#hidden = yes
+	fire_only_once = yes
 	
 	trigger = {
-		
+		ai = yes
+		all_low_countries_tags = yes
+		is_subject_of = BUR
+		NOT = {
+			is_year = 1446
+		}
 	}
 	
-	immediate = {
-		if = {
-			limit = {
-				NOT = {
-					is_subject_of = BUR
-				}
-			}
-			if = {
-				limit = {
-					has_country_flag = friends_with_burgundy
-				}
-				set_country_flag = ned_join_burgundy
-				BUR = { 
-					country_event = { 
-						id = dutch_domination.14
-						days = 30
-						random = 15
-					}
-				}
-				if = {
-					limit = {
-						OR = {
-							tag = GEL
-							tag = UTR
-							tag = LIE
-						}
-					}
-					set_country_flag = mission_branch_bur_friend
-					custom_tooltip = pol_impact_future_missions_tt
-					swap_non_generic_missions = yes
-				}
-				if = {
-					limit = { OR = { tag = FLA tag = HOL tag = BRB tag = LUX } }
-					swap_non_generic_missions = yes
-				}
-			}
-			else = {
-				#set_country_flag = ned_reject_burgundy
-				if = {
-					limit = {
-						OR = {
-							tag = GEL
-							tag = UTR
-							tag = LIE
-						}
-					}
-					set_country_flag = mission_branch_bur_foe
-					custom_tooltip = pol_impact_future_missions_tt
-					swap_non_generic_missions = yes
-				}
-				if = {
-					limit = { OR = { tag = FLA tag = HOL tag = BRB tag = LUX } }
-					swap_non_generic_missions = yes
-				}
-			}
-		}
-		else = {
-			if = {
-				limit = {
-					has_country_flag = friends_with_burgundy
-				}
-				set_country_flag = ned_join_burgundy
-				custom_tooltip = pol_impact_future_missions_tt
-				swap_non_generic_missions = yes
-			}
-			else = {
-				set_country_flag = ned_reject_burgundy
-				custom_tooltip = pol_impact_future_missions_tt
-				swap_non_generic_missions = yes
-				add_country_modifier = {
-					name = ned_wish_for_liberty
-					duration = 9125
-				}
-			}
-		}
+	mean_time_to_happen = {
+		days = 1
 	}
 	
 	option = {
 		name = "dutch_domination.13.a" # Enact
-		#ai skip
+		trigger = { 
+			NOT = {
+				is_subject_of = BUR
+			}
+		}
+		#ai_chance = { 
+		#	factor = 1
+		#	modifier = {
+		#		factor = 0.01
+		#		OR = {
+		#			tag = FRI
+		#			tag = EFR
+		#		}
+		#	}
+		#}
+		BUR = { 
+			country_event = { 
+				id = dutch_domination.14
+				days = 30
+				random = 15
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+				tag = GEL
+				tag = UTR
+				}
+			}
+			set_country_flag = mission_branch_bur_friend
+			custom_tooltip = pol_impact_future_missions_tt
+			complete_mission = dom_ned_the_burgundians
+			swap_non_generic_missions = yes
+		}
+		if = {
+			limit = { OR = { tag = FLA tag = HOL tag = BRB } }
+			set_country_flag = ned_join_burgundy
+			complete_mission = dom_ned_the_burgundians
+			swap_non_generic_missions = yes
+		}
+	}
+	option = {
+		name = "dutch_domination.13.b" # Refuse to enact
+		trigger = { 
+			NOT = {
+				is_subject_of = BUR
+			}
+		}
+		ai_chance = { 
+			factor = 1 
+		}
+		set_country_flag = ned_reject_burgundy
+		if = {
+			limit = {
+				OR = {
+				tag = GEL
+				tag = UTR
+				}
+			}
+			set_country_flag = mission_branch_bur_foe
+			custom_tooltip = pol_impact_future_missions_tt
+			complete_mission = dom_ned_the_burgundians
+			swap_non_generic_missions = yes
+		}
+		if = {
+			limit = { OR = { tag = FLA tag = HOL tag = BRB } }
+			complete_mission = dom_ned_the_burgundians
+			swap_non_generic_missions = yes
+		}
+	}
+	option = {
+		name = "dutch_domination.13.c" #join
+		trigger = {
+			is_subject_of = BUR
+		}
+		ai_chance = { factor = 1 }
+		set_country_flag = ned_join_burgundy
+		complete_mission = dom_ned_the_burgundians
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes
+	}
+	option = {
+		name = "dutch_domination.13.d" #Seek liberty
+		trigger = {
+			is_subject_of = BUR
+		}
+		ai_chance = { factor = 1 }
+		set_country_flag = ned_reject_burgundy
+		complete_mission = dom_ned_the_burgundians
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes
+		add_country_modifier = {
+			name = ned_wish_for_liberty
+			duration = 9125
+		}
 	}
 }
 
@@ -1297,6 +1327,92 @@ country_event = { #create guarantees
 			}
 		}		
 	}
+}
+
+# Dutch state joins the Netherlands
+country_event = {
+	id = dutch_domination.15
+	title = "dutch_domination.15.t"
+	desc = "dutch_domination.15.desc"
+	picture = DIPLOMACY_eventPicture
+	
+	major = yes
+	
+	trigger = {
+		ai = yes
+		was_player = no
+		NOT = { tag = NED }
+		NED = {
+			exists = yes
+			OR = {
+				AND = {
+					ai = yes
+					was_player = no
+				}
+				has_country_flag = swapped_to_dutch_republic
+			}
+			NOT = { truce_with = ROOT }
+			is_subject = no
+		}
+		OR = {
+			is_subject_of = BUR
+			is_subject_of = SPA
+			is_subject_of = HAB
+		}
+		has_opinion_modifier = {
+			who = NED
+			modifier = united_low_countries_front
+		}
+		NOT = { num_of_cities = 5 }
+		any_owned_province = {
+			region = low_countries_region
+		}
+		OR = {
+			primary_culture = dutch
+			primary_culture = flemish
+			primary_culture = frisian
+		}
+		NOT = {
+			has_country_flag = state_joined_netherlands
+		}
+	}
+	
+	mean_time_to_happen = {
+		months = 12
+	}
+	
+	option = {
+		name = "dutch_domination.15.a"
+		ai_chance = { 
+			factor = 1 
+			modifier = {
+				factor = 10
+				has_opinion = {
+					who = NED
+					value = 50
+				}
+			}
+		}
+		NED = {
+			country_event = { id = flavor_bur.17 days = 1 }
+		}
+		set_country_flag = state_joined_netherlands
+	}
+	
+	option = {
+		name = "dutch_domination.15.b"
+		ai_chance = { 
+			factor = 1 
+			modifier = {
+				factor = 10
+				has_opinion = {
+					who = NED
+					value = -50
+				}
+			}
+		}
+	}
+	
 }
 
 country_event = { #Bur election
@@ -2266,6 +2382,53 @@ country_event = { #conquest flanders missions selection
 	}
 }
 
+country_event = { #Free State Congo / Belgian Congo
+	id = dutch_domination.31
+	title = "dutch_domination.31.t"
+	desc = "dutch_domination.31.desc"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		OR = {
+			walloon_tags = yes
+			AND = {
+				tag = BEL
+				NOT_was_flemish_tag = yes				
+			}
+		}
+	}
+		
+	option = {
+		name = "dutch_domination.31.a" #
+		ai_chance = { 
+			factor = 1
+		}
+		set_country_flag = mission_branch_free_congo
+		swap_non_generic_missions = yes
+		tooltip = {
+			CNG = { override_country_name = FREE_STATE_CONGO }
+			create_union = CNG
+		}
+	}
+	option = {
+		name = "dutch_domination.31.b" #
+		ai_chance = { 
+			factor = 1
+		}
+		set_country_flag = mission_branch_belgian_congo
+		swap_non_generic_missions = yes
+		tooltip = {
+			CNG = { override_country_name = BELGIAN_CONGO }
+			create_subject = {
+				subject_type = colony
+				subject = CNG
+			}
+		}
+	}
+}
+
 #province_event = { #
 #	id = dutch_domination.26
 #	title = "dutch_domination.25.t"
@@ -2388,6 +2551,7 @@ country_event = { #Auto cede provinces to VOC
 					trade_company_region = trade_company_east_india
 					trade_company_region = trade_company_moluccas
 				}
+				is_city = yes
 			}
 			cede_province = VOC
 		}		

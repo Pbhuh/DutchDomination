@@ -55,6 +55,11 @@ ned_statist_influences = {
 	#statists = 1
 }
 
+ned_burgher_influences = {
+	burghers_influence_modifier = 0.1 
+	burghers_loyalty_modifier = 0.1 
+}
+
 ned_orangist_influences = {
 	prestige = 0.5
 	#orangists_influence = 1 #dont know if exists
@@ -154,6 +159,10 @@ ned_sugar_enterprise = {
 	monthly_favor_modifier = 0.1 
 	unjustified_demands = -0.1
 	#reduced_stab_impacts = yes 
+}
+
+ned_tobacco_enterprise = {
+	reduced_stab_impacts = yes 
 }
 
 voc_investments_moluccas = {
@@ -256,4 +265,10 @@ zeeland_bans_slaves = {
 
 Middelburgsche_Commercie_Compagnie = {
 	production_efficiency = 0.0025
+}
+
+malacca_voc_boost_mod = {
+	naval_attrition = -0.1 
+	naval_morale = 0.1 
+	is_voc_indiamen_modifier = yes 
 }

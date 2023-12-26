@@ -235,13 +235,13 @@ dutch_monarchy = {
 	}
 
 	ruler_male = {
-		1 = GRAND_PENSIONARY
+		1 = LORD
 		2 = STADTHOLDER
 		3 = GREAT_STADTHOLDER
 	}
 
 	ruler_female = {
-		1 = GRAND_PENSIONARY_fem
+		1 = LADY
 		2 = STADTHOLDERESS
 		3 = GREAT_STADTHOLDERESS
 	}
