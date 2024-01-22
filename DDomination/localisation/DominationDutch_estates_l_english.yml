@@ -23,6 +23,12 @@
  trade_companies_privilege_slots: "Trade Companies Max Privileges"
  estate_trade_companies_ownership: "Trade Companies Land Ownership"
  
+ #Other privileges
+ estate_burghers_hoekse_kabeljauwse_twisten: "Hoekse & Kabeljauwse Twists"
+ estate_burghers_hoekse_kabeljauwse_twisten_desc: "After the last independant Count of Holland (William the IV) died, the county's succession was uncertain. Thanks to a costly spending habit of the count, the cities were owed a lot. Meanwhile the inheritance was a geopolitical struggle between powers, ultimately, his sister would inherit the county, after which she would marry the duke of bavaria."
+ estate_nobles_multi_succession_claims: "Weak Legitimacy"
+ estate_nobles_multi_succession_claims_desc: "While we rightfully purchased the Duchy of Luxemburg from the bad creditors of the House of Luxembourg. There are still claimants to the Ducal Title. We must resolve this issue at once. Else the Nobility will not respect us."
+ 
  
  #Peasantry Privileges
  estate_peasants_land_rights: "Peasant Land Rights"

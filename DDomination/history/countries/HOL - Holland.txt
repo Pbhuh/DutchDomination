@@ -30,6 +30,10 @@ capital = 4383 #Haag
 	}
 }
 
+1399.1.1 = {
+	set_estate_privilege = estate_burghers_hoekse_kabeljauwse_twisten
+}
+
 1404.1.1 = {
 	monarch = {
 		name = "Willem VI"

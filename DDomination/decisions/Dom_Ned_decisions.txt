@@ -1,5 +1,137 @@
 country_decisions = {
 	
+	establish_center_of_trade = {
+		potential = {
+			any_owned_province = {
+				has_province_modifier = growing_trade_hub
+			}
+			NOT = {
+				has_country_flag = upgraded_trade_hub_flag
+			}
+		}
+		provinces_to_highlight = {
+			has_province_modifier = growing_trade_hub
+		}
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = LOW_COUNTRIES_COT
+				NOT = {
+					calc_true_if = {
+						low_countries_region = {
+							province_has_center_of_trade_of_level = 1
+						}			
+						amount = 6
+					}
+				}
+			}
+			1269 = { # English Channel
+				trade_share = {
+					country = ROOT
+					share = 20
+				}
+			}
+		}
+	 	effect = {
+			random_owned_province = {
+				limit = {
+					has_province_modifier = growing_trade_hub
+				}
+				remove_province_modifier = growing_trade_hub 
+				center_of_trade = 1
+			}
+			set_country_flag = upgraded_trade_hub_flag
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+	
+	remove_luxemburg_claim_hab = {
+		potential = {
+			owns_or_non_sovereign_subject_of = 94
+			HAB = {
+				is_claim = 94
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 94
+		}
+		allow = {
+			treasury = 100
+			reverse_has_opinion = {
+				who = HAB
+				value = 50
+			}
+		}
+	 	effect = {
+			add_treasury = -100
+			94 = {
+				remove_claim = HAB
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+	remove_luxemburg_claim_thu = {
+		potential = {
+			owns_or_non_sovereign_subject_of = 94
+			THU = {
+				is_claim = 94
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 94
+		}
+		allow = {
+			treasury = 100
+			reverse_has_opinion = {
+				who = THU
+				value = 50
+			}
+		}
+	 	effect = {
+			add_treasury = -100
+			94 = {
+				remove_claim = THU
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+	remove_luxemburg_claim_pol = {
+		potential = {
+			owns_or_non_sovereign_subject_of = 94
+			POL = {
+				is_claim = 94
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 94
+		}
+		allow = {
+			treasury = 100
+			reverse_has_opinion = {
+				who = POL
+				value = 50
+			}
+		}
+	 	effect = {
+			add_treasury = -100
+			94 = {
+				remove_claim = POL
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+	
 	dutch_waterlinie_inundation = {
 		major = yes
 		color = { 255 152 45 }

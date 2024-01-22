@@ -305,7 +305,7 @@ dom_ned_religious_slot_5_branch_catholic = {
 			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
 				add_country_modifier = {
-					name = concilatory_trent_mod
+					name = conciliatory_trent_mod
 					duration = 3650
 				}
 			}
@@ -332,7 +332,7 @@ dom_ned_religious_slot_5_branch_catholic = {
 						council_position = concilatory
 					}
 					add_country_modifier = {
-						name = concilatory_trent_mod
+						name = conciliatory_trent_mod
 						duration = 3650
 					}
 				}
@@ -444,7 +444,7 @@ dom_ned_religious_slot_5_branch_catholic = {
 					limit = { has_country_flag = ned_chose_tolerance }
 					add_adm_power = 100
 					add_country_modifier = {
-						name = concilatory_trent_mod
+						name = conciliatory_trent_mod
 						duration = 3650
 					}
 				}

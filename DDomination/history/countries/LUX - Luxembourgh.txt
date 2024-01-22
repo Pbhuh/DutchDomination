@@ -44,8 +44,9 @@ fixed_capital = 94 # Cannot move capital away from this province & no power cost
 }
 
 1444.1.1 = {
-	add_country_modifier = { #Claims from multiple countries
-		name = dom_lux_multiple_suc_claims
-		duration = 9125 #1475 basically 25 years
-	}
+	#add_country_modifier = { #Claims from multiple countries
+	#	name = dom_lux_multiple_suc_claims
+	#	duration = 9125 #1475 basically 25 years
+	#}
+	set_estate_privilege = estate_nobles_multi_succession_claims 
 }

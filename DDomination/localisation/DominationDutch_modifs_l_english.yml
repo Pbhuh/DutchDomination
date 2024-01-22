@@ -27,7 +27,9 @@
  ned_japanese_friend: "Japanese Friendship"
  ned_5_admiralities: "Five Admiralities"
  dom_lux_multiple_suc_claims: "Multiple Succession Claims"
- holland_civil_strife: "Hoekse & Kabeljauwse Twisten"
+ #holland_civil_strife: "Hoekse & Kabeljauwse Twisten"
+ dom_gel_imperial_success: "Imperial Success"
+ rulers_of_hungary: "Rulers of Hungary"
  #
  diplo_rep_neg_1: "Negative Reputation"
  diplo_rep_neg_2: "Bad Reputation"

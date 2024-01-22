@@ -1041,7 +1041,7 @@ dom_walloon_conquest_group = {
 	
 	dom_walloon_leo_belgicus = {
 		icon = mission_leo_belgicus
-		required_missions = { dom_walloon_fortify_ardennes }
+		required_missions = { dom_walloon_fortify_ardennes dom_walloon_seize_southern_netherlands }
 		position = 5
 		
 		provinces_to_highlight = {

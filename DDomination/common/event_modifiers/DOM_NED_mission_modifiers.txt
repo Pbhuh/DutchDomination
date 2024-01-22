@@ -134,9 +134,18 @@ dom_fri_magna_frisia_mod = {
 }
 
 dom_gel_grand_dynasty = {
-	legitimacy = 0.1
 	diplomatic_reputation = 1
 	reasons_to_elect = 10
+}
+
+dom_gel_imperial_success = {
+	legitimacy = 0.1
+	yearly_absolutism = 1
+}
+
+rulers_of_hungary = {
+	diplomatic_reputation = 1
+	reasons_to_elect = 10	
 }
 
 hol_straubing_heritage_mod = {

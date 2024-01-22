@@ -53,6 +53,17 @@
  revoke_flemish_inundation_title: "Revert Flemish Inundation"
  ned_commission_art_title: "Commission Art"
  ned_commission_art_desc: "By spending some gold we can commission artists in our country to make masterpieces."
+ establish_center_of_trade_title: "Establish Center of Trade"
+ establish_center_of_trade_desc: "With our success in dominating the Channel Trade, we can make our Growing Trade Hubs grow into a true Center of Trade."
+ remove_luxemburg_claim_hab_title: "Remove Habsburg claim over Luxemburg"
+ remove_luxemburg_claim_hab_desc: "By paying off the Habsburgs, they will back off on their claim of Luxemburg"
+ remove_luxemburg_claim_thu_title: "Remove Thuringer claim over Luxemburg"
+ remove_luxemburg_claim_thu_desc: "By paying off the Thuringers, they will back off on their claim of Luxemburg"
+ remove_luxemburg_claim_pol_title: "Remove Polish claim over Luxemburg"
+ remove_luxemburg_claim_pol_desc: "By paying off the Polish, they will back off on their claim of Luxemburg"
+ 
+ LOW_COUNTRIES_COT: "No More Than 5 Centers of Trades in the Low Countries Region."
+ 
  
  dom_ned_reload_missions_update_title: "Reload Missions"
  dom_ned_reload_missions_update_desc: "After an update, there is a chance that the current missions are no longer up to date, to make sure it is up to date again, use this decision."
@@ -133,6 +144,7 @@
  
  #OTHER
  NOT_PEASANT_REPUBLIC: "Peasant Republics cannot become a Free City"
+ LUXEMBURG_SUPPORT_CLAUSE: "Luxemburg requires 75 Liberty Desire"
  
  #Estate privileges
  estate_peasants_frisian_freedom: "Frisian Freedom"
