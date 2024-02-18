@@ -6,6 +6,6 @@ tags={
 	"Balance"
 	"Events"
 }
-name="Dutch Domination"
+name="Dutch Domination PRIVATE"
 supported_version="1.36.*"
-remote_file_id="2988140196"
+remote_file_id="2967355259"
