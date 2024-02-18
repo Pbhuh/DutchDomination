@@ -12,10 +12,78 @@ dom_ned_exploration_start_1_group = {
 	}
 	has_country_shield = yes
 	
+	#dom_ned_round_the_cape = {
+	#	icon = mission_look_west
+	#	required_missions = { }
+	#	position = 8
+	#	completed_by = 1660.1.1 #random date
+	#	#completed_by = around 1592 Barentz tries to find the Northeast route
+	#	
+	#	provinces_to_highlight = {
+	#		area = spice_islands_area
+	#		has_discovered = ROOT
+	#	}
+	#	trigger = {
+	#		OR = {
+	#			1177 = { colonysize = 1 }
+	#			AND = {
+	#				has_discovered = 648
+	#				has_discovered = 649
+	#				has_discovered = 650
+	#			}
+	#			custom_trigger_tooltip = {
+	#				tooltip = round_the_cape_tt
+	#				OR = {
+	#					has_country_flag = flag_passed_the_cape
+	#					1539 = {
+	#						OR = {
+	#							light_ships_in_province = ROOT
+	#							heavy_ships_in_province = ROOT
+	#							galleys_in_province = ROOT
+	#							transports_in_province = ROOT
+	#						}
+	#					}
+	#				}
+	#			}
+	#		}
+	#	}
+	#	effect = {
+	#		if = {
+	#			limit = {
+	#				1177 = {
+	#					NOT = {
+	#						is_city = yes
+	#					}
+	#					NOT = {
+	#						is_colony = yes 
+	#					}
+	#				}
+	#			}
+	#			create_colony_mission_reward = {
+	#				province = 1177
+	#			}
+	#		}
+	#		else_if = {
+	#			limit = {
+	#				1177 = {
+	#					owned_by = ROOT
+	#					is_colony = yes
+	#				}
+	#			}
+	#			1177 = {
+	#				add_colonysize = 250
+	#			}
+	#		}
+	#		else = {
+	#			add_treasury = 250
+	#		}
+	#	}
+	#}
+	
 	dom_ned_kaapstad = {
 		icon = colonize_the_cape
-		required_missions = { dom_ned_round_the_cape }
-		position = 9
+		required_missions = { }
+		position = 8
 		completed_by = 1652.1.1
 		
 		provinces_to_highlight = {
@@ -437,7 +505,7 @@ dom_ned_exploration_start_1_group = {
 					key = NED_FURTRADE
 				}
 			}
-			enable_branching_mission_review = {
+			enable_branching_mission_review_dom_ned = {
 				key = NED_COL
 				ai_event_id = dutch_domination.19
 			}
@@ -828,79 +896,11 @@ dom_ned_exploration_start_2_group = {
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
-	
-	dom_ned_round_the_cape = {
-		icon = mission_look_west
-		required_missions = { }
-		position = 8
-		completed_by = 1660.1.1 #random date
-		#completed_by = around 1592 Barentz tries to find the Northeast route
 		
-		provinces_to_highlight = {
-			area = spice_islands_area
-			has_discovered = ROOT
-		}
-		trigger = {
-			OR = {
-				1177 = { colonysize = 1 }
-				AND = {
-					has_discovered = 648
-					has_discovered = 649
-					has_discovered = 650
-				}
-				custom_trigger_tooltip = {
-					tooltip = round_the_cape_tt
-					OR = {
-						has_country_flag = flag_passed_the_cape
-						1539 = {
-							OR = {
-								light_ships_in_province = ROOT
-								heavy_ships_in_province = ROOT
-								galleys_in_province = ROOT
-								transports_in_province = ROOT
-							}
-						}
-					}
-				}
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					1177 = {
-						NOT = {
-							is_city = yes
-						}
-						NOT = {
-							is_colony = yes 
-						}
-					}
-				}
-				create_colony_mission_reward = {
-					province = 1177
-				}
-			}
-			else_if = {
-				limit = {
-					1177 = {
-						owned_by = ROOT
-						is_colony = yes
-					}
-				}
-				1177 = {
-					add_colonysize = 250
-				}
-			}
-			else = {
-				add_treasury = 250
-			}
-		}
-	}
-	
 	dom_ned_discover_new_holland = {
 		icon = colonize_australia
 		required_missions = { dom_ned_round_the_cape }
-		#position = 7
+		position = 9
 		completed_by = 1660.1.1
 		
 		trigger = {
@@ -1487,6 +1487,88 @@ dom_ned_exploration_start_3_group = {
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
+	
+	dom_ned_pursue_east_indies = {
+		icon = mission_look_west
+		required_missions = { }
+		position = 8
+		completed_by = 1660.1.1 #random date
+		#completed_by = around 1592 Barentz tries to find the Northeast route
+		
+		provinces_to_highlight = {
+			area = spice_islands_area
+			has_discovered = ROOT
+		}
+		trigger = {
+			OR = {
+				AND = {
+					has_discovered = 648
+					has_discovered = 649
+					has_discovered = 650
+				}
+				AND = {
+					POR = {
+						OR = {
+						has_discovered = 648
+						has_discovered = 649
+						has_discovered = 650					
+						}
+					}
+					has_spy_network_in = {
+						who = POR
+						value = 25
+					}
+				}
+				if = {
+					limit = {
+						SPA = { exists = yes }
+					}
+					AND = {
+						SPA = {
+							OR = {
+							has_discovered = 648
+							has_discovered = 649
+							has_discovered = 650					
+							}
+						}
+						has_spy_network_in = {
+							who = SPA
+							value = 25
+						}
+					}
+				}
+				if = {
+					limit = {
+						CAS = { exists = yes }
+					}
+					AND = {
+						CAS = {
+							OR = {
+							has_discovered = 648
+							has_discovered = 649
+							has_discovered = 650					
+							}
+						}
+						has_spy_network_in = {
+							who = CAS
+							value = 25
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			add_prestige = 10
+			add_power_projection = { 
+				type = 10_permanent_power_projection
+				amount = 10 
+			}
+			add_country_modifier = {
+				name = ned_east_indies_pursuit
+				duration = 7300
+			}
+		}
+	}
 	
 	dom_ned_charter_the_voc = {
 		icon = mission_trade_company_region_abroad

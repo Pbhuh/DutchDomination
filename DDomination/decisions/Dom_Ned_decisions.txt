@@ -1,4 +1,20 @@
 country_decisions = {
+
+	solve_branching_missions = {
+		color = { 250 10 0 }		
+		major = yes
+		potential = {
+			NOT = {
+				has_country_flag = mission_branch_not_enabled
+			}
+		}
+	 	effect = {
+			set_country_flag = mission_branch_not_enabled
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
 	
 	establish_center_of_trade = {
 		potential = {

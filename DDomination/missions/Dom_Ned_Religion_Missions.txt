@@ -28,7 +28,7 @@ dom_ned_religious_slot_5 = {
 		}
 		
 		effect = {		
-			enable_branching_mission_review = {
+			enable_branching_mission_review_dom_ned = {
 				key = NED_REL
 				ai_event_id = dutch_domination.2
 			}

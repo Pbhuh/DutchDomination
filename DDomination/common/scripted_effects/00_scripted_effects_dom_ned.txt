@@ -45,6 +45,23 @@ select_current_missions_NED = {
 	}
 }
 
+enable_branching_mission_review_dom_ned = {
+	if = {
+		limit = { OR = { ai = yes has_country_flag = mission_branch_not_enabled } }
+		country_event = { id = $ai_event_id$ }
+	}
+	else = {
+		custom_tooltip = BYZ_unlock_branches_decision
+		hidden_effect = {
+			enable_branching_mission_review_of_batch = { key = $key$ }
+			change_variable = {
+				which = can_preview_missions_var
+				value = 1
+			}
+		}
+	}
+}
+
 select_current_missions_NED_REL = {
 	if = {
 		limit = { has_country_flag = ned_chose_catholic }
