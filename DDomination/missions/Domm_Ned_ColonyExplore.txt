@@ -144,7 +144,7 @@ dom_ned_exploration_start_1_group = {
 	dom_ned_colonize_the_cape = {
 		icon = mission_invade_island #mission_rb_take_gibraltar
 		required_missions = { dom_ned_kaapstad }
-		#position = 8
+		position = 10
 		
 		provinces_to_highlight = {
 			trade_company_region = trade_company_south_africa
@@ -899,7 +899,7 @@ dom_ned_exploration_start_2_group = {
 		
 	dom_ned_discover_new_holland = {
 		icon = colonize_australia
-		required_missions = { dom_ned_round_the_cape }
+		required_missions = { dom_ned_kaapstad }
 		position = 9
 		completed_by = 1660.1.1
 		
@@ -1492,7 +1492,7 @@ dom_ned_exploration_start_3_group = {
 		icon = mission_look_west
 		required_missions = { }
 		position = 8
-		completed_by = 1660.1.1 #random date
+		completed_by = 1600.1.1 #random date
 		#completed_by = around 1592 Barentz tries to find the Northeast route
 		
 		provinces_to_highlight = {
@@ -1518,47 +1518,55 @@ dom_ned_exploration_start_3_group = {
 						who = POR
 						value = 25
 					}
+					num_of_light_ship = 20 
 				}
 				if = {
 					limit = {
 						SPA = { exists = yes }
 					}
-					AND = {
-						SPA = {
-							OR = {
-							has_discovered = 648
-							has_discovered = 649
-							has_discovered = 650					
-							}
-						}
-						has_spy_network_in = {
-							who = SPA
-							value = 25
+					SPA = {
+						OR = {
+						has_discovered = 648
+						has_discovered = 649
+						has_discovered = 650					
 						}
 					}
+					has_spy_network_in = {
+						who = SPA
+						value = 25
+					}
+					num_of_light_ship = 20 
 				}
-				if = {
+				else_if = {
 					limit = {
 						CAS = { exists = yes }
 					}
-					AND = {
-						CAS = {
-							OR = {
-							has_discovered = 648
-							has_discovered = 649
-							has_discovered = 650					
-							}
-						}
-						has_spy_network_in = {
-							who = CAS
-							value = 25
+					CAS = {
+						OR = {
+						has_discovered = 648
+						has_discovered = 649
+						has_discovered = 650					
 						}
 					}
+					has_spy_network_in = {
+						who = CAS
+						value = 25
+					}
+					num_of_light_ship = 20                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
 				}
 			}
 		}
 		effect = {
 			add_prestige = 10
+			648 = {
+				discover_country = ROOT
+			}
+			649 = {
+				discover_country = ROOT
+			}
+			650 = {
+				discover_country = ROOT
+			}
 			add_power_projection = { 
 				type = 10_permanent_power_projection
 				amount = 10 
@@ -1572,7 +1580,7 @@ dom_ned_exploration_start_3_group = {
 	
 	dom_ned_charter_the_voc = {
 		icon = mission_trade_company_region_abroad
-		required_missions = { dom_ned_round_the_cape }
+		required_missions = { dom_ned_pursue_east_indies }
 		position = 9
 		completed_by = 1609.1.1 #first province VOC - 1602.3.20 historical date of its establishment
 		

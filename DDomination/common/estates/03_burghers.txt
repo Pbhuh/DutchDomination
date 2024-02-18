@@ -311,6 +311,11 @@ estate_burghers = {
 		estate_burghers_YEM_coffee_monopoly
 		estate_burghers_persian_rugs
 		estate_burghers_hoekse_kabeljauwse_twisten
+		
+		estate_trade_company_exploration_expedition
+		estate_trade_company_establish_the_voc_vessels
+		estate_trade_company_charter_voc
+		estate_trade_company_charter_wic
 	}
 
 	agendas = {

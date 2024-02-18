@@ -39,7 +39,7 @@ has_any_estates = {
 		tooltip = has_any_estates_tt
 		OR = {
 			has_estate = estate_peasants #new
-			has_estate = estate_trade_company #new
+			#has_estate = estate_trade_company #new
 			has_estate = estate_brahmins
 			has_estate = estate_burghers
 			has_estate = estate_church
@@ -62,7 +62,7 @@ has_any_estates = {
 any_estate_loyalty = {
 	OR = {
 		if = { limit = { has_estate = estate_peasants }			estate_loyalty = { estate = estate_peasants			loyalty = $loyalty$ } }
-		if = { limit = { has_estate = estate_trade_company }	estate_loyalty = { estate = estate_trade_company	loyalty = $loyalty$ } }
+		#if = { limit = { has_estate = estate_trade_company }	estate_loyalty = { estate = estate_trade_company	loyalty = $loyalty$ } }
 		if = { limit = { has_estate = estate_church }			estate_loyalty = { estate = estate_church			loyalty = $loyalty$ } }
 		if = { limit = { has_estate = estate_brahmins }			estate_loyalty = { estate = estate_brahmins			loyalty = $loyalty$ } }
 		if = { limit = { has_estate = estate_burghers }			estate_loyalty = { estate = estate_burghers			loyalty = $loyalty$ } }
