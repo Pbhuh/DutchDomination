@@ -297,7 +297,7 @@
  dom_ned_control_coromandel_trade_desc: "From our base in Ceylon, the bountiful markets of southern India are just a short cruise away. It would be sheer madness for us to ignore this opportunity to expand our economic reach."
  dom_ned_dutch_east_indies_title: "Dutch East Indies"
  dom_ned_pursue_east_indies_title: "Pursue the East Indies"
- dom_ned_pursue_east_indies: "With our trade competitors hauling in fancy trade goods from foreign lands, it's time we pursue them and find where they originate from."
+ dom_ned_pursue_east_indies_desc: "With our trade competitors hauling in fancy trade goods from foreign lands, it's time we pursue them and find where they originate from."
  dom_ned_dutch_east_indies_desc: "Our trade in the Indies flourishes, but the security of our commerce and our merchants is in jeopardy as long as our economic control of the region isn't matched by political control. For the continued prosperity of the region and our national interests, it is imperative that we bring as much of the Indies as we can under our control."
  dom_ned_charter_the_voc_title: "Charter the VOC"
  dom_ned_charter_the_voc_desc: "Consortiums of merchants such as the Heren XVII are keen to expand their portfolios and invest in overseas trade. If we supported the establishment of some sort of East India Company, the profits could be immense!"
@@ -329,6 +329,39 @@
  dom_ned_dutch_south_america_desc: "The continent of South America is in front of us. With our dealings in Brazil, we should now go ahead and take control over the rest of the Continent."
  dom_ned_develop_surinam_title: "[Root.GetPreviewColorDOMNED]Develop Suriname[Root.GetPreviewColorDOMNED_end]"
  dom_ned_develop_surinam_desc: "We should develop our holdings in Suriname."
+ 
+ #VOC Duplicates
+ 
+ #Colonial
+ dom_voc_calicut_title: "Zamorin of Calicut"
+ dom_voc_calicut_desc: "The Zamorin hearing about the Dutch Presence in Aceh sent messages promising them a Fort in Calicut if they would come and trade with him."
+ dom_voc_seize_ceylon_title: "Seize Ceylon"
+ dom_voc_seize_ceylon_desc: "The rich island of Ceylon is not only a lucrative source of income itself, but also a key waypoint for ships sailing further east. If we do not seize it, our enemies surely will."
+ dom_voc_found_batavia_title: "Found Batavia"
+ dom_voc_found_batavia_desc: "Our growing presence in the East Indies requires a nearby administrative center, where our merchants can be protected by our guns and our ships can safely dock."
+ dom_voc_conquer_malacca_title: "Conquer Malacca"
+ dom_voc_conquer_malacca_desc: "Malacca is an important town in the East Indies, one which we must not tolerate falling into the hands of our competitors. It must be taken!"
+ dom_voc_maluku_title: "Dutch Moluccas"
+ dom_voc_maluku_desc: "The VOC would gain a foothold in the Moluccas during the course of the Dutch-Portuguese War by allying with the Sultan of Ternate and expelling the Portuguese."
+ dom_voc_dutch_formosa_title: "Dutch Formosa"
+ dom_voc_dutch_formosa_desc: "To better intercept our competitors' trade in the Far East, and to help our own merchants trade with China and Japan, we should establish a base on the island of Formosa."
+ dom_voc_control_coromandel_trade_title: "Control Coromandel"
+ dom_voc_control_coromandel_trade_desc: "From our base in Ceylon, the bountiful markets of southern India are just a short cruise away. It would be sheer madness for us to ignore this opportunity to expand our economic reach."
+ dom_voc_dutch_east_indies_title: "Dutch East Indies"
+ dom_voc_dutch_east_indies_desc: "Our trade in the Indies flourishes, but the security of our commerce and our merchants is in jeopardy as long as our economic control of the region isn't matched by political control. For the continued prosperity of the region and our national interests, it is imperative that we bring as much of the Indies as we can under our control."
+ dom_voc_colonize_the_cape_title: "Colonize the Cape"
+ dom_voc_colonize_the_cape_desc: "With the completion of our waystation at the Cape of Good Hope, we have improved our trade dramatically, now we stand in front of a new continent, with few settlements, but enough land to exploit. It's time we take control of this land for ourselves."
+ colovoce_cape_tt: "Every each owned province:"
+ dom_voc_indonesia_cot_title: "Indonesian Trade"
+ dom_voc_indonesia_cot_desc: "The East Indies are full of spices and other lucrative goods. We must establish ourselves in the Indies and take control of as much trade as we can."
+ dom_voc_secure_dejima_title: "Secure Dejima"
+ dom_voc_secure_dejima_desc: "The island of Dejima sits in southern Japan, just outside the mercantile port town of Nagasaki. Japanese authorities are not keen on having us establishing a major presence everywhere in Japan, but if we were able to gain a foothold in Dejima, that alone would be enough for us to break into Japanese trade networks."
+ dom_voc_clove_monopoly_title: "Monopoly on Cloves"
+ dom_voc_clove_monopoly_desc: "With the control over the Clove Trade secured, we must secure a limit on other nations being able to gain access to cloves."
+ dom_voc_japanese_friendship_title: "Japanese Friendship"
+ dom_voc_japanese_friendship_desc: "With Dutch help, the Shogunate was successful against the Catholic Preachers and in doing so, they developed a friendship. A Dutchman and an Englishman would stay in Japan and overtime would be inducted into becoming Samurai."
+ japanese_triggered_mod_tt: "The Triggered Modifier: §YJapanese Friendship§! becomes available, while active we will gain the following modifier:"every_prov_cloves_tt: "§YSpices§! will now be produced in every province with §YCloves§!, except one"
+ 
  
 # Burgundian Missions
  dom_bur_nevers_title: "Integrate Nevers" #copied from bur_nevers

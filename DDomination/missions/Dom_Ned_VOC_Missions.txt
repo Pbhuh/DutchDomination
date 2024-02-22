@@ -1,0 +1,979 @@
+dom_ned_voc_1_group = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		tag = VOC
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_voc_kaapstad = {
+		icon = colonize_the_cape
+		required_missions = { }
+		position = 1
+		completed_by = 1652.1.1
+		
+		provinces_to_highlight = {
+			OR = {
+				province_id = 833
+				province_id = 1177
+				province_id = 1179
+			}
+			NOT = { owned_by = ROOT }
+			has_discovered = ROOT
+		}
+				
+		trigger = {
+			if = {
+				limit = { NOT = { 1177 = { is_city = yes } } }
+				1177 = { owned_by = ROOT is_city = yes }
+			}
+			else = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 2
+					trade_company_region = trade_company_south_africa
+					is_city = yes
+				}
+			}
+		}
+		
+		effect = {
+			add_country_modifier = {
+				duration = 7300
+				name = ned_kaapstad
+			}
+			tooltip = {
+				1177 = { add_base_production = 2 add_base_manpower = 2 }
+			}
+			hidden_effect = {
+			if = {
+				limit = {
+					1177 = { country_or_non_sovereign_subject_holds = ROOT }
+				}
+				1177 = { add_base_production = 2 add_base_manpower = 2 }
+			}
+			else_if = {				
+				limit = {
+					1179 = { country_or_non_sovereign_subject_holds = ROOT }
+				}
+				1179 = { add_base_production = 1 add_base_manpower = 1 }
+			}
+			else_if = {				
+				limit = {
+					833 = { country_or_non_sovereign_subject_holds = ROOT }
+				}
+				833 = { add_base_production = 1 add_base_manpower = 1 }
+			}
+			}
+		}
+	}
+	
+	dom_voc_colonize_the_cape = {
+		icon = mission_invade_island #mission_rb_take_gibraltar
+		required_missions = { dom_ned_kaapstad }
+		position = 2
+		
+		provinces_to_highlight = {
+			trade_company_region = trade_company_south_africa
+			NOT = { owned_by = ROOT }
+			has_discovered = ROOT
+		}
+				
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 6
+				trade_company_region = trade_company_south_africa
+				is_city = yes
+			}
+			#num of times improved
+		}
+		
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						trade_company_south_africa = {
+							owned_by = ROOT
+						}
+					}
+				}
+			tooltip = {
+				random_province = {
+					limit = { trade_company_region = trade_company_south_africa }
+					change_trade_goods = gems
+					#add_province_modifier = diamond_minds_kimberley
+				}
+			}
+			}
+			else = {
+				random_owned_province = {
+					limit = { trade_company_region = trade_company_south_africa }
+					change_trade_goods = gems
+					#add_province_modifier = diamond_minds_kimberley
+				}				
+			}
+			custom_tooltip = colonize_cape_tt
+			trade_company_south_africa = {
+				limit = { country_or_non_sovereign_subject_holds = ROOT }
+				add_base_manpower = 1
+			}
+		}
+	}
+	
+	dom_voc_secure_dejima = {
+		icon = secure_dejima
+		required_missions = { }
+		position = 4
+		
+		provinces_to_highlight = {
+			province_id = 4182
+			NOT = { owned_by = ROOT }
+			has_discovered = ROOT
+		}
+		trigger = {
+			OR = {
+				4182 = {
+					owned_by = ROOT
+				}
+				#AND = {
+				if = {
+					limit = { JAP = { exists = yes } }
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+				}
+				else = {
+					custom_trigger_tooltip = {
+						tooltip = ned_shogun_tt
+						any_country = {
+							has_reform = shogunate
+							#ROOT = { 
+							#	owes_favors = { 
+							#	who = PREV
+							#	value = 75
+							#	}
+							#}
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+						}
+					}
+				}
+			#}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						owns = 4182
+					}
+				}
+			4182 = { cede_province = root } #hizen
+			}
+			1376 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = 5475
+					power = 50
+					key = DUTCH_DEJIMA
+				}
+			}
+		}
+	}
+	
+	dom_voc_japanese_friendship = {
+		icon = mission_japanese_samurai #mission_trade_with_japan
+		required_missions = { dom_ned_secure_dejima }
+		#position = 5
+		
+		provinces_to_highlight = {
+			if = {
+				limit = { JAP = { exists = yes } }
+				owned_by = JAP
+			}
+			else_if = {
+				limit = {					
+					any_country = {
+						has_reform = shogunate
+					}
+				}
+				owner = {
+					has_reform = shogunate
+				}
+			}
+			else = {
+				region = japan_region
+			}
+			has_discovered = ROOT
+		}
+		
+		trigger = {
+			if = {
+				limit = { JAP = { exists = yes } }
+				JAP = {
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+					alliance_with = ROOT
+					trust = { 
+						who = ROOT 
+						value = 100 
+					} 
+				}
+			}
+			else_if = {
+				limit = {
+					any_country = {
+						has_reform = shogunate
+					}
+				}
+				any_country = {
+					has_reform = shogunate
+					alliance_with = ROOT
+					trust = { 
+						who = ROOT 
+						value = 100 
+					} 
+				}
+			}
+			else = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = japan_region
+					value = 25
+				}
+			}
+		}
+		
+		effect = {
+			custom_tooltip = tooltip_wip
+			custom_tooltip = japanese_triggered_mod_tt
+			tooltip = {
+			add_country_modifier = {
+				name = ned_japanese_friend
+				duration = -1
+			}
+			}
+			add_accepted_culture = japanese
+			if = {
+				limit = { JAP = { exists = yes } }
+				JAP = {
+					add_country_modifier = {
+						name = ned_japanese_dutch_friendship
+						duration = -1
+					}
+				}
+			}
+			else_if = {
+				limit = { 
+					any_country = {
+						has_reform = shogunate
+					}
+				}
+				random_country = {
+					limit = {
+						has_reform = shogunate						
+					}
+					add_country_modifier = {
+						name = ned_japanese_dutch_friendship
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+}
+
+dom_ned_voc_2_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		tag = VOC
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+		
+	dom_voc_discover_new_holland = {
+		icon = colonize_australia
+		required_missions = { }
+		position = 1
+		completed_by = 1660.1.1
+		
+		trigger = {
+			colonial_australia = {
+				has_discovered = ROOT
+			}
+		}
+		
+		effect = {
+			set_country_flag = ned_nova_hollandia_flag
+			define_explorer = {
+				name = "Abel Tasman"
+				fire = 4
+				shock = 2
+				manuever = 5
+				siege = 0
+			}
+		}
+	}
+	
+	dom_voc_oceania_exploration = {
+		icon = mission_oceania_dev_capital #mission_rb_conquer_wales
+		required_missions = { dom_ned_discover_new_holland dom_ned_charter_the_voc }
+		#position = 2
+		completed_by = 1660.1.1
+		
+		trigger = {
+			tasmania_area = { 
+				type = all
+				has_discovered = ROOT
+			}
+			te_waipounamu_area = { 
+				type = all
+				has_discovered = ROOT
+			}
+			te_ika_a_maui_waho_area = { 
+				type = all
+				has_discovered = ROOT
+			}
+			te_ika_a_maui_hauauru_area = { 
+				type = all
+				has_discovered = ROOT
+			}
+			#
+			OR = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				colonial_region = colonial_australia
+				value = 5
+				is_city = yes
+			}
+			any_ally = {
+				primary_culture = maori
+			}
+			any_subject_country = { 
+				primary_culture = maori
+			}
+			}
+		}
+		
+		effect = {
+			custom_tooltip = maori_alliance_tt
+			if = {
+				limit = {
+					any_ally = {
+						primary_culture = maori
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				random_country = {
+					limit = { 
+						primary_culture = maori
+					}
+					add_country_modifier = { 
+						name = maori_dutch_trade
+						duration = -1
+					}
+				}
+			}
+			custom_tooltip = maori_subject_tt
+			if = {
+				limit = {
+					any_subject_country = { 
+						primary_culture = maori
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				random_country = {
+					limit = { 
+						primary_culture = maori
+					}
+					add_country_modifier = { 
+						name = maori_subject
+						duration = -1
+					}
+				}
+			}
+			#hidden_effect = {				
+				if = {
+					limit = {
+						any_ally = {
+							primary_culture = maori
+						}
+					}
+					random_ally = {
+						limit = { 
+							primary_culture = maori
+						}
+						add_country_modifier = { 
+							name = maori_dutch_trade
+							duration = -1
+						}
+					}
+				}				
+				if = {
+					limit = {
+						any_subject_country = { 
+							primary_culture = maori
+						}
+					}
+					random_subject_country = {
+						limit = { 
+							primary_culture = maori
+						}
+						add_country_modifier = { 
+							name = maori_subject
+							duration = -1
+						}
+					}
+				}
+			#}
+			#new zealand
+			custom_tooltip = fra_alternatively_tt
+			if = {
+				limit = {
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						colonial_region = colonial_australia
+						value = 5
+						is_city = yes
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_mil_power = 250
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+							colonial_region = colonial_australia
+							value = 5
+							is_city = yes
+						}					
+					}
+					add_mil_power = 250
+				}
+			}
+		}
+	}
+	
+	dom_voc_dutch_formosa = {
+		icon = dutch_formosa
+		required_missions = { dom_ned_charter_the_voc }
+		#position = 8
+
+		provinces_to_highlight = {
+			area = taiwan_area
+			NOT = { owned_by = ROOT }
+			has_discovered = ROOT
+		}
+		
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ned_taiwan.tooltip
+				taiwan_area = {
+					type = all
+					owned_by = ROOT
+					is_city = yes
+				}
+			}
+		}
+		
+		effect = {
+			taiwan_area = {
+				add_province_modifier = {
+					name = "ned_zeelandia_mod"
+					duration = "-1"
+				}
+				add_base_production = 1
+				add_base_manpower = 1
+			}
+		}
+	}
+}
+
+dom_ned_voc_3_group = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		tag = VOC
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_voc_maluku = {
+		icon = mission_portuguese_malacca #placeholder
+		required_missions = { }
+		position = 1
+
+		provinces_to_highlight = {
+			area = molluca_area
+			#area = sulawesi_area
+			NOT = { owned_by = ROOT }
+			has_discovered = ROOT
+		}
+		
+		trigger = {
+			OR = {
+				AND = {
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						area = molluca_area
+						value = 3
+					}
+					molluca_area = {
+						OR = {
+							has_trade_company_investment_in_area  = {
+								investment = company_warehouse
+								investor = ROOT
+							}
+							has_trade_company_investment_in_area  = {
+								investment = company_depot
+								investor = ROOT
+							}
+							owned_by = VOC
+						}
+					}
+				}
+				AND = {
+					alliance_with = TER
+					NOT = {
+						molluca_area = {
+							country_or_non_sovereign_subject_holds = POR
+						}
+					}
+				}
+			}
+		}
+		
+		effect = {
+			add_prestige_or_monarch_power = { amount = 20 }
+			add_country_modifier = {
+				name = voc_investments_moluccas
+				duration = -1
+			}
+			custom_tooltip = clove_cb_tt
+			every_province = {
+				if = {
+					limit = {
+						trade_goods = cloves
+						OR = {
+						region = indonesia_region
+						region = moluccas_region
+						}
+					}
+					add_permanent_claim = ROOT
+				}
+			}
+			custom_tooltip = tooltip_wip
+			#custom_tooltip = country_event_burn_cloves_monopoly
+			#custom_tooltip = if_allied_with_ternate_do_x_else
+			#custom_tooltip = do_y
+		}
+	}
+	
+	dom_voc_clove_monopoly = {
+		icon = mission_mnd_maj_cloves #mission_market_place_with_asian_traders #mission_dominate_persian_gulf
+		required_missions = { dom_ned_maluku }
+		#position = 2
+
+		provinces_to_highlight = {
+			trade_goods = cloves
+			has_discovered = ROOT
+		}
+		
+		trigger = {			
+			trading_part = {
+				trade_goods = cloves
+				value = 0.90
+			}
+		}
+		
+		effect = {
+			add_prestige_or_monarch_power = { amount = 20 }
+			add_treasury = 1000
+			country_event_with_insight = {
+				id = dutch_domination.24
+				insight_tooltip = dom_ned_clove_monopoly_tt
+			}
+			tooltip = {
+				change_price = {
+					trade_goods = cloves
+					key = dutch_cloves_monopoly
+					value = 4
+					duration = -1
+				}
+			}
+			custom_tooltip = every_prov_cloves_tt
+			unlock_issue = {
+				issue = the_spice_act
+			}
+			custom_tooltip = tooltip_wip
+			#custom_tooltip = permanent_cb_on_clove_countries
+		}
+	}
+}
+
+dom_ned_voc_4_group = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		tag = VOC
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_voc_found_batavia = {
+		icon = found_batavia
+		required_missions = { }
+		position = 1
+		completed_by = 1660.1.1
+		
+		provinces_to_highlight = {
+			province_id = 630
+			NOT = { owned_by = ROOT }
+		}
+		trigger = {
+			owns_or_non_sovereign_subject_of = 630
+			#630 = {
+			#	owned_by = ROOT
+			#}
+		}
+		effect = {
+			630 = {
+				rename_capital = "Batavia"
+				add_base_tax = 2
+				add_base_production = 2
+				add_base_manpower = 2
+			}
+			malacca_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = allow_voc_indiamen_tt
+			hidden_effect = {
+			add_country_modifier = {
+				name = voc_ships_allowed
+				duration = -1
+				hidden = yes
+			}
+			}
+		}
+	}
+	
+	dom_voc_conquer_malacca = {
+		icon = conquer_malacca
+		required_missions = { dom_ned_found_batavia }
+		#position = 2
+		completed_by = 1665.1.1
+		
+		provinces_to_highlight = {
+			area = malacca_area
+			NOT = { owned_by = ROOT }
+		}
+		trigger = {
+			malacca_area = {
+				type = all
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = malacca_voc_boost_mod
+				duration = -1
+			}
+			malacca_area = { #placeholder
+				add_base_production = 1
+			}
+			taiwan_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	
+	dom_voc_indonesia_cot = {
+		icon = indonesian_trade
+		required_missions = { dom_ned_maluku dom_ned_conquer_malacca }
+		#position = 3
+		
+		provinces_to_highlight = {
+			province_id = 1361
+			has_discovered = ROOT
+		}
+		
+		trigger = { 
+			if = {
+				limit = {
+					is_subject = yes
+				}
+				OR = {
+					OVERLORD = {
+						1361 = {		# Straits of Johor
+							is_strongest_trade_power = THIS
+						}
+					}
+					1361 = {		# Straits of Johor
+						is_strongest_trade_power = ROOT
+					}
+				}
+			}
+			else = {
+				1361 = {		# Straits of Johor
+					is_strongest_trade_power = ROOT
+				}
+			}
+		}
+	
+		effect = {
+			if = {
+				limit = {
+					is_subject = yes
+				}
+				add_treasury = 200
+				OVERLORD = {
+					add_country_modifier = {
+						name = "por_johor_dominance"
+						duration = 7300
+					}
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = "por_johor_dominance"
+					duration = 7300
+				}
+			}
+		}
+	}
+	
+	dom_voc_dutch_east_indies = {
+		icon = dutch_east_indies
+		required_missions = { dom_ned_indonesia_cot }
+		#position = 4
+		
+		provinces_to_highlight = {
+			OR = {
+				trade_company_region = trade_company_moluccas
+				trade_company_region = trade_company_indonesia
+			}
+			is_sea = no
+			NOT = { owned_by = ROOT }
+			has_discovered = ROOT
+		}
+		
+		trigger = { 
+			calc_true_if = {
+				all_owned_province = {
+					OR = {
+						trade_company_region = trade_company_moluccas
+						trade_company_region = trade_company_indonesia
+					}
+				}
+				amount = 15
+			}
+		}
+	
+		effect = {
+			1357 = {
+				add_trade_modifier = {
+					who = root
+					duration = 7300
+					power = 50
+					key = DUTCH_EAST_INDIES_TRADE
+				}
+			}
+			1361 = {
+				add_trade_modifier = {
+					who = root
+					duration = 7300
+					power = 50
+					key = DUTCH_EAST_INDIES_TRADE
+				}
+			}
+		}
+	}
+}
+
+dom_ned_voc_5_group = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		tag = VOC
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_voc_calicut = {
+		icon = mission_recover_konkan_ports
+		required_missions = {  }
+		position = 1
+		completed_by = 1640.1.1
+		
+		provinces_to_highlight = {
+			if = {
+				limit = {
+					MAB = { exists = yes }
+				}
+				is_capital_of = MAB
+			}
+			else = {
+				area = malabar_area
+				NOT = { owned_by = ROOT }
+			}
+			has_discovered = ROOT
+		}
+		
+		trigger = {
+			if = {
+				limit = {
+					MAB = { exists = yes }
+				}
+				OR = {
+					MAB = {
+						has_opinion = {
+							who = ROOT 
+							value = 100
+						}
+					}
+					malabar_area = {
+						type = all
+						owned_by = ROOT
+					}
+				}
+			}
+			else = {
+				malabar_area = {
+					type = all
+					owned_by = ROOT
+				}
+			}
+		}
+		
+		effect = {
+			#add better description
+			custom_tooltip = calicut_friendship_tt
+			if = {
+				limit = {
+					MAB = {
+						has_opinion = {
+							who = ROOT 
+							value = 100
+						}
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				vassalize = MAB				
+			}
+			custom_tooltip = alternatively_tt
+			tooltip = {			
+				add_prestige_or_monarch_power = { amount = 10 }
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_opinion = {
+							who = ROOT 
+							value = 100
+						}
+					}
+					vassalize = MAB
+				}
+				else = {
+					add_prestige_or_monarch_power = { amount = 10 }
+				}
+			}
+			lanka_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	
+	dom_voc_seize_ceylon = {
+		icon = seize_ceylon
+		required_missions = { dom_ned_calicut }
+		#position = 2
+		completed_by = 1640.1.1
+		
+		provinces_to_highlight = {
+			area = lanka_area
+			NOT = { owned_by = ROOT }
+			has_discovered = ROOT
+		}
+		
+		trigger = {
+			lanka_area = {
+				type = all
+				owned_by = ROOT
+			}
+		}
+		
+		effect = {
+			#630 = {
+			#	if = {
+			#		limit = {
+			#			NOT = { is_permanent_claim = ROOT }
+			#			NOT = { is_core = ROOT }
+			#		}
+			#		add_permanent_claim = ROOT
+			#	}
+			#}
+			add_country_modifier = {
+				name = "ned_ceylon_mod"
+				duration = "9125"
+			}
+		}
+	}
+	
+	dom_voc_control_coromandel_trade = {
+		icon = control_coromandel
+		required_missions = { dom_ned_seize_ceylon }
+		#position = 3
+		completed_by = 1665.1.1 # arbitrary
+		
+		provinces_to_highlight = {
+			province_id = 1340
+			has_discovered = ROOT
+		}
+		trigger = {
+			1340 = {
+				is_strongest_trade_power = ROOT
+			}
+		}
+		effect = {
+			add_mercantilism = 2
+		}
+	}	
+}

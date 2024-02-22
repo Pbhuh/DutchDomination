@@ -765,8 +765,8 @@ country_event = {
 			every_owned_province = {
 				limit = {
 					OR = {
-					region = moluccas_region
-					region = indonesia_region
+					trade_company_region = trade_company_east_india
+					trade_company_region = trade_company_moluccas
 					}
 				}
 				add_core = VOC
@@ -801,14 +801,14 @@ country_event = {
 			}
 			country_event = { id = dutch_domination.901 days = 2 }
 		}
-		moluccas_region = {
+		trade_company_east_india = {
 			limit = {
 				NOT = { is_core = VOC }
 				NOT = { is_permanent_claim = VOC }
 			}
 			add_permanent_claim = VOC
 		}
-		indonesia_region = {
+		trade_company_moluccas = {
 			limit = {
 				NOT = { is_core = VOC }
 				NOT = { is_permanent_claim = VOC }
@@ -824,14 +824,14 @@ country_event = {
 	#We do not need such enterprise on foreign ground
 	option = {
 		name = dutch_domination.9.b
-		moluccas_region = {
+		trade_company_east_india = {
 			limit = {
 				NOT = { is_core = ROOT }
 				NOT = { is_permanent_claim = ROOT }
 			}
 			add_permanent_claim = ROOT
 		}
-		indonesia_region = {
+		trade_company_moluccas = {
 			limit = {
 				NOT = { is_core = ROOT }
 				NOT = { is_permanent_claim = ROOT }
@@ -854,8 +854,8 @@ country_event = {
 			every_owned_province = {
 				limit = {
 					OR = {
-					region = moluccas_region
-					region = indonesia_region
+					trade_company_region = trade_company_east_india
+					trade_company_region = trade_company_moluccas
 					}
 				}
 				add_core = VOC
@@ -890,14 +890,14 @@ country_event = {
 			}
 			country_event = { id = dutch_domination.901 days = 2 }
 		}
-		moluccas_region = {
+		trade_company_east_india = {
 			limit = {
 				NOT = { is_core = VOC }
 				NOT = { is_permanent_claim = VOC }
 			}
 			add_permanent_claim = VOC
 		}
-		indonesia_region = {
+		trade_company_moluccas = {
 			limit = {
 				NOT = { is_core = VOC }
 				NOT = { is_permanent_claim = VOC }
@@ -2647,6 +2647,20 @@ country_event = {
 		}
 		name = "dutch_domination.20.a" #
 		set_country_flag = dom_ned_modded_missions
+		set_country_flag = update_minors_flavor_321010
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes
+	}
+	option = { #burgundy accept
+		ai_chance = { 
+			factor = 0
+		}
+		trigger = {
+			tag = BUR
+		}
+		name = "dutch_domination.20.c" #
+		set_country_flag = dom_ned_modded_missions
+		set_country_flag = mission_branch_not_enabled
 		set_country_flag = update_minors_flavor_321010
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes

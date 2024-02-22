@@ -599,6 +599,164 @@ dom_ned_emp_burgundy_2 = {
 		}
 	}
 	
+	dom_bur_lorraine = {
+		icon = mission_conquer_50_development
+		required_missions = { }
+		position = 3
+		
+		provinces_to_highlight = {
+			area = lorraine_area
+			NOT = { owned_by = ROOT }
+		}
+		
+		trigger = {
+			OR = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 3
+					area = lorraine_area
+				}
+				AND = {
+					is_year = 1500
+					94 = {
+						owned_by = root
+						is_in_capital_area = yes
+					}
+				}
+			}
+		}
+		
+		effect = {
+			add_prestige_or_monarch_power = { amount = 10 }
+			add_country_modifier = {
+				name = "bur_diplo_mod"
+				duration = 5475
+			}
+			93 = {
+				add_permanent_claim = ROOT
+			}
+			1878 = {
+				add_permanent_claim = ROOT
+			}
+			2974 = {
+				add_permanent_claim = ROOT
+			}
+		}
+		ai_weight = {
+			factor = 500	#Natural conquest
+		}
+	}
+	
+	dom_bur_cisrhenia = {
+		icon = mission_conquer_50_development
+		required_missions = { dom_bur_lorraine }
+		position = 4
+		
+		provinces_to_highlight = {
+			OR = {
+				area = lower_rhineland_area
+				province_id = 85
+			}
+			NOT = { owned_by = ROOT }
+		}
+		
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 4
+				OR = {
+					area = lower_rhineland_area
+					province_id = 85
+				}
+			}
+		}
+		
+		effect = {
+		}
+		ai_weight = {
+			factor = 500	#Natural conquest
+		}
+	}	
+}
+
+dom_ned_emp_burgundy_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Emperor"
+	}
+	potential = {
+		OR = {
+			tag = BUR
+			tag = LOT
+			AND = {
+				tag = NED
+				was_tag = BUR
+			}
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		has_dlc = "Emperor"
+	}
+	has_country_shield = yes
+	
+	dom_ned_bur_utrecht = {
+		icon = mission_religious
+		required_missions = { dom_bur_papal_relations }
+		position = 2
+		
+		provinces_to_highlight = {
+			OR = {
+				province_id = 98
+				province_id = 4381
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		
+		trigger = {
+			OR = {
+			AND = {
+			98 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			4381 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			}
+			UTR = {
+				dynasty = ROOT
+				guaranteed_by = ROOT
+				exists = yes
+			}
+			}
+		}
+		
+		effect = {
+			if = {
+				limit = {
+					UTR = {
+						dynasty = ROOT
+					}
+				}
+				vassalize = UTR
+				add_corruption = 1
+			}
+			hidden_effect = {
+				IJS = { override_country_name = OVERSTICHT }
+			}
+			4381 = { cede_province = IJS }
+			country_event = {
+				id = dutch_domination.18
+			}
+			add_prestige_or_monarch_power = { amount = 15 }
+			add_permanent_claim = 100
+			add_permanent_claim = 4382
+			add_permanent_claim = 1931
+		}
+		ai_weight = {
+			factor = 500	#Natural conquest
+		}
+	}
+	
 	dom_bur_frisia = {
 		icon = mission_hanseatic_city
 		required_missions = { dom_ned_bur_utrecht }
@@ -635,7 +793,7 @@ dom_ned_emp_burgundy_2 = {
 			factor = 500	#Natural conquest
 		}
 	}
-		
+	
 	dom_bur_flemish_trade = {
 		icon = sources_of_trade
 		required_missions = { dom_bur_secure_the_lowlands }
@@ -730,165 +888,6 @@ dom_ned_emp_burgundy_2 = {
 				name = bur_channel_trading
 				duration = -1
 			}
-		}
-	}
-}
-
-dom_ned_emp_burgundy_3 = {
-	slot = 3
-	generic = no
-	ai = yes
-	potential_on_load = {
-		has_dlc = "Emperor"
-	}
-	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-			AND = {
-				tag = NED
-				was_tag = BUR
-			}
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-		has_dlc = "Emperor"
-	}
-	has_country_shield = yes
-	
-	dom_ned_bur_utrecht = {
-		icon = mission_religious
-		required_missions = { dom_bur_papal_relations }
-		position = 2
-		
-		provinces_to_highlight = {
-			OR = {
-				province_id = 98
-				province_id = 4381
-			}
-			NOT = { country_or_non_sovereign_subject_holds = ROOT }
-		}
-		
-		trigger = {
-			OR = {
-			AND = {
-			98 = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			4381 = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			}
-			UTR = {
-				dynasty = ROOT
-				guaranteed_by = ROOT
-				exists = yes
-			}
-			}
-		}
-		
-		effect = {
-			if = {
-				limit = {
-					UTR = {
-						dynasty = ROOT
-					}
-				}
-				vassalize = UTR
-				add_corruption = 1
-			}
-			hidden_effect = {
-				IJS = { override_country_name = OVERSTICHT }
-			}
-			4381 = { cede_province = IJS }
-			country_event = {
-				id = dutch_domination.18
-			}
-			add_prestige_or_monarch_power = { amount = 15 }
-			add_permanent_claim = 100
-			add_permanent_claim = 4382
-			add_permanent_claim = 1931
-		}
-		ai_weight = {
-			factor = 500	#Natural conquest
-		}
-	}	
-	
-	dom_bur_secure_the_lowlands = {
-		icon = mission_spanish_netherlands
-		position = 3
-		required_missions = { dom_ned_bur_duchy_of_gelre dom_ned_bur_utrecht dom_bur_unite_the_realm }
-		provinces_to_highlight = {
-			region = low_countries_region
-			OR = {
-				NOT = { owned_by = root }
-				NOT = { is_core = root }
-			}
-		}
-		trigger = {
-			OR = {
-				AND = {
-					is_year = 1650
-					NOT = { has_disaster = dutch_revolt_disaster }
-				}
-				custom_trigger_tooltip = {
-					tooltip = emp_bur_dutch_revolt_has_happened
-					has_country_flag = had_dutch_revolt
-				}
-				was_tag = NED
-				tag = NED
-			}
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 14 #of 18
-				OR = {
-					area = holland_area
-					area = flanders_area
-					area = brabant_area
-					area = north_brabant_area
-					area = frisia_area
-				}
-			}
-		}
-		effect = {
-			low_countries_region = {
-				add_province_modifier = {
-					name = bur_lowlands_secured_mod
-					duration = 7300
-				}
-			}
-		}
-		ai_weight = {
-			factor = 500	#Natural conquest
-		}
-	}
-	
-	dom_ned_bur_palace_of_coudenberg = {
-		icon = Compulsory_Education
-		position = 4
-		required_missions = { dom_bur_secure_the_lowlands }
-		provinces_to_highlight = {
-			province_id = 92
-		}
-		trigger = {
-			92 = {
-				development = 30
-				has_building = courthouse
-				is_prosperous = yes 
-			}
-		}
-		effect = {
-			add_legitimacy = 10
-			custom_tooltip = dom_ned_enable_construction_palace_tt
-			hidden_effect = {
-				92 = { 
-					add_great_project = {
-						type = palace_of_coudenberg
-					}
-				}
-			}
-		}
-		ai_weight = {
-			factor = 500	#Natural întegration
 		}
 	}
 }
@@ -1592,34 +1591,32 @@ dom_ned_emp_burgundy_4 = {
 	}
 	has_country_shield = yes
 	
-	
-	dom_bur_palace_dijon = {
-		icon = mission_conquer_50_development
+	dom_bur_subjects = {
+		icon = mission_alliances
 		required_missions = { }
 		
-		provinces_to_highlight = {
-			province_id = 192
-			NOT = {
-				development = 25
-			}
-			NOT = {
-				is_prosperous = yes 
-			}
-		}
-		
 		trigger = {
-			owns_core_province = 192
-			192 = {
-				development = 25
-			}
-			192 = {
-				is_prosperous = yes 
+			custom_trigger_tooltip = {
+				tooltip = bur_subjects.tooltip
+				all_subject_country = {
+					OR = {
+						NOT = {
+							liberty_desire = 1
+						}
+						tag = LUX
+					}
+				}
 			}
 		}
 		
 		effect = {
-			custom_tooltip = tooltip_wip
-			add_prestige = 10
+			lorraine_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
 		}
 	}
 	
@@ -1707,47 +1704,48 @@ dom_ned_emp_burgundy_4 = {
 			factor = 500	#Natural conquest
 		}
 	}
-	
-	dom_bur_lorraine = {
-		icon = mission_conquer_50_development
-		required_missions = { }
+
+	dom_bur_secure_the_lowlands = {
+		icon = mission_spanish_netherlands
 		position = 3
-		
+		required_missions = { dom_ned_bur_duchy_of_gelre dom_ned_bur_utrecht dom_bur_unite_the_realm }
 		provinces_to_highlight = {
-			area = lorraine_area
-			NOT = { owned_by = ROOT }
+			region = low_countries_region
+			OR = {
+				NOT = { owned_by = root }
+				NOT = { is_core = root }
+			}
 		}
-		
 		trigger = {
 			OR = {
-				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-					value = 3
-					area = lorraine_area
-				}
 				AND = {
-					is_year = 1500
-					94 = {
-						owned_by = root
-						is_in_capital_area = yes
-					}
+					is_year = 1650
+					NOT = { has_disaster = dutch_revolt_disaster }
+				}
+				custom_trigger_tooltip = {
+					tooltip = emp_bur_dutch_revolt_has_happened
+					has_country_flag = had_dutch_revolt
+				}
+				was_tag = NED
+				tag = NED
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 14 #of 18
+				OR = {
+					area = holland_area
+					area = flanders_area
+					area = brabant_area
+					area = north_brabant_area
+					area = frisia_area
 				}
 			}
 		}
-		
 		effect = {
-			add_prestige_or_monarch_power = { amount = 10 }
-			add_country_modifier = {
-				name = "bur_diplo_mod"
-				duration = 5475
-			}
-			93 = {
-				add_permanent_claim = ROOT
-			}
-			1878 = {
-				add_permanent_claim = ROOT
-			}
-			2974 = {
-				add_permanent_claim = ROOT
+			low_countries_region = {
+				add_province_modifier = {
+					name = bur_lowlands_secured_mod
+					duration = 7300
+				}
 			}
 		}
 		ai_weight = {
@@ -1755,35 +1753,66 @@ dom_ned_emp_burgundy_4 = {
 		}
 	}
 	
-	dom_bur_cisrhenia = {
-		icon = mission_conquer_50_development
-		required_missions = { dom_bur_lorraine }
+	dom_ned_bur_palace_of_coudenberg = {
+		icon = Compulsory_Education
 		position = 4
+		required_missions = { dom_bur_secure_the_lowlands }
+		provinces_to_highlight = {
+			province_id = 92
+		}
+		trigger = {
+			92 = {
+				development = 30
+				has_building = courthouse
+				is_prosperous = yes 
+			}
+		}
+		effect = {
+			add_legitimacy = 10
+			custom_tooltip = dom_ned_enable_construction_palace_tt
+			hidden_effect = {
+				92 = { 
+					add_great_project = {
+						type = palace_of_coudenberg
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 500	#Natural întegration
+		}
+	}
+	
+	dom_bur_palace_dijon = {
+		icon = mission_conquer_50_development
+		required_missions = { dom_bur_secure_succession }
 		
 		provinces_to_highlight = {
-			OR = {
-				area = lower_rhineland_area
-				province_id = 85
+			province_id = 192
+			NOT = {
+				development = 25
 			}
-			NOT = { owned_by = ROOT }
+			NOT = {
+				is_prosperous = yes 
+			}
 		}
 		
 		trigger = {
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 4
-				OR = {
-					area = lower_rhineland_area
-					province_id = 85
-				}
+			owns_core_province = 192
+			192 = {
+				development = 25
+			}
+			192 = {
+				is_prosperous = yes 
 			}
 		}
 		
 		effect = {
+			custom_tooltip = tooltip_wip
+			add_prestige = 10
 		}
-		ai_weight = {
-			factor = 500	#Natural conquest
-		}
-	}	
+	}
+	
 }
 
 dom_ned_emp_burgundy_4b = {
@@ -2029,35 +2058,6 @@ dom_ned_burgundy_5 = {
 	}
 	has_country_shield = yes
 	
-	dom_bur_subjects = {
-		icon = mission_alliances
-		required_missions = { }
-		
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = bur_subjects.tooltip
-				all_subject_country = {
-					OR = {
-						NOT = {
-							liberty_desire = 1
-						}
-						tag = LUX
-					}
-				}
-			}
-		}
-		
-		effect = {
-			lorraine_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
-				add_permanent_claim = ROOT
-			}
-		}
-	}
-	
 	dom_bur_unite_the_realm = {
 		icon = unite_the_realm
 		position = 2
@@ -2136,7 +2136,7 @@ dom_ned_burgundy_5 = {
 				tooltip = luxemburg_succession_tt
 					LUX = {
 						NOT = {
-							has_country_modifier = dom_lux_multiple_suc_claims
+							has_estate_privilege = estate_nobles_multi_succession_claims
 						}
 					}
 				}
