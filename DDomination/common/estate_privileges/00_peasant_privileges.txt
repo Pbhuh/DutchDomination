@@ -868,6 +868,58 @@ estate_peasants_diet_right = { #split in 2 seperate privileges later
 	}
 }
 
+
+estate_peasants_local_assembly = {
+	icon = privilege_government
+	loyalty = 0.0
+	influence = 0.05
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+	is_valid = {
+		has_dlc = "Domination"
+	}
+	can_select = {
+		NOT = {
+			custom_trigger_tooltip = {
+				tooltip = upstalbeam_unlocked_tt
+				has_country_flag = upstalbeam_unlocked
+			}
+		}
+	}
+	on_granted = {
+		enable_estate_action = {
+			estate_action = CALL_DIET_PEASANTS
+		}
+	}
+	on_invalid = {
+		disable_estate_action = {
+			estate_action = CALL_DIET_PEASANTS
+		}
+	}
+	on_revoked = {
+		disable_estate_action = {
+			estate_action = CALL_DIET_PEASANTS
+		}
+	}
+	mechanics = {
+	}
+	conditional_modifier = {
+		trigger = { has_government_mechanic = russian_modernization_mechanic }
+		modifier = { monthly_russian_modernization = -0.05 }
+	}
+	#conditional_modifier = {
+	#	trigger = { has_government_mechanic = ottoman_decadence_mechanic }
+	#	modifier = { monthly_ottoman_decadence = 0.02 }
+	#}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 0.1
+			is_absolutism_active = yes
+		}
+	}
+}
+
 estate_peasants_force_conscription = {
 	icon = privilege_land_force_limit
 	loyalty = 0

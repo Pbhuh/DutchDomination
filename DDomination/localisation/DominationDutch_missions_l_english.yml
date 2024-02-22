@@ -876,7 +876,19 @@
  dom_bel_grand_capital_desc: "With our independence secured, the city of Brussels is ready for growth."
  dom_bel_gaulish_legacy_title: "Gaulish Legacy"
  dom_bel_gaulish_legacy_desc: "The Lands of Belgium were once inhabited by proud Gaulish Tribes. One of their famous leaders, Ambiorix led the resistance against the invading Romans."
+ dom_bel_saxe_coburg_title: "Saxe-Coburg"
+ dom_bel_saxe_coburg_desc: "The Monarchs of Saxe-Coburg are quite fertile. They would make excellent rulers for our young nation."
+ dom_bel_reclaim_homeland_title: "Reclaim Homeland"
+ dom_bel_reclaim_homeland_desc: "We must reclaim the homeland of our ruler. It is only natural."
  
  #Frisia
  dom_fri_mare_frisicum_title: "Mare Frisicum"
  dom_fri_mare_frisicum_desc: "The Romans used to call the North Sea, Mare Frisicum or Frisian Sea. This sea has been influental to these people since the time of the romans. The sea both provides food as well as take away land when it grows unweary. We must embrace our legacy and tame this sea."
+ 
+ #
+ dom_fri_march_on_aachen_title: "March on Aachen"
+ dom_fri_march_on_aachen_desc: "Just as our forefathers once did, we must march on Aachen and take control of it."
+ 
+ dom_fri_angles_and_saxons_title: "Angles & Saxons"
+ dom_fri_angles_and_saxons_title: "Our brethren the Angles and Saxons have conquered the British Isles. We must once more join up with them."
+ 

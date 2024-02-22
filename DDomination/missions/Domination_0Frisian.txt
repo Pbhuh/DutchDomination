@@ -582,146 +582,146 @@ dom_ned_friesland_group = {
 	
 }
 
-dom_ned_friesland2_group = {
-	slot = 4
-	generic = no
-	ai = yes
-	potential = {
-		OR = {
-			tag = FRI
-			AND = {
-				tag = NED
-				was_tag = FRI
-			}
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-		always = no
-	}
-	has_country_shield = yes
-	
-	dom_fri_anglo_frisia = { #
-		icon = mission_rb_angevin_kingdom
-		required_missions = { dom_fri_sack_of_medemblik }
-		position = 4
-		
-		trigger = {
-			OR = {
-			num_of_owned_provinces_with = {
-				region = british_isles_region
-				value = 15
-			}
-			ENG = {
-				is_subject_of = ROOT
-			}
-			GBR = {
-				is_subject_of = ROOT
-			}
-			}
-		}
-		effect = {
-			custom_tooltip = dom_fri_promote_anglo_frisian_tt
-			hidden_effect = {
-				if = {
-					limit = {
-						ENG = { exists = yes is_subject_of = ROOT }
-					}
-				ENG = {
-				change_primary_culture = anglo_frisian
-				set_ruler_culture = anglo_frisian
-				if = {
-					limit = { has_heir = yes }
-					set_heir_culture = anglo_frisian
-				}
-				if = {
-					limit = { has_consort = yes }
-					set_consort_culture = anglo_frisian
-				}
-				every_subject_country = {
-					limit = {
-						primary_culture = english
-						NOT = { primary_culture = american }
-					}
-					change_primary_culture = anglo_frisian
-				}
-				every_province = {
-					limit = {
-						culture = english
-						owner = {
-							OR = {
-								tag = ROOT
-								is_subject_of = ROOT
-							}
-						}
-					}
-					change_culture = anglo_frisian
-				}
-				}
-				}
-				else_if = {
-					limit = {
-						GBR = { exists = yes is_subject_of = ROOT }
-					}
-				GBR = {
-				change_primary_culture = anglo_frisian
-				set_ruler_culture = anglo_frisian
-				if = {
-					limit = { has_heir = yes }
-					set_heir_culture = anglo_frisian
-				}
-				if = {
-					limit = { has_consort = yes }
-					set_consort_culture = anglo_frisian
-				}
-				every_subject_country = {
-					limit = {
-						primary_culture = english
-						NOT = { primary_culture = american }
-					}
-					change_primary_culture = anglo_frisian
-				}
-				every_province = {
-					limit = {
-						culture = english
-						owner = {
-							OR = {
-								tag = ROOT
-								is_subject_of = ROOT
-							}
-						}
-					}
-					change_culture = anglo_frisian
-				}
-				}
-				}
-				else = {
-					every_subject_country = {
-						limit = {
-							primary_culture = english
-							NOT = { primary_culture = american }
-						}
-						change_primary_culture = anglo_frisian
-					}
-					every_province = {
-						limit = {
-							culture = english
-							owner = {
-								OR = {
-									tag = ROOT
-									is_subject_of = ROOT
-								}
-							}
-						}
-						change_culture = anglo_frisian
-					}
-				}
-			}
-		}
-		ai_weight = {
-			factor = 500	#Historical mission
-		}
-	}
-}
+#dom_ned_friesland2_group = {
+#	slot = 4
+#	generic = no
+#	ai = yes
+#	potential = {
+#		OR = {
+#			tag = FRI
+#			AND = {
+#				tag = NED
+#				was_tag = FRI
+#			}
+#		}
+#		has_country_flag = dom_ned_modded_missions
+#		NOT = { map_setup = map_setup_random }
+#		always = no
+#	}
+#	has_country_shield = yes
+#	
+#	dom_fri_anglo_frisia = { #
+#		icon = mission_rb_angevin_kingdom
+#		required_missions = { dom_fri_sack_of_medemblik }
+#		position = 4
+#		
+#		trigger = {
+#			OR = {
+#			num_of_owned_provinces_with = {
+#				region = british_isles_region
+#				value = 15
+#			}
+#			ENG = {
+#				is_subject_of = ROOT
+#			}
+#			GBR = {
+#				is_subject_of = ROOT
+#			}
+#			}
+#		}
+#		effect = {
+#			custom_tooltip = dom_fri_promote_anglo_frisian_tt
+#			hidden_effect = {
+#				if = {
+#					limit = {
+#						ENG = { exists = yes is_subject_of = ROOT }
+#					}
+#				ENG = {
+#				change_primary_culture = anglo_frisian
+#				set_ruler_culture = anglo_frisian
+#				if = {
+#					limit = { has_heir = yes }
+#					set_heir_culture = anglo_frisian
+#				}
+#				if = {
+#					limit = { has_consort = yes }
+#					set_consort_culture = anglo_frisian
+#				}
+#				every_subject_country = {
+#					limit = {
+#						primary_culture = english
+#						NOT = { primary_culture = american }
+#					}
+#					change_primary_culture = anglo_frisian
+#				}
+#				every_province = {
+#					limit = {
+#						culture = english
+#						owner = {
+#							OR = {
+#								tag = ROOT
+#								is_subject_of = ROOT
+#							}
+#						}
+#					}
+#					change_culture = anglo_frisian
+#				}
+#				}
+#				}
+#				else_if = {
+#					limit = {
+#						GBR = { exists = yes is_subject_of = ROOT }
+#					}
+#				GBR = {
+#				change_primary_culture = anglo_frisian
+#				set_ruler_culture = anglo_frisian
+#				if = {
+#					limit = { has_heir = yes }
+#					set_heir_culture = anglo_frisian
+#				}
+#				if = {
+#					limit = { has_consort = yes }
+#					set_consort_culture = anglo_frisian
+#				}
+#				every_subject_country = {
+#					limit = {
+#						primary_culture = english
+#						NOT = { primary_culture = american }
+#					}
+#					change_primary_culture = anglo_frisian
+#				}
+#				every_province = {
+#					limit = {
+#						culture = english
+#						owner = {
+#							OR = {
+#								tag = ROOT
+#								is_subject_of = ROOT
+#							}
+#						}
+#					}
+#					change_culture = anglo_frisian
+#				}
+#				}
+#				}
+#				else = {
+#					every_subject_country = {
+#						limit = {
+#							primary_culture = english
+#							NOT = { primary_culture = american }
+#						}
+#						change_primary_culture = anglo_frisian
+#					}
+#					every_province = {
+#						limit = {
+#							culture = english
+#							owner = {
+#								OR = {
+#									tag = ROOT
+#									is_subject_of = ROOT
+#								}
+#							}
+#						}
+#						change_culture = anglo_frisian
+#					}
+#				}
+#			}
+#		}
+#		ai_weight = {
+#			factor = 500	#Historical mission
+#		}
+#	}
+#}
 
 dom_ned_groningen_group = {
 	slot = 4

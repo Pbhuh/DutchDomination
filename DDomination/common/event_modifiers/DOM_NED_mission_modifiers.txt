@@ -297,3 +297,8 @@ harsh_trent_mod = {
 	warscore_cost_vs_other_religion = -0.10
 	manpower_in_true_faith_provinces= 0.10 
 }
+
+friesian_horses_mod = {
+	cavalry_power = 0.10
+	cavalry_shock = 1
+}

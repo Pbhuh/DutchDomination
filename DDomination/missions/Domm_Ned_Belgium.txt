@@ -26,8 +26,16 @@ dom_bel_slot3a = {
 			change_government = monarchy
 			custom_tooltip = add_gov_reform_parliamentary_monarchy
 			add_government_reform = autocracy_reform #autocracy_reform
-			
-		
+			define_ruler = {
+				name = "Érasme-Louis"
+				dynasty = "Surlet de Chokier"
+				adm = 2
+				dip = 4
+				mil = 1
+				age = 61
+				claim = 70
+				regency = yes
+			}
 			#country event
 			#add_prestige_or_monarch_power = { amount = 5 }
 			#if = {
@@ -161,6 +169,8 @@ dom_bel_slot1 = {
 					}
 				}
 			}
+			#add_treasury = 500
+			#start event to distribute africa?
 		}
 	}
 }
@@ -239,6 +249,66 @@ dom_bel_slot2 = {
 				}
 			}
 			#comic book industry - paper?
+		}
+	}
+}
+
+dom_bel_slot3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		tag = BEL
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_bel_saxe_coburg = {
+		icon = consolidate_the_stadholders
+		required_missions = { dom_walloon_belgian_revolution }
+		position = 8
+		#completed_by = 1580.1.1
+		
+		trigger = {
+			legitimacy = 95
+			stability = 3
+		}
+		effect = {
+			define_ruler = {
+				name = "Leopold"
+				dynasty = "Saxe-Coburg"
+				adm = 5
+				dip = 4
+				mil = 4
+				age = 41
+			}
+		}
+	}
+	
+	dom_bel_reclaim_homeland = {
+		icon = consolidate_the_stadholders
+		required_missions = { dom_bel_saxe_coburg }
+		#position = 8
+		provinces_to_highlight = {
+			OR = {
+				area = thuringia_area
+				area = saxony_area
+			}
+			NOT = { owned_by = root }
+		}
+		
+		trigger = {
+			thuringia_area = {
+				owned_by = ROOT
+			}
+			saxony_area = {
+				owned_by = ROOT
+			}
+		}
+		
+		effect = {
+			add_legitimacy = 20
 		}
 	}
 }
