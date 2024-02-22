@@ -4,9 +4,10 @@
  #Events
  
  dutch_domination.20.t: "Dutch Domination"
- dutch_domination.20.d: "Welcome to the §GDutch Domination§! Mod \n\n This mod attempts to add tons of flavor to Low Countries, in a similar fashion as recent DLC did for other Majors. You can reach me on steam or on discord, if you have any feedback. There is still a bit of Work in Progress, such as the Estates and Updates to 1.36.\nIf you are having troubles with the §RMission Preview Branching System§! from Vanilla, you need to enable the decision in the decisions menu at game start."
- dutch_domination.20.a: "Use Modded Missions"
- dutch_domination.20.b: "Use Vanilla Missions"
+ dutch_domination.20.d: "Welcome to the §GDutch Domination§! Mod \n\n This mod attempts to add tons of flavor to Low Countries, in a similar fashion as recent DLC did for other Majors. You can reach me on steam or on discord, if you have any feedback. There is still a bit of Work in Progress, such as the Estates and Updates to 1.36.\nIf you are having troubles with the §RMission Preview Branching System§! from Vanilla, which can be caused by using any Mod that changes the Mission UI. You need to select the second event option."
+ dutch_domination.20.a: "Use Dutch Domination Missions"
+ dutch_domination.20.c: "Use Dutch Domination Missions, but I am running a UI Mod."
+ dutch_domination.20.b: "Use Other Missions"
  
  dutch_domination.EVTNAME1: "The United Netherlands?"
  dutch_domination.EVTOPTA1: "Unity all the lowlands"

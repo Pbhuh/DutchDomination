@@ -2606,6 +2606,23 @@ country_event = {
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes
 	}
+	option = { #accept
+		ai_chance = { 
+			factor = 100
+		}
+		trigger = {
+			all_low_countries_tags = yes
+			NOT = {				
+				tag = BUR
+			}
+		}
+		name = "dutch_domination.20.c" #
+		set_country_flag = dom_ned_modded_missions
+		set_country_flag = mission_branch_not_enabled
+		set_country_flag = update_minors_flavor_321010
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes
+	}
 	option = { #reject
 		ai_chance = { 
 			factor = 0
