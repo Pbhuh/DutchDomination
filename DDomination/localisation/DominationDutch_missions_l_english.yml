@@ -106,6 +106,9 @@
  dom_ned_lands_of_picardy_title: "[Root.GetPreviewColorDOMNED]Lands of Picardy[Root.GetPreviewColorDOMNED_end]"
  dom_ned_lands_of_picardy_desc: "With the Lowlands conquered, it's time to expand our reach over Picardy as well. The region is naturally part of the Low Countries."
  
+ dom_voc_kaapstad_title: "Kaapstad"
+ dom_voc_kaapstad_desc: "The Cape of Good Hope is an important waypoint on the route to the East Indies. Establishing a station there and offering a safe harbor for our ships in the midst of the long voyage east is a prudent choice."
+ 
  #Exploration Missions
  dom_ned_kaapstad_title: "Kaapstad"
  dom_ned_kaapstad_desc: "The Cape of Good Hope is an important waypoint on the route to the East Indies. Establishing a station there and offering a safe harbor for our ships in the midst of the long voyage east is a prudent choice."
@@ -184,6 +187,7 @@
  ned_25_25_tt: "\nGain §Y25§! Trust and Favors from every §YAlly§! with at least §G50§! opinion"
  dom_ned_defeat_the_jacobites_title: "Defeat the Jacobites"
  dom_ned_defeat_the_jacobites_desc: "With the conquest of English Lands, we are now only held back by the Northern Rebels. The Jacobites historically formed in opposition to William III of Orange and his Glorious Revolution, as they would support the Ousted King James II. They were opposed to William in the Williamite Wars in Ireland and would rise up in Scotland in 1689. - §RWIP§!"
+ every_scottish_irish_prov_tt: "Every Province in Ireland and Scotland will gain the following:"
  dom_ned_league_of_augsburg_title: "League of Augsburg"
  dom_ned_league_of_augsburg_desc: "William III of Orange would engineer a Grand Anti-French Alliance in 1689 to oppose the Expansionist Policies of King Louis XIV. King Louis had recently invaded the Netherlands in the Franco-Dutch War and was only narrowly held back from taking control over all of the Lowlands."
  rival_of_or_a_threat_root: "[Root.GetName] is a rival of or threatened by any country meeting the previous requirements"
@@ -331,8 +335,6 @@
  dom_ned_develop_surinam_desc: "We should develop our holdings in Suriname."
  
  #VOC Duplicates
- 
- #Colonial
  dom_voc_calicut_title: "Zamorin of Calicut"
  dom_voc_calicut_desc: "The Zamorin hearing about the Dutch Presence in Aceh sent messages promising them a Fort in Calicut if they would come and trade with him."
  dom_voc_seize_ceylon_title: "Seize Ceylon"
@@ -351,7 +353,6 @@
  dom_voc_dutch_east_indies_desc: "Our trade in the Indies flourishes, but the security of our commerce and our merchants is in jeopardy as long as our economic control of the region isn't matched by political control. For the continued prosperity of the region and our national interests, it is imperative that we bring as much of the Indies as we can under our control."
  dom_voc_colonize_the_cape_title: "Colonize the Cape"
  dom_voc_colonize_the_cape_desc: "With the completion of our waystation at the Cape of Good Hope, we have improved our trade dramatically, now we stand in front of a new continent, with few settlements, but enough land to exploit. It's time we take control of this land for ourselves."
- colovoce_cape_tt: "Every each owned province:"
  dom_voc_indonesia_cot_title: "Indonesian Trade"
  dom_voc_indonesia_cot_desc: "The East Indies are full of spices and other lucrative goods. We must establish ourselves in the Indies and take control of as much trade as we can."
  dom_voc_secure_dejima_title: "Secure Dejima"
@@ -360,8 +361,12 @@
  dom_voc_clove_monopoly_desc: "With the control over the Clove Trade secured, we must secure a limit on other nations being able to gain access to cloves."
  dom_voc_japanese_friendship_title: "Japanese Friendship"
  dom_voc_japanese_friendship_desc: "With Dutch help, the Shogunate was successful against the Catholic Preachers and in doing so, they developed a friendship. A Dutchman and an Englishman would stay in Japan and overtime would be inducted into becoming Samurai."
+ dom_voc_discover_new_holland_title: "Land in New Holland"
+ dom_voc_discover_new_holland_desc: "Our contacts in the Indies speak of a land to their south, full of strange creatures like giant rats with pouches, and a beaver with the beak of a duck. Meanwhile, some of our ships have been blown off course and report similar stories. Even if the lands aren't rich in resources, this is something we have to see for ourselves."
+ dom_voc_oceania_exploration_title: "Terra Australis" 
+ dom_voc_oceania_exploration_desc: "The VOC having learned about the location of the hypothetical southern continent Terra Australis, want to send out an expedition this place and attempt to discover new trading relations with the natives. Historically the Dutch Explorer Abel Tasman would sail eastwards and reach the coast of Tasmania, named in honor of him, afterwards he would sail north and discover the west coast of New Zealand, named after the dutch province of Zeeland." 
  japanese_triggered_mod_tt: "The Triggered Modifier: §YJapanese Friendship§! becomes available, while active we will gain the following modifier:"every_prov_cloves_tt: "§YSpices§! will now be produced in every province with §YCloves§!, except one"
- 
+ colonize_cape_tt: "Every each owned province:"
  
 # Burgundian Missions
  dom_bur_nevers_title: "Integrate Nevers" #copied from bur_nevers

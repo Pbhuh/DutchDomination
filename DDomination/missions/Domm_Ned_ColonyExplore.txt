@@ -1558,6 +1558,17 @@ dom_ned_exploration_start_3_group = {
 		}
 		effect = {
 			add_prestige = 10
+			if = {
+				limit = {
+					has_discovered = 648
+					has_discovered = 649
+					has_discovered = 650
+				}
+				add_power_projection = { 
+					type = 10_permanent_power_projection
+					amount = 10 
+				}
+			}
 			648 = {
 				discover_country = ROOT
 			}
@@ -1567,13 +1578,14 @@ dom_ned_exploration_start_3_group = {
 			650 = {
 				discover_country = ROOT
 			}
-			add_power_projection = { 
-				type = 10_permanent_power_projection
-				amount = 10 
-			}
-			add_country_modifier = {
-				name = ned_east_indies_pursuit
-				duration = 7300
+			if = {
+				limit = {
+					is_subject = no
+				}
+				add_country_modifier = {
+					name = ned_east_indies_pursuit
+					duration = 7300
+				}
 			}
 		}
 	}

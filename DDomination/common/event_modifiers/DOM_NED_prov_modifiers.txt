@@ -76,3 +76,7 @@ gaulish_village_mod = {
 	local_hostile_attrition = 10
 	local_defensiveness = 1
 }
+
+jacobites_subdued_mod = {
+	local_unrest = -10
+}

@@ -776,6 +776,10 @@ country_event = {
 				}
 			}
 			release = VOC
+			if = {
+				limit = { has_country_flag = dom_ned_modded_missions }
+				VOC = { set_country_flag = dom_ned_modded_missions }
+			}
 			create_subject = {
 				subject_type = commercial_enterprise
 				who = VOC
@@ -865,6 +869,10 @@ country_event = {
 				}
 			}
 			release = VOC
+			if = {
+				limit = { has_country_flag = dom_ned_modded_missions }
+				VOC = { set_country_flag = dom_ned_modded_missions }
+			}
 			create_subject = {
 				subject_type = commercial_enterprise
 				who = VOC

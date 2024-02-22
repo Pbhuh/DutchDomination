@@ -1328,6 +1328,23 @@ dom_ned_united_republic_slot_4_branch = {
 				add_prestige_or_monarch_power = { amount = 10 }
 				add_adm_power = 100
 			}
+			custom_tooltip = every_scottish_irish_prov_tt
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = lowlands_area
+						area = highlands_area
+						area = kingdom_of_the_isles_area
+						area = ulster_area
+						area = leinster_area
+						area = connacht_area
+					}
+				}
+				add_province_modifier = {
+					name = jacobites_subdued_mod
+					duration = 7300
+				}
+			}
 		}
 	}
 	

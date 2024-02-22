@@ -72,7 +72,7 @@ dom_ned_voc_1_group = {
 	
 	dom_voc_colonize_the_cape = {
 		icon = mission_invade_island #mission_rb_take_gibraltar
-		required_missions = { dom_ned_kaapstad }
+		required_missions = { dom_voc_kaapstad }
 		position = 2
 		
 		provinces_to_highlight = {
@@ -122,9 +122,43 @@ dom_ned_voc_1_group = {
 		}
 	}
 	
+	dom_voc_dutch_formosa = {
+		icon = dutch_formosa
+		required_missions = { }
+		#position = 8
+
+		provinces_to_highlight = {
+			area = taiwan_area
+			NOT = { owned_by = ROOT }
+			has_discovered = ROOT
+		}
+		
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ned_taiwan.tooltip
+				taiwan_area = {
+					type = all
+					owned_by = ROOT
+					is_city = yes
+				}
+			}
+		}
+		
+		effect = {
+			taiwan_area = {
+				add_province_modifier = {
+					name = "ned_zeelandia_mod"
+					duration = "-1"
+				}
+				add_base_production = 1
+				add_base_manpower = 1
+			}
+		}
+	}
+	
 	dom_voc_secure_dejima = {
 		icon = secure_dejima
-		required_missions = { }
+		required_missions = { dom_voc_dutch_formosa }
 		position = 4
 		
 		provinces_to_highlight = {
@@ -188,7 +222,7 @@ dom_ned_voc_1_group = {
 	
 	dom_voc_japanese_friendship = {
 		icon = mission_japanese_samurai #mission_trade_with_japan
-		required_missions = { dom_ned_secure_dejima }
+		required_missions = { dom_voc_secure_dejima }
 		#position = 5
 		
 		provinces_to_highlight = {
@@ -326,7 +360,7 @@ dom_ned_voc_2_group = {
 	
 	dom_voc_oceania_exploration = {
 		icon = mission_oceania_dev_capital #mission_rb_conquer_wales
-		required_missions = { dom_ned_discover_new_holland dom_ned_charter_the_voc }
+		required_missions = { dom_voc_discover_new_holland dom_voc_charter_the_voc }
 		#position = 2
 		completed_by = 1660.1.1
 		
@@ -454,6 +488,7 @@ dom_ned_voc_2_group = {
 			}
 			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
+				#add better reward
 				add_mil_power = 250
 			}
 			hidden_effect = {
@@ -471,39 +506,6 @@ dom_ned_voc_2_group = {
 		}
 	}
 	
-	dom_voc_dutch_formosa = {
-		icon = dutch_formosa
-		required_missions = { dom_ned_charter_the_voc }
-		#position = 8
-
-		provinces_to_highlight = {
-			area = taiwan_area
-			NOT = { owned_by = ROOT }
-			has_discovered = ROOT
-		}
-		
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = ned_taiwan.tooltip
-				taiwan_area = {
-					type = all
-					owned_by = ROOT
-					is_city = yes
-				}
-			}
-		}
-		
-		effect = {
-			taiwan_area = {
-				add_province_modifier = {
-					name = "ned_zeelandia_mod"
-					duration = "-1"
-				}
-				add_base_production = 1
-				add_base_manpower = 1
-			}
-		}
-	}
 }
 
 dom_ned_voc_3_group = {
@@ -520,7 +522,7 @@ dom_ned_voc_3_group = {
 	dom_voc_maluku = {
 		icon = mission_portuguese_malacca #placeholder
 		required_missions = { }
-		position = 1
+		position = 2
 
 		provinces_to_highlight = {
 			area = molluca_area
@@ -589,7 +591,7 @@ dom_ned_voc_3_group = {
 	
 	dom_voc_clove_monopoly = {
 		icon = mission_mnd_maj_cloves #mission_market_place_with_asian_traders #mission_dominate_persian_gulf
-		required_missions = { dom_ned_maluku }
+		required_missions = { dom_voc_maluku }
 		#position = 2
 
 		provinces_to_highlight = {
@@ -683,7 +685,7 @@ dom_ned_voc_4_group = {
 	
 	dom_voc_conquer_malacca = {
 		icon = conquer_malacca
-		required_missions = { dom_ned_found_batavia }
+		required_missions = { dom_voc_found_batavia }
 		#position = 2
 		completed_by = 1665.1.1
 		
@@ -717,7 +719,7 @@ dom_ned_voc_4_group = {
 	
 	dom_voc_indonesia_cot = {
 		icon = indonesian_trade
-		required_missions = { dom_ned_maluku dom_ned_conquer_malacca }
+		required_missions = { dom_voc_maluku dom_voc_conquer_malacca }
 		#position = 3
 		
 		provinces_to_highlight = {
@@ -772,7 +774,7 @@ dom_ned_voc_4_group = {
 	
 	dom_voc_dutch_east_indies = {
 		icon = dutch_east_indies
-		required_missions = { dom_ned_indonesia_cot }
+		required_missions = { dom_voc_indonesia_cot }
 		#position = 4
 		
 		provinces_to_highlight = {
@@ -831,7 +833,7 @@ dom_ned_voc_5_group = {
 	
 	dom_voc_calicut = {
 		icon = mission_recover_konkan_ports
-		required_missions = {  }
+		required_missions = { }
 		position = 1
 		completed_by = 1640.1.1
 		
@@ -923,7 +925,7 @@ dom_ned_voc_5_group = {
 	
 	dom_voc_seize_ceylon = {
 		icon = seize_ceylon
-		required_missions = { dom_ned_calicut }
+		required_missions = { dom_voc_calicut }
 		#position = 2
 		completed_by = 1640.1.1
 		
@@ -959,7 +961,7 @@ dom_ned_voc_5_group = {
 	
 	dom_voc_control_coromandel_trade = {
 		icon = control_coromandel
-		required_missions = { dom_ned_seize_ceylon }
+		required_missions = { dom_voc_seize_ceylon }
 		#position = 3
 		completed_by = 1665.1.1 # arbitrary
 		
