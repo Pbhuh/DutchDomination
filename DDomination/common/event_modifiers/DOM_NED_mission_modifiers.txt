@@ -302,3 +302,9 @@ friesian_horses_mod = {
 	cavalry_power = 0.10
 	cavalry_shock = 1
 }
+
+prevented_rampjaar_mod = {
+	stability_cost_modifier = -0.10
+	republican_tradition = 0.5
+	legitimacy = 0.5 
+}

@@ -197,3 +197,7 @@
  #
  expand_voc_regiments: "§YVOC Indiamen Ships§!"
  exempt_from_hello: "§YVOC Indiamen Ships§!"
+ 
+ 
+ estate_trade_companies_exploration_expedition_effect_tooltip: "§G-15%§! local development cost in all trade company provinces"
+ estate_trade_companies_exploration_expedition_mod_revoke_tooltip: "Removes §YCossack Exploration§! from all owned trade company provinces."

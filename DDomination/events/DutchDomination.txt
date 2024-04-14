@@ -765,7 +765,7 @@ country_event = {
 			every_owned_province = {
 				limit = {
 					OR = {
-					trade_company_region = trade_company_east_india
+					trade_company_region = trade_company_indonesia
 					trade_company_region = trade_company_moluccas
 					}
 				}
@@ -805,7 +805,21 @@ country_event = {
 			}
 			country_event = { id = dutch_domination.901 days = 2 }
 		}
-		trade_company_east_india = {
+		trade_company_indonesia = {
+			limit = {
+				NOT = { is_core = VOC }
+				NOT = { is_permanent_claim = VOC }
+			}
+			add_permanent_claim = VOC
+		}
+		lanka_area = {
+			limit = {
+				NOT = { is_core = VOC }
+				NOT = { is_permanent_claim = VOC }
+			}
+			add_permanent_claim = VOC
+		}
+		south_lanka_area = {
 			limit = {
 				NOT = { is_core = VOC }
 				NOT = { is_permanent_claim = VOC }
@@ -828,7 +842,7 @@ country_event = {
 	#We do not need such enterprise on foreign ground
 	option = {
 		name = dutch_domination.9.b
-		trade_company_east_india = {
+		trade_company_indonesia = {
 			limit = {
 				NOT = { is_core = ROOT }
 				NOT = { is_permanent_claim = ROOT }
@@ -858,7 +872,7 @@ country_event = {
 			every_owned_province = {
 				limit = {
 					OR = {
-					trade_company_region = trade_company_east_india
+					trade_company_region = trade_company_indonesia
 					trade_company_region = trade_company_moluccas
 					}
 				}
@@ -898,7 +912,7 @@ country_event = {
 			}
 			country_event = { id = dutch_domination.901 days = 2 }
 		}
-		trade_company_east_india = {
+		trade_company_indonesia = {
 			limit = {
 				NOT = { is_core = VOC }
 				NOT = { is_permanent_claim = VOC }
@@ -2162,7 +2176,21 @@ country_event = { #Clove Mission Event
 	option = {
 		name = "dutch_domination.24.b" #Leave it alone
 		ai_chance = { factor = 1 }
-		custom_tooltip = add_opinion_to_east_indies_nations
+		#every_country = {
+		#	limit = {
+		#		any_owned_province = {
+		#			province_distance = {
+		#				who = 647
+		#				distance = 25
+		#			}
+		#		}
+		#	}
+		#	add_opinion = {
+		#		who = ROOT
+		#		modifier = left_cloves_alone
+		#	}
+		#}
+		custom_tooltip = bugged_for_now
 	}
 }
 
@@ -2531,7 +2559,7 @@ country_event = { #Auto cede provinces to VOC
 	desc = "dutch_domination.60.d"
 	picture = COURT_eventPicture
 	
-	hidden = yes
+	#hidden = yes
 	
 	trigger = {
 		VOC = {
@@ -2540,10 +2568,13 @@ country_event = { #Auto cede provinces to VOC
 		}
 		any_owned_province = {
 			OR = {
-				trade_company_region = trade_company_east_india
+				area = lanka_area
+				area = south_lanka_area
+				trade_company_region = trade_company_indonesia
 				trade_company_region = trade_company_moluccas
 				is_permanent_claim = VOC
 			}
+			#
 			is_city = yes
 		}
 	}
@@ -2556,7 +2587,7 @@ country_event = { #Auto cede provinces to VOC
 		every_owned_province = {
 			limit = {
 				OR = {
-					trade_company_region = trade_company_east_india
+					trade_company_region = trade_company_indonesia
 					trade_company_region = trade_company_moluccas
 				}
 				is_city = yes
@@ -2873,5 +2904,70 @@ country_event = {
 				id = dutch_domination.14
 			}
 		}
+	}
+}
+
+country_event = {
+	id = dutch_domination.999
+	title = "dutch_domination.999.t"
+	desc = "dutch_domination.999.desc"
+	picture = COURT_eventPicture
+	
+	hidden = yes
+	#major = yes
+
+	trigger = {
+		is_month = 11
+		NOT = { has_country_flag = checked_trade_income_start }
+		all_low_countries_tags = yes
+	}
+	
+	mean_time_to_happen = {
+		days = 1
+	}
+	
+	immediate = {
+		country_event = {
+			id = dutch_domination.9999
+			days = 30
+		}
+		set_trade_income = yes
+		set_country_flag = checked_trade_income_start
+	}
+	
+	option = {
+		name = "dutch_domination.99.a"
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = dutch_domination.9999
+	title = "dutch_domination.999.t"
+	desc = "dutch_domination.999.desc"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	hidden = yes
+
+	trigger = {
+		all_low_countries_tags = yes
+	}
+	
+	mean_time_to_happen = {
+		days = 0
+	}
+	
+	immediate = {
+		country_event = {
+			id = dutch_domination.9999
+			days = 30
+		}
+		set_trade_income = yes
+	}
+	
+	option = {
+		name = "dutch_domination.99.a"
+		ai_chance = { factor = 1 }
 	}
 }

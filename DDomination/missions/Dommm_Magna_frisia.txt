@@ -201,9 +201,10 @@ dom_ned_magna_frisia_slot_4_branch = {
 		position = 4
 		
 		provinces_to_highlight = {
-			british_isles_region
-			NOT = {
-				owned_by = ROOT
+			british_isles_region = {
+				NOT = {
+					owned_by = ROOT
+				}
 			}
 		}
 		

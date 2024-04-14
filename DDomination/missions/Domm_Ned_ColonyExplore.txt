@@ -600,10 +600,13 @@ dom_ned_exploration_start_1_usa_group = {
 		
 		trigger = { 
 			not_in_mission_preview_mode = { key = NED_COL }
-			colonial_eastern_america = {
-				type = all
-				is_city = yes
-				country_or_non_sovereign_subject_holds = ROOT
+			calc_true_if = {
+				colonial_eastern_america = {
+					type = all
+					is_city = yes
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				amount = 10
 			}
 		}
 		effect = { 
@@ -634,7 +637,7 @@ dom_ned_exploration_start_1_usa_group = {
 				value = 0.10
 			}
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 4
+				value = 7
 				OR = {
 				colonial_region = colonial_eastern_america
 				}
@@ -2221,12 +2224,15 @@ dom_ned_exploration_start_5_group = {
 					MAB = { exists = yes }
 				}
 				is_capital_of = MAB
+				has_discovered = ROOT
 			}
 			else = {
-				area = malabar_area
-				NOT = { owned_by = ROOT }
+				OR = {
+					area = malabar_area
+					area = kanara_area
+					area = konkan_area
+				}
 			}
-			has_discovered = ROOT
 		}
 		
 		trigger = {
@@ -2242,15 +2248,25 @@ dom_ned_exploration_start_5_group = {
 						}
 					}
 					malabar_area = {
-						type = all
-						owned_by = ROOT
+						has_discovered = ROOT
+					}
+					kanara_area = {
+						has_discovered = ROOT
+					}
+					konkan_area = {
+						has_discovered = ROOT
 					}
 				}
 			}
 			else = {
 				malabar_area = {
-					type = all
-					owned_by = ROOT
+					has_discovered = ROOT
+				}
+				kanara_area = {
+					has_discovered = ROOT
+				}
+				konkan_area = {
+					has_discovered = ROOT
 				}
 			}
 		}
@@ -2280,15 +2296,24 @@ dom_ned_exploration_start_5_group = {
 			hidden_effect = {
 				if = {
 					limit = {
-						has_opinion = {
-							who = ROOT 
-							value = 100
+						MAB = {
+							has_opinion = {
+								who = ROOT 
+								value = 100
+							}
 						}
 					}
 					vassalize = MAB
 				}
 				else = {
 					add_prestige_or_monarch_power = { amount = 10 }
+					malabar_area = {
+						limit = {
+							NOT = { is_permanent_claim = ROOT }
+							NOT = { is_core = ROOT }
+						}
+						add_permanent_claim = ROOT
+					}
 				}
 			}
 			lanka_area = {
@@ -2308,15 +2333,21 @@ dom_ned_exploration_start_5_group = {
 		completed_by = 1640.1.1
 		
 		provinces_to_highlight = {
-			area = lanka_area
+			OR = {
+				area = lanka_area
+				area = south_lanka_area
+			}
 			NOT = { owned_by = ROOT }
 			has_discovered = ROOT
 		}
 		
 		trigger = {
-			lanka_area = {
-				type = all
-				owned_by = ROOT
+			num_of_owned_provinces_with = {
+				value = 4
+				OR = {
+					area = lanka_area
+					area = south_lanka_area
+				}
 			}
 		}
 		

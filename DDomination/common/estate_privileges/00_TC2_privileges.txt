@@ -234,11 +234,11 @@ estate_trade_company_exploration_expedition = {
 	influence = 0.05
 	
 	on_granted = {
-		custom_tooltip = estate_cossacks_exploration_expedition_effect_tooltip
+		custom_tooltip = estate_trade_companies_exploration_expedition_effect_tooltip
 		if = {
 			limit = { has_dlc = "Domination" }
 			enable_estate_action = {
-				estate_action = COSSACK_CONQUISTADOR_COSSACKS
+				estate_action = TRADE_COMPANIES_CONQUISTADOR_EXPEDITION
 			}
 		}
 	}
@@ -258,17 +258,17 @@ estate_trade_company_exploration_expedition = {
 		}
 	}
 	on_revoked = {
-		custom_tooltip = estate_cossacks_exploration_expedition_mod_revoke_tooltip
+		custom_tooltip = estate_trade_companies_exploration_expedition_mod_revoke_tooltip
 		if = {
 			limit = { has_dlc = "Domination" }
 			disable_estate_action = {
-				estate_action = COSSACK_CONQUISTADOR_COSSACKS
+				estate_action = TRADE_COMPANIES_CONQUISTADOR_EXPEDITION
 			}
 		}
 		else = {
 			hidden_effect = {
 				disable_estate_action = {
-					estate_action = COSSACK_CONQUISTADOR_COSSACKS
+					estate_action = TRADE_COMPANIES_CONQUISTADOR_EXPEDITION
 				}
 			}
 		}
@@ -282,17 +282,17 @@ estate_trade_company_exploration_expedition = {
 		}
 	}
 	on_invalid = {
-		custom_tooltip = estate_cossacks_exploration_expedition_mod_revoke_tooltip
+		custom_tooltip = estate_trade_companies_exploration_expedition_mod_revoke_tooltip
 		if = {
 			limit = { has_dlc = "Domination" }
 			disable_estate_action = {
-				estate_action = COSSACK_CONQUISTADOR_COSSACKS
+				estate_action = TRADE_COMPANIES_CONQUISTADOR_EXPEDITION
 			}
 		}
 		else = {
 			hidden_effect = {
 				disable_estate_action = {
-					estate_action = COSSACK_CONQUISTADOR_COSSACKS
+					estate_action = TRADE_COMPANIES_CONQUISTADOR_EXPEDITION
 				}
 			}
 		}
@@ -325,7 +325,7 @@ estate_trade_company_exploration_expedition = {
 			OR = {
 				NOT = { crown_land_share = 25 }
 				estate_influence = {
-					estate = estate_peasants
+					estate = estate_burghers
 					influence = 75
 				}
 			}
@@ -390,7 +390,7 @@ estate_trade_company_establish_the_voc_vessels = {
 			OR = {
 				NOT = { crown_land_share = 25 }
 				estate_influence = {
-					estate = estate_peasants
+					estate = estate_burghers
 					influence = 75
 				}
 			}
@@ -411,9 +411,12 @@ estate_trade_company_charter_voc = {
 	loyalty = 0.1
 	
 	is_valid = {
-		overlord_of = VOC
+		all_low_countries_tags = yes
 	}
 	can_select = {
+		ROOT = {
+			overlord_of = VOC
+		}
 	}
 	on_granted = {
 	}

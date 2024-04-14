@@ -37,8 +37,9 @@
  dom_ned_delfts_blauw_title: "Delfts Blauw"
  dom_ned_delfts_blauw_desc: "The Dutch learned of the Art of producing Porcelain from their contacts in China. With this knowledge, they started producing their own Porcelain in the City of Delft called Delfts Blauw after it's iconic colour."
  dom_ned_masters_of_trade_title: "Masters of Trade"
- dom_ned_masters_of_trade_desc: "It is time for our nation to become the quintessential masters of all trade."
+ dom_ned_masters_of_trade_desc: "It is time for our nation to become the quintessential masters of all trade. \n\n§RDEBUG INFORMATION§!: \n§YTrade Income Variable: [Root.TradeIncomeVar.GetValue]§! \n§YTrade Income Percent Variable: [Root.TradePercVar.GetValue]§! \n§YMonthly Income Variable: [Root.MonthlyIncomeToVar.GetValue]§!"
  trade_income_tt: "Trade income at least §Y100.0§!¤ (currently: §Y[Root.TradeIncomeVar.GetValue]§!¤)"
+ #debug_variables_info_tt: 
  masters_of_trade_effect_tt: "5 Random Trade Nodes meeting the trigger condition will gain:"
  DUTCH_MASTERY: "Dutch Mastery"
  strongest_trade_power_tt: "§Y[Root.GetName]§! is the Strongest Trade Power in a Node"

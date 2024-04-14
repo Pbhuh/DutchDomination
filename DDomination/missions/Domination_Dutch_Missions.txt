@@ -417,8 +417,11 @@ dom_ned_reconquest_1_branching_small = {
 		}
 		
 		effect = {
-			custom_tooltip = tooltip_wip
-			custom_tooltip = add_stability_modifier_most_likely
+			add_country_modifier = {
+				name = prevented_rampjaar_mod
+				duration = 7300
+			}
+			custom_tooltip = prevent_1.37_eating_pm_event
 		}
 		ai_weight = {
 			factor = 300 #heavy priority for Border Gore purposes

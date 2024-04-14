@@ -709,6 +709,11 @@ set_trade_income = {
 		who = ROOT
 	}
 	export_to_variable = {
+		which = MonthlyIncomeToVar               # e.g., stabilityVar
+		value = monthly_income           # e.g., stability
+		who = ROOT
+	}
+	export_to_variable = {
 		which = TradePercVar
 		value = trade_income_percentage
 		who = ROOT

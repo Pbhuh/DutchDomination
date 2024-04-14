@@ -739,6 +739,7 @@ dom_ned_united_republic_slot_3_branch = {
 				OR = {
 					any_country = {
 						is_part_of_hre = yes
+						culture_group = germanic
 						dynasty = ROOT
 					}
 					dynasty = "von Nassau"
@@ -786,8 +787,19 @@ dom_ned_united_republic_slot_3_branch = {
 			}
 		}
 		effect = {
-			add_prestige_or_monarch_power = { amount = 10 }
-			custom_tooltip = tooltip_wip
+			add_legitimacy = 25
+			every_country = {
+				limit = {
+					culture_group = germanic
+					is_part_of_hre = yes
+					religion = root
+				}
+				add_trust = {
+					who = ROOT
+					value = 25
+					mutual = yes
+				}
+			}
 			#filler
 			#diplomatic relations
 			#probably a branch mission
@@ -970,12 +982,23 @@ dom_ned_united_republic_slot_3_branch = {
 				amount = 5
 			}
 			custom_trigger_tooltip = {
-			tooltip = trade_income_tt
-				check_variable = {
-					which = TradeIncomeVar
-					value = 100
+				tooltip = trade_income_tt
+				OR = {
+					check_variable = {
+						which = TradeIncomeVar
+						value = 100
+					}
+					AND = {
+						monthly_income = 500
+						trade_income_percentage = 0.20
+					}
+					AND = {
+						monthly_income = 250
+						trade_income_percentage = 0.40
+					}
 				}
 			}
+			#custom_trigger_tooltip = debug_variables_info_tt
 			#gold_income = 5
 		}
 		effect = {
@@ -1271,6 +1294,7 @@ dom_ned_united_republic_slot_4_branch = {
 				area = ulster_area
 				area = leinster_area
 				area = connacht_area
+				area = munster_area
 			}
 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
 		}
@@ -1298,6 +1322,10 @@ dom_ned_united_republic_slot_4_branch = {
 			connacht_area = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
+			}
+			munster_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT			
 			}
 		}
 		effect = {

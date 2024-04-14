@@ -82,3 +82,8 @@ united_low_countries_front = {
 	opinion = 50
 	yearly_decay = 1
 }
+
+left_cloves_alone = {
+	opinion = 50
+	yearly_decay = 1
+}

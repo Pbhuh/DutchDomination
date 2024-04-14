@@ -48,16 +48,16 @@ on_create_vassal = {
 
 #on_explore_coast
 
-on_monthly_pulse = {
-	every_country = {
-		limit = { 
-			OR = {
-				primary_culture = dutch
-				primary_culture = flemish
-				primary_culture = frisian
-				primary_culture = limburgish
-			}
-		}
-		set_trade_income = yes
-	}
-}
+#on_monthly_pulse = { somehow not working
+#	every_country = {
+#		limit = { 
+#			OR = {
+#				primary_culture = dutch
+#				primary_culture = flemish
+#				primary_culture = frisian
+#				primary_culture = limburgish
+#			}
+#		}
+#		set_trade_income = yes
+#	}
+#}
