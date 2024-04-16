@@ -14,6 +14,7 @@
  #ALT NAMES
  estate_serfdom: "Serfdom"
  estate_serfdom_desc: "In Feudal Societies most of the peasantry fell under Serfdom. A system where they were bound to land and worked there for their overlords."
+ estate_minor_nobility: "Minor Nobility"
 
  #TRADE COMPANIES
  estate_trade_company: "Trade Companies"
@@ -66,7 +67,18 @@
  MONOPOLY_INCOME_WIC_DESC: "from slaves, sugar, tobacco, coffee or tropical wood production."
  #UNIQUES
  estate_peasants_frisian_freedom: "Frisian Freedom"
- estate_peasants_frisian_freedom_desc: "The Frisian Freedom or in Frisian, Fryske Frijheid, was a system of heavy autonomy in the region of Friesland in the middle ages, in which peasants were not constrained by feudalism and had the their own economic interest in mind. There were local elections in which Chieftains would be elected who represented them in the Upstalbeam"
+ estate_peasants_frisian_freedom_desc: "The Frisian Freedom or in Frisian, Fryske Frijheid, was a system of heavy autonomy in the region of Friesland in the middle ages, in which peasants were not constrained by feudalism and had the their own economic interest in mind. There were local elections in which Chieftains would be elected who represented them in the Upstalbeam."
+ estate_peasants_cashless_society: "Cashless Society"
+ estate_peasants_cashless_society_desc: "Our community is better served with abolishing the monetary system altogether. Our people will work and be fed by the state."
+ estate_peasants_collective_landownership: "Collective Landownership"
+ estate_peasants_collective_landownership_desc: "Collective Landownership would benefit us immensely. By taking control over our land, our poorest citizens cannot be exploited by the rich."
+ estate_peasants_grain_dole: "Grain Dole"
+ estate_peasants_grain_dole_desc: "By subsidizing grain and bread to our poorest citizens, we will lower the unrest in our large settlements."
+ estate_peasants_minor_nobility: "Minor Nobility"
+ estate_peasants_minor_nobility_desc: "Local landowners are slowly exercizing their power and building large castle like structures on their estates. They have effectively become a minor nobility."
+ minor_nobility_enforced: "Minor Nobility Privilege will be enacted, doing the following: \n[Root.GetPeasantsName] loses -5.00% of Land.\nMinor Nobility will gain 5.00% of Land."
+ estate_nobles_minor_nobility: "Minor Nobility"
+ estate_nobles_minor_nobility_desc: "Within our Peasant Republic, Local landowners are slowly exercizing their power and building large castle like structures on their estates. They have effectively become a minor nobility. While they still lack enough power to fully represent themselves, they are however collectivizing."
  
  #Trade Company Privileges
  estate_trade_company_free_reign: "Free Reign"
@@ -78,7 +90,9 @@
  estate_trade_company_establish_the_voc_vessels: "Charter the VOC Vessels"
  #estate_trade_company_establish_the_voc_vessels_desc: "Establish the VOC Vessels"
  estate_trade_company_charter_voc: "Vereenigde Oostindische Compagnie"
+ estate_trade_company_charter_voc_desc: "The VOC was founded to monopolize the trade to the East Indies. They were granted wide privileges to exploit the resources of this region."
  estate_trade_company_charter_wic: "Westindische Compagnie"
+ estate_trade_company_charter_wic_desc: "The WIC or Western Indian Company was founded after the success of the VOC. It was an attempt to replicate the success of them, but would later become mostly about slavery and the lucrative plantations in South America."
  
  #Agendas
  estate_peasants_hire_advisor: "Hire a Military Advisor"
@@ -193,10 +207,13 @@
  EST_VAL_Com_enterprise: "Commercial Enterprise: §Y$VAL$%§!"
  EST_VAL_Com_enterprise3: "Three Commercial Enterprises: §Y$VAL$%§!"
  EST_VAL_owned_CT: "Any owned Trade Companies: §Y$VAL$%§!"
+ EST_VAL_PEASANT_STATE: "Has active Peasant Estate: §Y$VAL$%§!"
+ EST_VAL_PEASANT_STATE_LOYALTY: "Has active Peasant Estate:" #§Y$VAL$%§!
  
  #
  expand_voc_regiments: "§YVOC Indiamen Ships§!"
  exempt_from_hello: "§YVOC Indiamen Ships§!"
+ 
  
  
  estate_trade_companies_exploration_expedition_effect_tooltip: "§G-15%§! local development cost in all trade company provinces"

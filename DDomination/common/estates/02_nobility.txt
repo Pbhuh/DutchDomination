@@ -6,7 +6,10 @@ estate_nobles = {
 		#NOT = { has_government_attribute = is_merchant_republic }
 		#NOT = { has_reform = veche_republic }
 		#NOT = { has_reform = trading_city }
-		NOT = { has_government_attribute = disables_estate_nobles }
+		OR = {
+			NOT = { has_government_attribute = disables_estate_nobles }
+			has_estate_privilege = estate_peasants_minor_nobility
+		}
 		NOT = { has_disabled_estate = { estate = estate_nobles } }
 		OR = {
 			has_government_attribute = enables_estate_nobles
@@ -90,6 +93,16 @@ estate_nobles = {
 		}	
 		influence = 5
 	}
+	influence_modifier = {
+		desc = EST_VAL_PEASANT_STATE
+		trigger = {
+			OR = {
+				has_reform = peasants_republic 
+				has_reform = peasants_chiefdom
+			}
+		}	
+		influence = -40
+	}
 	
 	# Influence modifiers from Events:
 	influence_modifier = {
@@ -124,6 +137,16 @@ estate_nobles = {
 			is_origin_of_consort = ROOT
 		}
 		loyalty = 5
+	}
+	loyalty_modifier = {
+		desc = EST_VAL_PEASANT_STATE_LOYALTY
+		trigger = {
+			OR = {
+				has_reform = peasants_republic 
+				has_reform = peasants_chiefdom
+			}
+		}	
+		loyalty = -40
 	}
 	
 	# Great Peasants' War Modifiers
@@ -205,6 +228,12 @@ estate_nobles = {
 		desc = estate_mamluks
 		trigger = {
 			tag = MAM
+		}
+	}
+	custom_name = {
+		desc = estate_minor_nobility
+		trigger = {
+			has_estate_privilege = estate_peasants_minor_nobility
 		}
 	}
 	custom_name = {
@@ -484,6 +513,7 @@ estate_nobles = {
 		estate_nobles_mamlukian_administration
 		estate_nobles_enlist_the_mamluks
 		estate_nobles_multi_succession_claims
+		estate_nobles_minor_nobility
 	}
 
 	agendas = {

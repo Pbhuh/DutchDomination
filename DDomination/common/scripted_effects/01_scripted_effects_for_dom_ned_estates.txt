@@ -537,6 +537,22 @@ estate_action_DEMAND_MORE_TROOPS_PEASANTS = {
 		loyalty = -15
 	}
 }
+estate_action_TRADE_COMPANIES_CONQUISTADOR_EXPEDITION = {
+	create_leader_scaling_with_tradition = {
+		leader = conquistador
+		type = army
+	}
+	#add_estate_influence_modifier = {
+	#	estate = estate_cossacks
+	#	desc = EST_VAL_COSSACK_CONQUISTADOR
+	#	influence = 20
+	#	duration = 10950
+	#}
+	add_estate_loyalty = {
+		estate = estate_burghers
+		loyalty = -10
+	}
+}
 add_estate_peasants_loyalty_effect = {
 	if = {
 		limit = {

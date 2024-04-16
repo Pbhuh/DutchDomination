@@ -94,3 +94,45 @@ estate_nobles_multi_succession_claims = {
 		factor = 0
 	}
 }
+
+estate_nobles_minor_nobility = {
+	icon = privilege_grant_autonomy
+	influence = 0
+	loyalty = 0
+	is_valid = {
+		OR = {
+			has_reform = peasants_republic 
+			has_reform = peasants_chiefdom
+		}
+	}
+	on_granted = {
+		#custom_tooltip = prussian_confederation_privilege_tt
+		#add_estate_loyalty = {
+		#	estate = estate_burghers
+		#	loyalty = 20
+		#}
+		change_estate_land_share = {
+			estate = estate_peasants
+			share = -5
+		}
+		change_estate_land_share = {
+			estate = estate_nobles
+			share = 5
+		}
+	}
+	penalties = {
+		nobles_loyalty_modifier = -0.1
+		nobles_influence_modifier = -0.1
+	}
+	benefits = {
+	}
+	can_revoke = {
+		OR = {
+			NOT = {	has_reform = peasants_republic } 
+			NOT = { has_reform = peasants_chiefdom } 
+		}
+	}
+	ai_will_do = {
+		factor = 0
+	}
+}

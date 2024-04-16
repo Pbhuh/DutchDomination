@@ -2908,6 +2908,29 @@ country_event = {
 }
 
 country_event = {
+	id = dutch_domination.998
+	title = "dutch_domination.998.t"
+	desc = "dutch_domination.998.desc"
+	picture = COURT_eventPicture
+	
+	hidden = yes
+	is_triggered_only = yes
+	#major = yes
+
+	trigger = {
+	}
+	
+	immediate = {		
+		set_estate_privilege = estate_nobles_minor_nobility
+	}
+	
+	option = {
+		name = "dutch_domination.99.a"
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
 	id = dutch_domination.999
 	title = "dutch_domination.999.t"
 	desc = "dutch_domination.999.desc"
