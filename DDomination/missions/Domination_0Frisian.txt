@@ -41,7 +41,24 @@ dom_ned_frisian_1_group = {
 			owns_or_non_sovereign_subject_of = 1931
 		}
 		effect = {
-			add_mil_power = 50
+			#tooltip = {
+			#	add_country_modifier = {
+			#		name = ned_reunited_friesland
+			#		duration = -1
+			#	}
+			#}
+			#hidden_effect = {
+			#	if = {
+			#		limit = {
+			#			owns_or_non_sovereign_subject_of = 100
+			#			owns_or_non_sovereign_subject_of = 4382
+			#			owns_or_non_sovereign_subject_of = 1931
+			#		}
+					add_country_modifier = {
+						name = ned_reunited_friesland
+						duration = -1
+					}
+			#}
 			custom_tooltip = fri_unlock_estate_agenda_gather_upstalbeam
 			set_country_flag = upstalbeam_unlocked
 		}
@@ -209,7 +226,7 @@ dom_ned_frisian_2_group = {
 		}
 	}
 	
-	dom_fri_aftermath = { #
+	dom_fri_aftermath = { #should probably be fixed
 		icon = mission_build_up_to_force_limit
 		required_missions = { dom_fri_schieringers_vetkopers }
 		position = 2
@@ -232,6 +249,7 @@ dom_ned_frisian_2_group = {
 			}
 		}
 		effect = {
+			add_mil_power = 50
 			if = {
 				limit = {
 					tag = EFR
@@ -248,7 +266,7 @@ dom_ned_frisian_2_group = {
 				country_event = {
 					id = flavor_efr.1
 				}
-				custom_tooltip = mission_alternatively_tt
+				#custom_tooltip = mission_alternatively_tt
 			}
 			if = {
 				limit = {
@@ -261,26 +279,7 @@ dom_ned_frisian_2_group = {
 						value = 25
 					}
 				}
-			custom_tooltip = mission_alternatively_tt
-			}
-			tooltip = {
-				add_country_modifier = {
-					name = ned_reunited_friesland
-					duration = -1
-				}
-			}
-			hidden_effect = {
-				if = {
-					limit = {
-						owns_or_non_sovereign_subject_of = 100
-						owns_or_non_sovereign_subject_of = 4382
-						owns_or_non_sovereign_subject_of = 1931
-					}
-					add_country_modifier = {
-						name = ned_reunited_friesland
-						duration = -1
-					}
-				}
+			#custom_tooltip = mission_alternatively_tt
 			}
 			#}
 			#if emperor, join HRE or add trust?

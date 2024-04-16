@@ -122,6 +122,16 @@ country_decisions = {
 					}
 				}
 			}
+			if = {
+				limit = {
+					OR = {
+						has_reform = peasants_republic
+						has_reform = peasants_chiefdom
+					}
+					primary_culture = frisian
+				}
+				set_country_flag = frisian_peasants_formed_netherlands
+			}
 	  		if = { #prioritize brussels, could perhaps change it to antwerp
 	  			limit = {
 	  				tag = BUR

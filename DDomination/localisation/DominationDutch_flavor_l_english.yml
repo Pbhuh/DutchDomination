@@ -99,6 +99,8 @@
  dom_ned_great_council_of_mechelen_reform_desc: "The Great Council of Mechelen was both a court of justice and parliament in Netherlands during the late Middle Ages and early modern period. It was responsible for interpreting and implementing the laws of the land and had significant influence over the governance and administration of the region."
  erfstadhouder_monarchy_reform: "Erfstadhouder Monarchy"
  erfstadhouder_monarchy_reform_desc: "Erfstadhouder, meaning hereditary city holder, is the name applied to the later 18th century governors or stewards of the Low Countries. Being turned into a hereditary title, it is now effectively equivelent to a king."
+ bataafs_republiek: "Bataafs Republiek"
+ bataafs_republiek_desc: "The Batavian Republic was formed in the wake of the French Revolution. It became a sister republic and later a puppet state of the French Empire. They successfully ousted the Orangists out of the country after years of bad leadership and interventions by Prussia."
  
  #Renames
  #BATAVIAN_REPUBLIC_NAME: "Batavian Republic" #rename of Revolutionary Netherlands

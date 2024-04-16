@@ -71,7 +71,7 @@
  estate_peasants_cashless_society: "Cashless Society"
  estate_peasants_cashless_society_desc: "Our community is better served with abolishing the monetary system altogether. Our people will work and be fed by the state."
  estate_peasants_collective_landownership: "Collective Landownership"
- estate_peasants_collective_landownership_desc: "Collective Landownership would benefit us immensely. By taking control over our land, our poorest citizens cannot be exploited by the rich."
+ estate_peasants_collective_landownership_desc: "Collective Landownership would benefit us immensely. By taking control over our land, our poorest citizens cannot be exploited by the rich. Meanwhile it would free our men to join the military knowing that their family is provided for."
  estate_peasants_grain_dole: "Grain Dole"
  estate_peasants_grain_dole_desc: "By subsidizing grain and bread to our poorest citizens, we will lower the unrest in our large settlements."
  estate_peasants_minor_nobility: "Minor Nobility"
@@ -218,3 +218,8 @@
  
  estate_trade_companies_exploration_expedition_effect_tooltip: "§G-15%§! local development cost in all trade company provinces"
  estate_trade_companies_exploration_expedition_mod_revoke_tooltip: "Removes §YCossack Exploration§! from all owned trade company provinces."
+ 
+ estate_burghers_dutch_polders: "Dutch Polders"
+ estate_burghers_dutch_polders_desc: "With our great knowledge of the dutch waterworks, our penalty in marshland is removed."
+ estate_burghers_dutch_polders_gt: "Reduce the Development Cost of every owned §YMarsh§! in the §YLow Countries§G ("let me know if you want this to be expanded") by §G25.0%§!."
+ estate_burghers_dutch_polders_rt: "Remove the Development Cost Reduction of every owned §YMarsh§! province."

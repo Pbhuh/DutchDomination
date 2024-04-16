@@ -80,3 +80,7 @@ gaulish_village_mod = {
 jacobites_subdued_mod = {
 	local_unrest = -10
 }
+
+estate_burghers_dutch_polders_mod = {
+	local_development_cost = -0.25
+}

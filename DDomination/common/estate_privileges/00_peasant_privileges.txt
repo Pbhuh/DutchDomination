@@ -259,6 +259,12 @@ estate_peasants_armed_citizenry = {
 	max_absolutism = -5
 	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
 	loyalty = -0.05
+	is_valid = {
+		OR = {
+			has_reform = peasants_republic
+			has_reform peasants_chiefdom
+		}
+	}
 	can_select = {
 		custom_trigger_tooltip = {
 			tooltip = no_other_mil_privilege
@@ -324,6 +330,10 @@ estate_peasants_levies = {
 	influence = 0.1
 	loyalty = 0.1
 	is_valid = {
+		OR = {
+			has_reform = peasants_republic
+			has_reform peasants_chiefdom
+		}
 		#NOT = { has_estate_privilege = estate_nobles_golden_liberty }
 	}
 	can_select = {
@@ -928,6 +938,10 @@ estate_peasants_force_conscription = {
 	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
 	is_valid = {
 		has_dlc = "Domination"
+		OR = {
+			has_reform = peasants_republic
+			has_reform peasants_chiefdom
+		}
 	}
 	on_granted = {
 		enable_estate_action = {
@@ -1127,7 +1141,7 @@ estate_peasants_minor_nobility = {
 			estate = estate_peasants
 			loyalty = -30
 		}
-		custom_tooltip = event_fire
+		custom_tooltip = minor_nobility_enforced
 		hidden_effect = {
 			country_event = { 
 				id = dutch_domination.998
@@ -1176,6 +1190,69 @@ estate_peasants_autonomous_villagers = {
 	}
 	benefits = {
 		production_efficiency = 0.05
+	}
+	ai_will_do = {
+		factor = 0
+	}
+}
+
+estate_peasants_collective_landownership = {
+	icon = privilege_royal_authority
+	max_absolutism = 0
+	influence = 0.1
+	loyalty = 0.05
+	is_valid = {
+	}
+	penalties = {
+		global_tax_modifier = -0.5
+	}
+	benefits = {
+		production_efficiency = 0.25
+		global_manpower_modifier = 0.25
+	}
+	ai_will_do = {
+		factor = 0
+	}
+}
+
+estate_peasants_cashless_society = {
+	icon = privilege_royal_authority
+	max_absolutism = -10
+	influence = 0.1
+	loyalty = -0.05
+	is_valid = {
+	}
+	penalties = {
+		
+	}
+	benefits = {
+		#interest = -100 doesn't work as I thought
+		build_cost = -1
+		great_project_upgrade_cost = -1
+		center_of_trade_upgrade_cost = -1
+		trade_company_investment_cost = -1
+		local_regiment_cost = -1
+		local_ship_cost = -1
+		local_missionary_maintenance_cost = -1
+	}
+	ai_will_do = {
+		factor = 0
+	}
+}
+
+estate_peasants_grain_dole = {
+	icon = privilege_royal_authority
+	max_absolutism = -10
+	influence = 0.05
+	loyalty = 0.10
+	is_valid = {
+	}
+	penalties = {
+		global_tax_modifier = -0.10
+	}
+	benefits = {
+		global_unrest = -1 
+		development_cost = -0.20
 	}
 	ai_will_do = {
 		factor = 0

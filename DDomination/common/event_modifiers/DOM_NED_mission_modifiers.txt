@@ -308,3 +308,7 @@ prevented_rampjaar_mod = {
 	republican_tradition = 0.5
 	legitimacy = 0.5 
 }
+
+peruvian_mines = {
+	gold_depletion_chance_modifier = -0.1 
+}

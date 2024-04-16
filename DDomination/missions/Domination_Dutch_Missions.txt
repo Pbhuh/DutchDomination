@@ -2475,6 +2475,94 @@ dom_ned_economy_4_group = {
 	}
 	has_country_shield = yes
 	
+	dom_ned_dutch_polder = {
+		icon = mission_advance_to_the_dnieper
+		required_missions = { dom_ned_economy_start_mission }
+		position = 6
+		#completed_by
+		
+		provinces_to_highlight = {
+			OR = {
+				province_id = 97
+				is_capital_of = ROOT
+			}
+		}
+		
+		trigger = {
+			if = { 
+				limit = { has_dlc = "Leviathan" }
+				OR = {
+					97 = { 
+						owned_by = ROOT 
+						has_great_project = {
+							type = dutch_polders
+							tier = 2
+						}
+					}
+					#custom_trigger_tooltip = {
+					any_owned_province = {
+						has_terrain = marsh
+						region = low_countries_region
+						num_of_times_improved = 5
+					}
+					#capital = {
+					#	num_of_times_improved = 5
+					#}
+				}
+			}
+			else = {
+				#capital = {
+				#	num_of_times_improved = 5
+				#}
+				any_owned_province = {
+					has_terrain = marsh
+					region = low_countries_region
+					num_of_times_improved = 5
+				}
+			}
+		}
+		effect = {
+			#custom_tooltip = dutch_polders_development_tt
+			#hidden_effect =
+			#every_owned_province = {
+			#	limit = {
+			#		has_port = yes
+			#		region = low_countries_region
+			#	}
+			#	add_base_production = 1
+			#}			
+			unlock_estate_privilege = {
+				estate_privilege = estate_burghers_dutch_polders
+			}
+			#if = {
+			#	limit = { has_dlc = "Leviathan" } 
+			#	custom_tooltip = ned_polder_bonus_tt
+			#	custom_tooltip = ned_25_25_tt
+			#	hidden_effect = {
+			#		every_ally = {
+			#			limit = {
+			#				has_opinion = {
+			#					who = ROOT 
+			#					value = 50
+			#				}
+			#			}
+			#			ROOT = {
+			#				add_trust = {
+			#					who = PREV
+			#					value = 25
+			#					mutual = yes
+			#				}
+			#				add_favors = {
+			#					who = PREV
+			#					amount = 25
+			#				}
+			#			}
+			#		}
+			#	}
+			#}
+		}
+	}
+	
 	dom_ned_moedernegotie = {
 		icon = support_the_bulk_trades
 		required_missions = { dom_ned_hanseatic_relations }

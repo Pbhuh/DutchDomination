@@ -458,18 +458,28 @@ dom_ned_exploration_start_1_group = {
 					}
 				}
 				#remove favors
-				965 = { cede_province = ROOT }
+					965 = { 
+						cede_province = ROOT 
+						add_base_production = 2
+						add_base_manpower = 1
+					}
 				}
 				else_if = {
 					limit = {
 						treasury = 500
 					}
-					965 = { cede_province = ROOT }
+					965 = { 
+						cede_province = ROOT 
+						add_base_production = 2
+						add_base_manpower = 1
+					}
 				}
 			}
-			add_country_modifier = {
-				name = "por_brazil_colonial"
-				duration = 5475
+			else = {
+				965 = {
+					add_base_production = 2
+					add_base_manpower = 1
+				}
 			}
 		}
 	}
@@ -488,10 +498,18 @@ dom_ned_exploration_start_1_group = {
 				# }
 			#}
 			OR = {
-				any_owned_province = { colonial_region = colonial_eastern_america trade_goods = fur }
+				calc_true_if = {
+					any_owned_province = { colonial_region = colonial_eastern_america trade_goods = fur }
+					
+					amount = 3
+					
+				}
 				any_ally = { 
 					culture_group = iroquoian
-					any_owned_province = { trade_goods = fur }
+					calc_true_if = {
+						any_owned_province = { trade_goods = fur }
+						amount = 3
+					}
 				}
 			}
 		}
@@ -1414,6 +1432,12 @@ dom_ned_exploration_start_2_group = {
 					}
 				}
 				custom_tooltip = BONUS_REWARD_YES
+				hidden_effect = {
+					add_country_modifier = {
+						name = argentine_silver_mines
+						duration = -1
+					}
+				}
 			}
 			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
@@ -1431,7 +1455,13 @@ dom_ned_exploration_start_2_group = {
 						}
 					}
 				}
-				custom_tooltip = BONUS_REWARD_YES
+				custom_tooltip = BONUS_REWARD_YES	
+				hidden_effect = {			
+					add_country_modifier = {
+						name = columbian_coffee
+						duration = -1
+					}
+				}
 			}
 			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
@@ -1450,6 +1480,12 @@ dom_ned_exploration_start_2_group = {
 					}
 				}
 				custom_tooltip = BONUS_REWARD_YES
+				hidden_effect = {			
+					add_country_modifier = {
+						name = brazil_tropical_wood
+						duration = -1
+					}
+				}
 			}
 			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
@@ -1468,10 +1504,19 @@ dom_ned_exploration_start_2_group = {
 					}
 				}
 				custom_tooltip = BONUS_REWARD_YES
+				hidden_effect = {			
+					add_country_modifier = {
+						name = peruvian_mines
+						duration = -1
+					}
+				}
 			}
 			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
-				custom_tooltip = add_country_modifier_peru_trade
+				add_country_modifier = {
+					name = peruvian_mines
+					duration = -1
+				}
 			}
 		}
 	}
