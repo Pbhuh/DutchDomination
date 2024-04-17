@@ -10,6 +10,9 @@ dom_ned_religious_slot_5 = {
 	generic = no
 	ai = yes
 	potential = {
+		#NOT = {
+		#	has_dlc = "Winds of Change"
+		#}
 		all_low_countries_tags = yes
 		NOT = { tag = LIE tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
