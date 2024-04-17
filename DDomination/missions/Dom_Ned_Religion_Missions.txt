@@ -14,7 +14,7 @@ dom_ned_religious_slot_5 = {
 		#	has_dlc = "Winds of Change"
 		#}
 		all_low_countries_tags = yes
-		NOT = { tag = LIE tag = BUR tag = VOC }
+		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -59,7 +59,7 @@ dom_ned_religious_slot_5_branch_unknown = {
 	ai = yes
 	potential = {
 		all_low_countries_tags = yes
-		NOT = { tag = LIE tag = BUR tag = VOC }
+		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		NOT = { has_country_flag = ned_chose_catholic }
@@ -121,7 +121,7 @@ dom_ned_religious_slot_5_branch_protestant = {
 	ai = yes
 	potential = {
 		all_low_countries_tags = yes
-		NOT = { tag = LIE tag = BUR tag = VOC }
+		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_protestant
@@ -276,7 +276,7 @@ dom_ned_religious_slot_5_branch_catholic = {
 	ai = yes
 	potential = {
 		all_low_countries_tags = yes
-		NOT = { tag = LIE tag = BUR tag = VOC }
+		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_catholic
@@ -470,7 +470,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden = {
 	ai = yes
 	potential = {
 		all_low_countries_tags = yes
-		NOT = { tag = LIE tag = BUR tag = VOC }
+		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_doopgsgezind
@@ -503,7 +503,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_unknown = {
 	ai = yes
 	potential = {
 		all_low_countries_tags = yes
-		NOT = { tag = LIE tag = BUR tag = VOC }
+		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = ned_chose_doopgsgezind
@@ -551,7 +551,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_conquer = {
 	ai = yes
 	potential = {
 		all_low_countries_tags = yes
-		NOT = { tag = LIE tag = BUR tag = VOC }
+		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = doopsgezind_militant
@@ -621,7 +621,7 @@ dom_ned_religious_slot_5_branch_doopsgezinden_pacifist = {
 	ai = yes
 	potential = {
 		all_low_countries_tags = yes
-		NOT = { tag = LIE tag = BUR tag = VOC }
+		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = doopsgezind_pacifist
