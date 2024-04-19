@@ -84,3 +84,7 @@ jacobites_subdued_mod = {
 estate_burghers_dutch_polders_mod = {
 	local_development_cost = -0.25
 }
+
+dom_burgundian_capital_mod = {
+	local_development_cost = -0.10	
+}

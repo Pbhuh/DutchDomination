@@ -597,83 +597,6 @@ dom_ned_emp_burgundy_2 = {
 		ai_weight = {
 			factor = 500	#Natural conquest
 		}
-	}
-	
-	dom_bur_lorraine = {
-		icon = mission_conquer_50_development
-		required_missions = { }
-		position = 3
-		
-		provinces_to_highlight = {
-			area = lorraine_area
-			NOT = { owned_by = ROOT }
-		}
-		
-		trigger = {
-			OR = {
-				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-					value = 3
-					area = lorraine_area
-				}
-				AND = {
-					is_year = 1500
-					94 = {
-						owned_by = root
-						is_in_capital_area = yes
-					}
-				}
-			}
-		}
-		
-		effect = {
-			add_prestige_or_monarch_power = { amount = 10 }
-			add_country_modifier = {
-				name = "bur_diplo_mod"
-				duration = 5475
-			}
-			93 = {
-				add_permanent_claim = ROOT
-			}
-			1878 = {
-				add_permanent_claim = ROOT
-			}
-			2974 = {
-				add_permanent_claim = ROOT
-			}
-		}
-		ai_weight = {
-			factor = 500	#Natural conquest
-		}
-	}
-	
-	dom_bur_cisrhenia = {
-		icon = mission_conquer_50_development
-		required_missions = { dom_bur_lorraine }
-		position = 4
-		
-		provinces_to_highlight = {
-			OR = {
-				area = lower_rhineland_area
-				province_id = 85
-			}
-			NOT = { owned_by = ROOT }
-		}
-		
-		trigger = {
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 4
-				OR = {
-					area = lower_rhineland_area
-					province_id = 85
-				}
-			}
-		}
-		
-		effect = {
-		}
-		ai_weight = {
-			factor = 500	#Natural conquest
-		}
 	}	
 }
 
@@ -794,100 +717,29 @@ dom_ned_emp_burgundy_3 = {
 		}
 	}
 	
-	dom_bur_flemish_trade = {
-		icon = sources_of_trade
-		required_missions = { dom_bur_secure_the_lowlands }
-		position = 4
+	dom_bur_bretagne = {
+		icon = mission_hanseatic_city
+		required_missions = { dom_bur_english_alliance }
+		position = 5
+		
 		provinces_to_highlight = {
-			OR = {
-				AND = {
-					province_id = 1269
-					NOT = { is_strongest_trade_power = root }
-				}
-				AND = {
-					ROOT = { has_dlc = "Dharma" }
-					OR = {
-						culture = dutch
-						culture = flemish
-						culture = wallonian
-					}
-					province_has_center_of_trade_of_level = 1
-					OR = {
-						NOT = { owned_by = root }
-						NOT = { province_has_center_of_trade_of_level = 2 }
-					}
-					ROOT = {
-						NOT = {
-							num_of_owned_provinces_with = {
-								value = 3
-								province_has_center_of_trade_of_level = 2
-								region = low_countries_region
-							}
-						}
-					}
-				}
-				AND = {
-					ROOT = { NOT = { has_dlc = "Dharma" } }
-					OR = {
-						culture = dutch
-						culture = flemish
-						culture = wallonian
-					}
-					province_has_center_of_trade_of_level = 1
-					OR = {
-						NOT = { owned_by = root }
-						AND = {
-							NOT = { has_building = trade_depot }
-							NOT = { has_building = stock_exchange }
-						}
-					}
-					ROOT = {
-						NOT = {
-							num_of_owned_provinces_with = {
-								value = 3
-								province_has_center_of_trade_of_level = 1
-								region = low_countries_region
-								OR = {
-									has_building = trade_depot
-									has_building = stock_exchange
-								}
-							}
-						}
-					}
-				}
-			}
+			area = brittany_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
 		}
+		
 		trigger = {
-			1269 = {
-				is_strongest_trade_power = root
-			}
-			if = {
-				limit = {
-					has_dlc = "Dharma"
-				}
-				num_of_owned_provinces_with = {
-					value = 3
-					province_has_center_of_trade_of_level = 2
-					region = low_countries_region
-				}
-			}
-			else = {
-				num_of_owned_provinces_with = {
-					value = 3
-					province_has_center_of_trade_of_level = 2
-					region = low_countries_region
-					OR = {
-						has_building = trade_depot
-						has_building = stock_exchange
-					}
-				}
+			has_opinion = {
+				who = BRI
+				value = 100
 			}
 		}
+		
 		effect = {
-			add_country_modifier = {
-				name = bur_channel_trading
-				duration = -1
-			}
+			add_prestige_or_monarch_power = { amount = 20 }
+			add_mil_power = 100
+		}
+		ai_weight = {
+			factor = 0	#Dependant on player
 		}
 	}
 }
@@ -912,7 +764,7 @@ dom_ned_burgundy_2b = {
 	
 	dom_bur_english_alliance = {
 		icon = english_alliance
-		position = 5
+		position = 4
 		required_missions = { }
 		provinces_to_highlight = {
 			is_capital = yes
@@ -1336,7 +1188,7 @@ dom_ned_burgundy_2b = {
 	
 	dom_bur_king_of_the_franks = {
 		icon = king_of_the_franks
-		position = 3
+		position = 6
 		required_missions = { dom_bur_league_of_public_weal }
 		provinces_to_highlight = {
 			OR = {
@@ -1429,144 +1281,6 @@ dom_ned_burgundy_2b = {
 		}
 	}
 	
-}
-
-dom_ned_emp_burgundy_3b = {
-	slot = 3
-	generic = no
-	ai = yes
-	potential_on_load = {
-		has_dlc = "Emperor"
-	}
-	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-		has_dlc = "Emperor"
-	}
-	has_country_shield = yes
-	
-	
-	dom_bur_appease_the_estates = {
-		icon = appease_the_estates
-		required_missions = {  }
-		position = 6
-		trigger = {
-			crown_land_share = 30
-			if = {
-				limit = {
-					has_estate = estate_nobles
-				}
-				estate_loyalty = {
-					estate = estate_nobles
-					loyalty = 60
-				}
-			}
-			if = {
-				limit = {
-					has_estate = estate_burghers
-				}
-				estate_loyalty = {
-					estate = estate_burghers
-					loyalty = 60
-				}
-			}
-			if = {
-				limit = {
-					has_estate = estate_church
-				}
-				estate_loyalty = {
-					estate = estate_church
-					loyalty = 60
-				}
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					NOT = { has_estate = estate_nobles }
-					NOT = { has_estate = estate_burghers }
-					NOT = { has_estate = estate_church }
-				}
-				add_stability_or_adm_power = yes
-			}
-			else = {
-				if = {
-					limit = {
-						NOT = { crown_land_share = 60 }
-					}
-					custom_tooltip = add_5_crown_land_share
-					hidden_effect = {
-						change_estate_land_share = {
-							estate = all
-							share = -5
-						}
-					}
-				}
-				if = {
-					limit = {
-						has_estate = estate_nobles
-					}
-					add_estate_loyalty_modifier = {
-						estate = estate_nobles
-						desc = VAL_BUR_APPEASED_ESTATES
-						loyalty = 10
-						duration = 7300
-					}
-				}
-				if = {
-					limit = {
-						has_estate = estate_church
-					}
-					add_estate_loyalty_modifier = {
-						estate = estate_church
-						desc = VAL_BUR_APPEASED_ESTATES
-						loyalty = 10
-						duration = 7300
-					}
-				}
-				if = {
-					limit = {
-						has_estate = estate_burghers
-					}
-					add_estate_loyalty_modifier = {
-						estate = estate_burghers
-						desc = VAL_BUR_APPEASED_ESTATES
-						loyalty = 10
-						duration = 7300
-					}
-				}
-			}
-		}
-	}
-	dom_bur_chivalry_is_not_dead = {
-		icon = chivalry_is_not_dead
-		position = 7
-		required_missions = { dom_bur_appease_the_estates }
-		trigger = {
-			prestige = 80
-			army_tradition = 80
-			has_regency = no
-		}
-		effect = {
-			country_event_with_insight = {
-				id = new_flavour_bur.5
-				insight_tooltip = INSIGHT_JUST_TOOLTIP
-				effect_tooltip = "
-				add_country_modifier = {
-					name = bur_prestigious_duchy_mod
-					duration = -1
-				}
-				add_permanent_power_projection = {
-					type = 25_permanent_power_projection
-					amount = 25
-				}"
-			}
-		}
-	}
 }
 
 dom_ned_emp_burgundy_4 = {
@@ -1753,66 +1467,84 @@ dom_ned_emp_burgundy_4 = {
 		}
 	}
 	
-	dom_ned_bur_palace_of_coudenberg = {
-		icon = Compulsory_Education
+	dom_bur_lorraine = {
+		icon = mission_conquer_50_development
+		required_missions = { }
 		position = 4
-		required_missions = { dom_bur_secure_the_lowlands }
+		
 		provinces_to_highlight = {
-			province_id = 92
+			area = lorraine_area
+			NOT = { owned_by = ROOT }
 		}
+		
 		trigger = {
-			92 = {
-				development = 30
-				has_building = courthouse
-				is_prosperous = yes 
-			}
-		}
-		effect = {
-			add_legitimacy = 10
-			custom_tooltip = dom_ned_enable_construction_palace_tt
-			hidden_effect = {
-				92 = { 
-					add_great_project = {
-						type = palace_of_coudenberg
+			OR = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 3
+					area = lorraine_area
+				}
+				AND = {
+					is_year = 1500
+					94 = {
+						owned_by = root
+						is_in_capital_area = yes
 					}
 				}
 			}
 		}
+		
+		effect = {
+			add_prestige_or_monarch_power = { amount = 10 }
+			add_country_modifier = {
+				name = "bur_diplo_mod"
+				duration = 5475
+			}
+			93 = {
+				add_permanent_claim = ROOT
+			}
+			1878 = {
+				add_permanent_claim = ROOT
+			}
+			2974 = {
+				add_permanent_claim = ROOT
+			}
+		}
 		ai_weight = {
-			factor = 500	#Natural întegration
+			factor = 500	#Natural conquest
 		}
 	}
 	
-	dom_bur_palace_dijon = {
+	dom_bur_cisrhenia = {
 		icon = mission_conquer_50_development
-		required_missions = { dom_bur_secure_succession }
+		required_missions = { dom_bur_lorraine }
+		position = 5
 		
 		provinces_to_highlight = {
-			province_id = 192
-			NOT = {
-				development = 25
+			OR = {
+				area = lower_rhineland_area
+				province_id = 85
 			}
-			NOT = {
-				is_prosperous = yes 
-			}
+			NOT = { owned_by = ROOT }
 		}
 		
 		trigger = {
-			owns_core_province = 192
-			192 = {
-				development = 25
-			}
-			192 = {
-				is_prosperous = yes 
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 4
+				OR = {
+					area = lower_rhineland_area
+					province_id = 85
+				}
 			}
 		}
 		
 		effect = {
-			custom_tooltip = tooltip_wip
-			add_prestige = 10
+			add_accepted_culture = rhenish
+			custom_tooltip = event_spawn_release_cologne?/trier?
 		}
-	}
-	
+		ai_weight = {
+			factor = 500	#Natural conquest
+		}
+	}		
 }
 
 dom_ned_emp_burgundy_4b = {
@@ -1833,209 +1565,174 @@ dom_ned_emp_burgundy_4b = {
 	}
 	has_country_shield = yes
 		
-	dom_bur_influence_the_princes = {
-		icon = influence_the_princes
+	dom_bur_crown_of_lothair = {
+		icon = the_crown_of_lothair
+		required_missions = { dom_bur_cisrhenia dom_bur_join_the_empire }
 		position = 6
-		required_missions = { dom_bur_join_the_empire }
 
 		provinces_to_highlight = {
 			OR = {
 				AND = {
-					NOT = { hre_size = 1 }
-					is_capital = yes
 					OR = {
-						region = north_german_region
-						region = south_german_region
-					}
-					owner = {
-						NOT = { tag = root }
-						NOT = { has_opinion = { who = ROOT value = 60 } }
-					}
-				}
-				AND = {
-					hre_size = 1
-					is_capital = yes
-					owner = {
-						is_part_of_hre = yes
-						NOT = { tag = root }
-						NOT = { has_opinion = { who = ROOT value = 60 } }
-					}
-					OR = {
-						NOT = {
-							ROOT = {
-								calc_true_if = {
-									all_country = {
-										is_part_of_hre = yes
-										has_opinion = { who = ROOT value = 60 }
-									}
-									amount = 10
-								}
-							}
-						}
-						AND = {
-							hre_size = 20
-							NOT = {
-								ROOT = {
-									calc_true_if = {
-										all_country = {
-											is_part_of_hre = yes
-											has_opinion = { who = ROOT value = 60 }
-										}
-										amount = 15
-									}
-								}
-							}
-						}
-					}
-				}
-				AND = {
-					owner = {
-						is_elector = yes
-						OR = {
-							NOT = { preferred_emperor = ROOT }
-							AND = {
-								NOT = { tag = root }
-								NOT = { has_opinion = { who = ROOT value = 100 } }
-							}
-						}
+						area = alsace_area
+						area = lower_rhineland_area
+						area = north_rhine_area
+						area = lorraine_area
+						area = wallonia_area
+						area = brabant_area
+						area = north_brabant_area
+						area = holland_area
+						area = frisia_area
 					}
 					NOT = {
 						ROOT = {
-							calc_true_if = {
-								all_elector = {
-									preferred_emperor = ROOT
-									has_opinion = { who = ROOT value = 100 }
-								}
-								amount = 5
-							}
-						}
-					}
-				}
-			}
-		}
-
-		trigger = {
-			if = {
-				limit = {
-					NOT = { hre_size = 1 }
-				}
-				calc_true_if = {
-					desc = emp_bur_influence_the_princes_trigger_tooltip3
-					all_country = {
-						capital_scope = {
-							OR = {
-								region = north_german_region
-								region = south_german_region
-							}
-						}
-						has_opinion = { who = ROOT value = 60 }
-					}
-					amount = 5
-				}
-			}
-			else = {
-				if = {
-					limit = { hre_size = 20 }
-					calc_true_if = {
-						desc = emp_bur_influence_the_princes_trigger_tooltip
-						all_country = {
-							is_part_of_hre = yes
-							has_opinion = { who = ROOT value = 60 }
-						}
-						amount = 15
-					}
-				}
-				else = {
-					calc_true_if = {
-						desc = emp_bur_influence_the_princes_trigger_tooltip2
-						all_country = {
-							is_part_of_hre = yes
-							has_opinion = { who = ROOT value = 60 }
-						}
-						amount = 10
-					}
-				}
-				calc_true_if = {
-					desc = secure_the_imperial_crown.tooltip
-					all_elector = {
-						preferred_emperor = ROOT
-						OR = {
-							tag = root #in case this works
-							has_opinion = { who = ROOT value = 100 }
-						}
-					}
-					amount = 5
-				}
-			}
-		}
-
-		effect = {
-			if = {
-				limit = {
-					government = monarchy
-					NOT = { legitimacy = 90 }
-				}
-				add_legitimacy = 10
-			}
-			else = {
-				add_prestige_or_monarch_power = { amount = 15 }
-			}
-			add_country_modifier = {
-				name = bur_influence_over_princes
-				duration = 7300
-			}
-		}
-	}
-	dom_bur_lead_the_empire = {
-		icon = lead_the_empire
-		required_missions = { dom_bur_influence_the_princes }
-		provinces_to_highlight = {
-			NOT = { hre_size = 1 }
-			OR = {
-				region = north_german_region
-				region = south_german_region
-			}
-			NOT = { country_or_non_sovereign_subject_holds = root }
-		}
-		trigger = {
-			if = {
-				limit = { hre_size = 1 }
-				is_emperor = yes
-				imperial_influence = 25
-			}
-			else = {
-				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-					value = 25
-					OR = {
-						region = north_german_region
-						region = south_german_region
-					}
-				}
-				custom_trigger_tooltip = {
-					tooltip = emp_bur_lead_the_empire_fallback_trigger
-					NOT = {
-						any_country = {
-							capital_scope = {
+							num_of_owned_provinces_with = {
+								value = 25 #out of 34
+								is_core = root
 								OR = {
-									region = north_german_region
-									region = south_german_region
+									area = alsace_area
+									area = lower_rhineland_area
+									area = north_rhine_area
+									area = lorraine_area
+									area = wallonia_area
+									area = brabant_area
+									area = north_brabant_area
+									area = holland_area
+									area = frisia_area
 								}
-							}
-							num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-								value = 10
 							}
 						}
 					}
 				}
+				province_id = 1878
+				province_id = 189
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
 			}
 		}
-		effect = {
-			add_prestige_or_monarch_power = { amount = 20 }
-			if = {
-				limit = { hre_size = 1 }
-				add_imperial_influence = 25
+
+		trigger = {
+			is_at_war = no
+			owns_core_province = 1878
+			owns_core_province = 189
+			num_of_owned_provinces_with = {
+				value = 25 #out of 34
+				is_core = root
+				OR = {
+					area = alsace_area
+					area = lower_rhineland_area
+					area = north_rhine_area
+					area = lorraine_area
+					area = wallonia_area
+					area = brabant_area
+					area = north_brabant_area
+					area = holland_area
+					area = frisia_area
+				}
 			}
-			else = { add_dip_power = 100 }
+
+			#just in case (but hidden for a normal run)
+			if = {
+				limit = {
+					NOT = { tag = LOT }
+					OR = {
+						exists = LOT
+						is_free_or_tributary_trigger = no
+						is_nomad = yes
+						normal_or_historical_nations = no
+						was_never_end_game_tag_trigger = no
+						AND = {
+							ai = yes
+							is_playing_custom_nation = yes
+						}
+						is_colonial_nation = yes
+						AND = {
+							is_former_colonial_nation = yes
+							ai = yes
+						}
+					}
+				}
+				NOT = { exists = LOT }
+				is_free_or_tributary_trigger = yes
+				is_nomad = no
+				normal_or_historical_nations = yes
+				was_never_end_game_tag_trigger = yes
+				OR = {
+					ai = no
+					is_playing_custom_nation = no
+				}
+				is_colonial_nation = no
+				OR = {
+					is_former_colonial_nation = no
+					AND = {
+						is_former_colonial_nation = yes
+						ai = no
+					}
+				}
+			}
+		}
+
+		effect = {
+			country_event = { id = new_flavour_bur.4 }
+
+			upper_rhineland_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			palatinate_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			hesse_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			westphalia_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			north_westphalia_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			weser_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			lower_saxony_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			braunschweig_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
 		}
 	}
 }
@@ -2155,8 +1852,8 @@ dom_ned_burgundy_5 = {
 	}	
 }
 
-dom_ned_emp_lotharingia_4 = {
-	slot = 4
+dom_ned_emp_lotharingia_5 = {
+	slot = 5
 	generic = no
 	ai = yes
 	potential_on_load = {
@@ -2389,180 +2086,216 @@ dom_ned_dom_burgundy_5 = {
 			}
 		}
 	}
-	dom_bur_crown_of_lothair = {
-		icon = the_crown_of_lothair
-		required_missions = { dom_bur_join_the_empire }
+	
+	dom_bur_influence_the_princes = {
+		icon = influence_the_princes
 		position = 6
+		required_missions = { dom_bur_join_the_empire }
 
 		provinces_to_highlight = {
 			OR = {
 				AND = {
+					NOT = { hre_size = 1 }
+					is_capital = yes
 					OR = {
-						area = alsace_area
-						area = lower_rhineland_area
-						area = north_rhine_area
-						area = lorraine_area
-						area = wallonia_area
-						area = brabant_area
-						area = north_brabant_area
-						area = holland_area
-						area = frisia_area
+						region = north_german_region
+						region = south_german_region
 					}
-					NOT = {
-						ROOT = {
-							num_of_owned_provinces_with = {
-								value = 25 #out of 34
-								is_core = root
-								OR = {
-									area = alsace_area
-									area = lower_rhineland_area
-									area = north_rhine_area
-									area = lorraine_area
-									area = wallonia_area
-									area = brabant_area
-									area = north_brabant_area
-									area = holland_area
-									area = frisia_area
+					owner = {
+						NOT = { tag = root }
+						NOT = { has_opinion = { who = ROOT value = 60 } }
+					}
+				}
+				AND = {
+					hre_size = 1
+					is_capital = yes
+					owner = {
+						is_part_of_hre = yes
+						NOT = { tag = root }
+						NOT = { has_opinion = { who = ROOT value = 60 } }
+					}
+					OR = {
+						NOT = {
+							ROOT = {
+								calc_true_if = {
+									all_country = {
+										is_part_of_hre = yes
+										has_opinion = { who = ROOT value = 60 }
+									}
+									amount = 10
+								}
+							}
+						}
+						AND = {
+							hre_size = 20
+							NOT = {
+								ROOT = {
+									calc_true_if = {
+										all_country = {
+											is_part_of_hre = yes
+											has_opinion = { who = ROOT value = 60 }
+										}
+										amount = 15
+									}
 								}
 							}
 						}
 					}
 				}
-				province_id = 1878
-				province_id = 189
-			}
-			OR = {
-				NOT = { owned_by = ROOT }
-				NOT = { is_core = ROOT }
+				AND = {
+					owner = {
+						is_elector = yes
+						OR = {
+							NOT = { preferred_emperor = ROOT }
+							AND = {
+								NOT = { tag = root }
+								NOT = { has_opinion = { who = ROOT value = 100 } }
+							}
+						}
+					}
+					NOT = {
+						ROOT = {
+							calc_true_if = {
+								all_elector = {
+									preferred_emperor = ROOT
+									has_opinion = { who = ROOT value = 100 }
+								}
+								amount = 5
+							}
+						}
+					}
+				}
 			}
 		}
 
 		trigger = {
-			is_at_war = no
-			owns_core_province = 1878
-			owns_core_province = 189
-			num_of_owned_provinces_with = {
-				value = 25 #out of 34
-				is_core = root
-				OR = {
-					area = alsace_area
-					area = lower_rhineland_area
-					area = north_rhine_area
-					area = lorraine_area
-					area = wallonia_area
-					area = brabant_area
-					area = north_brabant_area
-					area = holland_area
-					area = frisia_area
-				}
-			}
-
-			#just in case (but hidden for a normal run)
 			if = {
 				limit = {
-					NOT = { tag = LOT }
-					OR = {
-						exists = LOT
-						is_free_or_tributary_trigger = no
-						is_nomad = yes
-						normal_or_historical_nations = no
-						was_never_end_game_tag_trigger = no
-						AND = {
-							ai = yes
-							is_playing_custom_nation = yes
+					NOT = { hre_size = 1 }
+				}
+				calc_true_if = {
+					desc = emp_bur_influence_the_princes_trigger_tooltip3
+					all_country = {
+						capital_scope = {
+							OR = {
+								region = north_german_region
+								region = south_german_region
+							}
 						}
-						is_colonial_nation = yes
-						AND = {
-							is_former_colonial_nation = yes
-							ai = yes
+						has_opinion = { who = ROOT value = 60 }
+					}
+					amount = 5
+				}
+			}
+			else = {
+				if = {
+					limit = { hre_size = 20 }
+					calc_true_if = {
+						desc = emp_bur_influence_the_princes_trigger_tooltip
+						all_country = {
+							is_part_of_hre = yes
+							has_opinion = { who = ROOT value = 60 }
 						}
+						amount = 15
 					}
 				}
-				NOT = { exists = LOT }
-				is_free_or_tributary_trigger = yes
-				is_nomad = no
-				normal_or_historical_nations = yes
-				was_never_end_game_tag_trigger = yes
-				OR = {
-					ai = no
-					is_playing_custom_nation = no
-				}
-				is_colonial_nation = no
-				OR = {
-					is_former_colonial_nation = no
-					AND = {
-						is_former_colonial_nation = yes
-						ai = no
+				else = {
+					calc_true_if = {
+						desc = emp_bur_influence_the_princes_trigger_tooltip2
+						all_country = {
+							is_part_of_hre = yes
+							has_opinion = { who = ROOT value = 60 }
+						}
+						amount = 10
 					}
+				}
+				calc_true_if = {
+					desc = secure_the_imperial_crown.tooltip
+					all_elector = {
+						preferred_emperor = ROOT
+						OR = {
+							tag = root #in case this works
+							has_opinion = { who = ROOT value = 100 }
+						}
+					}
+					amount = 5
 				}
 			}
 		}
 
 		effect = {
-			country_event = { id = new_flavour_bur.4 }
-
-			upper_rhineland_area = {
+			if = {
 				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+					government = monarchy
+					NOT = { legitimacy = 90 }
 				}
-				add_permanent_claim = ROOT
+				add_legitimacy = 10
 			}
-			palatinate_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+			else = {
+				add_prestige_or_monarch_power = { amount = 15 }
+			}
+			add_country_modifier = {
+				name = bur_influence_over_princes
+				duration = 7300
+			}
+		}
+	}
+	dom_bur_lead_the_empire = {
+		icon = lead_the_empire
+		required_missions = { dom_bur_influence_the_princes }
+		provinces_to_highlight = {
+			NOT = { hre_size = 1 }
+			OR = {
+				region = north_german_region
+				region = south_german_region
+			}
+			NOT = { country_or_non_sovereign_subject_holds = root }
+		}
+		trigger = {
+			if = {
+				limit = { hre_size = 1 }
+				is_emperor = yes
+				imperial_influence = 25
+			}
+			else = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 25
+					OR = {
+						region = north_german_region
+						region = south_german_region
+					}
 				}
-				add_permanent_claim = ROOT
-			}
-			hesse_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+				custom_trigger_tooltip = {
+					tooltip = emp_bur_lead_the_empire_fallback_trigger
+					NOT = {
+						any_country = {
+							capital_scope = {
+								OR = {
+									region = north_german_region
+									region = south_german_region
+								}
+							}
+							num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+								value = 10
+							}
+						}
+					}
 				}
-				add_permanent_claim = ROOT
 			}
-			westphalia_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
-				add_permanent_claim = ROOT
+		}
+		effect = {
+			add_prestige_or_monarch_power = { amount = 20 }
+			if = {
+				limit = { hre_size = 1 }
+				add_imperial_influence = 25
 			}
-			north_westphalia_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
-				add_permanent_claim = ROOT
-			}
-			weser_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
-				add_permanent_claim = ROOT
-			}
-			lower_saxony_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
-				add_permanent_claim = ROOT
-			}
-			braunschweig_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
-				add_permanent_claim = ROOT
-			}
+			else = { add_dip_power = 100 }
 		}
 	}
 }
 
-dom_ned_emp_lotharingia_5 = {
-	slot = 5
+dom_ned_emp_lotharingia_4 = {
+	slot = 4
 	generic = no
 	ai = yes
 	potential_on_load = {
@@ -2736,6 +2469,644 @@ dom_ned_emp_lotharingia_5 = {
 				name = bur_carolingia
 				duration = -1
 			}
+		}
+	}
+}
+
+dom_bur_internal_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BUR
+			tag = LOT
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_ned_fund_artists = {
+		icon = commission_the_mona_lisa #mission_gujarati_textiles
+		required_missions = { dom_bur_northern_renaissance }
+		position = 10
+		#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
+		
+		trigger = {
+			artist = 4
+			monthly_income = 100
+		}
+		effect = {
+			custom_tooltip = ned_artist_option_tt
+			#hidden_effect = {
+			set_country_flag = dutch_comission_art_decision_true
+
+
+		
+			#define_advisor = {
+			#	type = artist
+			#	name = "Johannes Vermeer"
+			#	culture = dutch
+			#	discount = yes
+			#	skill = 4
+			#	#location = 92 #Brabant
+			#}
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+}
+
+dom_bur_internal_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BUR
+			tag = LOT
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	dom_bur_northern_renaissance = {
+		icon = bibliotheca_corviana 
+		required_missions = { dom_bur_appease_the_estates } 
+		position = 9
+		trigger = {
+			has_institution = renaissance
+			FLA = {
+				if = {
+					limit = {
+						exists = yes
+					}
+				}
+				has_institution = renaissance
+			}
+			HOL = {
+				if = {
+					limit = {
+						exists = yes
+					}
+				}
+				has_institution = renaissance
+			}
+			BRB = {
+				if = {
+					limit = {
+						exists = yes
+					}
+					has_institution = renaissance
+				}
+			}
+			stability = 1 
+		}
+		effect = {
+			define_advisor = { 
+				name = "Jean Clouet"
+				type = artist 
+				cost_multiplier = 0.25
+				skill = 3 
+			}
+			custom_tooltip = empty_line_tt
+			if = { 
+				limit = { 
+					has_dlc = "Rights of Man" 
+					NOT = { num_of_ruler_traits = { amount = 3 } }
+				}				
+				add_ruler_personality = patron_of_arts_personality
+			}
+			else = { add_adm_power = 50 } 
+			custom_tooltip = empty_line_tt
+			if = {
+				limit = {
+					has_dlc = "Rule Britannia" 
+					has_dlc = "Mandate of Heaven" 
+					NOT = { is_year = 1520 }
+				}
+				capital_scope = { 
+					add_province_modifier = {
+						name = fra_leonardo_workshop_modifier
+						duration = 7300 
+					}
+				}
+			}
+		}
+	}
+	
+	dom_bur_flemish_trade = {
+		icon = sources_of_trade
+		required_missions = { dom_bur_northern_renaissance }
+		position = 10
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					province_id = 1269
+					NOT = { is_strongest_trade_power = root }
+				}
+				AND = {
+					ROOT = { has_dlc = "Dharma" }
+					OR = {
+						culture = dutch
+						culture = flemish
+						culture = wallonian
+					}
+					province_has_center_of_trade_of_level = 1
+					OR = {
+						NOT = { owned_by = root }
+						NOT = { province_has_center_of_trade_of_level = 2 }
+					}
+					ROOT = {
+						NOT = {
+							num_of_owned_provinces_with = {
+								value = 3
+								province_has_center_of_trade_of_level = 2
+								region = low_countries_region
+							}
+						}
+					}
+				}
+				AND = {
+					ROOT = { NOT = { has_dlc = "Dharma" } }
+					OR = {
+						culture = dutch
+						culture = flemish
+						culture = wallonian
+					}
+					province_has_center_of_trade_of_level = 1
+					OR = {
+						NOT = { owned_by = root }
+						AND = {
+							NOT = { has_building = trade_depot }
+							NOT = { has_building = stock_exchange }
+						}
+					}
+					ROOT = {
+						NOT = {
+							num_of_owned_provinces_with = {
+								value = 3
+								province_has_center_of_trade_of_level = 1
+								region = low_countries_region
+								OR = {
+									has_building = trade_depot
+									has_building = stock_exchange
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			1269 = {
+				is_strongest_trade_power = root
+			}
+			if = {
+				limit = {
+					has_dlc = "Dharma"
+				}
+				num_of_owned_provinces_with = {
+					value = 3
+					province_has_center_of_trade_of_level = 2
+					region = low_countries_region
+				}
+			}
+			else = {
+				num_of_owned_provinces_with = {
+					value = 3
+					province_has_center_of_trade_of_level = 2
+					region = low_countries_region
+					OR = {
+						has_building = trade_depot
+						has_building = stock_exchange
+					}
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = bur_channel_trading
+				duration = -1
+			}
+		}
+	}
+}
+
+dom_bur_internal_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BUR
+			tag = LOT
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	dom_bur_appease_the_estates = {
+		icon = appease_the_estates
+		required_missions = {  }
+		position = 8
+		trigger = {
+			crown_land_share = 30
+			if = {
+				limit = {
+					has_estate = estate_nobles
+				}
+				estate_loyalty = {
+					estate = estate_nobles
+					loyalty = 55
+				}
+			}
+			if = {
+				limit = {
+					has_estate = estate_burghers
+				}
+				estate_loyalty = {
+					estate = estate_burghers
+					loyalty = 55
+				}
+			}
+			if = {
+				limit = {
+					has_estate = estate_church
+				}
+				estate_loyalty = {
+					estate = estate_church
+					loyalty = 55
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_estate = estate_nobles }
+					NOT = { has_estate = estate_burghers }
+					NOT = { has_estate = estate_church }
+				}
+				add_stability_or_adm_power = yes
+			}
+			else = {
+				if = {
+					limit = {
+						NOT = { crown_land_share = 60 }
+					}
+					custom_tooltip = add_5_crown_land_share
+					hidden_effect = {
+						change_estate_land_share = {
+							estate = all
+							share = -5
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_estate = estate_nobles
+					}
+					add_estate_loyalty_modifier = {
+						estate = estate_nobles
+						desc = VAL_BUR_APPEASED_ESTATES
+						loyalty = 10
+						duration = 7300
+					}
+				}
+				if = {
+					limit = {
+						has_estate = estate_church
+					}
+					add_estate_loyalty_modifier = {
+						estate = estate_church
+						desc = VAL_BUR_APPEASED_ESTATES
+						loyalty = 10
+						duration = 7300
+					}
+				}
+				if = {
+					limit = {
+						has_estate = estate_burghers
+					}
+					add_estate_loyalty_modifier = {
+						estate = estate_burghers
+						desc = VAL_BUR_APPEASED_ESTATES
+						loyalty = 10
+						duration = 7300
+					}
+				}
+			}
+		}
+	}
+	
+	dom_bur_seat_of_power = {
+		icon = Compulsory_Education
+		position = 9
+		required_missions = { dom_bur_appease_the_estates }
+		provinces_to_highlight = {
+			province_id = 92
+		}
+		trigger = {
+			OR = {
+				AND = {
+					92 = {
+						development = 30
+						has_building = courthouse
+						is_prosperous = yes 
+						owned_by = ROOT
+					}
+				}
+				AND = {
+					192 = {
+						development = 30
+						has_building = courthouse
+						is_prosperous = yes 
+						owned_by = ROOT
+					}
+				}
+				AND = {
+					1878 = {
+						development = 30
+						has_building = courthouse
+						is_prosperous = yes 
+						owned_by = ROOT
+					}
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					92 = {
+						development = 30
+						has_building = courthouse
+						is_prosperous = yes 
+						owned_by = ROOT
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				custom_tooltip = dom_ned_enable_construction_palace_tt
+				92 = {
+					add_province_modifier = {
+						name = dom_burgundian_capital_mod
+						duration = -1
+					}
+				}
+				set_capital = 92
+			}
+			if = {
+				limit = {
+					192 = {
+						development = 30
+						has_building = courthouse
+						is_prosperous = yes 
+						owned_by = ROOT
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				192 = {
+					add_province_modifier = {
+						name = dom_burgundian_capital_mod
+						duration = -1
+					}
+				}
+				set_capital = 192
+			}
+			if = {
+				limit = {
+					1878 = {
+						development = 30
+						has_building = courthouse
+						is_prosperous = yes 
+						owned_by = ROOT
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				1878 = {
+					add_province_modifier = {
+						name = dom_burgundian_capital_mod
+						duration = -1
+					}
+				}
+				set_capital = 1878
+			}
+			custom_tooltip = bur_multiple_meet_goal_tt
+			if = {
+				limit = {
+					calc_true_if = {
+							all_owned_province = {
+								development = 30
+								has_building = courthouse
+								is_prosperous = yes 
+								OR = {
+									province_id = 92
+									province_id = 192
+									province_id = 1878
+								}
+							}
+							amount = 2
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_legitimacy = 10
+				custom_tooltip = dom_ned_enable_construction_palace_tt
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						calc_true_if = {
+							all_owned_province = {
+								development = 30
+								has_building = courthouse
+								is_prosperous = yes 
+								OR = {
+									province_id = 92
+									province_id = 192
+									province_id = 1878
+								}
+							}
+							amount = 2
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						92 = {
+							development = 30
+							has_building = courthouse
+							is_prosperous = yes 
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						192 = {
+							development = 30
+							has_building = courthouse
+							is_prosperous = yes 
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						1878 = {
+							development = 30
+							has_building = courthouse
+							is_prosperous = yes 
+						}
+					}
+				}
+				add_legitimacy = 10
+				custom_tooltip = dom_ned_enable_construction_palace_tt
+				hidden_effect = {
+					92 = { 
+						add_great_project = {
+							type = palace_of_coudenberg
+						}
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 0 #player driven
+		}
+	}
+	
+	#dom_ned_bur_palace_of_coudenberg = {
+	#	icon = Compulsory_Education
+	#	position = 4
+	#	required_missions = { dom_bur_secure_the_lowlands }
+	#	provinces_to_highlight = {
+	#		province_id = 92
+	#	}
+	#	trigger = {
+	#		92 = {
+	#			development = 30
+	#			has_building = courthouse
+	#			is_prosperous = yes 
+	#		}
+	#	}
+	#	effect = {
+	#		add_legitimacy = 10
+	#		custom_tooltip = dom_ned_enable_construction_palace_tt
+	#		hidden_effect = {
+	#			92 = { 
+	#				add_great_project = {
+	#					type = palace_of_coudenberg
+	#				}
+	#			}
+	#		}
+	#	}
+	#	ai_weight = {
+	#		factor = 500	#Natural întegration
+	#	}
+	#}
+	
+	dom_bur_dutch_fortifications = {
+		icon = fixed_garrison_system
+		position = 10
+		required_missions = { dom_bur_chivalry_is_not_dead }
+		trigger = {
+			has_completed_ideas = defensive #fix
+		}
+		effect = {
+			
+		}
+	}
+}
+
+dom_bur_internal_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BUR
+			tag = LOT
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	dom_bur_chivalry_is_not_dead = {
+		icon = chivalry_is_not_dead
+		position = 9
+		required_missions = { dom_bur_appease_the_estates }
+		trigger = {
+			prestige = 80
+			army_tradition = 80
+			has_regency = no
+		}
+		effect = {
+			country_event_with_insight = {
+				id = new_flavour_bur.5
+				insight_tooltip = INSIGHT_JUST_TOOLTIP
+				effect_tooltip = "
+				add_country_modifier = {
+					name = bur_prestigious_duchy_mod
+					duration = -1
+				}
+				add_permanent_power_projection = {
+					type = 25_permanent_power_projection
+					amount = 25
+				}"
+			}
+		}
+	}
+	
+	dom_bur_flemish_pikemen = {
+		icon = mission_landsknecht_soldier
+		position = 10
+		required_missions = { dom_bur_chivalry_is_not_dead }
+		trigger = {
+			army_tradition = 80
+		}
+		effect = {
+			
+		}
+	}
+}
+
+dom_bur_internal_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BUR
+			tag = LOT
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	dom_bur_coutillier = {
+		icon = mission_landsknecht_soldier
+		position = 10
+		required_missions = { dom_bur_chivalry_is_not_dead }
+		trigger = {
+			army_tradition = 80
+		}
+		effect = {
+			
 		}
 	}
 }

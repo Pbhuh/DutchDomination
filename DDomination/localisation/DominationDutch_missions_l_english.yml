@@ -374,6 +374,18 @@
 # Burgundian Missions
  dom_bur_nevers_title: "Integrate Nevers" #copied from bur_nevers
  dom_bur_nevers_desc: "Rumor has it that our puppet on the throne of Nevers is a practitioner of black magics. It wouldn't do to associate with such heresy; Nevers is better off brought into the fold." #copied from bur_nevers
+ dom_bur_northern_renaissance_title: "Northern Renaissance"
+ dom_bur_northern_renaissance_desc: "The rich regions of our dominion have started picking up new ideas from their contacts in Italy. The so called Renaissance is in full swing in the republics like Florence. This could be beneficial to us." #copied from bur_nevers
+ dom_bur_seat_of_power_title: "Seat of Power"
+ dom_bur_seat_of_power_desc: "With the acquisition of so many counties and duchies, our court has been moving from place to place. We could opt to settle down in own central location and build a capital to rival Paris." #copied from bur_nevers
+ dom_bur_coutillier_title: "Coutillier"
+ dom_bur_coutillier_desc: "The Burgundian Coutilliers were fancy Knights."
+ dom_bur_flemish_pikemen_title: "Flemish Pikemen"
+ dom_bur_flemish_pikemen_desc: "Flemish Pikemen were famed and feared by the French Knights. They managed to inflict distastrous defeats against the French Army."
+ dom_bur_dutch_fortifications_title: "Dutch Fortifications"
+ dom_bur_dutch_fortifications_desc: "Dutch Fortifications"
+ dom_bur_bretagne_title: "Duchy of Bretagne"
+ dom_bur_bretagne_desc: "The Dukes down in Brittany have much like us managed to shake off the shackles of Paris. While it could be in our interest to work together with them, they are however an easy target that we can subdue instead."
  dom_bur_romandie_title: "Reclaim Transjurania" #copied from bur_romandie
  dom_bur_romandie_desc: "The Kingdom of Upper Burgundy has been under the control of the Empire for long enough. In ages past it constituted a full third of Burgundy - it must be returned to us." #copied from bur_romandie
  dom_bur_cisjurania_title: "Kingdom of Arles"
@@ -611,9 +623,9 @@
  dom_ned_bur_palace_of_coudenberg_title: "Palace of Coudenberg"
  dom_ned_bur_palace_of_coudenberg_desc: "When we finish the construction of the Palace of Coudenberg, we will be more equipped to rule the Low Countries within our new base of operation."
  dom_ned_enable_construction_palace_tt: "Enables the construction of the §YPalace of Coudenberg§!"
- dom_bur_resolve_luxemburg_title: "Luxemburgian Succession"
+ dom_bur_resolve_luxemburg_title: "Subdue Luxembourg"
  dom_bur_resolve_luxemburg_desc: "We rightfully purchased the Duchy of Luxemburg from the bad creditors of the House of Luxembourg. With the death of the male line of that House, it is ridiculous that there are still claimants to the Ducal Title. We must resolve this issue at once."
- luxemburg_succession_tt: "§YLuxembourg§! does not have the Country Modifier: §YMultiple Succession Claims§!. Will naturally expire on §Y11 November 1469§!."
+ luxemburg_succession_tt: "§YLuxembourg§! does not have the Estate Privilege: §YMultiple Succession Claims§!."
  dom_bur_cisrhenia_title: "Cisrhenish Lands"
  dom_bur_cisrhenia_desc: "The lands west of the Rhine are ripe for conquest. The lands historically belonged to the Lotharingian Duchy and it is time we conquered these lands as a core part of our Lotharingian Dreams."
  dom_bur_palace_dijon_title: "Palace in Dijon"
