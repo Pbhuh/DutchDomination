@@ -84,6 +84,120 @@ defined_text = {
 }
 
 defined_text = {
+    name = GetCarolingianEmpireMission
+
+    text = {
+        localisation_key = string_carolingian_empire
+        trigger = {
+			NOT = {
+				has_country_flag = mission_branch_burgundian_path
+			}
+        }
+    }
+    text = {
+        localisation_key = string_burgundian_empire
+        trigger = {
+			has_country_flag = mission_branch_burgundian_path
+        }
+    }
+}
+
+defined_text = {
+    name = GetCarolingianEmpireDescription
+
+    text = {
+        localisation_key = string_carolingian_empire_description
+        trigger = {
+			NOT = {
+				has_country_flag = mission_branch_burgundian_path
+			}
+        }
+    }
+    text = {
+        localisation_key = string_burgundian_empire_description
+        trigger = {
+			has_country_flag = mission_branch_burgundian_path
+        }
+    }
+}
+
+defined_text = {
+    name = GetJoinEmpireMission
+
+    text = {
+        localisation_key = string_join_empire
+        trigger = {
+			NOT = {
+				has_country_flag = mission_branch_burgundian_path
+			}
+        }
+    }
+    text = {
+        localisation_key = string_duchy_franconia
+        trigger = {
+			has_country_flag = mission_branch_burgundian_path
+        }
+    }
+}
+
+defined_text = {
+    name = GetJoinEmpireDescription
+
+    text = {
+        localisation_key = string_join_empire_description
+        trigger = {
+			NOT = {
+				has_country_flag = mission_branch_burgundian_path
+			}
+        }
+    }
+    text = {
+        localisation_key = string_duchy_franconia_description
+        trigger = {
+			has_country_flag = mission_branch_burgundian_path
+        }
+    }
+}
+
+defined_text = {
+    name = GetCrownOrLandsMission
+
+    text = {
+        localisation_key = string_crown
+        trigger = {
+			NOT = {
+				has_country_flag = mission_branch_burgundian_path
+			}
+		}
+    }
+    text = {
+        localisation_key = string_land
+        trigger = {
+			has_country_flag = mission_branch_burgundian_path
+        }
+    }
+}
+
+defined_text = {
+    name = GetCrownOrLandsDescription
+
+    text = {
+        localisation_key = string_crown_description
+        trigger = {
+			NOT = {
+				has_country_flag = mission_branch_burgundian_path
+			}
+		}
+    }
+    text = {
+        localisation_key = string_land_description
+        trigger = {
+			has_country_flag = mission_branch_burgundian_path
+        }
+    }
+}
+
+defined_text = {
     name = GetEconomyStartMissionName
 
     text = {

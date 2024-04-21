@@ -2511,6 +2511,101 @@ country_event = { #colonial missions selection
 	}
 }
 
+country_event = { #future burgundy path
+	id = dutch_domination.41
+	title = "dutch_domination.41.t"
+	desc = "dutch_domination.41.desc"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		
+	}
+	
+	option = {
+		name = "dutch_domination.41.a" #Lotharingia
+		ai_chance = { factor = 1 }
+		set_country_flag = mission_branch_lotharingian_path
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes
+		if = {
+			limit = {
+				is_emperor = no
+				is_part_of_hre = no
+				tag = BUR
+				is_subject = no
+				is_at_war = no
+				hre_size = 1
+				is_subject = no
+				has_female_heir = no
+				NOT = {
+					has_country_flag = burgundian_succession_start
+				}
+				OR = {
+					had_country_flag = {
+						flag = bur_crisis_has_happened
+						days = 1825
+					}
+					had_country_flag = {
+						flag = charles_died
+						days = 1825
+					}
+					AND = {
+						NOT = {
+							has_ruler = "Philippe III"
+						}
+						has_heir = yes
+					}
+				}
+			}
+			country_event = {
+				id = incidents_bur_join_empire.1
+			}
+		}
+		else_if = {
+			limit = {
+				is_part_of_hre = no
+				hre_size = 1
+			}
+			set_in_empire = yes	
+			every_owned_province = {
+				limit = {
+					continent = europe
+				}
+				set_in_empire = yes	
+			}
+		}
+	}
+	option = {
+		name = "dutch_domination.41.b" #burgundian path
+		set_country_flag = mission_branch_burgundian_path
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes		
+		palatinate_area = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		hesse_area = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		franconia_area = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+	}
+}
+
 #province_event = { #
 #	id = dutch_domination.26
 #	title = "dutch_domination.25.t"

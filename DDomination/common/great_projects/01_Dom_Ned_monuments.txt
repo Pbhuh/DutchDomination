@@ -277,7 +277,7 @@ palace_of_coudenberg = {
 		FROM = {
 			OR = {
 			mission_completed = dom_ned_burgundian_netherlands
-			mission_completed = dom_ned_bur_palace_of_coudenberg
+			has_country_flag = allow_palace_of_coudenberg
 			}
 		}
 	}
@@ -302,7 +302,7 @@ palace_of_coudenberg = {
 		FROM = {
 			OR = {
 			mission_completed = dom_ned_burgundian_netherlands
-			mission_completed = dom_ned_bur_palace_of_coudenberg
+			has_country_flag = allow_palace_of_coudenberg
 			}
 		}
 	}

@@ -389,6 +389,11 @@
  dom_bur_dutch_fortifications_desc: "Dutch Fortifications"
  dom_bur_bretagne_title: "Duchy of Bretagne"
  dom_bur_bretagne_desc: "The Dukes down in Brittany have much like us managed to shake off the shackles of Paris. While it could be in our interest to work together with them, they are however an easy target that we can subdue instead."
+ brittany_alliance_tt: "If §Y[BRI.GetName]§! is §Tallied§! with us,"
+ brittany_conquered_tt: "If §Y[BRI.GetName]§! is §Tconquered§! by us,"
+ #league weal
+ brittany_burgundian_aligned_tt: "If §Y[BRI.GetName]§! is §Taligned§! with us,"
+ brittany_french_aligned_tt: "If §Y[BRI.GetName]§! is §Taligned§! with §Y[FRA.GetName]§!,"
  dom_bur_across_the_channel_title: "Across the Channel"
  dom_bur_across_the_channel_desc: "Over the sea, across the channel, the british isles lie. Our relations with the English have been complex. With conflicts raging and the war of the roses in full swing, we should take control."
  dom_bur_romandie_title: "Reclaim Transjurania" #copied from bur_romandie
@@ -411,19 +416,32 @@
  dom_bur_kingdom_of_bavaria_desc: "The conquest of East Francia has opened the route to Bavaria and Austria to us. These territories, too, were part of the old Carolingian Empire. We must bring them into our fold!"
  dom_bur_placate_subjects_title: "Placate Subjects" #copied from bur_subjects
  dom_bur_placate_subjects_desc: "As the leader of so many new unions, we cannot be seen to have any disloyal subjects. If we are to establish our own kingdom we must ensure that all our partners are bolstered, satisfied and ready to act."
+ unlock_dom_ned_great_council_of_mechelen_reform_tt: "Unlock the '§YGreat Council Of Mechelen§!' government reform."
  #While we consider our claims on Lotharingia, we must ensure that all our partners are bolstered and ready to act. #copied from bur_subjects
  dom_bur_lorraine_title: "A Kingdom Divided" #copied from bur_lorraine
  dom_bur_lorraine_desc: "Our holdings in the North and South are extensive, yet the division of our birth right is difficult at best. The Duchies of Lorraine and Barrois are the missing link, and clearly belong under our ownership." #copied from bur_lorraine
  dom_bur_liege_title: "Conquer Liege"
  dom_bur_liege_desc: "Historically, the Bishopric of Liège has been a strong voice in the Vatican, and in the Holy Roman Empire. By extension, if we were to control this voice, we could better represent our interests." #copied from bur_liege
- dom_bur_join_the_empire_title: "Join the Empire"
- dom_bur_join_the_empire_desc: "We own territories that form part of the Holy Roman Empire, but as we were in the past technically subjects of France, we have never joined it. Membership could provide a much-needed bulwark against the French... and provide us with greater opportunities to expand our power in Germany."
- dom_bur_crown_of_lothair_title: "The Crown of Lothair"
- dom_bur_crown_of_lothair_desc:1 "The Frankish King Lothair II once carved out a mighty kingdom from the Low Countries to Savoy. We are the obvious successors of Lothair's kingdom, and yet we have to content ourselves with lesser titles. This will not do. We must reclaim the rest of Lothair's territories and insist on our coronation as Kings of Lotharingia."
+ dom_bur_join_the_empire_title: "[Root.GetJoinEmpireMission]"
+ dom_bur_join_the_empire_desc: "[Root.GetJoinEmpireDescription]"
+ string_join_empire: "Join the Empire"
+ string_join_empire_description: "We own territories that form part of the Holy Roman Empire, but as we were in the past technically subjects of France, we have never joined it. Membership could provide a much-needed bulwark against the French... and provide us with greater opportunities to expand our power in Germany."
+ string_unknown: "Branching Mission"
+ string_unknown_description: "Branching" #fix later
+ dom_bur_crown_of_lothair_title: "The [Root.GetCrownOrLandsMission] of Lothair"
+ dom_bur_crown_of_lothair_desc: "The Frankish King Lothair II once carved out a mighty kingdom from the Low Countries to Savoy. [Root.GetCrownOrLandsDescription]"
+ string_crown: "Crown"
+ string_land: "Lands"
+ string_crown_description: "We are the obvious successors of Lothair's kingdom, and yet we have to content ourselves with lesser titles. This will not do. We must reclaim the rest of Lothair's territories and insist on our coronation as Kings of Lotharingia."
+ string_land_description: "These lands are rich and wealthy and are naturally squeezed between the river Rhine and the Scheldt. We must reclaim the rest of Lothair's lands and create a stable state with natural borders."
  dom_bur_east_francia_title: "Conquer East Francia"
  dom_bur_east_francia_desc: "As the primary heirs to the Carolingian Empire, it is down to us to restore the former glory of the Franks by reclaiming East Francia and building a mighty empire in Germany."
- dom_bur_carolingian_empire_title: "Carolingian Empire"
+ dom_bur_carolingian_empire_title: "[Root.GetCarolingianEmpireMission] Empire"
  dom_bur_carolingian_empire_desc: "Our Frankish forefathers ruled vast territories across France, Germany and Italy under the great King Charlemagne. The growth of our nation's power has placed these former glories within our grasp. We shall emulate our forefathers and dominate all of Europe."
+ string_carolingian_empire: "Carolingian"
+ string_burgundian_empire: "[Root.GetAdjective]"
+ string_carolingian_empire_description: "Our Frankish forefathers ruled vast territories across France, Germany and Italy under the great King Charlemagne. The growth of our nation's power has placed these former glories within our grasp. We shall emulate our forefathers and dominate all of Europe."
+ string_burgundian_empire_description: "With our realm being of this magnitude, it is finally time for us to proclaim ourselves an Empire. Long live [Root.GetMonarch]."
  dom_bur_frisia_title: "Frisian Conquest" #copied from bur_frisia
  dom_bur_frisia_desc: "The rest of the Low Countries region is in thrall to us. Only Frisia remains outside our control - we shall have it for ourselves." #copied from bur_frisia
  dom_bur_flemish_trade_title: "Dominate Channel Trade"
@@ -458,9 +476,23 @@
  dom_bur_mission_unknown5_desc: ""
  dom_bur_mission_unknown6_title: "Branching Mission"
  dom_bur_mission_unknown6_desc: ""
- bur_choose_colonial_french_tt: "If we choose to go for §YFrench Colonial Path§!, we will be able to persue §YColonial Canada§! and §YContinental India§!.\n"
- bur_choose_colonial_dutch_tt: "If we choose to go for §YDutch Colonial Path§!, we will be able to persue §YColonial Eastern America§! and §YEast Indies Archipelagos§!."
+ bur_choose_colonial_french_tt: "If we choose to go for §YFrench Colonial Path§!, we will be able to go for §YColonial Canada§! and §YContinental India§!.\n"
+ bur_choose_colonial_dutch_tt: "If we choose to go for §YDutch Colonial Path§!, we will be able to take on §YColonial Eastern America§! and §YEast Indies Archipelagos§!."
 
+ dom_bur_unknown_branch_mission1_title: "Branching Mission"
+ dom_bur_unknown_branch_mission1_desc: ""
+ dom_bur_unknown_branch_mission2_title: "Branching Mission"
+ dom_bur_unknown_branch_mission2_desc: ""
+ dom_bur_unknown_branch_mission3_title: "Branching Mission"
+ dom_bur_unknown_branch_mission3_desc: ""
+ dom_bur_unknown_branch_mission4_title: "Branching Mission"
+ dom_bur_unknown_branch_mission4_desc: ""
+ bur_choose_lotharingian_tt: "If we choose the path to §YJoin the Empire§!, we will gain missions to become Emperor.\n"
+ bur_choose_burgundian_tt: "If we choose the path to form a modern §YBurgundian State§!, we will gain conquest missions into the empire."
+
+ dom_bur_fund_artists_title: "Fund the Artists"
+ dom_bur_fund_artists_desc: "With our new found wealth we should spend it generously. There are great artists in our nation that could use this wealth."
+ 
  #
  dom_fla_lowlands_two_title: "Control Wallonia"
  dom_fla_lowlands_two_desc: "The southernmost territories of the Low Countries are the lands of the Walloons. Already, their wool runs through our looms, and our textiles are sold in their markets. We must protect our common bonds by bringing our lands even closer together."
@@ -584,6 +616,8 @@
  hol_straubing_tt: "This event will allow us how to shape our Destiny. We can decide to remain as §Y[HOL.GetName]§! or become §Y[SBV.GetName]§!."
  verlatinghe_event_tt: "This event allows us to choose our government form."
  dom_ned_clove_monopoly_tt: "This event allows us to choose to control the production and price of §YCloves§!, potentially resulting in:
+ secured_succession_tt: "This event allows us to choose whether or not we join the empire and form §Y[LOT.GetName]§! or create a §YModern Burgundian State§!."
+ new_flavour_bur4_tt: "This event will allow us to form §Y[LOT.GetName]§!"
  
  ########################
  #  mission branches    #
