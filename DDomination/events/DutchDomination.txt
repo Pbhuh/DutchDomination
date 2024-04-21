@@ -1497,6 +1497,15 @@ country_event = { #Liege Wars
 				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
+		not = {
+			has_country_flag = liege_war_happened
+		}
+	}
+	
+	immediate = {
+		hidden_effect = {
+			set_country_flag = liege_war_happened
+		}
 	}
 	
 	mean_time_to_happen = {
@@ -1533,11 +1542,36 @@ country_event = { #Liege Wars
 	}
 	option = {
 		name = "dutch_domination.17.b" #
+		trigger = {
+			LIE = {
+				exists = yes
+			}
+		}
 		ai_chance = { 
 			factor = 10
 		}
 		LIE = {
 			grant_independence = yes
+			#every_owned_province = {
+			#	add_core = ROOT
+			#}
+			declare_war_with_cb = {
+				who = ROOT
+				casus_belli = cb_liberation
+			}
+		}
+	}option = {
+		name = "dutch_domination.17.b" #
+		trigger = {
+			LIE = {
+				exists = no
+			}
+		}
+		ai_chance = { 
+			factor = 10
+		}
+		release = LIE
+		LIE = {
 			#every_owned_province = {
 			#	add_core = ROOT
 			#}
@@ -2986,6 +3020,41 @@ country_event = {
 			option = statist
 		}
 		clr_country_flag = choose_branch_republic
+	}
+}
+
+country_event = { #typical AI cheating and bypassing rules...
+	id = dutch_domination.97
+	title = "dutch_domination.97.t"
+	desc = "dutch_domination.97.d"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	#hidden =  yes
+	major = yes
+	
+	major_trigger = {
+		tag = bur
+	}
+	
+	trigger = {
+		is_supporting_independence_of = LUX
+		NOT = {
+			is_year = 1448
+		}
+	}
+	
+	mean_time_to_happen = {
+		days = 1
+	}
+	
+	immediate = {
+		add_truce_with = LUX
+	}
+	
+	option = {
+		name = "dutch_domination.97.a"
+		ai_chance = { factor = 1 }
 	}
 }
 

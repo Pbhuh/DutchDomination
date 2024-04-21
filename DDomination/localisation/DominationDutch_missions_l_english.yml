@@ -428,6 +428,8 @@
  string_join_empire_description: "We own territories that form part of the Holy Roman Empire, but as we were in the past technically subjects of France, we have never joined it. Membership could provide a much-needed bulwark against the French... and provide us with greater opportunities to expand our power in Germany."
  string_unknown: "Branching Mission"
  string_unknown_description: "Branching" #fix later
+ string_duchy_franconia: "Duchy of Franconia"
+ string_duchy_franconia_description: "We must conquer the duchy of franconia."
  dom_bur_crown_of_lothair_title: "The [Root.GetCrownOrLandsMission] of Lothair"
  dom_bur_crown_of_lothair_desc: "The Frankish King Lothair II once carved out a mighty kingdom from the Low Countries to Savoy. [Root.GetCrownOrLandsDescription]"
  string_crown: "Crown"

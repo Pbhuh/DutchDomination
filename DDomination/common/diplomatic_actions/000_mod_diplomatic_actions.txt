@@ -107,11 +107,11 @@ support_independence_action = {
 		allow = {
 			FROM = {
 				OR = {
-					NOT = { #fix later with higher value
+					NOT = { #somehow the ai doesn't care about this...
 						tag = LUX 
 						has_estate_privilege = estate_nobles_multi_succession_claims
 					}
-					liberty_desire = 75
+					liberty_desire = 70
 				}
 			}
 		}

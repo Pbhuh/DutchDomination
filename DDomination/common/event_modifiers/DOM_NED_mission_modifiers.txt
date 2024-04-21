@@ -326,3 +326,7 @@ coutilier_mod = {
 	cavalry_power = 0.10
 	cavalry_shock = 1
 }
+
+bur_centralizing_control_mod = {
+	diplomats = 1
+}

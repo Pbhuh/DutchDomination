@@ -144,6 +144,14 @@ dom_ned_emp_burgundy_1 = {
 		}
 		
 		effect = {
+			add_country_modifier = {
+				name = bur_centralizing_control_mod
+				duration = 3650
+			}
+			remove_country_modifier = annexers_legacy
+			every_subject_country = {
+				remove_province_modifier = opinion_annex_vassal
+			}
 			romandie_area = {
 				limit = {
 					NOT = { is_core = ROOT }
@@ -1149,7 +1157,22 @@ dom_ned_burgundy_2b = {
 				name = bur_king_of_franks
 				duration = 7300
 			}
-
+			if = {
+				limit = {
+					BRI = { 
+						NOT = { is_subject_of = FRA }
+						alliance_with = FRA
+						NOT = {
+							total_development = 150
+						}
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				vassalize = BRI
+			}
 			if = {
 				limit = {
 					exists = FRA
@@ -1203,6 +1226,17 @@ dom_ned_burgundy_2b = {
 					}
 					hidden_effect = { FRA = { free_vassal = prev } }
 					ROOT = { vassalize = prev }
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						BRI = { 
+							NOT = { is_subject_of = FRA }
+							alliance_with = FRA
+						}
+					}
+					vassalize = BRI
 				}
 			}
 		}
@@ -1754,7 +1788,7 @@ dom_ned_emp_burgundy_4 = {
 	}
 	
 	dom_bur_cisrhenia = {
-		icon = mission_conquer_50_development
+		icon = mission_advance_to_the_dnieper
 		required_missions = { dom_bur_lorraine }
 		position = 5
 		
@@ -2350,6 +2384,23 @@ dom_ned_burgundy_5 = {
 		icon = join_the_empire
 		required_missions = { dom_bur_secure_succession }
 		position = 5
+		
+		provinces_to_highlight = {
+			if = {
+				limit = {
+					has_country_flag = mission_branch_burgundian_path					
+				}
+				OR = {
+					area = hesse_area
+					area = palatinate_area
+					area = franconia_area
+				}
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+			}
+		}
+		
 		trigger = {
 			if = {
 				limit = {
@@ -2533,143 +2584,35 @@ dom_ned_burgundian_branch_5 = {
 	}
 	has_country_shield = yes
 	
-	dom_bur_influence_the_princes = {
+	dom_bur_swabian_lands = {
 		icon = influence_the_princes
 		position = 6
 		required_missions = { dom_bur_join_the_empire }
 
 		provinces_to_highlight = {
 			OR = {
-				AND = {
-					NOT = { hre_size = 1 }
-					is_capital = yes
-					OR = {
-						region = north_german_region
-						region = south_german_region
-					}
-					owner = {
-						NOT = { tag = root }
-						NOT = { has_opinion = { who = ROOT value = 60 } }
-					}
-				}
-				AND = {
-					hre_size = 1
-					is_capital = yes
-					owner = {
-						is_part_of_hre = yes
-						NOT = { tag = root }
-						NOT = { has_opinion = { who = ROOT value = 60 } }
-					}
-					OR = {
-						NOT = {
-							ROOT = {
-								calc_true_if = {
-									all_country = {
-										is_part_of_hre = yes
-										has_opinion = { who = ROOT value = 60 }
-									}
-									amount = 10
-								}
-							}
-						}
-						AND = {
-							hre_size = 20
-							NOT = {
-								ROOT = {
-									calc_true_if = {
-										all_country = {
-											is_part_of_hre = yes
-											has_opinion = { who = ROOT value = 60 }
-										}
-										amount = 15
-									}
-								}
-							}
-						}
-					}
-				}
-				AND = {
-					owner = {
-						is_elector = yes
-						OR = {
-							NOT = { preferred_emperor = ROOT }
-							AND = {
-								NOT = { tag = root }
-								NOT = { has_opinion = { who = ROOT value = 100 } }
-							}
-						}
-					}
-					NOT = {
-						ROOT = {
-							calc_true_if = {
-								all_elector = {
-									preferred_emperor = ROOT
-									has_opinion = { who = ROOT value = 100 }
-								}
-								amount = 5
-							}
-						}
-					}
-				}
+				area = lower_swabia_area
+				area = upper_swabia_area
+				area = upper_rhineland_area
+				area = switzerland_area
 			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
 		}
 
 		trigger = {
-			if = {
-				limit = {
-					NOT = { hre_size = 1 }
-				}
-				calc_true_if = {
-					desc = emp_bur_influence_the_princes_trigger_tooltip3
-					all_country = {
-						capital_scope = {
-							OR = {
-								region = north_german_region
-								region = south_german_region
-							}
-						}
-						has_opinion = { who = ROOT value = 60 }
-					}
-					amount = 5
-				}
-			}
-			else = {
-				if = {
-					limit = { hre_size = 20 }
-					calc_true_if = {
-						desc = emp_bur_influence_the_princes_trigger_tooltip
-						all_country = {
-							is_part_of_hre = yes
-							has_opinion = { who = ROOT value = 60 }
-						}
-						amount = 15
-					}
-				}
-				else = {
-					calc_true_if = {
-						desc = emp_bur_influence_the_princes_trigger_tooltip2
-						all_country = {
-							is_part_of_hre = yes
-							has_opinion = { who = ROOT value = 60 }
-						}
-						amount = 10
-					}
-				}
-				calc_true_if = {
-					desc = secure_the_imperial_crown.tooltip
-					all_elector = {
-						preferred_emperor = ROOT
-						OR = {
-							tag = root #in case this works
-							has_opinion = { who = ROOT value = 100 }
-						}
-					}
-					amount = 5
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10 #out of 15
+				OR = {
+					area = lower_swabia_area
+					area = upper_swabia_area
+					area = upper_rhineland_area
+					area = switzerland_area
 				}
 			}
 		}
 
 		effect = {
+			#FIX LATER
 			if = {
 				limit = {
 					government = monarchy
@@ -2687,58 +2630,53 @@ dom_ned_burgundian_branch_5 = {
 		}
 	}
 	
-	dom_bur_lead_the_empire = {
-		icon = lead_the_empire
-		required_missions = { dom_bur_influence_the_princes }
+	dom_bur_thuringia = {
+		icon = influence_the_princes
+		position = 7
+		required_missions = { dom_bur_join_the_empire }
+
 		provinces_to_highlight = {
-			NOT = { hre_size = 1 }
 			OR = {
-				region = north_german_region
-				region = south_german_region
+				area = thuringia_area
+				area = upper_franconia_area
+				area = south_saxony_area
+				area = northern_saxony_area
 			}
-			NOT = { country_or_non_sovereign_subject_holds = root }
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
 		}
+
 		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10 #out of 15
+				OR = {
+					area = thuringia_area
+					area = upper_franconia_area
+					area = south_saxony_area
+					area = northern_saxony_area
+				}
+			}
+		}
+
+		effect = {
+			#FIX LATER
 			if = {
-				limit = { hre_size = 1 }
-				is_emperor = yes
-				imperial_influence = 25
+				limit = {
+					government = monarchy
+					NOT = { legitimacy = 90 }
+				}
+				add_legitimacy = 10
 			}
 			else = {
-				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-					value = 25
-					OR = {
-						region = north_german_region
-						region = south_german_region
-					}
-				}
-				custom_trigger_tooltip = {
-					tooltip = emp_bur_lead_the_empire_fallback_trigger
-					NOT = {
-						any_country = {
-							capital_scope = {
-								OR = {
-									region = north_german_region
-									region = south_german_region
-								}
-							}
-							num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-								value = 10
-							}
-						}
-					}
-				}
+				add_prestige_or_monarch_power = { amount = 15 }
 			}
-		}
-		effect = {
-			add_prestige_or_monarch_power = { amount = 20 }
-			if = {
-				limit = { hre_size = 1 }
-				add_imperial_influence = 25
+			add_country_modifier = {
+				name = bur_influence_over_princes
+				duration = 7300
 			}
-			else = { add_dip_power = 100 }
 		}
 	}
+	
+	#fix later
 	
 	dom_bur_kingdom_of_bavaria = {
 		icon = duchy_of_bavaria
@@ -3152,6 +3090,19 @@ dom_ned_lotharingian_branch_3 = {
 					duration = -1
 				}
 			#}
+			if = {
+				limit = { has_dlc = \"Mandate of Heaven\" }
+				custom_tooltip = tur_enable_second_golden_era_decision_tt
+				hidden_effect = {
+					set_country_flag = tur_enable_second_golden_era_decision
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = tur_second_islamic_golden_era_modifier
+					duration = 18250
+				}
+			}
 		}
 	}
 }

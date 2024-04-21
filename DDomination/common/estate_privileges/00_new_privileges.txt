@@ -51,6 +51,13 @@ estate_nobles_multi_succession_claims = {
 			tag = LUX
 			has_estate_privilege = estate_nobles_multi_succession_claims
 		}
+		94 = {
+			OR = {
+				is_claim = POL
+				is_claim = HAB
+				is_claim = THU
+			}
+		}
 	}
 	on_granted = {
 		#custom_tooltip = prussian_confederation_privilege_tt
@@ -65,19 +72,19 @@ estate_nobles_multi_succession_claims = {
 	}
 	penalties = {
 		stability_cost_modifier = 0.1
-		liberty_desire = 65
+		liberty_desire = 45
 	}
 	benefits = {
 	}
 	can_revoke = {
 		estate_loyalty = {
 			estate = estate_nobles
-			loyalty = 60
+			loyalty = 50
 		}
 		NOT = {
 			estate_influence = {
 				estate = estate_nobles
-				influence = 60
+				influence = 50
 			}
 		}
 		NOT = {
