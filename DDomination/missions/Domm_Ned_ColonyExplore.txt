@@ -5,7 +5,7 @@ dom_ned_exploration_start_1_group = {
 	potential = {
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
 		}
 		has_country_flag = dom_ned_modded_missions
 		#NOT = {
@@ -548,7 +548,7 @@ dom_ned_exploration_start_1_branch_group = {
 		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
 		}
 		NOT = {
 			has_country_flag = mission_branch_america_usa
@@ -606,7 +606,7 @@ dom_ned_exploration_start_1_usa_group = {
 		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
 		}
 		has_country_flag = mission_branch_america_usa
 		has_country_flag = dom_ned_modded_missions
@@ -695,7 +695,7 @@ dom_ned_exploration_start_1_surinam_group = {
 		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
 		}
 		has_country_flag = mission_branch_america_surinam
 		has_country_flag = dom_ned_modded_missions
@@ -826,7 +826,7 @@ dom_ned_exploration_start_1_usa_surinam_group = {
 		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
 		}
 		has_country_flag = mission_branch_america_both
 		has_country_flag = dom_ned_modded_missions
@@ -929,7 +929,7 @@ dom_ned_exploration_start_2_group = {
 		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1550,7 +1550,7 @@ dom_ned_exploration_start_3_group = {
 		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -2034,7 +2034,7 @@ dom_ned_exploration_start_4_group = {
 		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -2277,7 +2277,7 @@ dom_ned_exploration_start_5_group = {
 		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }

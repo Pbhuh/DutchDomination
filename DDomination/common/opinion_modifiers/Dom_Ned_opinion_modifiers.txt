@@ -87,3 +87,9 @@ left_cloves_alone = {
 	opinion = 50
 	yearly_decay = 1
 }
+
+brittany_league_weal = {
+	opinion = -50
+	yearly_decay = 1
+	
+}

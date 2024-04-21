@@ -177,13 +177,18 @@
  dutch_domination.31.a: "Establish a Dominion in union under our Monarch [Root.GetRuler]"
  dutch_domination.31.b: "Create a [BEL.GetAdjective] Colony"
  
+ dutch_domination.40.t: "Burgundian Colonial Ambitions"
+ dutch_domination.40.desc: "With our nation being split between Germanic Speaking and French Speaking citizens, we have unlimited choices to expand our realm. Some of our people think we should exploit the Bretonic Peninsula. While others believe we should utilize the Northern Ports."
+ dutch_domination.40.a: "Follow our Gallic Brothers and invest in Brittany Docks."
+ dutch_domination.40.b: "The Flemish and Dutch Elites have much more realistic plans for expansion."
+ 
  dom_frisian.EVTNAME1: "Skieringers en Fetkeapers"
  dom_frisian.EVTDESC1: "Since the economic downturn of the 14th Century, the Frisian lands have politically fragmented, where rich landowners have attempted to establish themselves as Nobles. This ultimately led to the Great Frisian War only a few decades ago, in which East Frisia became independant from the rest of Friesland and is now ruled by a local chieftain. \nMeanwhile, the troubles haven't ended and the factions are still at eachothers throat. If we are to restore peace and stability we must act."
  dom_frisian.EVTOPTA1: "We must deal with this." 
  frisian_disaster_tt: "Starts the §YSkieringers en Fetkeapers§! disaster"
  
  dom_frisian.EVTNAME2: "End of Turmoil"
- dom_frisian.EVTDESC2: "With the actions taken, the conflict has mostly settled down. It's time our nation recovered from this period of time and make decisions for the future."
+ dom_frisian.EVTDESC2: "With the actions taken, the conflict has mostly settled down. It's time our nation recovered from this period of conflict and make decisions for the future."
  dom_frisian.EVTOPTA2: "By seeking a strong overlord, we can avoid factional tensions in the future." 
  dom_frisian.EVTOPTC2: "We must decide our own path from here on." 
  dom_frisian.EVTOPTB2: "We won't tolerate the foreign influence and must look to the city of Groningen for protection" 

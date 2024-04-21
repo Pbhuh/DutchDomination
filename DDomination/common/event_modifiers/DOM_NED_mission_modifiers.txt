@@ -312,3 +312,17 @@ prevented_rampjaar_mod = {
 peruvian_mines = {
 	gold_depletion_chance_modifier = -0.1 
 }
+
+bur_joined_empire = {
+	reasons_to_elect = 10	
+}
+
+flemish_pikemen_mod = {
+	infantry_power = 0.10 
+	drill_gain_modifier = 0.10
+}
+
+coutilier_mod = {
+	cavalry_power = 0.10
+	cavalry_shock = 1
+}

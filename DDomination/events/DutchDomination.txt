@@ -2465,6 +2465,52 @@ country_event = { #Free State Congo / Belgian Congo
 	}
 }
 
+country_event = { #colonial missions selection
+	id = dutch_domination.40
+	title = "dutch_domination.40.t"
+	desc = "dutch_domination.40.desc"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		
+	}
+	
+	option = {
+		name = "dutch_domination.40.a" # french
+		ai_chance = { factor = 1 }
+		set_country_flag = mission_branch_colonial_french
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes
+	}
+	option = {
+		name = "dutch_domination.40.b" #dutch
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 10 #making the AI proactively defensive
+				NOT = {
+					is_great_power = yes
+				}
+				any_province = {
+					low_countries_region = {
+						OR = {
+							owned_by = FRA
+							owned_by = SPA
+							owned_by = CAS
+							owned_by = HAB
+						}
+					}
+				}
+			}
+		}
+		set_country_flag = mission_branch_colonial_dutch
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes
+	}
+}
+
 #province_event = { #
 #	id = dutch_domination.26
 #	title = "dutch_domination.25.t"

@@ -265,7 +265,7 @@
  
  ned_cat_branch_conciliatory_tt: "If we take a more conciliatory stance, we will be able to reach a hand out to our heretic brethren."
  ned_cat_branch_conciliatory_effect_tt: "We will gain new tools to convert the heretics on one hand and tolerate others, reducing the unrest in our nation."
- ned_cat_branch_harsh_tt: "Alternatively, by taking a harsh stance, we will instil fear into the heretics and avoid the spread of it."
+ ned_cat_branch_harsh_tt: "§TAlternatively§!, by taking a harsh stance, we will instil fear into the heretics and avoid the spread of it."
  ned_cat_branch_harsh_effect_tt: "We will gain the vigor needed to crush the heretics."
  
  ned_catholic_concil_stance_tt: "If we chose a Conciliatory Stance in the Council of Trent, we will gain the following reward:"
@@ -374,18 +374,23 @@
 # Burgundian Missions
  dom_bur_nevers_title: "Integrate Nevers" #copied from bur_nevers
  dom_bur_nevers_desc: "Rumor has it that our puppet on the throne of Nevers is a practitioner of black magics. It wouldn't do to associate with such heresy; Nevers is better off brought into the fold." #copied from bur_nevers
+ dom_bur_colonial_ambitions_title: "Colonial Ambitions" #copied from bur_nevers
+ dom_bur_colonial_ambitions_desc: "Our Northern Citizens have set up plans to follow the tales of gold and spice. Meanwhile in Brittany there are plans to sail eastwards to colonize the northern hemisphere."
  dom_bur_northern_renaissance_title: "Northern Renaissance"
  dom_bur_northern_renaissance_desc: "The rich regions of our dominion have started picking up new ideas from their contacts in Italy. The so called Renaissance is in full swing in the republics like Florence. This could be beneficial to us." #copied from bur_nevers
  dom_bur_seat_of_power_title: "Seat of Power"
  dom_bur_seat_of_power_desc: "With the acquisition of so many counties and duchies, our court has been moving from place to place. We could opt to settle down in own central location and build a capital to rival Paris." #copied from bur_nevers
- dom_bur_coutillier_title: "Coutillier"
- dom_bur_coutillier_desc: "The Burgundian Coutilliers were fancy Knights."
+ bur_multiple_meet_goal_tt: "§TAlternatively§!, If multiple provinces meet these requirements, we will gain the following:"
+ dom_bur_coutilier_title: "Coutillier"
+ dom_bur_coutilier_desc: "The Burgundian Coutiliers were medieval professional soldiers who later in the 15th century went on horseback. They became successful knights and were used extensively."
  dom_bur_flemish_pikemen_title: "Flemish Pikemen"
  dom_bur_flemish_pikemen_desc: "Flemish Pikemen were famed and feared by the French Knights. They managed to inflict distastrous defeats against the French Army."
  dom_bur_dutch_fortifications_title: "Dutch Fortifications"
  dom_bur_dutch_fortifications_desc: "Dutch Fortifications"
  dom_bur_bretagne_title: "Duchy of Bretagne"
  dom_bur_bretagne_desc: "The Dukes down in Brittany have much like us managed to shake off the shackles of Paris. While it could be in our interest to work together with them, they are however an easy target that we can subdue instead."
+ dom_bur_across_the_channel_title: "Across the Channel"
+ dom_bur_across_the_channel_desc: "Over the sea, across the channel, the british isles lie. Our relations with the English have been complex. With conflicts raging and the war of the roses in full swing, we should take control."
  dom_bur_romandie_title: "Reclaim Transjurania" #copied from bur_romandie
  dom_bur_romandie_desc: "The Kingdom of Upper Burgundy has been under the control of the Empire for long enough. In ages past it constituted a full third of Burgundy - it must be returned to us." #copied from bur_romandie
  dom_bur_cisjurania_title: "Kingdom of Arles"
@@ -404,8 +409,9 @@
  dom_bur_papal_relations_desc: "The Pope has long sought to interfere in the affairs of Germany and France. However, he may have overreached - resentment towards the Papal establishment is growing in many quarters. It will not do to have an ambiguous stance. We must either commit ourselves to being good Catholics and supporters of the Pope, or seek a clean split from him and all he stands for."
  dom_bur_kingdom_of_bavaria_title: "Kingdom of Bavaria"
  dom_bur_kingdom_of_bavaria_desc: "The conquest of East Francia has opened the route to Bavaria and Austria to us. These territories, too, were part of the old Carolingian Empire. We must bring them into our fold!"
- dom_bur_subjects_title: "Placate Subjects" #copied from bur_subjects
- dom_bur_subjects_desc: "As the leader of so many fragile unions, we cannot be seen to have any disloyal subjects. While we consider our claims on Lotharingia, we must ensure that all our partners are bolstered and ready to act." #copied from bur_subjects
+ dom_bur_placate_subjects_title: "Placate Subjects" #copied from bur_subjects
+ dom_bur_placate_subjects_desc: "As the leader of so many new unions, we cannot be seen to have any disloyal subjects. If we are to establish our own kingdom we must ensure that all our partners are bolstered, satisfied and ready to act."
+ #While we consider our claims on Lotharingia, we must ensure that all our partners are bolstered and ready to act. #copied from bur_subjects
  dom_bur_lorraine_title: "A Kingdom Divided" #copied from bur_lorraine
  dom_bur_lorraine_desc: "Our holdings in the North and South are extensive, yet the division of our birth right is difficult at best. The Duchies of Lorraine and Barrois are the missing link, and clearly belong under our ownership." #copied from bur_lorraine
  dom_bur_liege_title: "Conquer Liege"
@@ -439,6 +445,21 @@
  dom_bur_secure_the_lowlands_desc: "The peoples of the Netherlands harbor ambitions of independence. We must snuff these out and make sure our control over our territories remains complete and uninterrupted."
  dom_bur_appease_the_estates_title: "Appease the Estates"
  dom_bur_appease_the_estates_desc: "Keeping the estates contented has often been a difficult and tiresome balancing act for the [Root.GetAdjective] [Root.Monarch.GetTitle]s. We must end the dissent and division that has plagued our lands and ensure that all work together as one to achieve the aim of greater glory and prosperity."
+
+ dom_bur_mission_unknown1_title: "Branching Mission"
+ dom_bur_mission_unknown1_desc: ""
+ dom_bur_mission_unknown2_title: "Branching Mission"
+ dom_bur_mission_unknown2_desc: ""
+ dom_bur_mission_unknown3_title: "Branching Mission"
+ dom_bur_mission_unknown3_desc: ""
+ dom_bur_mission_unknown4_title: "Branching Mission"
+ dom_bur_mission_unknown4_desc: ""
+ dom_bur_mission_unknown5_title: "Branching Mission"
+ dom_bur_mission_unknown5_desc: ""
+ dom_bur_mission_unknown6_title: "Branching Mission"
+ dom_bur_mission_unknown6_desc: ""
+ bur_choose_colonial_french_tt: "If we choose to go for §YFrench Colonial Path§!, we will be able to persue §YColonial Canada§! and §YContinental India§!.\n"
+ bur_choose_colonial_dutch_tt: "If we choose to go for §YDutch Colonial Path§!, we will be able to persue §YColonial Eastern America§! and §YEast Indies Archipelagos§!."
 
  #
  dom_fla_lowlands_two_title: "Control Wallonia"
@@ -500,9 +521,9 @@
  ned_branch_sub_2_effect_tt: "We will set into effect our journey to gain §Yindependence§!."
  side_with_burgundy_tt: "\nEvery country with the same stance on Burgundy will gain:"
  side_with_burgundy_foe_tt: "\nEvery country with opposing stance on Burgundy will gain:"
- alternatively_tt: "\nAlternatively:"
+ alternatively_tt: "\n§TAlternatively§!:"
  bur_conquered_dom_gel_tt: "If we have §Yconquered§! or a subject owns §Y[99.GetName]§! and §Y[1742.GetName]§! we will gain:"
- bur_alternative_dom_gel_tt: "\nAlternatively, we can purchase a claim on the title to the Duchy of §Y[GEL.GetName]§!, giving us:"
+ bur_alternative_dom_gel_tt: "\n§TAlternatively§!, we can purchase a claim on the title to the Duchy of §Y[GEL.GetName]§!, giving us:"
  ned_naval_hegemon_tt: "If we complete this mission, while being a §YNaval Hegemon§!,"
  has_subject_elector_tt: "If we complete this mission, while having an Elector as Subject,"
  calicut_friendship_tt: "If §YCalicut§! has §G100§! opinion of us,"
@@ -555,8 +576,8 @@
  ned_control_state_tt: "This event allows us access to different §Ymissions§! favoring §YOrangists§! or §YStatists§!"
  ned_establish_voc_at: "This event allows us to establish the @VOC §YVOC§! in the East Indies as our §YCommercial Enterprise§! subject."
  bur_subjectgold_accept_tt: "This event allows §Y[Root.Overlord.GetName]§! to weigh our offer of Ducats. If they are to §Yaccept§!, we will:"
- bur_subjectgold_reject_tt: "\nAlternatively, if they §Yreject§! our offer they will:"
- bur_subject_coalition_tt: "This event will force §Y[Root.Overlord.GetName]§! to decide on how to handle our unified front. If they are to accept our demands, §Y[HAI.GetName]§! and §Y[ARS.GetName]§! are released, alternatively, all subjects will gain liberty desire."
+ bur_subjectgold_reject_tt: "\n§TAlternatively§!, if they §Yreject§! our offer they will:"
+ bur_subject_coalition_tt: "This event will force §Y[Root.Overlord.GetName]§! to decide on how to handle our unified front. If they are to accept our demands, §Y[HAI.GetName]§! and §Y[ARS.GetName]§! are released, §TAlternatively§!, all subjects will gain liberty desire."
  ned_burgundians_tt: "This event allows us to choose how we interact with §Y[BUR.GetName]§!."
  dom_gel_offer_gold_tt: "This event allows §Y[BUR.GetName]§! or it's Inheritor to give us some Ducats, resulting in:"
  bur_dom_gel_offer_gold_tt: "This event allows §Y[GEL.GetName]§! to take our offer of Ducats in return for a claim to their throne, resulting in:"
@@ -744,7 +765,7 @@
  dom_utr_religious_matters_title: "Religious Matters"
  dom_utr_religious_matters_desc: "The Rulers of Burgundy are exerting their influence over the nearby Bishoprics. They have been installing their preferred candidates on the thrones of these bishoprics. We must take advantage of this situation. We can attempt to pressure the Pope to declare these heretical actions or perhaps we can work together with [BUR.GetName]."
  bur_excommunicated_tt: "If [BUR.GetName] has been excommunicated,"
- bur_friendship_tt: "Alternatively, if we gain their trust,"
+ bur_friendship_tt: "§TAlternatively§!, if we gain their trust,"
  dom_utr_burgundian_excommunication_title: "Excommune Burgundy"
  dom_utr_burgundian_excommunication_desc: "The nerve of the Burgundian Rulers to interfere with nearby bishoprics and install bastards of their own kind to positions of Bishops must stop. These heretical actions must be dealt with and we must do everything in our power to excommunicate them."
  dom_utr_burgundian_cleric_title: "Clerics of Burgundy"
