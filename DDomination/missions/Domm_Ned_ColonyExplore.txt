@@ -504,17 +504,23 @@ dom_ned_exploration_start_1_group = {
 				# }
 			#}
 			OR = {
-				calc_true_if = {
-					any_owned_province = { colonial_region = colonial_eastern_america trade_goods = fur }
-					
-					amount = 3
-					
+				num_of_owned_provinces_with = {
+					colonial_region = colonial_eastern_america
+					trade_goods = fur 
+					value = 3
 				}
-				any_ally = { 
+				any_subject_country = {
+					num_of_owned_provinces_with = {
+						colonial_region = colonial_eastern_america
+						trade_goods = fur 
+						value = 3
+					}
+				}
+				any_ally = {
 					culture_group = iroquoian
-					calc_true_if = {
-						any_owned_province = { trade_goods = fur }
-						amount = 3
+					num_of_owned_provinces_with = {
+						trade_goods = fur
+						value = 3
 					}
 				}
 			}

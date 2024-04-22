@@ -99,20 +99,20 @@ dom_ned_religious_slot_5_branch_unknown = {
 		}
 	}
 	
-	dom_dutch_mission_unknown6 = {
-		icon = mission_unknown_mission  
-		required_missions = { dom_dutch_mission_unknown5 } 
-		position = 4
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = selectable_mission_trigger_tt
-				always = no
-			}
-		}
-		effect = { 
-			custom_tooltip = ned_if_choose_religion_tt
-		}
-	}
+	#dom_dutch_mission_unknown6 = {
+	#	icon = mission_unknown_mission  
+	#	required_missions = { dom_dutch_mission_unknown5 } 
+	#	position = 4
+	#	trigger = {
+	#		custom_trigger_tooltip = {
+	#			tooltip = selectable_mission_trigger_tt
+	#			always = no
+	#		}
+	#	}
+	#	effect = { 
+	#		custom_tooltip = ned_if_choose_religion_tt
+	#	}
+	#}
 }
 
 dom_ned_religious_slot_5_branch_protestant = {
@@ -129,13 +129,47 @@ dom_ned_religious_slot_5_branch_protestant = {
 	has_country_shield = yes
 	
 	
-	dom_ned_hagenpreek = {
-		icon = mission_bridge_the_heresy
+	#dom_ned_hagenpreek = {
+	#	icon = mission_bridge_the_heresy
+	#	required_missions = { dom_ned_erasmus_starter } 
+	#	position = 2
+	#	trigger = {
+	#		not_in_mission_preview_mode = { key = NED_REL }
+	#		#num_of_owned_provinces_with religion = protestant religion = hussite religion = reformed
+	#		OR = {
+	#			num_of_religion = {
+	#				religion = hussite
+	#				value = 0.3
+	#			}
+	#			num_of_religion = {
+	#				religion = protestant
+	#				value = 0.3
+	#			}
+	#			num_of_religion = {
+	#				religion = reformed
+	#				value = 0.3
+	#			}
+	#			num_of_religion = {
+	#				religion = anglican
+	#				value = 0.3
+	#			}
+	#		}
+	#	}
+	#	effect = { 
+	#		add_country_modifier = {
+	#			name = ned_hagenpreken_modifier
+	#			duration = 3650
+	#		}
+	#		custom_tooltip = rework_pending_1.37-tt
+	#	}
+	#}
+	
+	dom_ned_beeldenstorm = {
+		icon = mission_rb_control_state_religion  
 		required_missions = { dom_ned_erasmus_starter } 
 		position = 2
 		trigger = {
 			not_in_mission_preview_mode = { key = NED_REL }
-			#num_of_owned_provinces_with religion = protestant religion = hussite religion = reformed
 			OR = {
 				num_of_religion = {
 					religion = hussite
@@ -154,21 +188,6 @@ dom_ned_religious_slot_5_branch_protestant = {
 					value = 0.3
 				}
 			}
-		}
-		effect = { 
-			add_country_modifier = {
-				name = ned_hagenpreken_modifier
-				duration = 3650
-			}
-		}
-	}
-	
-	dom_ned_beeldenstorm = {
-		icon = mission_rb_control_state_religion  
-		required_missions = { dom_ned_hagenpreek } 
-		position = 3
-		trigger = {
-			not_in_mission_preview_mode = { key = NED_REL }
 			OR = {
 				any_owned_province = {
 					has_rebel_faction = religious_rebels
@@ -186,8 +205,15 @@ dom_ned_religious_slot_5_branch_protestant = {
 		}
 		effect = { 
 			#either country_id or based on trigger completion
+			#country_event = {
+			#	id = dutch_domination.3
+			#}
+			add_country_modifier = {
+				name = ned_hagenpreken_modifier
+				duration = 3650
+			}
 			country_event = {
-				id = dutch_domination.3
+				id = flavor_hol.3508
 			}
 			add_prestige = 10
 			random_owned_province = {
@@ -197,18 +223,19 @@ dom_ned_religious_slot_5_branch_protestant = {
 				add_base_tax = -1
 				remove_building = temple
 			}
+			custom_tooltip = rework_pending_1.37-tt
 		}
 	}
 	ned_religious_unity_2 = {
 		icon = mission_hands_praying
 		required_missions = { dom_ned_beeldenstorm }
-		position = 4
+		position = 3
 		
 		trigger = {
 			not_in_mission_preview_mode = { key = NED_REL }
 			if = { 
 				limit = {
-					has_country_flag = ned_chose_persecution					
+					has_country_modifier = hol_gomarism	
 				}
 				all_owned_province = {
 					OR = {
@@ -221,7 +248,7 @@ dom_ned_religious_slot_5_branch_protestant = {
 			}
 			if = {
 				limit = {
-					has_country_flag = ned_chose_tolerance					
+					has_country_modifier = hol_arminianism
 				}
 				AND = {
 					full_idea_group = humanist_ideas
@@ -230,6 +257,7 @@ dom_ned_religious_slot_5_branch_protestant = {
 		}
 		
 		effect = {
+			custom_tooltip = rework_pending_1.37-tt
 			#custom_tooltip = ned_choose_persecution_tt
 			#tooltip = {				
 			#		add_adm_power = 100
@@ -246,9 +274,33 @@ dom_ned_religious_slot_5_branch_protestant = {
 			#			duration = 7300
 			#		}
 			#}
-			#hidden_effect = {
+			if = {
+				limit = { has_country_modifier = hol_gomarism }
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {	
+				add_adm_power = 100	
+				add_country_modifier = {
+				name = ned_religious_persecution
+				duration = 7300
+				}
+			}
+			if = {
+				limit = { has_country_modifier = hol_arminianism }
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {	
+				add_stability = 1
+				add_country_modifier = {
+					name = ned_religious_tolerance
+					duration = 7300
+				}
+			}
+			hidden_effect = {
 				if = {
-					limit = { has_country_flag = ned_chose_persecution }
+					limit = { has_country_modifier = hol_gomarism }
 					add_adm_power = 100
 					add_country_modifier = {
 						name = ned_religious_persecution
@@ -256,14 +308,14 @@ dom_ned_religious_slot_5_branch_protestant = {
 					}
 				}
 				if = {
-					limit = { has_country_flag = ned_chose_tolerance }
+					limit = { has_country_modifier = hol_arminianism }
 					add_stability = 1
 					add_country_modifier = {
 						name = ned_religious_tolerance
 						duration = 7300
 					}
 				}
-			#}
+			}
 		}
 	}
 }
@@ -373,7 +425,7 @@ dom_ned_religious_slot_5_branch_catholic = {
 	dom_ned_religious_unity = {
 		icon = mission_hands_praying
 		required_missions = { dom_ned_council_of_trent }
-		position = 4
+		position = 3
 		
 		trigger = {
 			not_in_mission_preview_mode = { key = NED_REL }

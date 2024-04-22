@@ -187,6 +187,12 @@
  dutch_domination.41.a: "We must carve out a Kingdom in the image of the historical lands of Lothair."
  dutch_domination.41.b: "Our nation must secure a stable and modern state."
  
+ dutch_domination.42.t: "French East India Company"
+ dutch_domination.42.d: "French East India Company was formed in 1664. It was a joint-stock company meant to compete with the English and Dutch trading companies. Concocted by Jean-Baptiste Colbert, King Louis XIV charted it."
+ dutch_domination.42.a: "Establish the French East India Company"
+ dutch_domination.42.b: "We can administrate the East Indies ourselves"
+ dutch_domination.42.c: "We will see how this company will fare..."
+ 
  dom_frisian.EVTNAME1: "Skieringers en Fetkeapers"
  dom_frisian.EVTDESC1: "Since the economic downturn of the 14th Century, the Frisian lands have politically fragmented, where rich landowners have attempted to establish themselves as Nobles. This ultimately led to the Great Frisian War only a few decades ago, in which East Frisia became independant from the rest of Friesland and is now ruled by a local chieftain. \nMeanwhile, the troubles haven't ended and the factions are still at eachothers throat. If we are to restore peace and stability we must act."
  dom_frisian.EVTOPTA1: "We must deal with this." 

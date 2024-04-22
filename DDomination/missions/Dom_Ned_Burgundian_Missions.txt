@@ -836,10 +836,7 @@ dom_ned_burgundy_2b = {
 		has_dlc = "Emperor"
 	}
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_dlc = "Emperor"
@@ -1847,10 +1844,7 @@ dom_ned_emp_burgundy_4b = {
 		has_dlc = "Emperor"
 	}
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_dlc = "Emperor"
@@ -2196,17 +2190,55 @@ dom_ned_burgundy_5 = {
 		OR = {
 			tag = BUR
 			tag = LOT
-		}
+			AND = {
+				tag = NED
+				was_tag = BUR
+			}
+		}		
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_dlc = "Emperor"
 	}
 	has_country_shield = yes
 	
+	dom_bur_resolve_luxemburg = {
+		icon = mission_have_two_subjects
+		required_missions = { }
+		position = 1
+		
+		provinces_to_highlight = {
+			province_id = 94
+		}
+		
+		trigger = {
+			OR = {
+				owns_core_province = 94
+				custom_trigger_tooltip = {
+				tooltip = luxemburg_succession_tt
+					LUX = {
+						NOT = {
+							has_estate_privilege = estate_nobles_multi_succession_claims
+						}
+					}
+				}
+			}
+		}
+		
+		effect = {
+			custom_tooltip = tooltip_wip
+			if = {
+				limit = {
+					overlord_of = LUX
+				}
+				inherit = LUX
+			}
+		}
+	}	
+	
 	dom_bur_unite_the_realm = {
 		icon = unite_the_realm
 		position = 2
-		required_missions = { dom_bur_placate_subjects }
+		required_missions = { dom_bur_resolve_luxemburg dom_bur_placate_subjects }
 		provinces_to_highlight = {
 			OR = {
 				owned_by = BRB
@@ -2264,40 +2296,6 @@ dom_ned_burgundy_5 = {
 			factor = 500	#Natural întegration
 		}
 	}
-	
-	dom_bur_resolve_luxemburg = {
-		icon = mission_have_two_subjects
-		required_missions = { dom_bur_unite_the_realm }
-		position = 3
-		
-		provinces_to_highlight = {
-			province_id = 94
-		}
-		
-		trigger = {
-			OR = {
-				owns_core_province = 94
-				custom_trigger_tooltip = {
-				tooltip = luxemburg_succession_tt
-					LUX = {
-						NOT = {
-							has_estate_privilege = estate_nobles_multi_succession_claims
-						}
-					}
-				}
-			}
-		}
-		
-		effect = {
-			custom_tooltip = tooltip_wip
-			if = {
-				limit = {
-					overlord_of = LUX
-				}
-				inherit = LUX
-			}
-		}
-	}	
 	
 	dom_bur_secure_succession = {
 		icon = secure_the_succession
@@ -2531,10 +2529,7 @@ dom_bur_unknown_branch_5 = {
 		has_dlc = "Emperor"
 	}
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		NOT = {
 			has_country_flag = mission_branch_lotharingian_path
@@ -2602,10 +2597,7 @@ dom_ned_burgundian_branch_5 = {
 		has_dlc = "Emperor"
 	}
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		has_country_flag = mission_branch_burgundian_path
 		NOT = { map_setup = map_setup_random }
@@ -2806,7 +2798,11 @@ dom_ned_lotharingian_branch_5 = {
 		OR = {
 			tag = BUR
 			tag = LOT
-		}
+			AND = {
+				tag = NED
+				was_tag = BUR
+			}
+		}		
 		has_country_flag = dom_ned_modded_missions
 		has_country_flag = mission_branch_lotharingian_path
 		NOT = { map_setup = map_setup_random }
@@ -3032,10 +3028,7 @@ dom_ned_emp_burgundy_5b = {
 		has_dlc = "Emperor"
 	}
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 		has_dlc = "Emperor"
@@ -3119,10 +3112,7 @@ dom_ned_lotharingian_branch_3 = {
 		has_dlc = "Emperor"
 	}
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -3182,10 +3172,7 @@ dom_bur_internal_1 = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -3225,10 +3212,7 @@ dom_bur_internal_2 = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -3403,10 +3387,7 @@ dom_bur_internal_3 = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -3836,10 +3817,7 @@ dom_bur_internal_4 = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -3894,10 +3872,7 @@ dom_bur_internal_5 = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -3926,10 +3901,7 @@ dom_bur_colonial_3 = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -4065,10 +4037,7 @@ dom_bur_unknown_colonial_branch_2 = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { has_country_flag = mission_branch_colonial_dutch }
 		NOT = { has_country_flag = mission_branch_colonial_french }
@@ -4114,10 +4083,7 @@ dom_bur_unknown_colonial_branch_3 = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { has_country_flag = mission_branch_colonial_dutch }
 		NOT = { has_country_flag = mission_branch_colonial_french }
@@ -4163,10 +4129,7 @@ dom_bur_unknown_colonial_branch_4 = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { has_country_flag = mission_branch_colonial_dutch }
 		NOT = { has_country_flag = mission_branch_colonial_french }
@@ -4212,10 +4175,7 @@ dom_bur_french_colonial_branch_2 = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		has_country_flag = mission_branch_colonial_french
 		NOT = { map_setup = map_setup_random }
@@ -4449,10 +4409,7 @@ dom_bur_french_colonial_branch_3 = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		has_country_flag = mission_branch_colonial_french
 		NOT = { map_setup = map_setup_random }
@@ -4581,20 +4538,108 @@ dom_bur_french_colonial_branch_4 = {
 	generic = no
 	ai = yes
 	potential = {
-		OR = {
-			tag = BUR
-			tag = LOT
-		}
+		OR = { tag = BUR tag = LOT AND = { tag = NED was_tag = BUR } }
 		has_country_flag = dom_ned_modded_missions
 		has_country_flag = mission_branch_colonial_french
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
 	
+	dom_bur_charter_companies = {
+		icon = mission_trade_company_region_abroad
+		required_missions = { dom_ned_pursue_east_indies }
+		position = 13
+		completed_by = 1666.1.1
+		
+		provinces_to_highlight = {
+			OR = {
+				area = sakalava_area
+				area = southern_madagascar
+				area = betsimasaraka_area
+				area = madagascar_highlands_area
+				province_id = 1371
+			}
+			NOT = { owns_or_non_sovereign_subject_of = ROOT }
+		}
+		
+		trigger = {
+			OR = {
+				num_of_owned_provinces_with = {
+					OR = {
+						area = sakalava_area
+						area = southern_madagascar
+						area = betsimasaraka_area
+						area = madagascar_highlands_area
+					}
+					value = 5
+				}
+				1371 = {
+					trade_share = {
+						country = ROOT
+						share = 15
+					}
+				}
+			}
+		}
+		effect = {
+			#for each region trade company
+			custom_tooltip = add_country_modifier_compagnie_de_chine
+			custom_tooltip = add_country_modifier_compagnie_de_madagascar
+		}
+	}
+	
+	dom_bur_french_east_india_company = {
+		icon = mission_trade_company_region_abroad
+		required_missions = { dom_bur_charter_companies }
+		position = 14
+		completed_by = 1666.1.1
+		
+		provinces_to_highlight = {
+			OR = {
+				trade_company_region = trade_company_indonesia
+				trade_company_region = trade_company_moluccas
+			}
+		}
+		
+		trigger = {
+			trade_company_indonesia = {
+				has_discovered = ROOT
+			}
+			trade_company_moluccas = {
+				has_discovered = ROOT
+			}
+			OR = {
+				trade_company_indonesia = {
+					has_port = yes
+					is_city = yes
+					owned_by = ROOT
+				}
+				trade_company_moluccas = {
+					has_port = yes
+					is_city = yes
+					owned_by = ROOT
+				}
+			}
+		}
+		effect = {
+			banten_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			country_event_with_insight = {
+				id = dutch_domination.42
+				insight_tooltip = ned_establish_voc_at
+			}
+		}
+	}
+	
 	dom_bur_indian_dominance = {
 		icon = indian_dominance
-		required_missions = { dom_bur_colonial_ambitions }
-		position = 12 
+		required_missions = { dom_bur_french_east_india_company }
+		position = 15 
 		provinces_to_highlight = {
 			superregion = india_superregion 
 			if = { 
@@ -4678,8 +4723,13 @@ dom_bur_dutch_colonial_1_group = {
 		#	has_dlc = "Winds of Change"
 		#}
 		OR = {
-			tag = BUR tag = LOT
-		}
+			tag = BUR
+			tag = LOT
+			AND = {
+				tag = NED
+				was_tag = BUR
+			}
+		}		
 		has_country_flag = mission_branch_colonial_dutch
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -5156,8 +5206,13 @@ dom_bur_dutch_colonial_2_group = {
 		#	has_dlc = "Winds of Change"
 		#}
 		OR = {
-			tag = BUR tag = LOT
-		}
+			tag = BUR
+			tag = LOT
+			AND = {
+				tag = NED
+				was_tag = BUR
+			}
+		}		
 		has_country_flag = mission_branch_colonial_dutch
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -5785,8 +5840,13 @@ dom_bur_dutch_colonial_3_group = {
 		#	has_dlc = "Winds of Change"
 		#}
 		OR = {
-			tag = BUR tag = LOT
-		}
+			tag = BUR
+			tag = LOT
+			AND = {
+				tag = NED
+				was_tag = BUR
+			}
+		}		
 		has_country_flag = mission_branch_colonial_dutch
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -6277,8 +6337,13 @@ dom_bur_dutch_colonial_4_group = {
 		#	has_dlc = "Winds of Change"
 		#}
 		OR = {
-			tag = BUR tag = LOT
-		}
+			tag = BUR
+			tag = LOT
+			AND = {
+				tag = NED
+				was_tag = BUR
+			}
+		}		
 		has_country_flag = mission_branch_colonial_dutch
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -6525,8 +6590,13 @@ dom_bur_dutch_colonial_5_group = {
 		#	has_dlc = "Winds of Change"
 		#}
 		OR = {
-			tag = BUR tag = LOT
-		}
+			tag = BUR
+			tag = LOT
+			AND = {
+				tag = NED
+				was_tag = BUR
+			}
+		}		
 		has_country_flag = mission_branch_colonial_dutch
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }

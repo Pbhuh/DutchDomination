@@ -170,6 +170,7 @@ select_current_missions = {
 	}
 	select_current_missions_$key$ = yes
 }
+
 select_current_branch = {
 	custom_tooltip = BYZ_end_preview
 	hidden_effect = { clr_country_flag = has_batch_$batch$_active }
@@ -541,6 +542,7 @@ preview_mission_branch_1 = {
 		custom_tooltip = per_preview_shia_missions
 	}
 }
+
 preview_mission_branch_2 = {
 	#Dutch Domination
 	#NED
@@ -705,6 +707,7 @@ preview_mission_branch_2 = {
 		custom_tooltip = per_preview_sunni_missions
 	}
 }
+
 preview_mission_branch_3 = {
 	#NED_REL
 	if = {

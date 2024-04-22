@@ -2640,6 +2640,401 @@ country_event = { #future burgundy path
 	}
 }
 
+
+# The French copy of East india company
+country_event = {
+	id = dutch_domination.42
+	title = dutch_domination.422.t
+	desc = dutch_domination.42.d
+	picture = MERCHANTS_ARGUING_eventPicture
+	is_triggered_only = yes
+	
+	#Establish this Company
+	option = {
+		name = dutch_domination.42.a
+		custom_tooltip = dutch_domination.42.a.tt
+		custom_tooltip = voc_province_warning_tt
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+					trade_company_region = trade_company_indonesia
+					trade_company_region = trade_company_moluccas
+					}
+				}
+				add_core = FIC
+				if = {
+					limit = { is_core = ROOT }
+					remove_core = ROOT
+				}
+			}
+			release = FIC
+			create_subject = {
+				subject_type = commercial_enterprise
+				who = FIC
+			}
+			FIC = {
+				change_government = republic
+				add_government_reform = trade_company_government
+				change_religion = ROOT
+				change_primary_culture = ROOT
+				define_ruler = {
+					name = "François de la Faye"
+					adm = 2
+					dip = 3
+					mil = 2
+					#regent = yes
+				}
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+				add_treasury = 200
+				set_prestige_to_zero = yes
+				add_republican_tradition = 100
+			}
+		}
+		coromandel_region = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		malabar_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		kanara_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		mysore_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		rayalaseema_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		raichur_doab_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		konkan_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		orissa_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		west_bengal_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		east_bengal_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		tapti_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		ahmedabad_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		saurashtra_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		custom_tooltip = charter_voc_tt
+		ai_chance = {
+			factor = 1
+		}
+	}
+	
+	#We do not need such enterprise on foreign ground
+	option = {
+		name = dutch_domination.42.b
+		
+		coromandel_region = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		malabar_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		kanara_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		mysore_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		rayalaseema_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		raichur_doab_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		konkan_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		orissa_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		west_bengal_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		east_bengal_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		tapti_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		ahmedabad_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		saurashtra_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	#Play as the East India Company
+	option = {
+		name = dutch_domination.42.c
+		trigger = {
+			ai = no
+		}
+		custom_tooltip = dutch_domination.9.a.tt
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+					trade_company_region = trade_company_indonesia
+					trade_company_region = trade_company_moluccas
+					}
+				}
+				add_core = FIC
+				if = {
+					limit = { is_core = ROOT }
+					remove_core = ROOT
+				}
+			}
+			release = FIC
+			create_subject = {
+				subject_type = commercial_enterprise
+				who = FIC
+			}
+			FIC = {
+				change_government = republic
+				add_government_reform = trade_company_government
+				change_religion = ROOT
+				change_primary_culture = ROOT
+				define_ruler = {
+					name = "François de la Faye"
+					adm = 2
+					dip = 3
+					mil = 2
+					#regent = yes
+				}
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+				add_treasury = 200
+				set_prestige_to_zero = yes
+				add_republican_tradition = 100
+			}
+		}
+		coromandel_region = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		malabar_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		kanara_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		mysore_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		rayalaseema_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		raichur_doab_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		konkan_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		orissa_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		west_bengal_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		east_bengal_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		tapti_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		ahmedabad_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		saurashtra_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		custom_tooltip = charter_voc_tt
+		switch_tag = FIC
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
 #province_event = { #
 #	id = dutch_domination.26
 #	title = "dutch_domination.25.t"

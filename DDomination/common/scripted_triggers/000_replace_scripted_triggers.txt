@@ -91,19 +91,31 @@ can_preview_mission_of_key = {
 		can_preview_mission_of_key_and_batch = { key = $key$ batch = 3 }
 	}	
 	]
-	[[all]
+	[[first]
 	OR = {
-		can_preview_mission_of_key_and_batch = { key = NED batch = 1 } 
+		can_preview_mission_of_key_and_batch = { key = NED batch = 1 }
+		can_preview_mission_of_key_and_batch = { key = BUR_LOT batch = 1 }
+		can_preview_mission_of_key_and_batch = { key = NED batch = 2 }
+		can_preview_mission_of_key_and_batch = { key = BUR_LOT batch = 2 }
+		can_preview_mission_of_key_and_batch = { key = NED batch = 3 }
+		can_preview_mission_of_key_and_batch = { key = BUR_LOT batch = 3 }
+	}
+	]
+	[[second]
+	OR = {
 		can_preview_mission_of_key_and_batch = { key = NED_REL batch = 1 } 
-		can_preview_mission_of_key_and_batch = { key = NED_COL batch = 1 } 
-		can_preview_mission_of_key_and_batch = { key = NED batch = 2 } 
+		can_preview_mission_of_key_and_batch = { key = BUR_COL batch = 1 }
 		can_preview_mission_of_key_and_batch = { key = NED_REL batch = 2 } 
-		can_preview_mission_of_key_and_batch = { key = NED_COL batch = 2 } 
-		can_preview_mission_of_key_and_batch = { key = NED batch = 3 } 
+		can_preview_mission_of_key_and_batch = { key = BUR_COL batch = 2 }
 		can_preview_mission_of_key_and_batch = { key = NED_REL batch = 3 } 
+		can_preview_mission_of_key_and_batch = { key = BUR_COL batch = 3 }
+	}
+	]
+	[[third]
+	OR = {
+		can_preview_mission_of_key_and_batch = { key = NED_COL batch = 1 } 
+		can_preview_mission_of_key_and_batch = { key = NED_COL batch = 2 } 
 		can_preview_mission_of_key_and_batch = { key = NED_COL batch = 3 } 
-		can_preview_mission_of_key_and_batch = { key = BUR_LOT batch = 2 } 
-		can_preview_mission_of_key_and_batch = { key = BUR_COL batch = 2 } 
 	}
 	]
 }
@@ -382,6 +394,7 @@ currently_selected_branch_1 = {
 		}
 	}
 }
+
 currently_selected_branch_2 = {
 	OR = {
 		#Dutch Domination
@@ -516,6 +529,7 @@ currently_selected_branch_2 = {
 		}
 	}
 }
+
 currently_selected_branch_3 = {
 	OR = {
 		#Dutch Domination
