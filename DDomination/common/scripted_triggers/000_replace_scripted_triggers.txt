@@ -102,6 +102,8 @@ can_preview_mission_of_key = {
 		can_preview_mission_of_key_and_batch = { key = NED batch = 3 } 
 		can_preview_mission_of_key_and_batch = { key = NED_REL batch = 3 } 
 		can_preview_mission_of_key_and_batch = { key = NED_COL batch = 3 } 
+		can_preview_mission_of_key_and_batch = { key = BUR_LOT batch = 2 } 
+		can_preview_mission_of_key_and_batch = { key = BUR_COL batch = 2 } 
 	}
 	]
 }
@@ -119,6 +121,8 @@ has_branching_missions = {
 		#has_mission = dom_ned_the_burgundians
 		has_mission = dom_ned_beaver_fur_trade
 		has_mission = dom_ned_settle_suriname
+		has_mission = dom_bur_secure_succession
+		has_mission = dom_bur_colonial_ambitions
 		#Origins
 		has_mission = mal_pick_religious_direction
 		has_mission = son_conquer_the_mossi
@@ -154,6 +158,8 @@ can_preview_missions = {
 			can_preview_mission_of_key = { key = NED }
 			can_preview_mission_of_key = { key = NED_REL }
 			can_preview_mission_of_key = { key = NED_COL }
+			can_preview_mission_of_key = { key = BUR_LOT }
+			can_preview_mission_of_key = { key = BUR_COL }
 			#Origins
 			can_preview_mission_of_key = { key = MAL }
 			can_preview_mission_of_key = { key = SON }
@@ -224,6 +230,20 @@ has_selected_a_dutch_branch = {
 				}
 				can_preview_mission_of_key_and_batch = { key = NED_COL batch = $batch$ }
 			}
+			AND = {
+				OR = {
+					has_country_flag = mission_branch_lotharingian_path 
+					has_country_flag = mission_branch_burgundian_path
+				}
+				can_preview_mission_of_key_and_batch = { key = BUR_LOT batch = $batch$ }
+			}
+			AND = {
+				OR = {
+					has_country_flag = mission_branch_colonial_french
+					has_country_flag = mission_branch_colonial_dutch
+				}
+				can_preview_mission_of_key_and_batch = { key = BUR_COL batch = $batch$ }
+			}
 		}
 	}
 }
@@ -245,6 +265,16 @@ currently_selected_branch_1 = {
 		AND = {
 			can_preview_mission_of_key_and_batch = { key = NED_COL batch = $batch$ }
 			has_country_flag = mission_branch_america_usa
+		}
+		#BUR_LOT
+		AND = {
+			can_preview_mission_of_key_and_batch = { key = BUR_LOT batch = $batch$ }
+			has_country_flag = mission_branch_lotharingian_path
+		}
+		#BUR_COL
+		AND = {
+			can_preview_mission_of_key_and_batch = { key = BUR_COL batch = $batch$ }
+			has_country_flag = mission_branch_colonial_french
 		}
 		#Origins
 		#MAL
@@ -369,6 +399,16 @@ currently_selected_branch_2 = {
 		AND = {
 			can_preview_mission_of_key_and_batch = { key = NED_COL batch = $batch$ }
 			has_country_flag = mission_branch_america_surinam
+		}
+		#BUR_LOT
+		AND = {
+			can_preview_mission_of_key_and_batch = { key = BUR_LOT batch = $batch$ }
+			has_country_flag = mission_branch_burgundian_path
+		}
+		#BUR_COL
+		AND = {
+			can_preview_mission_of_key_and_batch = { key = BUR_COL batch = $batch$ }
+			has_country_flag = mission_branch_colonial_dutch
 		}
 		#Origins
 		#MAL

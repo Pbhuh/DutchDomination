@@ -514,6 +514,7 @@ estate_nobles = {
 		estate_nobles_enlist_the_mamluks
 		estate_nobles_multi_succession_claims
 		estate_nobles_minor_nobility
+		estate_nobles_burgundian_strong_duchies
 	}
 
 	agendas = {

@@ -223,3 +223,5 @@
  estate_burghers_dutch_polders_desc: "With our great knowledge of the dutch waterworks, our penalty in marshland is removed."
  estate_burghers_dutch_polders_gt: "Reduce the Development Cost of every owned §YMarsh§! in the §YLow Countries§G ("let me know if you want this to be expanded") by §G25.0%§!."
  estate_burghers_dutch_polders_rt: "Remove the Development Cost Reduction of every owned §YMarsh§! province."
+ estate_nobles_burgundian_strong_duchies: "[BUR.GetAdjective] Strong Duchies"
+ estate_nobles_burgundian_strong_duchies_desc: "The French Feudal Lands are a decentralized region in which local dukes and counts have considerable independence from [183.GetName]. This system has its benefits but makes maintaining the primacy of royal power a significant challenge."

@@ -14,6 +14,7 @@ defined_text = {
 	#	}
     #}
 }
+
 defined_text = {
     name = GetTradeCompanyName
 
@@ -65,6 +66,7 @@ defined_text = {
     }
 }
 
+#Unique Custom Mission Names
 defined_text = {
     name = GetSwedesMissionName
 
@@ -314,6 +316,8 @@ defined_text = {
     }
 }
 
+#Branch Code
+
 defined_text = {
 	name = GetCurrentSelectedMissionBranchBatch1
 	text = { localisation_key = mission_branch_conquest_large 				trigger = { has_country_flag = has_batch_1_active has_country_flag = mission_branch_conquest_large } }
@@ -324,6 +328,8 @@ defined_text = {
 	text = { localisation_key = mission_branch_america_usa 					trigger = { has_country_flag = has_batch_1_active has_country_flag = mission_branch_america_usa } }
 	text = { localisation_key = mission_branch_america_surinam 				trigger = { has_country_flag = has_batch_1_active has_country_flag = mission_branch_america_surinam } }
 	text = { localisation_key = mission_branch_america_both 				trigger = { has_country_flag = has_batch_1_active has_country_flag = mission_branch_america_both } }
+	text = { localisation_key = mission_branch_lotharingian_path 				trigger = { has_country_flag = has_batch_1_active has_country_flag = mission_branch_lotharingian_path } }
+	text = { localisation_key = mission_branch_colonial_french 				trigger = { has_country_flag = has_batch_1_active has_country_flag = mission_branch_colonial_french } }
 	
 	text = { localisation_key = mal_decide_for_conversion 					trigger = { has_country_flag = has_batch_1_active has_country_flag = mal_decide_for_conversion } }
 	text = { localisation_key = mal_decide_for_tolerance 					trigger = { has_country_flag = has_batch_1_active has_country_flag = mal_decide_for_tolerance } }
@@ -382,6 +388,8 @@ defined_text = {
 	text = { localisation_key = mission_branch_america_usa 					trigger = { has_country_flag = has_batch_2_active has_country_flag = mission_branch_america_usa } }
 	text = { localisation_key = mission_branch_america_surinam 				trigger = { has_country_flag = has_batch_2_active has_country_flag = mission_branch_america_surinam } }
 	text = { localisation_key = mission_branch_america_both 				trigger = { has_country_flag = has_batch_2_active has_country_flag = mission_branch_america_both } }
+	text = { localisation_key = mission_branch_burgundian_path 				trigger = { has_country_flag = has_batch_2_active has_country_flag = mission_branch_burgundian_path } }
+	text = { localisation_key = mission_branch_colonial_dutch 				trigger = { has_country_flag = has_batch_2_active has_country_flag = mission_branch_colonial_dutch } }
 																													 
 	text = { localisation_key = mal_decide_for_conversion 					trigger = { has_country_flag = has_batch_2_active has_country_flag = mal_decide_for_conversion } }
 	text = { localisation_key = mal_decide_for_tolerance 					trigger = { has_country_flag = has_batch_2_active has_country_flag = mal_decide_for_tolerance } }

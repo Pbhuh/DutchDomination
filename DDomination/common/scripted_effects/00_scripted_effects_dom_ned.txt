@@ -128,6 +128,36 @@ select_current_missions_NED_COL = {
 	}
 }
 
+select_current_missions_BUR_COL = {
+	if = {
+		limit = { has_country_flag = mission_branch_colonial_dutch }
+		hidden_effect = {
+			clr_country_flag = mission_branch_colonial_french
+		}
+	}
+	if = {
+		limit = { has_country_flag = mission_branch_colonial_french }
+		hidden_effect = {
+			clr_country_flag = mission_branch_colonial_dutch
+		}
+	}
+}
+
+select_current_missions_BUR_LOT = {
+	if = {
+		limit = { has_country_flag = mission_branch_lotharingian_path }
+		hidden_effect = {
+			clr_country_flag = mission_branch_burgundian_path
+		}
+	}
+	if = {
+		limit = { has_country_flag = mission_branch_burgundian_path }
+		hidden_effect = {
+			clr_country_flag = mission_branch_lotharingian_path
+		}
+	}
+}
+
 select_current_missions = {
 	hidden_effect = {
 		clr_country_flag = can_choose_$key$_1_branching_missions
@@ -147,6 +177,8 @@ select_current_branch = {
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = NED batch = $batch$ } } select_current_missions = { key = NED } }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = NED_REL batch = $batch$ } } select_current_missions = { key = NED_REL } }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = NED_COL batch = $batch$ } } select_current_missions = { key = NED_COL } }
+	if = { limit = { can_preview_mission_of_key_and_batch = { key = BUR_LOT batch = $batch$ } } select_current_missions = { key = BUR_LOT } }
+	if = { limit = { can_preview_mission_of_key_and_batch = { key = BUR_COL batch = $batch$ } } select_current_missions = { key = BUR_COL } }
 	#Origins
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = MAL batch = $batch$ } } select_current_missions = { key = MAL } }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = SON batch = $batch$ } } select_current_missions = { key = SON } }
@@ -179,6 +211,8 @@ select_dutch_branch = {
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = NED batch = $batch$ } } select_current_missions = { key = NED } }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = NED_REL batch = $batch$ } } select_current_missions = { key = NED_REL } }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = NED_COL batch = $batch$ } } select_current_missions = { key = NED_COL } }
+	if = { limit = { can_preview_mission_of_key_and_batch = { key = BUR_LOT batch = $batch$ } } select_current_missions = { key = BUR_LOT } }
+	if = { limit = { can_preview_mission_of_key_and_batch = { key = BUR_COL batch = $batch$ } } select_current_missions = { key = BUR_COL } }
 }
 
 clear_all_branching_flags = {
@@ -202,6 +236,18 @@ clear_all_branching_flags = {
 		clr_country_flag = mission_branch_america_both
 		clr_country_flag = mission_branch_america_surinam
 		clr_country_flag = mission_branch_america_usa
+	}
+	#BUR_LOT
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = BUR_LOT batch = $batch$ } }
+		clr_country_flag = mission_branch_burgundian_path
+		clr_country_flag = mission_branch_lotharingian_path
+	}
+	#BUR_COL
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = BUR_COL batch = $batch$ } }
+		clr_country_flag = mission_branch_colonial_dutch
+		clr_country_flag = mission_branch_colonial_french
 	}
 	#Origins
 	#MAL
@@ -358,6 +404,18 @@ preview_mission_branch_1 = {
 		set_country_flag = mission_branch_america_usa
 		custom_tooltip = ned_preview_usa_missions
 	}
+	#BUR_LOT
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = BUR_LOT batch = $batch$ } }
+		set_country_flag = mission_branch_lotharingian_path
+		custom_tooltip = bur_preview_lot_missions
+	}
+	#BUR_COL
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = BUR_COL batch = $batch$ } }
+		set_country_flag = mission_branch_colonial_french
+		custom_tooltip = bur_preview_french_missions
+	}
 	#Origins
 	#MAL
 	if = {
@@ -502,6 +560,18 @@ preview_mission_branch_2 = {
 		limit = { can_preview_mission_of_key_and_batch = { key = NED_COL batch = $batch$ } }
 		set_country_flag = mission_branch_america_surinam
 		custom_tooltip = ned_preview_surinam_missions
+	}
+	#BUR_LOT
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = BUR_LOT batch = $batch$ } }
+		set_country_flag = mission_branch_burgundian_path
+		custom_tooltip = bur_preview_bur_missions
+	}
+	#BUR_COL
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = BUR_COL batch = $batch$ } }
+		set_country_flag = mission_branch_colonial_dutch
+		custom_tooltip = bur_preview_dutch_missions
 	}
 	#Origins
 	#MAL

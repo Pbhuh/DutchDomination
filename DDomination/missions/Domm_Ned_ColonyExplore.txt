@@ -7,6 +7,9 @@ dom_ned_exploration_start_1_group = {
 			dutch_minor_tags = yes
 			tag = NED
 		}
+		NOT = {
+			was_tag = BUR
+		}
 		has_country_flag = dom_ned_modded_missions
 		#NOT = {
 		#	has_dlc = "Winds of Change"
@@ -551,12 +554,11 @@ dom_ned_exploration_start_1_branch_group = {
 			tag = NED
 		}
 		NOT = {
+			was_tag = BUR
+		}
+		NOT = {
 			has_country_flag = mission_branch_america_usa
-		}
-		NOT = {
 			has_country_flag = mission_branch_america_surinam
-		}
-		NOT = {
 			has_country_flag = mission_branch_america_both
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -607,6 +609,9 @@ dom_ned_exploration_start_1_usa_group = {
 		OR = {
 			dutch_minor_tags = yes
 			tag = NED
+		}
+		NOT = {
+			was_tag = BUR
 		}
 		has_country_flag = mission_branch_america_usa
 		has_country_flag = dom_ned_modded_missions
@@ -696,6 +701,9 @@ dom_ned_exploration_start_1_surinam_group = {
 		OR = {
 			dutch_minor_tags = yes
 			tag = NED
+		}
+		NOT = {
+			was_tag = BUR
 		}
 		has_country_flag = mission_branch_america_surinam
 		has_country_flag = dom_ned_modded_missions
@@ -828,6 +836,9 @@ dom_ned_exploration_start_1_usa_surinam_group = {
 			dutch_minor_tags = yes
 			tag = NED
 		}
+		NOT = {
+			was_tag = BUR
+		}
 		has_country_flag = mission_branch_america_both
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -930,6 +941,9 @@ dom_ned_exploration_start_2_group = {
 		OR = {
 			dutch_minor_tags = yes
 			tag = NED
+		}
+		NOT = {
+			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1552,6 +1566,9 @@ dom_ned_exploration_start_3_group = {
 			dutch_minor_tags = yes
 			tag = NED
 		}
+		NOT = {
+			was_tag = BUR
+		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2036,6 +2053,9 @@ dom_ned_exploration_start_4_group = {
 			dutch_minor_tags = yes
 			tag = NED
 		}
+		NOT = {
+			was_tag = BUR
+		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2278,6 +2298,9 @@ dom_ned_exploration_start_5_group = {
 		OR = {
 			dutch_minor_tags = yes
 			tag = NED
+		}
+		NOT = {
+			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
