@@ -189,11 +189,7 @@ dom_ned_frisian_2_group = {
 		
 		trigger = {
 			#stability = 2
-			all_owned_province = {
-				NOT = {
-					devastation = 25
-				}
-			}
+			is_year = 1445 #avoid being able to insta complete
 			OR = {
 			NOT = {
 				has_disaster = schieringers_vetkopers
@@ -211,39 +207,25 @@ dom_ned_frisian_2_group = {
 				}
 			}
 			}
-		}
-		effect = {
-			every_owned_province = {
-				limit = { area = frisia_area }
-				add_unrest = -10
-			}
-			frisia_area = {
-				add_prosperity = 5
-			}
-		}
-		ai_weight = {
-			factor = 500	#Historical mission
-		}
-	}
-	
-	dom_fri_aftermath = { #should probably be fixed
-		icon = mission_build_up_to_force_limit
-		required_missions = { dom_fri_schieringers_vetkopers }
-		position = 2
-		#completed_by = 1568.5.23 #look up groot_privilege
-				
-		trigger = {
-			OR = {
-				emperor = {
-					has_opinion = {
-						who = ROOT
-						value = 100
+			if = {
+				limit = {
+					OR = {
+						tag = EFR
+						is_subject = yes
 					}
 				}
-				overlord = {
-					has_opinion = {
-						who = ROOT
-						value = 100
+				OR = {
+					emperor = {
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
+					}
+					overlord = {
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
 					}
 				}
 			}
@@ -285,6 +267,37 @@ dom_ned_frisian_2_group = {
 			#if emperor, join HRE or add trust?
 			#if overlord do x?
 			#if united add prestige/modifier?
+		}
+		ai_weight = {
+			factor = 500	#Historical mission
+		}
+	}
+	
+	dom_fri_aftermath = { #should probably be fixed
+		icon = mission_castle_construction
+		required_missions = { dom_fri_schieringers_vetkopers }
+		position = 2
+		#completed_by = 1568.5.23 #look up groot_privilege
+				
+		trigger = {		
+			all_owned_province = {
+				NOT = {
+					devastation = 15
+				}
+			}
+		}
+		effect = {
+			every_owned_province = {
+				limit = { area = frisia_area }
+				add_unrest = -10
+			}
+			frisia_area = {
+				add_prosperity = 5
+			}
+			add_estate_loyalty = {
+				estate = estate_peasants
+				loyalty = 10
+			}
 		}
 		ai_weight = {
 			factor = 5000	#AI should strife for this - Historical mission

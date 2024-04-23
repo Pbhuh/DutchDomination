@@ -50,8 +50,8 @@
  dom_fri_unify_upstalbeam_title: "Reunite the Upstalbeam"
  dom_fri_unify_upstalbeam_desc: "With our peoples fractured, our traditional institutions have also falled apart. In the past our local conflict could be resolved by a gathering near Norden at the Upstalbeam. Now that East Frisia is seperating from us, local feuds are getting out of control."
  fri_unlock_estate_agenda_gather_upstalbeam: "Grants access to the Estate Privilege: §YGather Upstalbeam§! for the §YPeasants§! Estate."
- dom_fri_aftermath_title: "Civil War Aftermath"
- dom_fri_aftermath_desc: "The Frisian Civil war has left our lands devastated, but now we must go onwards to a brighter future."
+ dom_fri_aftermath_title: "Rebuilding the Nation"
+ dom_fri_aftermath_desc: "The Frisian Civil war has left our lands devastated, but now we must go onwards to a brighter future by rebuilding our nation and trying to restore it from it's devastation."
  dom_fri_reclaim_frisian_lands_title: "Reclaim Frisian Lands"
  dom_fri_reclaim_frisian_lands_desc: "The Frisian Lands were historically far more widespread, by expanding into them once more we can reclaim our lost lands."
  dom_fri_magna_frisia_title: "Magna Frisia"
@@ -167,4 +167,9 @@
  
  dom_fri_angles_and_saxons_title: "Angles & Saxons"
  dom_fri_angles_and_saxons_title: "Our brethren the Angles and Saxons have conquered the British Isles. We must once more join up with them."
+ 
+ #Dithmarshen
+ dtt_frisia_peasants_tt: "If §YPeasants§! in §Y[FRI.GetName]§! have §G60§Y §YInfluence§!,"
+ dtt_conquered_frisia_tt: "\nIf we have conquered the §YFrisia§! Area,"
+ dtt_unlock_estate_pious_peasants: "Grants access to the Estate Privilege: §YPious Peasants§! for the §YPeasants§! Estate."
  

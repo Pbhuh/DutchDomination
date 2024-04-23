@@ -94,9 +94,6 @@
  
 # Burgundian Missions
  #DELETE IN FUTURE
- dom_bur_subjects_title: "Placate Subjects" #copied from bur_subjects
- dom_bur_subjects_desc: "As the leader of so many fragile unions, we cannot be seen to have any disloyal subjects. While we consider our claims on Lotharingia, we must ensure that all our partners are bolstered and ready to act." #copied from bur_subjects
- #
  dom_bur_nevers_title: "Integrate Nevers" #copied from bur_nevers
  dom_bur_nevers_desc: "Rumor has it that our puppet on the throne of Nevers is a practitioner of black magics. It wouldn't do to associate with such heresy; Nevers is better off brought into the fold." #copied from bur_nevers
  dom_bur_colonial_ambitions_title: "Colonial Ambitions" #copied from bur_nevers

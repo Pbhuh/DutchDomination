@@ -95,6 +95,34 @@ estate_peasants =
 	#not sure if i should do it like this....
 	
 	influence_modifier = {
+		desc = Powerful_Peasant_Republic
+		trigger = {		
+			any_country = {
+				OR = {
+					has_reform = peasants_chiefdom
+					has_reform = peasants_republic
+				}
+				prestige = 75
+			}
+		}
+		influence = 20
+	}
+	influence_modifier = {
+		desc = Multiple_Peasant_Republic
+		trigger = {
+			calc_true_if = {
+				any_country = {
+					OR = {
+						has_reform = peasants_chiefdom
+						has_reform = peasants_republic
+					}
+				}
+				amount = 4
+			}
+		}
+		influence = 10
+	}
+	influence_modifier = {
 		desc = DOM_NED_free_peasantry_influence
 		trigger = {
 			#IR_peasant_freedom_exceptions = yes
@@ -265,15 +293,17 @@ estate_peasants =
 		estate_peasants_lowered_taxes
 		estate_peasants_monopoly_of_metals
 		estate_peasants_monopoly_of_livestock
-		estate_peasants_diet_right
+		estate_peasants_local_assembly
 		estate_peasants_force_conscription
 		estate_peasants_minor_nobility
 		#commie shit
 		estate_peasants_collective_landownership
 		estate_peasants_grain_dole
-		estate_peasants_cashless_society
+		#estate_peasants_cashless_society
 		#unique
 		estate_peasants_frisian_freedom
+		estate_peasants_pious_peasants
+		estate_peasants_upstalbeam
 		#older privileges
 		#estate_peasants_homeland_defense
 		#estate_peasants_serfdom

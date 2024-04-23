@@ -1,0 +1,9 @@
+government = republic
+add_government_reform = trade_company_government
+mercantilism = 25
+technology_group = western
+primary_culture = cosmopolitan_french
+religion = catholic
+capital = 171 #Lorient / An Oriant
+historical_rival = VOC
+historical_rival = EIC

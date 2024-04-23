@@ -1591,7 +1591,7 @@ dom_ned_emp_burgundy_4 = {
 	}
 	has_country_shield = yes
 	
-	dom_bur_subjects = {
+	dom_bur_placate_subjects = {
 		icon = mission_alliances
 		required_missions = { }
 		
@@ -1617,12 +1617,18 @@ dom_ned_emp_burgundy_4 = {
 				}
 				add_permanent_claim = ROOT
 			}
+			#change_government_reform_progress = 100
+			add_reform_progress_small_effect = yes
+			unlock_government_reform = {
+				government_reform = dom_ned_great_council_of_mechelen_reform
+			}
+			#add_government_reform = dom_ned_great_council_of_mechelen_reform
 		}
 	}
 	
 	dom_ned_bur_duchy_of_gelre = {
 		icon = dominant_economy
-		required_missions = { dom_bur_subjects }
+		required_missions = { dom_bur_placate_subjects }
 		position = 2
 		
 		provinces_to_highlight = {
@@ -1753,7 +1759,37 @@ dom_ned_emp_burgundy_4 = {
 		}
 	}
 	
-	dom_ned_bur_palace_of_coudenberg = {
+	#dom_ned_bur_palace_of_coudenberg = {
+	#	icon = Compulsory_Education
+	#	position = 4
+	#	required_missions = { dom_bur_secure_the_lowlands }
+	#	provinces_to_highlight = {
+	#		province_id = 92
+	#	}
+	#	trigger = {
+	#		92 = {
+	#			development = 30
+	#			has_building = courthouse
+	#			is_prosperous = yes 
+	#		}
+	#	}
+	#	effect = {
+	#		add_legitimacy = 10
+	#		custom_tooltip = dom_ned_enable_construction_palace_tt
+	#		hidden_effect = {
+	#			92 = { 
+	#				add_great_project = {
+	#					type = palace_of_coudenberg
+	#				}
+	#			}
+	#		}
+	#	}
+	#	ai_weight = {
+	#		factor = 500	#Natural întegration
+	#	}
+	#}
+	
+	dom_bur_seat_of_power = {
 		icon = Compulsory_Education
 		position = 4
 		required_missions = { dom_bur_secure_the_lowlands }
@@ -1761,16 +1797,217 @@ dom_ned_emp_burgundy_4 = {
 			province_id = 92
 		}
 		trigger = {
-			92 = {
-				development = 30
-				has_building = courthouse
-				is_prosperous = yes 
+			OR = {
+				AND = {
+					92 = {
+						development = 30
+						has_building = courthouse
+						is_prosperous = yes 
+						owned_by = ROOT
+					}
+				}
+				AND = {
+					183 = {
+						development = 30
+						has_building = courthouse
+						is_prosperous = yes 
+						owned_by = ROOT
+					}
+				}
+				AND = {
+					192 = {
+						development = 30
+						has_building = courthouse
+						is_prosperous = yes 
+						owned_by = ROOT
+					}
+				}
+				AND = {
+					1878 = {
+						development = 30
+						has_building = courthouse
+						is_prosperous = yes 
+						owned_by = ROOT
+					}
+				}
 			}
 		}
 		effect = {
-			add_legitimacy = 10
-			custom_tooltip = dom_ned_enable_construction_palace_tt
+			custom_tooltip = biggest_courthouse_city_tt
+			if = {
+				limit = {
+					92 = {
+						development = 30
+						has_building = courthouse
+						is_prosperous = yes 
+						owned_by = ROOT
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				custom_tooltip = dom_ned_enable_construction_palace_tt
+				set_capital = 92
+				92 = {
+					add_province_modifier = {
+						name = dom_burgundian_capital_mod
+						duration = -1
+					}
+				}
+			}
+			if = {
+				limit = {
+					183 = {
+						development = 30
+						has_building = courthouse
+						is_prosperous = yes 
+						owned_by = ROOT
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				custom_tooltip = dom_ned_enable_construction_palace_tt
+				set_capital = 183
+				183 = {
+					add_province_modifier = {
+						name = dom_burgundian_capital_mod
+						duration = -1
+					}
+				}
+			}
+			if = {
+				limit = {
+					192 = {
+						development = 30
+						has_building = courthouse
+						is_prosperous = yes 
+						owned_by = ROOT
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				set_capital = 192
+				192 = {
+					add_province_modifier = {
+						name = dom_burgundian_capital_mod
+						duration = -1
+					}
+				}
+			}
+			if = {
+				limit = {
+					1878 = {
+						development = 30
+						has_building = courthouse
+						is_prosperous = yes 
+						owned_by = ROOT
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				set_capital = 1878
+				1878 = {
+					add_province_modifier = {
+						name = dom_burgundian_capital_mod
+						duration = -1
+					}
+				}
+			}
+			custom_tooltip = bur_multiple_meet_goal_tt
+			if = {
+				limit = {
+					calc_true_if = {
+							all_owned_province = {
+								development = 30
+								has_building = courthouse
+								is_prosperous = yes 
+								OR = {
+									province_id = 92
+									province_id = 183
+									province_id = 192
+									province_id = 1878
+								}
+							}
+							amount = 2
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_legitimacy = 10
+				custom_tooltip = dom_ned_enable_construction_palace_tt
+			}
 			hidden_effect = {
+				if = {
+					limit = {
+						calc_true_if = {
+							all_owned_province = {
+								development = 30
+								has_building = courthouse
+								is_prosperous = yes 
+								OR = {
+									province_id = 92
+									province_id = 192
+									province_id = 1878
+								}
+							}
+							amount = 2
+						}
+					}
+					set_country_flag = allow_palace_of_coudenberg
+					92 = { 
+						add_great_project = {
+							type = palace_of_coudenberg
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						92 = {
+							development = 30
+							has_building = courthouse
+							is_prosperous = yes 
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						183 = {
+							development = 183
+							has_building = courthouse
+							is_prosperous = yes 
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						192 = {
+							development = 30
+							has_building = courthouse
+							is_prosperous = yes 
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						1878 = {
+							development = 30
+							has_building = courthouse
+							is_prosperous = yes 
+						}
+					}
+				}
+				add_legitimacy = 10
+				custom_tooltip = dom_ned_enable_construction_palace_tt
+				set_country_flag = allow_palace_of_coudenberg
 				92 = { 
 					add_great_project = {
 						type = palace_of_coudenberg
@@ -1779,40 +2016,9 @@ dom_ned_emp_burgundy_4 = {
 			}
 		}
 		ai_weight = {
-			factor = 500	#Natural întegration
+			factor = 0 #player driven
 		}
 	}
-	
-	dom_bur_palace_dijon = {
-		icon = mission_conquer_50_development
-		required_missions = { dom_bur_secure_succession }
-		
-		provinces_to_highlight = {
-			province_id = 192
-			NOT = {
-				development = 25
-			}
-			NOT = {
-				is_prosperous = yes 
-			}
-		}
-		
-		trigger = {
-			owns_core_province = 192
-			192 = {
-				development = 25
-			}
-			192 = {
-				is_prosperous = yes 
-			}
-		}
-		
-		effect = {
-			custom_tooltip = tooltip_wip
-			add_prestige = 10
-		}
-	}
-	
 }
 
 dom_ned_emp_burgundy_4b = {
@@ -2061,7 +2267,7 @@ dom_ned_burgundy_5 = {
 	dom_bur_unite_the_realm = {
 		icon = unite_the_realm
 		position = 2
-		required_missions = { dom_bur_subjects }
+		required_missions = { dom_bur_placate_subjects }
 		provinces_to_highlight = {
 			OR = {
 				owned_by = BRB

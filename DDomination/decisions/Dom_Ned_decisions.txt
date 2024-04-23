@@ -520,68 +520,93 @@ country_decisions = {
 			}
 			is_subject = yes
 			NOT = { has_country_flag = staged_dutch_revolt }
-			NOT = { has_country_flag = ned_join_burgundy }
+			has_country_flag = ned_reject_burgundy
 		}
 		allow = {
 			mission_completed = dom_ned_plakaat_van_verlatinghe
 		}
 	 	effect = {
+			save_global_event_target_as = DutchRevoltState
 			set_country_flag = staged_dutch_revolt
-			if = {
-				limit = {
-					is_elector = no
-					is_emperor = no
-					OR = {
-						is_part_of_hre = yes
-						any_owned_province = {
-							is_part_of_hre = yes
-						}
+			#if = { 
+			#	limit = { is_subject = yes }
+			#	custom_tooltip = ned_subject_of_tt #dom_ned_bur_liberty_tt
+			#	tooltip = {
+			#		grant_independence = yes
+			#	}
+			#	custom_tooltip = mission_alternatively_tt
+			#}
+			#tooltip = {
+			#	add_mil_power = 250
+			#}
+			#hidden_effect = {
+			tooltip = {
+				declare_war_with_cb = {
+					who = OVERLORD
+					casus_belli = cb_independence_war
+				}
+			}
+			hidden_effect = {
+				OVERLORD = {
+					country_event = {
+						id = dutch_domination.32
 					}
 				}
-				set_in_empire = no
-				hidden_effect = {
-					every_owned_province = {
-						limit = {
-							is_part_of_hre = yes
-						}
-						set_in_empire = no
-					}
-				}
-			}			
-			change_tag = NED
-			on_change_tag_effect = yes
-			restore_country_name = yes
-			swap_non_generic_missions = yes
-			low_countries_region = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-					NOT = { province_id = 1931 }
-				}
-				add_permanent_claim = NED
 			}
-			if = {
-				limit = {
-					NOT = {
-						government_rank = 2
-					}
-				}
-				NED = { set_government_rank = 2 }
+			#if = { 
+			#	limit = { is_subject_of = BUR } 
+			#	if = {
+			#		limit = {
+			#			BUR = {
+			#				owes_favors = { 
+			#					who = ROOT
+			#					value = 100
+			#				}
+			#			}
+			#			trust = { who = BUR value = 75 }
+			#		}
+			#		#country_event_with_insight = { #Request independance
+			#		#	id = dutch_domination.8
+			#		#	insight_tooltip = ned_control_state_tt
+			#		#}
+			#		grant_independence = yes
+			#		add_favors = {
+			#			who = BUR
+			#			amount = -100
+			#		}
+			#	}
+			#	if = {
+			#		limit = {
+			#			army_strength = {
+			#				who = BUR
+			#				value = 0.75
+			#			}
+			#		}
+			#		grant_independence = yes
+			#	}
+			#}
+			#else_if = {
+			#	limit = {
+			#		is_subject = yes
+			#		NOT = {
+			#			OVERLORD = {							
+			#				army_strength = {
+			#					who = ROOT
+			#					value = 1.50
+			#				}
+			#			}
+			#		}
+			#	}
+			#	grant_independence = yes
+			#}
+			#else = {
+			#	add_mil_power = 250
+			#}
+			country_event_with_insight = {
+				id = dutch_domination.22
+				insight_tooltip = verlatinghe_event_tt
 			}
-			set_country_flag = formed_netherlands_flag
-			set_country_flag = swapped_to_dutch_republic
-			add_prestige = 25
-			if = {
-				limit = {
-					has_custom_ideas = no
-					NOT = { has_idea_group = NED_ideas }
-				}
-				country_event = { id = ideagroups.1 } #Swap Ideas
-			}
-			declare_war_with_cb = {
-				who = OVERLORD
-				casus_belli = cb_independence_war
-			}
+			#}
 			#country_event = {
 			#	id = dutch_domination.23
 			#}

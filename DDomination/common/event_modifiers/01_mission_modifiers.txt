@@ -5850,6 +5850,7 @@ pious_peasants = {
 
 peasants_war_victory = {
 	spy_offence = 0.2
+	peasants_loyalty_modifier = 0.1
 	rebel_support_efficiency = 0.3
 }
 

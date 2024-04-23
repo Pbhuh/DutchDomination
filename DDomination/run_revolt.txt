@@ -1,0 +1,28 @@
+#1744 = {
+#	change_religion = anabaptist
+#	add_reform_center = anabaptist
+#}
+ROOT = {
+	if = {
+		limit = {
+			tag = HOL
+		}
+		inherit = ENG
+		
+	}
+	random_country = {
+		limit = {
+			OR = {
+				primary_culture = dutch
+				primary_culture = frisian
+				primary_culture = flemish
+			}
+		}
+		country_event = {
+			id = flavor_bur.16
+		}
+		country_event = {
+			id = dutch_domination.15
+		}
+	}
+}
