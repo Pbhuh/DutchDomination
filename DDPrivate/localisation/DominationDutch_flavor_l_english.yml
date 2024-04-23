@@ -155,7 +155,7 @@
  estate_peasants_frisian_freedom_desc: "The Frisian Freedom or in Frisian, Fryske Frijheid, was a system of heavy autonomy in the region of Friesland in the middle ages, in which peasants were not constrained by feudalism and had the their own economic interest in mind. There were local elections in which Chieftains would be elected who represented them in the Upstalbeam"
  
  #
- mechanic_dutch_diplo_slots_free_yes: "Any §YSubject§! from the §YLow Countries§! region does not take up a §YDiplomatic Relation.§!"
+ mechanic_dutch_diplo_slots_free_yes: "Up to §l8§! §YSubjects§! from the §YLow Countries§! region do not take up a §YDiplomatic Relation.§!"
  
  charter_voc_tt: "§YVereenigde Oostindische Compagnie§! will be granted to §YTrade Companies§! Estate"
  
@@ -163,12 +163,14 @@
  japanese_samurai_mission: "Japanese Friendship"
  exploration_modifier_1: "Dutch Domination Exploration Balancing"
  exploration_modifier_2: "Dutch Domination Exploration Balancing"
- burgundy_dutch_subjects_1: "Free Diplomatic Relations"
- burgundy_dutch_subjects_2: "Free Diplomatic Relations"
- burgundy_dutch_subjects_3: "Free Diplomatic Relations"
- burgundy_dutch_subjects_4: "Free Diplomatic Relations"
- burgundy_dutch_subjects_5: "Free Diplomatic Relations"
- burgundy_dutch_subjects_6: "Free Diplomatic Relations"
+ burgundy_dutch_subjects_1: "Dutch Diplomatic Relations"
+ burgundy_dutch_subjects_2: "Dutch Diplomatic Relations"
+ burgundy_dutch_subjects_3: "Dutch Diplomatic Relations"
+ burgundy_dutch_subjects_4: "Dutch Diplomatic Relations"
+ burgundy_dutch_subjects_5: "Dutch Diplomatic Relations"
+ burgundy_dutch_subjects_6: "Dutch Diplomatic Relations"
+ burgundy_dutch_subjects_7: "Dutch Diplomatic Relations"
+ burgundy_dutch_subjects_8: "Dutch Diplomatic Relations"
  
  #Aspects
  american_expedition_aspect: "American Expeditions"

@@ -177,6 +177,12 @@
  dutch_domination.31.a: "Establish a Dominion in union under our Monarch [Root.GetRuler]"
  dutch_domination.31.b: "Create a [BEL.GetAdjective] Colony"
  
+ dutch_domination.32.t: "[From.GetName] Stages a Revolt"
+ dutch_domination.32.d: "[From.GetName] has declared a revolt against our rule. They have rallied all dutch people to join their uprising."
+ dutch_domination.32.a: "It's their choice to seek independance."
+ dutch_domination.32.c: "It's best not to challenge them."
+ dutch_domination.32.b: "We cannot let them slip from our control or let them stir up more rebellions."
+ 
  dutch_domination.40.t: "Burgundian Colonial Ambitions"
  dutch_domination.40.desc: "With our nation being split between Germanic Speaking and French Speaking citizens, we have unlimited choices to expand our realm. Some of our people think we should exploit the Bretonic Peninsula. While others believe we should utilize the Northern Ports."
  dutch_domination.40.a: "Follow our Gallic Brothers and invest in Brittany Docks."

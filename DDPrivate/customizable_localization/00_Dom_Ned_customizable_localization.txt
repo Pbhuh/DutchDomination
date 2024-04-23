@@ -16,6 +16,31 @@ defined_text = {
 }
 
 defined_text = {
+    name = GetCallDietNamePeasants
+
+    text = {
+        localisation_key = string_upstalbeam
+        trigger = {
+           has_estate_privilege = estate_peasants_upstalbeam
+        }
+    }
+    text = {
+        localisation_key = string_local_assembly
+        trigger = {
+			NOT = {
+			    has_estate_privilege = estate_peasants_upstalbeam
+			}
+        }
+    }
+	#text = {
+    #   localisation_key = string_serfdom
+    #    trigger = {
+	#		#has_estate_privilege = estate_peasants_serfdom
+	#	}
+    #}
+}
+
+defined_text = {
     name = GetTradeCompanyName
 
     text = {

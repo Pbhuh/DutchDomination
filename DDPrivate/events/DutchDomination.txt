@@ -1360,31 +1360,57 @@ country_event = {
 	
 	major = yes
 	
+	major_trigger = {
+		OR = {
+			tag = NED
+			is_enemy = NED
+			NOT = {
+				border_distance = {
+					who = NED
+					distance = 250
+				}
+			}
+			NOT = {
+				border_distance = {
+					who = ROOT
+					distance = 250
+				}
+			}
+		}
+	}
+	
 	trigger = {
 		ai = yes
 		was_player = no
 		NOT = { tag = NED }
-		NED = {
-			exists = yes
-			OR = {
-				AND = {
-					ai = yes
-					was_player = no
+		if = {
+			limit = {
+				NED = {
+					exists = yes
 				}
-				has_country_flag = swapped_to_dutch_republic
 			}
-			NOT = { truce_with = ROOT }
-			is_subject = no
+			NED = {
+				OR = {
+					AND = {
+						ai = yes
+						was_player = no
+					}
+					has_country_flag = swapped_to_dutch_republic
+				}
+				NOT = { truce_with = ROOT }
+				is_subject = no
+			}
 		}
-		OR = {
-			is_subject_of = BUR
-			is_subject_of = SPA
-			is_subject_of = HAB
+		if = {
+			limit = { 
+				has_saved_global_event_target = DutchRevoltState
+			}
+			event_target:DutchRevoltState = {
+				NOT = { truce_with = ROOT }
+				is_subject = no					
+			}
 		}
-		has_opinion_modifier = {
-			who = NED
-			modifier = united_low_countries_front
-		}
+		is_free_or_tributary_trigger = yes
 		NOT = { num_of_cities = 5 }
 		any_owned_province = {
 			region = low_countries_region
@@ -1401,40 +1427,85 @@ country_event = {
 	
 	mean_time_to_happen = {
 		months = 12
+		modifier = {
+			factor = 3
+			has_country_flag = rejected_first_time
+		}
 	}
 	
 	option = {
-		name = "dutch_domination.15.a"
+		name = "flavor_bur.EVTOPTA16"
 		ai_chance = { 
-			factor = 1 
+			factor = 4
 			modifier = {
 				factor = 10
-				has_opinion = {
-					who = NED
-					value = 50
+				OR = {
+					has_opinion = {
+						who = NED
+						value = 50
+					}
+					has_opinion = {
+						who = event_target:DutchRevoltState
+						value = 50
+					}
+				}
+			}
+			modifier = {
+				factor = 5
+				OR = {
+					religion = event_target:DutchRevoltState
+					religion = NED
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					alliance_with = event_target:DutchRevoltState
+					alliance_with = NED
 				}
 			}
 		}
-		NED = {
-			country_event = { id = flavor_bur.17 days = 1 }
+		if = {
+			limit = {
+				NED = {
+					exists = yes
+				}
+			}
+			NED = {
+				country_event = { id = flavor_bur.17 days = 1 }
+			}
+		}
+		if = {
+			limit = { 
+				has_saved_global_event_target = DutchRevoltState
+			}
+			event_target:DutchRevoltState = {
+				country_event = { id = flavor_bur.17 days = 1 }
+			}
 		}
 		set_country_flag = state_joined_netherlands
 	}
 	
 	option = {
-		name = "dutch_domination.15.b"
+		name = "flavor_bur.16.b"
 		ai_chance = { 
 			factor = 1 
 			modifier = {
-				factor = 10
+				factor = 5
 				has_opinion = {
 					who = NED
 					value = -50
 				}
 			}
+			modifier = {
+				factor = 5
+				NOT = {
+					religion = NED
+				}
+			}
 		}
+		set_country_flag = rejected_first_time
 	}
-	
 }
 
 country_event = { #Bur election
@@ -2495,6 +2566,75 @@ country_event = { #Free State Congo / Belgian Congo
 				subject_type = colony
 				subject = CNG
 			}
+		}
+	}
+}
+
+country_event = { #
+	id = dutch_domination.32
+	title = "dutch_domination.32.t"
+	desc = "dutch_domination.32.desc"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+	
+	}
+		
+	option = {
+		name = "dutch_domination.32.a" #
+		trigger = {
+			NOT = {
+				owes_favors = { 
+					who = FROM
+					value = 100
+				}
+			}
+		}
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 10
+				FROM = {
+					army_strength = {
+						who = BUR
+						value = 0.75
+					}
+				}
+			}
+		}
+		grant_independence = yes
+	}
+	option = {
+		name = "dutch_domination.32.c" #
+		trigger = {
+			owes_favors = { 
+				who = FROM
+				value = 100
+			}
+		}
+		ai_chance = { 
+			factor = 10
+			modifier = {
+				factor = 10
+				FROM = {
+					trust = { who = ROOT value = 75 }
+				}
+			}
+		}
+		FROM = { 
+			add_favors = {
+				who = BUR
+				amount = -100
+			}
+		}
+		grant_independence = yes
+	}
+	option = {
+		name = "dutch_domination.32.b" #
+		ai_chance = { 
+			factor = 5
 		}
 	}
 }

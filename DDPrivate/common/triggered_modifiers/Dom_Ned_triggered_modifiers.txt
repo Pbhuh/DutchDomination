@@ -182,6 +182,7 @@ burgundy_dutch_subjects_3 = {
 	
 	diplomatic_upkeep = 3
 }
+
 burgundy_dutch_subjects_4 = {
 	potential = {
 		has_reform = burgundian_state_reform
@@ -236,6 +237,7 @@ burgundy_dutch_subjects_4 = {
 	
 	diplomatic_upkeep = 4
 }
+
 burgundy_dutch_subjects_5 = {
 	potential = {
 		has_reform = burgundian_state_reform
@@ -290,6 +292,7 @@ burgundy_dutch_subjects_5 = {
 	
 	diplomatic_upkeep = 5
 }
+
 burgundy_dutch_subjects_6 = {
 	potential = {
 		has_reform = burgundian_state_reform
@@ -344,6 +347,117 @@ burgundy_dutch_subjects_6 = {
 	
 	diplomatic_upkeep = 6
 }
+
+burgundy_dutch_subjects_7 = {
+	potential = {
+		has_reform = burgundian_state_reform
+		calc_true_if = {
+			all_subject_country = {
+				OR = {
+					primary_culture = dutch
+					primary_culture = wallonian
+					primary_culture = frisian
+					primary_culture = flemish
+				}
+				#capital = {
+				#	region = low_countries_region
+				#}
+			}
+			amount = 6
+		}
+		NOT = {
+		calc_true_if = {
+			all_subject_country = {
+				OR = {
+					primary_culture = dutch
+					primary_culture = wallonian
+					primary_culture = frisian
+					primary_culture = flemish
+				}
+				#capital = {
+				#	region = low_countries_region
+				#}
+			}
+			amount = 8
+		}
+		}
+	}
+
+	trigger = {
+		calc_true_if = {
+			all_subject_country = {
+				OR = {
+					primary_culture = dutch
+					primary_culture = wallonian
+					primary_culture = frisian
+					primary_culture = flemish
+				}
+				#capital = {
+				#	region = low_countries_region
+				#}
+			}
+			amount = 7
+		}
+	}
+	
+	diplomatic_upkeep = 7
+}
+
+burgundy_dutch_subjects_8 = {
+	potential = {
+		has_reform = burgundian_state_reform
+		calc_true_if = {
+			all_subject_country = {
+				OR = {
+					primary_culture = dutch
+					primary_culture = wallonian
+					primary_culture = frisian
+					primary_culture = flemish
+				}
+				#capital = {
+				#	region = low_countries_region
+				#}
+			}
+			amount = 7
+		}
+		#NOT = {
+		#calc_true_if = {
+		#	all_subject_country = {
+		#		OR = {
+		#			primary_culture = dutch
+		#			primary_culture = wallonian
+		#			primary_culture = frisian
+		#			primary_culture = flemish
+		#		}
+		#		#capital = {
+		#		#	region = low_countries_region
+		#		#}
+		#	}
+		#	amount = 7
+		#}
+		#}
+	}
+
+	trigger = {
+		calc_true_if = {
+			all_subject_country = {
+				OR = {
+					primary_culture = dutch
+					primary_culture = wallonian
+					primary_culture = frisian
+					primary_culture = flemish
+				}
+				#capital = {
+				#	region = low_countries_region
+				#}
+			}
+			amount = 8
+		}
+	}
+	
+	diplomatic_upkeep = 8
+}
+
 ###########################################
 exploration_modifier_1 = {
 	potential = {

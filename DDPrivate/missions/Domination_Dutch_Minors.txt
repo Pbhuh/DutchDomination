@@ -438,6 +438,40 @@ dom_ned_slot2_group = {
 						exists = yes
 					}
 				}
+				hidden_effect = {
+					if = {
+						limit = {
+							BUR = {
+								OR = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = insulted
+									}
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = scornfully_insulted
+									}
+								}
+							}
+						}
+						set_country_flag = ned_reject_burgundy
+						add_country_modifier = {
+							name = ned_wish_for_liberty
+							duration = 9125
+						}
+					}
+					else_if = {
+						limit = {
+							BUR = {
+								has_opinion = {
+									who = root
+									value = 100
+								}				
+							}
+						}
+						set_country_flag = ned_join_burgundy
+					}
+				}
 				#1.36
 				if = {
 					limit = {
@@ -461,7 +495,6 @@ dom_ned_slot2_group = {
 							}
 						}
 						custom_tooltip = BONUS_REWARD_YES
-						set_country_flag = ned_join_burgundy
 					}
 					else = { custom_tooltip = BONUS_REWARD_NO }
 					custom_tooltip = ned_branch_sub_effect_tt
@@ -483,13 +516,6 @@ dom_ned_slot2_group = {
 										}
 									}
 								}
-							}
-						}
-						set_country_flag = ned_reject_burgundy
-						hidden_effect = {
-							add_country_modifier = {
-								name = ned_wish_for_liberty
-								duration = 9125
 							}
 						}
 						custom_tooltip = BONUS_REWARD_YES
@@ -1027,75 +1053,18 @@ domination_dutch_slot_3_branching_reject_bur = {
 		}
 		effect = {
 			add_manpower = 5 #flavor_bur.10, flavor_bur.16 the dutch rebellion hre incident
-			custom_tooltip = dom_ned_unlock_revolt_tt
-			custom_tooltip = dom_ned_todo_dutch_revolt_disaster_tt
-			# = {
-			country_event_with_insight = {
-				id = dutch_domination.22
-				insight_tooltip = verlatinghe_event_tt
-			}
 			if = { 
 				limit = { is_subject = yes }
-				custom_tooltip = ned_subject_of_tt #dom_ned_bur_liberty_tt
-				tooltip = {
-					grant_independence = yes
-				}
-				custom_tooltip = mission_alternatively_tt
-			}
-			tooltip = {
-				add_mil_power = 250
-			}
-			hidden_effect = {
-			if = { 
-				limit = { is_subject_of = BUR } 
-				if = {
-					limit = {
-						BUR = {
-							owes_favors = { 
-								who = ROOT
-								value = 100
-							}
-						}
-						trust = { who = BUR value = 75 }
-					}
-					#country_event_with_insight = { #Request independance
-					#	id = dutch_domination.8
-					#	insight_tooltip = ned_control_state_tt
-					#}
-					grant_independence = yes
-					add_favors = {
-						who = BUR
-						amount = -100
-					}
-				}
-				if = {
-					limit = {
-						army_strength = {
-							who = BUR
-							value = 0.75
-						}
-					}
-					grant_independence = yes
-				}
-			}
-			else_if = {
-				limit = {
-					is_subject = yes
-					NOT = {
-						OVERLORD = {							
-							army_strength = {
-								who = ROOT
-								value = 1.50
-							}
-						}
-					}
-				}
-				grant_independence = yes
+				custom_tooltip = dom_ned_unlock_revolt_tt
+				custom_tooltip = dom_ned_todo_dutch_revolt_disaster_tt
 			}
 			else = {
 				add_mil_power = 250
 			}
-			}
+			#custom_tooltip = decision_insight_tt
+			#tooltip = {
+			#	
+			#}
 		}
 		ai_weight = {
 			factor = 500	#Historical mission

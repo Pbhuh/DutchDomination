@@ -55,8 +55,8 @@
  estate_peasants_monopoly_of_livestock_mod: "Monopoly on Livestock"
  estate_peasants_monopoly_of_livestock_desc: "Our livestock farmers do valuable work feeding our great nation. Who better to administer their incomes than the [Root.GetPeasantsName], it is their expertise!"
   #estate_peasants_monopoly_of_metals_desc: "Monopoly of Metals"
- estate_peasants_diet_right: "Gather Upstalbeam"
- estate_peasants_diet_right_desc: "The estates are a powerful institution within our [Root.GovernmentName]. With the right of the [Root.GetPeasantsName] to call the upstalbeam on their own whims, the [Root.Monarch.GetTitle] has no other choice but to agree with the wishes of the [Root.GetPeasantsName]."
+ estate_peasants_upstalbeam: "Gather Upstalbeam"
+ estate_peasants_upstalbeam_desc: "The estates are a powerful institution within our [Root.GovernmentName]. With the right of the [Root.GetPeasantsName] to call the upstalbeam on their own whims, the [Root.Monarch.GetTitle] has no other choice but to agree with the wishes of the [Root.GetPeasantsName]."
  estate_peasants_local_assembly: "Local Assembly"
  estate_peasants_local_assembly_desc: "The estates are a powerful institution within our [Root.GovernmentName]. With the right of the [Root.GetPeasantsName] to call a local assembly on their own whims, the [Root.Monarch.GetTitle] has no other choice but to agree with the wishes of the [Root.GetPeasantsName]."
  upstalbeam_unlocked_tt: "Requires the completion of the mission: §YReunite the Upstalbeam§! "
@@ -79,6 +79,8 @@
  minor_nobility_enforced: "Minor Nobility Privilege will be enacted, doing the following: \n[Root.GetPeasantsName] loses -5.00% of Land.\nMinor Nobility will gain 5.00% of Land."
  estate_nobles_minor_nobility: "Minor Nobility"
  estate_nobles_minor_nobility_desc: "Within our Peasant Republic, Local landowners are slowly exercizing their power and building large castle like structures on their estates. They have effectively become a minor nobility. While they still lack enough power to fully represent themselves, they are however collectivizing."
+ estate_peasants_pious_peasants: "Pious Peasants"
+ estate_peasants_pious_peasants_desc: "Our Peasants are highly religious and believe that hard work and going to sunday will reward them."
  
  #Trade Company Privileges
  estate_trade_company_free_reign: "Free Reign"
@@ -167,6 +169,8 @@
 
  #Influence
  DOM_NED_free_peasantry_influence: "Peasantry are not bound by Feudalism: §Y$VAL$%§!"
+ Powerful_Peasant_Republic: "There is at least one Prestigious Peasant Republic: §Y$VAL$%§!"
+ Multiple_Peasant_Republic: "There are more than 3 Peasant Republics: §Y$VAL$%§!"
  DOM_NED_Peasants_Lowered_Burghers: "Lowered Influence from the Burgher Class: §Y$VAL$%§!"
  
  #Custom Localisation
@@ -175,13 +179,17 @@
  string_trade_company: "Trade Companies"
  
  #
- estate_peasants_call_diet_title: "[Root.GetPeasantsName]: Call Diet"
- estate_peasants_demand_more_troops_title: "[Root.GetPeasantsName]: Raise Additional Levies"
+ estate_peasants_call_diet_title: "[Root.GetPeasantsName]: Call Local Assembly"
  estate_peasants_call_diet_desc: "[Root.EstateDecisionDescription]"
+ estate_peasants_gather_upstalbeam_title: "[Root.GetPeasantsName]: Gather Upstalbeam"
+ estate_peasants_gather_upstalbeam_desc: "[Root.EstateDecisionDescription]"
+ estate_peasants_demand_more_troops_title: "[Root.GetPeasantsName]: Raise Additional Levies"
  estate_peasants_demand_more_troops_desc: "[Root.EstateDecisionDescription]"
- enable_estate_action_CALL_DIET_PEASANTS_tt: "[Root.EnableEstateDecisionText] §Y[Root.GetPeasantsName]: Gather Upstalbeam§!"
+ enable_estate_action_CALL_DIET_PEASANTS_tt: "[Root.EnableEstateDecisionText] §Y[Root.GetPeasantsName]: Call Local Assembly§!"
+ enable_estate_action_GATHER_UPSTALBEAM_tt: "[Root.EnableEstateDecisionText] §Y[Root.GetPeasantsName]: Gather Upstalbeam§!"
  enable_estate_action_DEMAND_MORE_TROOPS_PEASANTS_tt: "[Root.EnableEstateDecisionText] §Y[Root.GetPeasantsName]: Forced Conscription§!"
- disable_estate_action_CALL_DIET_PEASANTS_tt: "[Root.DisableEstateDecisionText] §Y[Root.GetPeasantsName]: Gather Upstalbeam§!"
+ disable_estate_action_CALL_DIET_PEASANTS_tt: "[Root.DisableEstateDecisionText] §Y[Root.GetPeasantsName]: Call Local Assembly§!"
+ disable_estate_action_GATHER_UPSTALBEAM_tt: "[Root.DisableEstateDecisionText] §Y[Root.GetPeasantsName]: Gather Upstalbeam§!"
  disable_estate_action_DEMAND_MORE_TROOPS_PEASANTS_tt: "[Root.DisableEstateDecisionText] §Y[Root.GetPeasantsName]: Forced Conscription§!"
  auto_complete_estate_agenda_estate_peasants_tt: "[Root.GetEstateAgendaAutoCompletionFirstString] §Y[Root.GetPeasantsName]§! [Root.GetEstateAgendaAutoCompletionSecondString]"
  
