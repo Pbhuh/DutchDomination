@@ -7,9 +7,6 @@ dom_ned_reconquest_group = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
-		#NOT = {
-		#	has_dlc = "Winds of Change"
-		#}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { has_country_flag = EFR_join_germany }
 		NOT = { map_setup = map_setup_random }
@@ -1484,7 +1481,6 @@ dom_ned_economy_1_group = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
-		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -1626,7 +1622,6 @@ dom_ned_economy_2_group = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
-		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -1925,7 +1920,6 @@ dom_ned_economy_3_group = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
-		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2475,7 +2469,6 @@ dom_ned_economy_4_group = {
 			tag = NED
 			netherlands_tags = yes
 		}
-		NOT = { was_tag = BUR }
 		NOT_was_flemish_tag = yes
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -2807,7 +2800,6 @@ dom_ned_naval_4_branch = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
-		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2874,7 +2866,6 @@ dom_ned_naval_5_branch = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
-		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
