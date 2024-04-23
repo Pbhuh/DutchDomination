@@ -76,3 +76,15 @@ gaulish_village_mod = {
 	local_hostile_attrition = 10
 	local_defensiveness = 1
 }
+
+jacobites_subdued_mod = {
+	local_unrest = -10
+}
+
+estate_burghers_dutch_polders_mod = {
+	local_development_cost = -0.25
+}
+
+dom_burgundian_capital_mod = {
+	local_development_cost = -0.10	
+}

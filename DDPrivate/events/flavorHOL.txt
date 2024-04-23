@@ -385,17 +385,23 @@ country_event = {
 	desc = "flavor_hol.EVTDESC3508"
 	picture = RELIGION_eventPicture
 	
-	fire_only_once = yes
+	is_triggered_only = yes
+	#fire_only_once = yes
 	
 	trigger = {
-		tag = NED
-		is_year = 1618
-		religion = reformed
+		#tag = NED
+		#is_year = 1618
+		OR = {
+			religion = reformed
+			religion = protestant
+			religion = anglican 
+			religion = hussite
+		}
 	}
 	
-	mean_time_to_happen = {
-		months = 120
-	}
+	#mean_time_to_happen = {
+	#	months = 120
+	#}
 	
 	option = {
 		name = "flavor_hol.EVTOPTA3508" #Gomarism

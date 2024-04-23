@@ -7,6 +7,9 @@ dom_ned_reconquest_group = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
+		#NOT = {
+		#	has_dlc = "Winds of Change"
+		#}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { has_country_flag = EFR_join_germany }
 		NOT = { map_setup = map_setup_random }
@@ -120,7 +123,7 @@ dom_ned_reconquest_group = {
 			}
 			}
 			else = {
-				enable_branching_mission_review = {
+				enable_branching_mission_review_dom_ned = {
 					key = NED
 					ai_event_id = dutch_domination.1
 				}
@@ -417,8 +420,11 @@ dom_ned_reconquest_1_branching_small = {
 		}
 		
 		effect = {
-			custom_tooltip = tooltip_wip
-			custom_tooltip = add_stability_modifier_most_likely
+			add_country_modifier = {
+				name = prevented_rampjaar_mod
+				duration = 7300
+			}
+			custom_tooltip = prevent_1.37_eating_pm_event
 		}
 		ai_weight = {
 			factor = 300 #heavy priority for Border Gore purposes
@@ -1478,6 +1484,7 @@ dom_ned_economy_1_group = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
+		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -1619,6 +1626,7 @@ dom_ned_economy_2_group = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
+		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -1917,6 +1925,7 @@ dom_ned_economy_3_group = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
+		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2466,11 +2475,100 @@ dom_ned_economy_4_group = {
 			tag = NED
 			netherlands_tags = yes
 		}
+		NOT = { was_tag = BUR }
 		NOT_was_flemish_tag = yes
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
+	
+	dom_ned_dutch_polder = {
+		icon = mission_advance_to_the_dnieper
+		required_missions = { dom_ned_economy_start_mission }
+		position = 6
+		#completed_by
+		
+		provinces_to_highlight = {
+			OR = {
+				province_id = 97
+				is_capital_of = ROOT
+			}
+		}
+		
+		trigger = {
+			if = { 
+				limit = { has_dlc = "Leviathan" }
+				OR = {
+					97 = { 
+						owned_by = ROOT 
+						has_great_project = {
+							type = dutch_polders
+							tier = 2
+						}
+					}
+					#custom_trigger_tooltip = {
+					any_owned_province = {
+						has_terrain = marsh
+						region = low_countries_region
+						num_of_times_improved = 5
+					}
+					#capital = {
+					#	num_of_times_improved = 5
+					#}
+				}
+			}
+			else = {
+				#capital = {
+				#	num_of_times_improved = 5
+				#}
+				any_owned_province = {
+					has_terrain = marsh
+					region = low_countries_region
+					num_of_times_improved = 5
+				}
+			}
+		}
+		effect = {
+			#custom_tooltip = dutch_polders_development_tt
+			#hidden_effect =
+			#every_owned_province = {
+			#	limit = {
+			#		has_port = yes
+			#		region = low_countries_region
+			#	}
+			#	add_base_production = 1
+			#}			
+			unlock_estate_privilege = {
+				estate_privilege = estate_burghers_dutch_polders
+			}
+			#if = {
+			#	limit = { has_dlc = "Leviathan" } 
+			#	custom_tooltip = ned_polder_bonus_tt
+			#	custom_tooltip = ned_25_25_tt
+			#	hidden_effect = {
+			#		every_ally = {
+			#			limit = {
+			#				has_opinion = {
+			#					who = ROOT 
+			#					value = 50
+			#				}
+			#			}
+			#			ROOT = {
+			#				add_trust = {
+			#					who = PREV
+			#					value = 25
+			#					mutual = yes
+			#				}
+			#				add_favors = {
+			#					who = PREV
+			#					amount = 25
+			#				}
+			#			}
+			#		}
+			#	}
+			#}
+		}
+	}
 	
 	dom_ned_moedernegotie = {
 		icon = support_the_bulk_trades
@@ -2709,6 +2807,7 @@ dom_ned_naval_4_branch = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
+		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2775,6 +2874,7 @@ dom_ned_naval_5_branch = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
+		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}

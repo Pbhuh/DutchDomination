@@ -53,6 +53,19 @@
  revoke_flemish_inundation_title: "Revert Flemish Inundation"
  ned_commission_art_title: "Commission Art"
  ned_commission_art_desc: "By spending some gold we can commission artists in our country to make masterpieces."
+ establish_center_of_trade_title: "Establish Center of Trade"
+ establish_center_of_trade_desc: "With our success in dominating the Channel Trade, we can make our Growing Trade Hubs grow into a true Center of Trade."
+ remove_luxemburg_claim_hab_title: "Remove Habsburg claim over Luxemburg"
+ remove_luxemburg_claim_hab_desc: "By paying off the Habsburgs, they will back off on their claim of Luxemburg"
+ remove_luxemburg_claim_thu_title: "Remove Thuringer claim over Luxemburg"
+ remove_luxemburg_claim_thu_desc: "By paying off the Thuringers, they will back off on their claim of Luxemburg"
+ remove_luxemburg_claim_pol_title: "Remove Polish claim over Luxemburg"
+ remove_luxemburg_claim_pol_desc: "By paying off the Polish, they will back off on their claim of Luxemburg"
+ solve_branching_missions_title: "Disable Mission Branching Effect"
+ solve_branching_missions_desc: "If you are having trouble activating mission branches through the vanilla method, you can enable this decision which will bypass it instead."
+ 
+ LOW_COUNTRIES_COT: "No More Than 5 Centers of Trades in the Low Countries Region."
+ 
  
  dom_ned_reload_missions_update_title: "Reload Missions"
  dom_ned_reload_missions_update_desc: "After an update, there is a chance that the current missions are no longer up to date, to make sure it is up to date again, use this decision."
@@ -86,6 +99,8 @@
  dom_ned_great_council_of_mechelen_reform_desc: "The Great Council of Mechelen was both a court of justice and parliament in Netherlands during the late Middle Ages and early modern period. It was responsible for interpreting and implementing the laws of the land and had significant influence over the governance and administration of the region."
  erfstadhouder_monarchy_reform: "Erfstadhouder Monarchy"
  erfstadhouder_monarchy_reform_desc: "Erfstadhouder, meaning hereditary city holder, is the name applied to the later 18th century governors or stewards of the Low Countries. Being turned into a hereditary title, it is now effectively equivelent to a king."
+ bataafs_republiek: "Bataafs Republiek"
+ bataafs_republiek_desc: "The Batavian Republic was formed in the wake of the French Revolution. It became a sister republic and later a puppet state of the French Empire. They successfully ousted the Orangists out of the country after years of bad leadership and interventions by Prussia."
  
  #Renames
  #BATAVIAN_REPUBLIC_NAME: "Batavian Republic" #rename of Revolutionary Netherlands
@@ -133,6 +148,7 @@
  
  #OTHER
  NOT_PEASANT_REPUBLIC: "Peasant Republics cannot become a Free City"
+ LUXEMBURG_SUPPORT_CLAUSE: "Luxemburg requires 75 Liberty Desire"
  
  #Estate privileges
  estate_peasants_frisian_freedom: "Frisian Freedom"

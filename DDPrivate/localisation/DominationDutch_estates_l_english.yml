@@ -14,6 +14,7 @@
  #ALT NAMES
  estate_serfdom: "Serfdom"
  estate_serfdom_desc: "In Feudal Societies most of the peasantry fell under Serfdom. A system where they were bound to land and worked there for their overlords."
+ estate_minor_nobility: "Minor Nobility"
 
  #TRADE COMPANIES
  estate_trade_company: "Trade Companies"
@@ -22,6 +23,12 @@
  trade_company_influence_modifier: "Trade Company Influence"`
  trade_companies_privilege_slots: "Trade Companies Max Privileges"
  estate_trade_companies_ownership: "Trade Companies Land Ownership"
+ 
+ #Other privileges
+ estate_burghers_hoekse_kabeljauwse_twisten: "Hoekse & Kabeljauwse Twists"
+ estate_burghers_hoekse_kabeljauwse_twisten_desc: "After the last independant Count of Holland (William the IV) died, the county's succession was uncertain. Thanks to a costly spending habit of the count, the cities were owed a lot. Meanwhile the inheritance was a geopolitical struggle between powers, ultimately, his sister would inherit the county, after which she would marry the duke of bavaria."
+ estate_nobles_multi_succession_claims: "Weak Legitimacy"
+ estate_nobles_multi_succession_claims_desc: "While we rightfully purchased the Duchy of Luxemburg from the bad creditors of the House of Luxembourg. There are still claimants to the Ducal Title. We must resolve this issue at once. Else the Nobility will not respect us."
  
  
  #Peasantry Privileges
@@ -34,18 +41,24 @@
  estate_peasants_armed_citizenry: "Armed Citizenry"
  estate_peasants_armed_citizenry_desc: "Local Inhabitants have been defending the country and have gotten experienced with running the armed defences."
  estate_peasants_levies: "Local Levies"
- #estate_peasants_levies_desc:
+ estate_peasants_levies_desc: "By requesting that the [Root.GetPeasantsName] join in local levies, they will have to train and won't be able to generate as much revenue."
  estate_peasants_advisors: "Rural Advisory Board"
+ estate_peasants_advisors_desc: "There can be no better source of advice than the [Root.GetPeasantsName], who are able more than anyone else to inform us of matters involving the rural communities."
  #estate_peasants_advisors_desc: "Rural Advisory Board"
  estate_peasants_monopoly_of_metals: "Monopoly of Metals"
  estate_peasants_monopoly_of_metals_effect_tooltip: "§RNo income from §YIron§! or §YCopper§!§!"
  estate_peasants_monopoly_of_metals_mod: "Monopoly on Mining and Smelting"
+ estate_peasants_monopoly_of_metals_desc: "Without iron, our militias would be toothless. Only the [Root.GetPeasantsName] can be trusted with administering its revenues, for it is their own freedom that would be at stake were supply to be disrupted."
  #estate_peasants_monopoly_of_metals_desc: "Monopoly of Metals"
  estate_peasants_monopoly_of_livestock: "Monopoly of Livestock"
  estate_peasants_monopoly_of_livestock_effect_tooltip: "§RNo income from §YLivestock§!§!"
  estate_peasants_monopoly_of_livestock_mod: "Monopoly on Livestock"
- #estate_peasants_monopoly_of_metals_desc: "Monopoly of Metals"
+ estate_peasants_monopoly_of_livestock_desc: "Our livestock farmers do valuable work feeding our great nation. Who better to administer their incomes than the [Root.GetPeasantsName], it is their expertise!"
+  #estate_peasants_monopoly_of_metals_desc: "Monopoly of Metals"
  estate_peasants_diet_right: "Gather Upstalbeam"
+ estate_peasants_diet_right_desc: "The estates are a powerful institution within our [Root.GovernmentName]. With the right of the [Root.GetPeasantsName] to call the upstalbeam on their own whims, the [Root.Monarch.GetTitle] has no other choice but to agree with the wishes of the [Root.GetPeasantsName]."
+ estate_peasants_local_assembly: "Local Assembly"
+ estate_peasants_local_assembly_desc: "The estates are a powerful institution within our [Root.GovernmentName]. With the right of the [Root.GetPeasantsName] to call a local assembly on their own whims, the [Root.Monarch.GetTitle] has no other choice but to agree with the wishes of the [Root.GetPeasantsName]."
  upstalbeam_unlocked_tt: "Requires the completion of the mission: §YReunite the Upstalbeam§! "
  #estate_peasants_diet_right_desc: "Gather Opstalboom"
  estate_peasants_force_conscription: "Forced Conscription"
@@ -54,7 +67,18 @@
  MONOPOLY_INCOME_WIC_DESC: "from slaves, sugar, tobacco, coffee or tropical wood production."
  #UNIQUES
  estate_peasants_frisian_freedom: "Frisian Freedom"
- estate_peasants_frisian_freedom_desc: "The Frisian Freedom or in Frisian, Fryske Frijheid, was a system of heavy autonomy in the region of Friesland in the middle ages, in which peasants were not constrained by feudalism and had the their own economic interest in mind. There were local elections in which Chieftains would be elected who represented them in the Upstalbeam"
+ estate_peasants_frisian_freedom_desc: "The Frisian Freedom or in Frisian, Fryske Frijheid, was a system of heavy autonomy in the region of Friesland in the middle ages, in which peasants were not constrained by feudalism and had the their own economic interest in mind. There were local elections in which Chieftains would be elected who represented them in the Upstalbeam."
+ estate_peasants_cashless_society: "Cashless Society"
+ estate_peasants_cashless_society_desc: "Our community is better served with abolishing the monetary system altogether. Our people will work and be fed by the state."
+ estate_peasants_collective_landownership: "Collective Landownership"
+ estate_peasants_collective_landownership_desc: "Collective Landownership would benefit us immensely. By taking control over our land, our poorest citizens cannot be exploited by the rich. Meanwhile it would free our men to join the military knowing that their family is provided for."
+ estate_peasants_grain_dole: "Grain Dole"
+ estate_peasants_grain_dole_desc: "By subsidizing grain and bread to our poorest citizens, we will lower the unrest in our large settlements."
+ estate_peasants_minor_nobility: "Minor Nobility"
+ estate_peasants_minor_nobility_desc: "Local landowners are slowly exercizing their power and building large castle like structures on their estates. They have effectively become a minor nobility."
+ minor_nobility_enforced: "Minor Nobility Privilege will be enacted, doing the following: \n[Root.GetPeasantsName] loses -5.00% of Land.\nMinor Nobility will gain 5.00% of Land."
+ estate_nobles_minor_nobility: "Minor Nobility"
+ estate_nobles_minor_nobility_desc: "Within our Peasant Republic, Local landowners are slowly exercizing their power and building large castle like structures on their estates. They have effectively become a minor nobility. While they still lack enough power to fully represent themselves, they are however collectivizing."
  
  #Trade Company Privileges
  estate_trade_company_free_reign: "Free Reign"
@@ -66,7 +90,9 @@
  estate_trade_company_establish_the_voc_vessels: "Charter the VOC Vessels"
  #estate_trade_company_establish_the_voc_vessels_desc: "Establish the VOC Vessels"
  estate_trade_company_charter_voc: "Vereenigde Oostindische Compagnie"
+ estate_trade_company_charter_voc_desc: "The VOC was founded to monopolize the trade to the East Indies. They were granted wide privileges to exploit the resources of this region."
  estate_trade_company_charter_wic: "Westindische Compagnie"
+ estate_trade_company_charter_wic_desc: "The WIC or Western Indian Company was founded after the success of the VOC. It was an attempt to replicate the success of them, but would later become mostly about slavery and the lucrative plantations in South America."
  
  #Agendas
  estate_peasants_hire_advisor: "Hire a Military Advisor"
@@ -181,7 +207,21 @@
  EST_VAL_Com_enterprise: "Commercial Enterprise: §Y$VAL$%§!"
  EST_VAL_Com_enterprise3: "Three Commercial Enterprises: §Y$VAL$%§!"
  EST_VAL_owned_CT: "Any owned Trade Companies: §Y$VAL$%§!"
+ EST_VAL_PEASANT_STATE: "Has active Peasant Estate: §Y$VAL$%§!"
+ EST_VAL_PEASANT_STATE_LOYALTY: "Has active Peasant Estate:" #§Y$VAL$%§!
  
  #
  expand_voc_regiments: "§YVOC Indiamen Ships§!"
  exempt_from_hello: "§YVOC Indiamen Ships§!"
+ 
+ 
+ 
+ estate_trade_companies_exploration_expedition_effect_tooltip: "§G-15%§! local development cost in all trade company provinces"
+ estate_trade_companies_exploration_expedition_mod_revoke_tooltip: "Removes §YCossack Exploration§! from all owned trade company provinces."
+ 
+ estate_burghers_dutch_polders: "Dutch Polders"
+ estate_burghers_dutch_polders_desc: "With our great knowledge of the dutch waterworks, our penalty in marshland is removed."
+ estate_burghers_dutch_polders_gt: "Reduce the Development Cost of every owned §YMarsh§! in the §YLow Countries§G ("let me know if you want this to be expanded") by §G25.0%§!."
+ estate_burghers_dutch_polders_rt: "Remove the Development Cost Reduction of every owned §YMarsh§! province."
+ estate_nobles_burgundian_strong_duchies: "[BUR.GetAdjective] Strong Duchies"
+ estate_nobles_burgundian_strong_duchies_desc: "The French Feudal Lands are a decentralized region in which local dukes and counts have considerable independence from [183.GetName]. This system has its benefits but makes maintaining the primacy of royal power a significant challenge."

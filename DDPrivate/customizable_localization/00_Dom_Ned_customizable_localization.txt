@@ -14,6 +14,7 @@ defined_text = {
 	#	}
     #}
 }
+
 defined_text = {
     name = GetTradeCompanyName
 
@@ -65,6 +66,7 @@ defined_text = {
     }
 }
 
+#Unique Custom Mission Names
 defined_text = {
     name = GetSwedesMissionName
 
@@ -79,6 +81,120 @@ defined_text = {
         trigger = {
 			NOT = { SWE = { exists = yes } }
 			SCA = { exists = yes }
+        }
+    }
+}
+
+defined_text = {
+    name = GetCarolingianEmpireMission
+
+    text = {
+        localisation_key = string_carolingian_empire
+        trigger = {
+			NOT = {
+				has_country_flag = mission_branch_burgundian_path
+			}
+        }
+    }
+    text = {
+        localisation_key = string_burgundian_empire
+        trigger = {
+			has_country_flag = mission_branch_burgundian_path
+        }
+    }
+}
+
+defined_text = {
+    name = GetCarolingianEmpireDescription
+
+    text = {
+        localisation_key = string_carolingian_empire_description
+        trigger = {
+			NOT = {
+				has_country_flag = mission_branch_burgundian_path
+			}
+        }
+    }
+    text = {
+        localisation_key = string_burgundian_empire_description
+        trigger = {
+			has_country_flag = mission_branch_burgundian_path
+        }
+    }
+}
+
+defined_text = {
+    name = GetJoinEmpireMission
+
+    text = {
+        localisation_key = string_join_empire
+        trigger = {
+			NOT = {
+				has_country_flag = mission_branch_burgundian_path
+			}
+        }
+    }
+    text = {
+        localisation_key = string_duchy_franconia
+        trigger = {
+			has_country_flag = mission_branch_burgundian_path
+        }
+    }
+}
+
+defined_text = {
+    name = GetJoinEmpireDescription
+
+    text = {
+        localisation_key = string_join_empire_description
+        trigger = {
+			NOT = {
+				has_country_flag = mission_branch_burgundian_path
+			}
+        }
+    }
+    text = {
+        localisation_key = string_duchy_franconia_description
+        trigger = {
+			has_country_flag = mission_branch_burgundian_path
+        }
+    }
+}
+
+defined_text = {
+    name = GetCrownOrLandsMission
+
+    text = {
+        localisation_key = string_crown
+        trigger = {
+			NOT = {
+				has_country_flag = mission_branch_burgundian_path
+			}
+		}
+    }
+    text = {
+        localisation_key = string_land
+        trigger = {
+			has_country_flag = mission_branch_burgundian_path
+        }
+    }
+}
+
+defined_text = {
+    name = GetCrownOrLandsDescription
+
+    text = {
+        localisation_key = string_crown_description
+        trigger = {
+			NOT = {
+				has_country_flag = mission_branch_burgundian_path
+			}
+		}
+    }
+    text = {
+        localisation_key = string_land_description
+        trigger = {
+			has_country_flag = mission_branch_burgundian_path
         }
     }
 }
@@ -200,6 +316,7 @@ defined_text = {
     }
 }
 
+#Branch Code
 defined_text = {
 	name = GetCurrentSelectedMissionBranchBatch1
 	text = { localisation_key = mission_branch_conquest_large 				trigger = { has_country_flag = has_batch_1_active has_country_flag = mission_branch_conquest_large } }
@@ -210,6 +327,8 @@ defined_text = {
 	text = { localisation_key = mission_branch_america_usa 					trigger = { has_country_flag = has_batch_1_active has_country_flag = mission_branch_america_usa } }
 	text = { localisation_key = mission_branch_america_surinam 				trigger = { has_country_flag = has_batch_1_active has_country_flag = mission_branch_america_surinam } }
 	text = { localisation_key = mission_branch_america_both 				trigger = { has_country_flag = has_batch_1_active has_country_flag = mission_branch_america_both } }
+	text = { localisation_key = mission_branch_lotharingian_path 				trigger = { has_country_flag = has_batch_1_active has_country_flag = mission_branch_lotharingian_path } }
+	text = { localisation_key = mission_branch_colonial_french 				trigger = { has_country_flag = has_batch_1_active has_country_flag = mission_branch_colonial_french } }
 	
 	text = { localisation_key = mal_decide_for_conversion 					trigger = { has_country_flag = has_batch_1_active has_country_flag = mal_decide_for_conversion } }
 	text = { localisation_key = mal_decide_for_tolerance 					trigger = { has_country_flag = has_batch_1_active has_country_flag = mal_decide_for_tolerance } }
@@ -268,6 +387,8 @@ defined_text = {
 	text = { localisation_key = mission_branch_america_usa 					trigger = { has_country_flag = has_batch_2_active has_country_flag = mission_branch_america_usa } }
 	text = { localisation_key = mission_branch_america_surinam 				trigger = { has_country_flag = has_batch_2_active has_country_flag = mission_branch_america_surinam } }
 	text = { localisation_key = mission_branch_america_both 				trigger = { has_country_flag = has_batch_2_active has_country_flag = mission_branch_america_both } }
+	text = { localisation_key = mission_branch_colonial_dutch 				trigger = { has_country_flag = has_batch_2_active has_country_flag = mission_branch_colonial_dutch } } #bugged?
+	text = { localisation_key = mission_branch_burgundian_path 				trigger = { has_country_flag = has_batch_2_active has_country_flag = mission_branch_burgundian_path } }
 																													 
 	text = { localisation_key = mal_decide_for_conversion 					trigger = { has_country_flag = has_batch_2_active has_country_flag = mal_decide_for_conversion } }
 	text = { localisation_key = mal_decide_for_tolerance 					trigger = { has_country_flag = has_batch_2_active has_country_flag = mal_decide_for_tolerance } }
@@ -375,14 +496,36 @@ defined_text = {
 }
 
 defined_text = {
-	name = GetPreviewColorDOMNED
-	text = { localisation_key = PREVIEW_COLOR trigger = { can_preview_mission_of_key = { all = yes } has_preview_mission_flag = yes } }
-	text = { localisation_key = empty_text trigger = { OR = { NOT = { can_preview_mission_of_key = { all = yes } } NOT = { has_preview_mission_flag = yes } } } }
+	name = GetPreviewColorBranch1
+	text = { localisation_key = PREVIEW_COLOR trigger = { can_preview_mission_of_key = { first = yes } has_preview_mission_flag = yes } }
+	text = { localisation_key = empty_text trigger = { OR = { NOT = { can_preview_mission_of_key = { first = yes } } NOT = { has_preview_mission_flag = yes } } } }
 }
 defined_text = {
-	name = GetPreviewColorDOMNED_end
-	text = { localisation_key = COLOR_END trigger = { can_preview_mission_of_key = { all = yes } has_preview_mission_flag = yes } }
-	text = { localisation_key = empty_text trigger = { OR = { NOT = { can_preview_mission_of_key = { all = yes } } NOT = { has_preview_mission_flag = yes } } } }
+	name = GetPreviewColorBranch1_end
+	text = { localisation_key = COLOR_END trigger = { can_preview_mission_of_key = { first = yes } has_preview_mission_flag = yes } }
+	text = { localisation_key = empty_text trigger = { OR = { NOT = { can_preview_mission_of_key = { first = yes } } NOT = { has_preview_mission_flag = yes } } } }
+}
+
+defined_text = {
+	name = GetPreviewColorBranch2
+	text = { localisation_key = PREVIEW_COLOR trigger = { can_preview_mission_of_key = { second = yes } has_preview_mission_flag = yes } }
+	text = { localisation_key = empty_text trigger = { OR = { NOT = { can_preview_mission_of_key = { second = yes } } NOT = { has_preview_mission_flag = yes } } } }
+}
+defined_text = {
+	name = GetPreviewColorBranch2_end
+	text = { localisation_key = COLOR_END trigger = { can_preview_mission_of_key = { second = yes } has_preview_mission_flag = yes } }
+	text = { localisation_key = empty_text trigger = { OR = { NOT = { can_preview_mission_of_key = { second = yes } } NOT = { has_preview_mission_flag = yes } } } }
+}
+
+defined_text = {
+	name = GetPreviewColorBranch3
+	text = { localisation_key = PREVIEW_COLOR trigger = { can_preview_mission_of_key = { third = yes } has_preview_mission_flag = yes } }
+	text = { localisation_key = empty_text trigger = { OR = { NOT = { can_preview_mission_of_key = { third = yes } } NOT = { has_preview_mission_flag = yes } } } }
+}
+defined_text = {
+	name = GetPreviewColorBranch3_end
+	text = { localisation_key = COLOR_END trigger = { can_preview_mission_of_key = { third = yes } has_preview_mission_flag = yes } }
+	text = { localisation_key = empty_text trigger = { OR = { NOT = { can_preview_mission_of_key = { third = yes } } NOT = { has_preview_mission_flag = yes } } } }
 }
 
 defined_text = {

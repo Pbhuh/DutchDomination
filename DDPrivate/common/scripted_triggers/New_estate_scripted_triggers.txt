@@ -27,14 +27,14 @@ has_exempt_from_seize_land_for_estate_peasants = {
 	always = no
 }
 
-has_exempt_from_seize_land_for_estate_trade_company = {
+#has_exempt_from_seize_land_for_estate_trade_company = {
 	#OR = {
 		#has_estate_privilege = estate_trade_company_land_rights_privilege
 		#has_estate_privilege = estate_trade_company_allow_personal_fortunes_privilege
 		#has_estate_privilege = estate_trade_company_single_whip_law_privilege
 	#}
-	always = no
-}
+#	always = no
+#}
 
 has_estate_agenda_of_estate_peasants = {
 	OR = {
@@ -50,8 +50,8 @@ has_estate_agenda_of_estate_peasants = {
 	}
 }
 
-has_estate_agenda_of_estate_trade_company = {
-	#OR = {
-	#}
-	always = no
-}
+#has_estate_agenda_of_estate_trade_company = {
+#	#OR = {
+#	#}
+#	always = no
+#}

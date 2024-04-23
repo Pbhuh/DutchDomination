@@ -104,8 +104,12 @@ dom_gel_expansion_goal = {
 }
 
 ned_kaapstad = {
-	range = 0.20
 	global_colonial_growth = 5
+}
+
+ned_east_indies_pursuit = {
+	range = 0.33
+	free_maintenance_on_expl_conq = yes 
 }
 
 ned_seabeggars = {
@@ -134,9 +138,18 @@ dom_fri_magna_frisia_mod = {
 }
 
 dom_gel_grand_dynasty = {
-	legitimacy = 0.1
 	diplomatic_reputation = 1
 	reasons_to_elect = 10
+}
+
+dom_gel_imperial_success = {
+	legitimacy = 0.1
+	yearly_absolutism = 1
+}
+
+rulers_of_hungary = {
+	diplomatic_reputation = 1
+	reasons_to_elect = 10	
 }
 
 hol_straubing_heritage_mod = {
@@ -271,4 +284,49 @@ malacca_voc_boost_mod = {
 	naval_attrition = -0.1 
 	naval_morale = 0.1 
 	is_voc_indiamen_modifier = yes 
+}
+
+conciliatory_trent_mod = {
+	religious_unity = 0.10
+	tolerance_heretic = 1 
+	relation_with_heretics = 10
+}
+
+harsh_trent_mod = {
+	tolerance_heretic = -1 
+	warscore_cost_vs_other_religion = -0.10
+	manpower_in_true_faith_provinces= 0.10 
+}
+
+friesian_horses_mod = {
+	cavalry_power = 0.10
+	cavalry_shock = 1
+}
+
+prevented_rampjaar_mod = {
+	stability_cost_modifier = -0.10
+	republican_tradition = 0.5
+	legitimacy = 0.5 
+}
+
+peruvian_mines = {
+	gold_depletion_chance_modifier = -0.1 
+}
+
+bur_joined_empire = {
+	reasons_to_elect = 10	
+}
+
+flemish_pikemen_mod = {
+	infantry_power = 0.10 
+	drill_gain_modifier = 0.10
+}
+
+coutilier_mod = {
+	cavalry_power = 0.10
+	cavalry_shock = 1
+}
+
+bur_centralizing_control_mod = {
+	diplomats = 1
 }

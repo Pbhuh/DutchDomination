@@ -5,17 +5,91 @@ dom_ned_exploration_start_1_group = {
 	potential = {
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
+		}
+		NOT = {
+			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
+		#NOT = {
+		#	has_dlc = "Winds of Change"
+		#}
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
 	
+	#dom_ned_round_the_cape = {
+	#	icon = mission_look_west
+	#	required_missions = { }
+	#	position = 8
+	#	completed_by = 1660.1.1 #random date
+	#	#completed_by = around 1592 Barentz tries to find the Northeast route
+	#	
+	#	provinces_to_highlight = {
+	#		area = spice_islands_area
+	#		has_discovered = ROOT
+	#	}
+	#	trigger = {
+	#		OR = {
+	#			1177 = { colonysize = 1 }
+	#			AND = {
+	#				has_discovered = 648
+	#				has_discovered = 649
+	#				has_discovered = 650
+	#			}
+	#			custom_trigger_tooltip = {
+	#				tooltip = round_the_cape_tt
+	#				OR = {
+	#					has_country_flag = flag_passed_the_cape
+	#					1539 = {
+	#						OR = {
+	#							light_ships_in_province = ROOT
+	#							heavy_ships_in_province = ROOT
+	#							galleys_in_province = ROOT
+	#							transports_in_province = ROOT
+	#						}
+	#					}
+	#				}
+	#			}
+	#		}
+	#	}
+	#	effect = {
+	#		if = {
+	#			limit = {
+	#				1177 = {
+	#					NOT = {
+	#						is_city = yes
+	#					}
+	#					NOT = {
+	#						is_colony = yes 
+	#					}
+	#				}
+	#			}
+	#			create_colony_mission_reward = {
+	#				province = 1177
+	#			}
+	#		}
+	#		else_if = {
+	#			limit = {
+	#				1177 = {
+	#					owned_by = ROOT
+	#					is_colony = yes
+	#				}
+	#			}
+	#			1177 = {
+	#				add_colonysize = 250
+	#			}
+	#		}
+	#		else = {
+	#			add_treasury = 250
+	#		}
+	#	}
+	#}
+	
 	dom_ned_kaapstad = {
 		icon = colonize_the_cape
-		required_missions = { dom_ned_round_the_cape }
-		position = 9
+		required_missions = { }
+		position = 8
 		completed_by = 1652.1.1
 		
 		provinces_to_highlight = {
@@ -76,7 +150,7 @@ dom_ned_exploration_start_1_group = {
 	dom_ned_colonize_the_cape = {
 		icon = mission_invade_island #mission_rb_take_gibraltar
 		required_missions = { dom_ned_kaapstad }
-		#position = 8
+		position = 10
 		
 		provinces_to_highlight = {
 			trade_company_region = trade_company_south_africa
@@ -390,18 +464,28 @@ dom_ned_exploration_start_1_group = {
 					}
 				}
 				#remove favors
-				965 = { cede_province = ROOT }
+					965 = { 
+						cede_province = ROOT 
+						add_base_production = 2
+						add_base_manpower = 1
+					}
 				}
 				else_if = {
 					limit = {
 						treasury = 500
 					}
-					965 = { cede_province = ROOT }
+					965 = { 
+						cede_province = ROOT 
+						add_base_production = 2
+						add_base_manpower = 1
+					}
 				}
 			}
-			add_country_modifier = {
-				name = "por_brazil_colonial"
-				duration = 5475
+			else = {
+				965 = {
+					add_base_production = 2
+					add_base_manpower = 1
+				}
 			}
 		}
 	}
@@ -420,10 +504,24 @@ dom_ned_exploration_start_1_group = {
 				# }
 			#}
 			OR = {
-				any_owned_province = { colonial_region = colonial_eastern_america trade_goods = fur }
-				any_ally = { 
+				num_of_owned_provinces_with = {
+					colonial_region = colonial_eastern_america
+					trade_goods = fur 
+					value = 3
+				}
+				any_subject_country = {
+					num_of_owned_provinces_with = {
+						colonial_region = colonial_eastern_america
+						trade_goods = fur 
+						value = 3
+					}
+				}
+				any_ally = {
 					culture_group = iroquoian
-					any_owned_province = { trade_goods = fur }
+					num_of_owned_provinces_with = {
+						trade_goods = fur
+						value = 3
+					}
 				}
 			}
 		}
@@ -437,7 +535,7 @@ dom_ned_exploration_start_1_group = {
 					key = NED_FURTRADE
 				}
 			}
-			enable_branching_mission_review = {
+			enable_branching_mission_review_dom_ned = {
 				key = NED_COL
 				ai_event_id = dutch_domination.19
 			}
@@ -454,17 +552,19 @@ dom_ned_exploration_start_1_branch_group = {
 	generic = no
 	ai = yes
 	potential = {
+		#NOT = {
+		#	has_dlc = "Winds of Change"
+		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
+		}
+		NOT = {
+			was_tag = BUR
 		}
 		NOT = {
 			has_country_flag = mission_branch_america_usa
-		}
-		NOT = {
 			has_country_flag = mission_branch_america_surinam
-		}
-		NOT = {
 			has_country_flag = mission_branch_america_both
 		}
 		has_country_flag = dom_ned_modded_missions
@@ -509,9 +609,15 @@ dom_ned_exploration_start_1_usa_group = {
 	generic = no
 	ai = yes
 	potential = {
+		#NOT = {
+		#	has_dlc = "Winds of Change"
+		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
+		}
+		NOT = {
+			was_tag = BUR
 		}
 		has_country_flag = mission_branch_america_usa
 		has_country_flag = dom_ned_modded_missions
@@ -532,10 +638,13 @@ dom_ned_exploration_start_1_usa_group = {
 		
 		trigger = { 
 			not_in_mission_preview_mode = { key = NED_COL }
-			colonial_eastern_america = {
-				type = all
-				is_city = yes
-				country_or_non_sovereign_subject_holds = ROOT
+			calc_true_if = {
+				colonial_eastern_america = {
+					type = all
+					is_city = yes
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				amount = 10
 			}
 		}
 		effect = { 
@@ -566,7 +675,7 @@ dom_ned_exploration_start_1_usa_group = {
 				value = 0.10
 			}
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 4
+				value = 7
 				OR = {
 				colonial_region = colonial_eastern_america
 				}
@@ -592,9 +701,15 @@ dom_ned_exploration_start_1_surinam_group = {
 	generic = no
 	ai = yes
 	potential = {
+		#NOT = {
+		#	has_dlc = "Winds of Change"
+		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
+		}
+		NOT = {
+			was_tag = BUR
 		}
 		has_country_flag = mission_branch_america_surinam
 		has_country_flag = dom_ned_modded_missions
@@ -720,9 +835,15 @@ dom_ned_exploration_start_1_usa_surinam_group = {
 	generic = no
 	ai = yes
 	potential = {
+		#NOT = {
+		#	has_dlc = "Winds of Change"
+		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
+		}
+		NOT = {
+			was_tag = BUR
 		}
 		has_country_flag = mission_branch_america_both
 		has_country_flag = dom_ned_modded_missions
@@ -820,87 +941,25 @@ dom_ned_exploration_start_2_group = {
 	generic = no
 	ai = yes
 	potential = {
+		#NOT = {
+		#	has_dlc = "Winds of Change"
+		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
+		}
+		NOT = {
+			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
-	
-	dom_ned_round_the_cape = {
-		icon = mission_look_west
-		required_missions = { }
-		position = 8
-		completed_by = 1660.1.1 #random date
-		#completed_by = around 1592 Barentz tries to find the Northeast route
 		
-		provinces_to_highlight = {
-			area = spice_islands_area
-			has_discovered = ROOT
-		}
-		trigger = {
-			OR = {
-				1177 = { colonysize = 1 }
-				AND = {
-					has_discovered = 648
-					has_discovered = 649
-					has_discovered = 650
-				}
-				custom_trigger_tooltip = {
-					tooltip = round_the_cape_tt
-					OR = {
-						has_country_flag = flag_passed_the_cape
-						1539 = {
-							OR = {
-								light_ships_in_province = ROOT
-								heavy_ships_in_province = ROOT
-								galleys_in_province = ROOT
-								transports_in_province = ROOT
-							}
-						}
-					}
-				}
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					1177 = {
-						NOT = {
-							is_city = yes
-						}
-						NOT = {
-							is_colony = yes 
-						}
-					}
-				}
-				create_colony_mission_reward = {
-					province = 1177
-				}
-			}
-			else_if = {
-				limit = {
-					1177 = {
-						owned_by = ROOT
-						is_colony = yes
-					}
-				}
-				1177 = {
-					add_colonysize = 250
-				}
-			}
-			else = {
-				add_treasury = 250
-			}
-		}
-	}
-	
 	dom_ned_discover_new_holland = {
 		icon = colonize_australia
-		required_missions = { dom_ned_round_the_cape }
-		#position = 7
+		required_missions = { dom_ned_kaapstad }
+		position = 9
 		completed_by = 1660.1.1
 		
 		trigger = {
@@ -1411,6 +1470,12 @@ dom_ned_exploration_start_2_group = {
 					}
 				}
 				custom_tooltip = BONUS_REWARD_YES
+				hidden_effect = {
+					add_country_modifier = {
+						name = argentine_silver_mines
+						duration = -1
+					}
+				}
 			}
 			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
@@ -1428,7 +1493,13 @@ dom_ned_exploration_start_2_group = {
 						}
 					}
 				}
-				custom_tooltip = BONUS_REWARD_YES
+				custom_tooltip = BONUS_REWARD_YES	
+				hidden_effect = {			
+					add_country_modifier = {
+						name = columbian_coffee
+						duration = -1
+					}
+				}
 			}
 			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
@@ -1447,6 +1518,12 @@ dom_ned_exploration_start_2_group = {
 					}
 				}
 				custom_tooltip = BONUS_REWARD_YES
+				hidden_effect = {			
+					add_country_modifier = {
+						name = brazil_tropical_wood
+						duration = -1
+					}
+				}
 			}
 			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
@@ -1465,10 +1542,19 @@ dom_ned_exploration_start_2_group = {
 					}
 				}
 				custom_tooltip = BONUS_REWARD_YES
+				hidden_effect = {			
+					add_country_modifier = {
+						name = peruvian_mines
+						duration = -1
+					}
+				}
 			}
 			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
-				custom_tooltip = add_country_modifier_peru_trade
+				add_country_modifier = {
+					name = peruvian_mines
+					duration = -1
+				}
 			}
 		}
 	}
@@ -1479,28 +1565,135 @@ dom_ned_exploration_start_3_group = {
 	generic = no
 	ai = yes
 	potential = {
+		#NOT = {
+		#	has_dlc = "Winds of Change"
+		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
+		}
+		NOT = {
+			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
 	
+	dom_ned_pursue_east_indies = {
+		icon = mission_look_west
+		required_missions = { }
+		position = 8
+		completed_by = 1600.1.1 #random date
+		#completed_by = around 1592 Barentz tries to find the Northeast route
+		
+		provinces_to_highlight = {
+			area = spice_islands_area
+			has_discovered = ROOT
+		}
+		trigger = {
+			OR = {
+				AND = {
+					has_discovered = 648
+					has_discovered = 649
+					has_discovered = 650
+				}
+				AND = {
+					POR = {
+						OR = {
+						has_discovered = 648
+						has_discovered = 649
+						has_discovered = 650					
+						}
+					}
+					has_spy_network_in = {
+						who = POR
+						value = 25
+					}
+					num_of_light_ship = 20 
+				}
+				if = {
+					limit = {
+						SPA = { exists = yes }
+					}
+					SPA = {
+						OR = {
+						has_discovered = 648
+						has_discovered = 649
+						has_discovered = 650					
+						}
+					}
+					has_spy_network_in = {
+						who = SPA
+						value = 25
+					}
+					num_of_light_ship = 20 
+				}
+				else_if = {
+					limit = {
+						CAS = { exists = yes }
+					}
+					CAS = {
+						OR = {
+						has_discovered = 648
+						has_discovered = 649
+						has_discovered = 650					
+						}
+					}
+					has_spy_network_in = {
+						who = CAS
+						value = 25
+					}
+					num_of_light_ship = 20
+				}
+			}
+		}
+		effect = {
+			add_prestige = 10
+			if = {
+				limit = {
+					has_discovered = 648
+					has_discovered = 649
+					has_discovered = 650
+				}
+				add_power_projection = { 
+					type = 10_permanent_power_projection
+					amount = 10 
+				}
+			}
+			648 = {
+				discover_country = ROOT
+			}
+			649 = {
+				discover_country = ROOT
+			}
+			650 = {
+				discover_country = ROOT
+			}
+			if = {
+				limit = {
+					is_subject = no
+				}
+				add_country_modifier = {
+					name = ned_east_indies_pursuit
+					duration = 7300
+				}
+			}
+		}
+	}
+	
 	dom_ned_charter_the_voc = {
 		icon = mission_trade_company_region_abroad
-		required_missions = { dom_ned_round_the_cape }
+		required_missions = { dom_ned_pursue_east_indies }
 		position = 9
 		completed_by = 1609.1.1 #first province VOC - 1602.3.20 historical date of its establishment
 		
 		provinces_to_highlight = {
 			OR = {
-				region = moluccas_region
-				region = indonesia_region
+				trade_company_region = trade_company_indonesia
+				trade_company_region = trade_company_moluccas
 			}
 		}
-		
 		
 		trigger = {
 			trade_company_indonesia = {
@@ -1510,16 +1703,16 @@ dom_ned_exploration_start_3_group = {
 				has_discovered = ROOT
 			}
 			OR = {
-			indonesia_region = {
-				has_port = yes
-				is_city = yes
-				owned_by = ROOT
-			}
-			moluccas_region = {
-				has_port = yes
-				is_city = yes
-				owned_by = ROOT
-			}
+				trade_company_indonesia = {
+					has_port = yes
+					is_city = yes
+					owned_by = ROOT
+				}
+				trade_company_moluccas = {
+					has_port = yes
+					is_city = yes
+					owned_by = ROOT
+				}
 			}
 		}
 		effect = {
@@ -1859,9 +2052,15 @@ dom_ned_exploration_start_4_group = {
 	generic = no
 	ai = yes
 	potential = {
+		#NOT = {
+		#	has_dlc = "Winds of Change"
+		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
+		}
+		NOT = {
+			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -2099,9 +2298,15 @@ dom_ned_exploration_start_5_group = {
 	generic = no
 	ai = yes
 	potential = {
+		#NOT = {
+		#	has_dlc = "Winds of Change"
+		#}
 		OR = {
 			dutch_minor_tags = yes
-			tag = LOT tag = BUR tag = NED
+			tag = NED
+		}
+		NOT = {
+			was_tag = BUR
 		}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -2120,12 +2325,15 @@ dom_ned_exploration_start_5_group = {
 					MAB = { exists = yes }
 				}
 				is_capital_of = MAB
+				has_discovered = ROOT
 			}
 			else = {
-				area = malabar_area
-				NOT = { owned_by = ROOT }
+				OR = {
+					area = malabar_area
+					area = kanara_area
+					area = konkan_area
+				}
 			}
-			has_discovered = ROOT
 		}
 		
 		trigger = {
@@ -2141,15 +2349,25 @@ dom_ned_exploration_start_5_group = {
 						}
 					}
 					malabar_area = {
-						type = all
-						owned_by = ROOT
+						has_discovered = ROOT
+					}
+					kanara_area = {
+						has_discovered = ROOT
+					}
+					konkan_area = {
+						has_discovered = ROOT
 					}
 				}
 			}
 			else = {
 				malabar_area = {
-					type = all
-					owned_by = ROOT
+					has_discovered = ROOT
+				}
+				kanara_area = {
+					has_discovered = ROOT
+				}
+				konkan_area = {
+					has_discovered = ROOT
 				}
 			}
 		}
@@ -2179,15 +2397,24 @@ dom_ned_exploration_start_5_group = {
 			hidden_effect = {
 				if = {
 					limit = {
-						has_opinion = {
-							who = ROOT 
-							value = 100
+						MAB = {
+							has_opinion = {
+								who = ROOT 
+								value = 100
+							}
 						}
 					}
 					vassalize = MAB
 				}
 				else = {
 					add_prestige_or_monarch_power = { amount = 10 }
+					malabar_area = {
+						limit = {
+							NOT = { is_permanent_claim = ROOT }
+							NOT = { is_core = ROOT }
+						}
+						add_permanent_claim = ROOT
+					}
 				}
 			}
 			lanka_area = {
@@ -2207,15 +2434,21 @@ dom_ned_exploration_start_5_group = {
 		completed_by = 1640.1.1
 		
 		provinces_to_highlight = {
-			area = lanka_area
+			OR = {
+				area = lanka_area
+				area = south_lanka_area
+			}
 			NOT = { owned_by = ROOT }
 			has_discovered = ROOT
 		}
 		
 		trigger = {
-			lanka_area = {
-				type = all
-				owned_by = ROOT
+			num_of_owned_provinces_with = {
+				value = 4
+				OR = {
+					area = lanka_area
+					area = south_lanka_area
+				}
 			}
 		}
 		

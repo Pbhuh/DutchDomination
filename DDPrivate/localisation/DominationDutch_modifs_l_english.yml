@@ -27,7 +27,9 @@
  ned_japanese_friend: "Japanese Friendship"
  ned_5_admiralities: "Five Admiralities"
  dom_lux_multiple_suc_claims: "Multiple Succession Claims"
- holland_civil_strife: "Hoekse & Kabeljauwse Twisten"
+ #holland_civil_strife: "Hoekse & Kabeljauwse Twisten"
+ dom_gel_imperial_success: "Imperial Success"
+ rulers_of_hungary: "Rulers of Hungary"
  #
  diplo_rep_neg_1: "Negative Reputation"
  diplo_rep_neg_2: "Bad Reputation"
@@ -105,9 +107,31 @@
  maori_subject: "Dutch Overlords"
  southern_low_countries: "Flemish Integration"
  
- argentine_silver_mines: "Argentine Silver Mines"
+ argentine_silver_mines: "Argentine Treasure Fleets"
  columbian_coffee: "Columbian Coffee Beans"
  brazil_tropical_wood: "Brazilian Tropical Wood"
+ 
+ conciliatory_trent_mod: "Conciliatory Position in Trent"
+ harsh_trent_mod: "Harsh Position in Trent"
+ 
+ ned_east_indies_pursuit: "East Indies Pursuit"
+ malacca_voc_boost_mod: "Conquest of Malacca"
+ friesian_horses_mod: "Friesian Horses"
+ barrier_treaty_mod: "Protected by Barièrre Traktaat"
+ picardish_lowlands_mod: "Picardische Landen"
+ prevented_rampjaar_mod: "Prevented the Rampjaar"
+ jacobites_subdued_mod: "Jacobites Subdued"
+ gaulish_village_mod: "Gaulish Village"
+ ned_tobacco_enterprise: "Tobacco Enterprise"
+ peruvian_mines: "Peruvian Mines"
+ frisians_satisfied: "Frisians Satisfied"
+ dom_burgundian_capital_mod: "Burgundian Capital"
+ brittany_league_weal: "Bretonic League of Weal"
+ bur_joined_empire: "Western Holy Roman Power"
+ flemish_pikemen_mod: "Flemish Pikemen"
+ coutilier_mod: "Burgundian Coutilier"
+ bur_centralizing_control_mod: "Centralizing Control"
+ holland_civil_strife: "Civil Strife"
  
  #Opinion Modifiers
  

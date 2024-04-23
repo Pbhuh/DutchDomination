@@ -26,8 +26,6 @@
  CMB_ADJ: "Cambrayan"
  IJS: "Overijssel"
  IJS_ADJ: "Overijsseler"
- VOC: "Vereenigde Oostindische Compagnie"
- VOC_ADJ: "Oostindisch"
  ZEE: "Zeeland"
  ZEE_ADJ: "Zeelandic"
  LOO: "Loon"
@@ -38,6 +36,10 @@
  #Colonial
  CNG: "Congo"
  CNG_ADJ: "Congolese"
+ VOC: "Vereenigde Oostindische Compagnie"
+ VOC_ADJ: "Oostindisch"
+ FIC: "French East India Company" #Compagnie Française des Indes orientales
+ FIC_ADJ: "East Indian"
  
  #RENAMES
  MAGNA_FRISIA: "Magna Frisia"

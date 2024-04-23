@@ -1,0 +1,41 @@
+#TC
+country_decisions = {
+	estate_trade_companies_expedionary_force = {
+		color = { 195 160 20 }
+		potential = {
+			has_enabled_estate_action = {
+				estate_action = TRADE_COMPANIES_CONQUISTADOR_EXPEDITION
+			}
+			has_estate = estate_burghers
+		}
+		allow = {
+			has_not_any_estate_disaster_active = yes
+			estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 50
+			}
+			estate_influence = {
+				estate = estate_burghers
+				influence = 40
+			}
+			estate_action_off_shared_cooldown = {
+				estate_action = GENERAL_FROM_ESTATES
+				days = 3650
+			}
+		}
+		effect = {
+			set_estate_action_cooldown = {
+				estate_action = GENERAL_FROM_ESTATES
+			}
+			estate_action = {
+				estate_action = TRADE_COMPANIES_CONQUISTADOR_EXPEDITION
+			}
+			increase_estate_action_counter = {
+				estate = estate_burghers
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

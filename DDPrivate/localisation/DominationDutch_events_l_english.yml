@@ -4,9 +4,10 @@
  #Events
  
  dutch_domination.20.t: "Dutch Domination"
- dutch_domination.20.d: "Welcome to the §GDutch Domination§! Mod \n\n This is still a new mod and as I see it, still in §RBeta§!, if you find any bugs you can post them in the mod page description. If you have any other feedback feel free to post it there as well. \n Welcome to the newest build. This build includes missions for every dutch minor and a ton of new colonial missions. They are bound to be a bit buggy at times, so feel free to report them."
- dutch_domination.20.a: "Use Modded Missions"
- dutch_domination.20.b: "Use Vanilla Missions"
+ dutch_domination.20.d: "Welcome to the §GDutch Domination§! Mod \n\nThis mod attempts to add tons of flavor to Low Countries, in a similar fashion as recent DLC did for other Majors. You can reach me on steam or on discord, if you have any feedback. For 1.37, this mod will be reworked to focus more on regional flavor and minor tags, which are not planned in the new DLC.\nIf you are having troubles with the §RMission Preview Branching System§! from Vanilla, which can be caused by using any Mod that changes the Mission UI. You need to select the second event option."
+ dutch_domination.20.a: "Use Dutch Domination Missions"
+ dutch_domination.20.c: "Use Dutch Domination Missions, but I am running other Mods."
+ dutch_domination.20.b: "Use Other Missions"
  
  dutch_domination.EVTNAME1: "The United Netherlands?"
  dutch_domination.EVTOPTA1: "Unity all the lowlands"
@@ -176,13 +177,29 @@
  dutch_domination.31.a: "Establish a Dominion in union under our Monarch [Root.GetRuler]"
  dutch_domination.31.b: "Create a [BEL.GetAdjective] Colony"
  
+ dutch_domination.40.t: "Burgundian Colonial Ambitions"
+ dutch_domination.40.desc: "With our nation being split between Germanic Speaking and French Speaking citizens, we have unlimited choices to expand our realm. Some of our people think we should exploit the Bretonic Peninsula. While others believe we should utilize the Northern Ports."
+ dutch_domination.40.a: "Follow our Gallic Brothers and invest in Brittany Docks."
+ dutch_domination.40.b: "The Flemish and Dutch Elites have much more realistic plans for expansion."
+ 
+ dutch_domination.41.t: "Succession Secured"
+ dutch_domination.41.desc: "With the Succession to the Throne of Burgundy now secured we can set our sights on the future and forge our path."
+ dutch_domination.41.a: "We must carve out a Kingdom in the image of the historical lands of Lothair."
+ dutch_domination.41.b: "Our nation must secure a stable and modern state."
+ 
+ dutch_domination.42.t: "French East India Company"
+ dutch_domination.42.d: "French East India Company was formed in 1664. It was a joint-stock company meant to compete with the English and Dutch trading companies. Concocted by Jean-Baptiste Colbert, King Louis XIV charted it."
+ dutch_domination.42.a: "Establish the French East India Company"
+ dutch_domination.42.b: "We can administrate the East Indies ourselves"
+ dutch_domination.42.c: "We will see how this company will fare..."
+ 
  dom_frisian.EVTNAME1: "Skieringers en Fetkeapers"
  dom_frisian.EVTDESC1: "Since the economic downturn of the 14th Century, the Frisian lands have politically fragmented, where rich landowners have attempted to establish themselves as Nobles. This ultimately led to the Great Frisian War only a few decades ago, in which East Frisia became independant from the rest of Friesland and is now ruled by a local chieftain. \nMeanwhile, the troubles haven't ended and the factions are still at eachothers throat. If we are to restore peace and stability we must act."
  dom_frisian.EVTOPTA1: "We must deal with this." 
  frisian_disaster_tt: "Starts the §YSkieringers en Fetkeapers§! disaster"
  
  dom_frisian.EVTNAME2: "End of Turmoil"
- dom_frisian.EVTDESC2: "With the actions taken, the conflict has mostly settled down. It's time our nation recovered from this period of time and make decisions for the future."
+ dom_frisian.EVTDESC2: "With the actions taken, the conflict has mostly settled down. It's time our nation recovered from this period of conflict and make decisions for the future."
  dom_frisian.EVTOPTA2: "By seeking a strong overlord, we can avoid factional tensions in the future." 
  dom_frisian.EVTOPTC2: "We must decide our own path from here on." 
  dom_frisian.EVTOPTB2: "We won't tolerate the foreign influence and must look to the city of Groningen for protection" 

@@ -30,6 +30,10 @@ capital = 4383 #Haag
 	}
 }
 
+1399.1.1 = {
+	set_estate_privilege = estate_burghers_hoekse_kabeljauwse_twisten
+}
+
 1404.1.1 = {
 	monarch = {
 		name = "Willem VI"
@@ -63,11 +67,11 @@ capital = 4383 #Haag
 	}
 }
 
-1444.1.1 = {
-	add_country_modifier = { #Hoekse en Kabeljauwse twisten
-		name = holland_civil_strife
-		duration = 18250 #1490 basically 50 years
-	}
-}
+#1444.1.1 = {
+#	add_country_modifier = { #Hoekse en Kabeljauwse twisten
+#		name = holland_civil_strife
+#		duration = 18250 #1490 basically 50 years
+#	}
+#}
 
 1580.1.1 = { set_legacy_government = administrative_republic } # Constitutionalism and the General Estates

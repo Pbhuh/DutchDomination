@@ -765,8 +765,8 @@ country_event = {
 			every_owned_province = {
 				limit = {
 					OR = {
-					region = moluccas_region
-					region = indonesia_region
+					trade_company_region = trade_company_indonesia
+					trade_company_region = trade_company_moluccas
 					}
 				}
 				add_core = VOC
@@ -776,6 +776,10 @@ country_event = {
 				}
 			}
 			release = VOC
+			if = {
+				limit = { has_country_flag = dom_ned_modded_missions }
+				VOC = { set_country_flag = dom_ned_modded_missions }
+			}
 			create_subject = {
 				subject_type = commercial_enterprise
 				who = VOC
@@ -801,14 +805,28 @@ country_event = {
 			}
 			country_event = { id = dutch_domination.901 days = 2 }
 		}
-		moluccas_region = {
+		trade_company_indonesia = {
 			limit = {
 				NOT = { is_core = VOC }
 				NOT = { is_permanent_claim = VOC }
 			}
 			add_permanent_claim = VOC
 		}
-		indonesia_region = {
+		lanka_area = {
+			limit = {
+				NOT = { is_core = VOC }
+				NOT = { is_permanent_claim = VOC }
+			}
+			add_permanent_claim = VOC
+		}
+		south_lanka_area = {
+			limit = {
+				NOT = { is_core = VOC }
+				NOT = { is_permanent_claim = VOC }
+			}
+			add_permanent_claim = VOC
+		}
+		trade_company_moluccas = {
 			limit = {
 				NOT = { is_core = VOC }
 				NOT = { is_permanent_claim = VOC }
@@ -824,14 +842,14 @@ country_event = {
 	#We do not need such enterprise on foreign ground
 	option = {
 		name = dutch_domination.9.b
-		moluccas_region = {
+		trade_company_indonesia = {
 			limit = {
 				NOT = { is_core = ROOT }
 				NOT = { is_permanent_claim = ROOT }
 			}
 			add_permanent_claim = ROOT
 		}
-		indonesia_region = {
+		trade_company_moluccas = {
 			limit = {
 				NOT = { is_core = ROOT }
 				NOT = { is_permanent_claim = ROOT }
@@ -854,8 +872,8 @@ country_event = {
 			every_owned_province = {
 				limit = {
 					OR = {
-					region = moluccas_region
-					region = indonesia_region
+					trade_company_region = trade_company_indonesia
+					trade_company_region = trade_company_moluccas
 					}
 				}
 				add_core = VOC
@@ -865,6 +883,10 @@ country_event = {
 				}
 			}
 			release = VOC
+			if = {
+				limit = { has_country_flag = dom_ned_modded_missions }
+				VOC = { set_country_flag = dom_ned_modded_missions }
+			}
 			create_subject = {
 				subject_type = commercial_enterprise
 				who = VOC
@@ -890,14 +912,14 @@ country_event = {
 			}
 			country_event = { id = dutch_domination.901 days = 2 }
 		}
-		moluccas_region = {
+		trade_company_indonesia = {
 			limit = {
 				NOT = { is_core = VOC }
 				NOT = { is_permanent_claim = VOC }
 			}
 			add_permanent_claim = VOC
 		}
-		indonesia_region = {
+		trade_company_moluccas = {
 			limit = {
 				NOT = { is_core = VOC }
 				NOT = { is_permanent_claim = VOC }
@@ -1475,6 +1497,15 @@ country_event = { #Liege Wars
 				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
+		not = {
+			has_country_flag = liege_war_happened
+		}
+	}
+	
+	immediate = {
+		hidden_effect = {
+			set_country_flag = liege_war_happened
+		}
 	}
 	
 	mean_time_to_happen = {
@@ -1511,11 +1542,36 @@ country_event = { #Liege Wars
 	}
 	option = {
 		name = "dutch_domination.17.b" #
+		trigger = {
+			LIE = {
+				exists = yes
+			}
+		}
 		ai_chance = { 
 			factor = 10
 		}
 		LIE = {
 			grant_independence = yes
+			#every_owned_province = {
+			#	add_core = ROOT
+			#}
+			declare_war_with_cb = {
+				who = ROOT
+				casus_belli = cb_liberation
+			}
+		}
+	}option = {
+		name = "dutch_domination.17.b" #
+		trigger = {
+			LIE = {
+				exists = no
+			}
+		}
+		ai_chance = { 
+			factor = 10
+		}
+		release = LIE
+		LIE = {
 			#every_owned_province = {
 			#	add_core = ROOT
 			#}
@@ -2154,7 +2210,21 @@ country_event = { #Clove Mission Event
 	option = {
 		name = "dutch_domination.24.b" #Leave it alone
 		ai_chance = { factor = 1 }
-		custom_tooltip = add_opinion_to_east_indies_nations
+		#every_country = {
+		#	limit = {
+		#		any_owned_province = {
+		#			province_distance = {
+		#				who = 647
+		#				distance = 25
+		#			}
+		#		}
+		#	}
+		#	add_opinion = {
+		#		who = ROOT
+		#		modifier = left_cloves_alone
+		#	}
+		#}
+		custom_tooltip = bugged_for_now
 	}
 }
 
@@ -2429,6 +2499,542 @@ country_event = { #Free State Congo / Belgian Congo
 	}
 }
 
+country_event = { #colonial missions selection
+	id = dutch_domination.40
+	title = "dutch_domination.40.t"
+	desc = "dutch_domination.40.desc"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		
+	}
+	
+	option = {
+		name = "dutch_domination.40.a" # french
+		ai_chance = { factor = 1 }
+		set_country_flag = mission_branch_colonial_french
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes
+	}
+	option = {
+		name = "dutch_domination.40.b" #dutch
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 10 #making the AI proactively defensive
+				NOT = {
+					is_great_power = yes
+				}
+				any_province = {
+					low_countries_region = {
+						OR = {
+							owned_by = FRA
+							owned_by = SPA
+							owned_by = CAS
+							owned_by = HAB
+						}
+					}
+				}
+			}
+		}
+		set_country_flag = mission_branch_colonial_dutch
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes
+	}
+}
+
+country_event = { #future burgundy path
+	id = dutch_domination.41
+	title = "dutch_domination.41.t"
+	desc = "dutch_domination.41.desc"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		
+	}
+	
+	option = {
+		name = "dutch_domination.41.a" #Lotharingia
+		ai_chance = { factor = 1 }
+		set_country_flag = mission_branch_lotharingian_path
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes
+		if = {
+			limit = {
+				is_emperor = no
+				is_part_of_hre = no
+				tag = BUR
+				is_subject = no
+				is_at_war = no
+				hre_size = 1
+				is_subject = no
+				has_female_heir = no
+				NOT = {
+					has_country_flag = burgundian_succession_start
+				}
+				OR = {
+					had_country_flag = {
+						flag = bur_crisis_has_happened
+						days = 1825
+					}
+					had_country_flag = {
+						flag = charles_died
+						days = 1825
+					}
+					AND = {
+						NOT = {
+							has_ruler = "Philippe III"
+						}
+						has_heir = yes
+					}
+				}
+			}
+			country_event = {
+				id = incidents_bur_join_empire.1
+			}
+		}
+		else_if = {
+			limit = {
+				is_part_of_hre = no
+				hre_size = 1
+			}
+			set_in_empire = yes	
+			every_owned_province = {
+				limit = {
+					continent = europe
+				}
+				set_in_empire = yes	
+			}
+		}
+	}
+	option = {
+		name = "dutch_domination.41.b" #burgundian path
+		set_country_flag = mission_branch_burgundian_path
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes		
+		palatinate_area = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		hesse_area = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		franconia_area = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+	}
+}
+
+
+# The French copy of East india company
+country_event = {
+	id = dutch_domination.42
+	title = dutch_domination.422.t
+	desc = dutch_domination.42.d
+	picture = MERCHANTS_ARGUING_eventPicture
+	is_triggered_only = yes
+	
+	#Establish this Company
+	option = {
+		name = dutch_domination.42.a
+		custom_tooltip = dutch_domination.42.a.tt
+		custom_tooltip = voc_province_warning_tt
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+					trade_company_region = trade_company_indonesia
+					trade_company_region = trade_company_moluccas
+					}
+				}
+				add_core = FIC
+				if = {
+					limit = { is_core = ROOT }
+					remove_core = ROOT
+				}
+			}
+			release = FIC
+			create_subject = {
+				subject_type = commercial_enterprise
+				who = FIC
+			}
+			FIC = {
+				change_government = republic
+				add_government_reform = trade_company_government
+				change_religion = ROOT
+				change_primary_culture = ROOT
+				define_ruler = {
+					name = "François de la Faye"
+					adm = 2
+					dip = 3
+					mil = 2
+					#regent = yes
+				}
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+				add_treasury = 200
+				set_prestige_to_zero = yes
+				add_republican_tradition = 100
+			}
+		}
+		coromandel_region = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		malabar_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		kanara_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		mysore_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		rayalaseema_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		raichur_doab_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		konkan_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		orissa_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		west_bengal_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		east_bengal_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		tapti_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		ahmedabad_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		saurashtra_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		custom_tooltip = charter_voc_tt
+		ai_chance = {
+			factor = 1
+		}
+	}
+	
+	#We do not need such enterprise on foreign ground
+	option = {
+		name = dutch_domination.42.b
+		
+		coromandel_region = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		malabar_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		kanara_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		mysore_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		rayalaseema_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		raichur_doab_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		konkan_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		orissa_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		west_bengal_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		east_bengal_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		tapti_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		ahmedabad_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		saurashtra_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	#Play as the East India Company
+	option = {
+		name = dutch_domination.42.c
+		trigger = {
+			ai = no
+		}
+		custom_tooltip = dutch_domination.9.a.tt
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+					trade_company_region = trade_company_indonesia
+					trade_company_region = trade_company_moluccas
+					}
+				}
+				add_core = FIC
+				if = {
+					limit = { is_core = ROOT }
+					remove_core = ROOT
+				}
+			}
+			release = FIC
+			create_subject = {
+				subject_type = commercial_enterprise
+				who = FIC
+			}
+			FIC = {
+				change_government = republic
+				add_government_reform = trade_company_government
+				change_religion = ROOT
+				change_primary_culture = ROOT
+				define_ruler = {
+					name = "François de la Faye"
+					adm = 2
+					dip = 3
+					mil = 2
+					#regent = yes
+				}
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+				add_treasury = 200
+				set_prestige_to_zero = yes
+				add_republican_tradition = 100
+			}
+		}
+		coromandel_region = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		malabar_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		kanara_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		mysore_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		rayalaseema_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		raichur_doab_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		konkan_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		orissa_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		west_bengal_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		east_bengal_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		tapti_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		ahmedabad_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		saurashtra_area = {
+			limit = {
+				NOT = { is_core = FIC }
+				NOT = { is_permanent_claim = FIC }
+			}
+			add_permanent_claim = FIC
+		}
+		custom_tooltip = charter_voc_tt
+		switch_tag = FIC
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
 #province_event = { #
 #	id = dutch_domination.26
 #	title = "dutch_domination.25.t"
@@ -2532,10 +3138,13 @@ country_event = { #Auto cede provinces to VOC
 		}
 		any_owned_province = {
 			OR = {
-				trade_company_region = trade_company_east_india
+				area = lanka_area
+				area = south_lanka_area
+				trade_company_region = trade_company_indonesia
 				trade_company_region = trade_company_moluccas
 				is_permanent_claim = VOC
 			}
+			#
 			is_city = yes
 		}
 	}
@@ -2548,7 +3157,7 @@ country_event = { #Auto cede provinces to VOC
 		every_owned_province = {
 			limit = {
 				OR = {
-					trade_company_region = trade_company_east_india
+					trade_company_region = trade_company_indonesia
 					trade_company_region = trade_company_moluccas
 				}
 				is_city = yes
@@ -2606,6 +3215,23 @@ country_event = {
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes
 	}
+	option = { #accept
+		ai_chance = { 
+			factor = 100
+		}
+		trigger = {
+			all_low_countries_tags = yes
+			NOT = {				
+				tag = BUR
+			}
+		}
+		name = "dutch_domination.20.c" #
+		set_country_flag = dom_ned_modded_missions
+		set_country_flag = mission_branch_not_enabled
+		set_country_flag = update_minors_flavor_321010
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes
+	}
 	option = { #reject
 		ai_chance = { 
 			factor = 0
@@ -2630,6 +3256,20 @@ country_event = {
 		}
 		name = "dutch_domination.20.a" #
 		set_country_flag = dom_ned_modded_missions
+		set_country_flag = update_minors_flavor_321010
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes
+	}
+	option = { #burgundy accept
+		ai_chance = { 
+			factor = 0
+		}
+		trigger = {
+			tag = BUR
+		}
+		name = "dutch_domination.20.c" #
+		set_country_flag = dom_ned_modded_missions
+		set_country_flag = mission_branch_not_enabled
 		set_country_flag = update_minors_flavor_321010
 		custom_tooltip = pol_impact_future_missions_tt
 		swap_non_generic_missions = yes
@@ -2778,6 +3418,41 @@ country_event = {
 	}
 }
 
+#country_event = { #typical AI cheating and bypassing rules...
+#	id = dutch_domination.97
+#	title = "dutch_domination.97.t"
+#	desc = "dutch_domination.97.d"
+#	picture = COURT_eventPicture
+#	
+#	#is_triggered_only = yes
+#	#hidden =  yes
+#	major = yes
+#	
+#	major_trigger = {
+#		tag = BUR
+#	}
+#	
+#	trigger = {
+#		is_supporting_independence_of = LUX
+#		NOT = {
+#			is_year = 1448
+#		}
+#	}
+#	
+#	mean_time_to_happen = {
+#		days = 1
+#	}
+#	
+#	immediate = {
+#		add_truce_with = LUX
+#	}
+#	
+#	option = {
+#		name = "dutch_domination.97.a"
+#		ai_chance = { factor = 1 }
+#	}
+#}
+
 country_event = {
 	id = dutch_domination.98
 	title = "dutch_domination.99.t"
@@ -2834,5 +3509,93 @@ country_event = {
 				id = dutch_domination.14
 			}
 		}
+	}
+}
+
+country_event = {
+	id = dutch_domination.998
+	title = "dutch_domination.998.t"
+	desc = "dutch_domination.998.desc"
+	picture = COURT_eventPicture
+	
+	hidden = yes
+	is_triggered_only = yes
+	#major = yes
+
+	trigger = {
+	}
+	
+	immediate = {		
+		set_estate_privilege = estate_nobles_minor_nobility
+	}
+	
+	option = {
+		name = "dutch_domination.99.a"
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = dutch_domination.999
+	title = "dutch_domination.999.t"
+	desc = "dutch_domination.999.desc"
+	picture = COURT_eventPicture
+	
+	hidden = yes
+	#major = yes
+
+	trigger = {
+		is_month = 11
+		NOT = { has_country_flag = checked_trade_income_start }
+		all_low_countries_tags = yes
+	}
+	
+	mean_time_to_happen = {
+		days = 1
+	}
+	
+	immediate = {
+		country_event = {
+			id = dutch_domination.9999
+			days = 30
+		}
+		set_trade_income = yes
+		set_country_flag = checked_trade_income_start
+	}
+	
+	option = {
+		name = "dutch_domination.99.a"
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = dutch_domination.9999
+	title = "dutch_domination.999.t"
+	desc = "dutch_domination.999.desc"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+	hidden = yes
+
+	trigger = {
+		all_low_countries_tags = yes
+	}
+	
+	mean_time_to_happen = {
+		days = 0
+	}
+	
+	immediate = {
+		country_event = {
+			id = dutch_domination.9999
+			days = 30
+		}
+		set_trade_income = yes
+	}
+	
+	option = {
+		name = "dutch_domination.99.a"
+		ai_chance = { factor = 1 }
 	}
 }

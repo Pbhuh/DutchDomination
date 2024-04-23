@@ -31,6 +31,10 @@ estate_peasants =
 		OR = {
 			has_reform = peasants_republic
 			has_reform = peasants_chiefdom
+			AND = {
+				has_reform = dutch_republic
+				has_country_flag = frisian_peasants_formed_netherlands
+			}
 		}
 	}
 
@@ -263,6 +267,11 @@ estate_peasants =
 		estate_peasants_monopoly_of_livestock
 		estate_peasants_diet_right
 		estate_peasants_force_conscription
+		estate_peasants_minor_nobility
+		#commie shit
+		estate_peasants_collective_landownership
+		estate_peasants_grain_dole
+		estate_peasants_cashless_society
 		#unique
 		estate_peasants_frisian_freedom
 		#older privileges
