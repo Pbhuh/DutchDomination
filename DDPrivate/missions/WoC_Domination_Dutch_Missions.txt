@@ -18,35 +18,48 @@ woc_dom_ned_reconquest_group = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_assert_dutch_sovereignty = { #become dominant power in Netherlands, probably replace this with something better
-		icon = assert_our_sovereignty
+	dom_ned_assert_dutch_sovereignty = { #NED_raise_the_militia
+		icon = assert_our_sovereignty #mission_landsknecht_soldier
 		required_missions = { }
 		position = 1
 		completed_by = 1568.5.23 # Battle of Heiligerlee, first Dutch victory of the Eighty Years' War, could probably find a better date, but it's fine
 		
 		trigger = {
 			#not_in_mission_preview_mode = { key = TEU }
-			is_subject = no
-			custom_trigger_tooltip = {
-				tooltip = emp_ned_assert_dutch_sovereignty_tt
-				num_of_owned_provinces_with = {
-					value = 3
-					is_core = ROOT
-				}
+			#is_subject = no
+			#custom_trigger_tooltip = {
+			#	tooltip = emp_ned_assert_dutch_sovereignty_tt
+			#	num_of_owned_provinces_with = {
+			#		value = 3
+			#		is_core = ROOT
+			#	}
+			#}
+			#army_size_percentage = 1.0			
+			OR = {
+				army_size_percentage = 1
+				army_size = 10
 			}
-			army_size_percentage = 1.0
 		}
 		effect = {
-			add_mil_power = 100
-			add_legitimacy = 25
-			add_devotion = 25
-			#add_republican_tradition = 25
+			complex_dynamic_effect = {
+				first_custom_tooltip = NED_IF_SUBJECT
+				first_limit = "
+					is_subject = yes
+				"
+				first_effect = "
+					set_country_flag = ned_no_stab_loss_on_independence_flag
+					custom_tooltip = NED_WE_WONT_LOSE_STABILITY_UPON_DECLARING_WAR_ON_OVERLORD
+				"
+				second_custom_tooltip = NED_IF_FREE
+				second_limit = "
+					is_subject = no
+				"
+				second_effect = "
+					create_general_with_pips = { tradition = 40 add_shock = 1 }
+				"
+			}
 			custom_tooltip = every_neighbour_province_claimed
-			#hidden_effect = {
-			#every_owned_province = {
-				every_neighbor_province = { limit = { NOT = { owned_by = ROOT } region = low_countries_region } add_claim = ROOT }
-			#}
-			#}
+			every_neighbor_province = { limit = { NOT = { owned_by = ROOT } region = low_countries_region } add_claim = ROOT }
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -73,7 +86,6 @@ woc_dom_ned_reconquest_group = {
 		}
 		
 		effect = {
-			add_legitimacy = 10
 			add_treasury = 100
 			if = {
 				limit = {
@@ -887,11 +899,157 @@ woc_dom_ned_economy_1_group = {
 			tag = NED
 			netherlands_tags = yes
 		}
-		NOT_was_flemish_tag = yes
+		#NOT_was_flemish_tag = yes
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
+	
+	dom_ned_dutch_polder = {
+		icon = mission_colonial
+		position = 6
+		provinces_to_highlight = {  
+			region = low_countries_region
+			has_port = yes
+			country_or_non_sovereign_subject_holds = ROOT
+			OR = {
+				NOT = { num_of_times_improved_by_owner = 1 }
+				NOT = { num_of_buildings_in_province = 1 }
+			}
+		} 
+	
+		trigger = {  
+			#any_owned_province = {
+			#	has_terrain = marsh
+			#	region = low_countries_region
+			#	num_of_times_improved = 5
+			#}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = low_countries_region
+				has_port = yes
+				num_of_times_improved_by_owner = 1
+				num_of_buildings_in_province = 1
+				value = 6
+			}
+		} 
+
+		effect = {  
+			distribute_development = {
+				type = production
+				amount = 5
+				limit = "
+					region = low_countries_region
+					has_port = yes
+					num_of_times_improved_by_owner = 1
+					num_of_buildings_in_province = 1
+				"
+			}
+			custom_tooltip = NED_GRANT_FOLLOWING_TO_ALL_PROVINCES_THAT_MEET_REQUIREMENT	
+			unlock_estate_privilege = {
+				estate_privilege = estate_burghers_dutch_polders
+			}
+			#remove later
+			tooltip = {
+				add_province_modifier = {
+					name = ned_reclamation_of_coast
+					duration = 7300
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						region = low_countries_region
+						has_port = yes
+						num_of_times_improved_by_owner = 1
+						num_of_buildings_in_province = 1
+					}
+					add_province_modifier = {
+						name = ned_reclamation_of_coast
+						duration = 7300
+					}
+				}
+			}
+		} 
+	}
+
+	NED_low_countries_urbanization = {
+		icon = mission_hanseatic_city
+		position = 7
+		required_missions = {
+			NED_dutch_polders
+			NED_dutch_canal_works
+		}
+		provinces_to_highlight = {  
+			region = low_countries_region
+			country_or_non_sovereign_subject_holds = ROOT
+			OR = {
+				NOT = { development = 25 }
+				NOT = { num_of_buildings_in_province = 4 }
+			}
+		} 
+	
+		trigger = {  
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = low_countries_region
+				development = 25
+				num_of_buildings_in_province = 4
+				value = 10
+			}
+			monthly_income = 200
+		} 
+	
+		effect = {  
+			if = {
+				limit = {
+					NOT = { primary_culture = flemish }
+				}
+				custom_tooltip = NED_DUTCH_URBANIZATION_TOOLTIP
+				tooltip = {
+					add_province_modifier = {
+						name = ned_dutch_urbanization
+						duration = -1
+					}
+				}
+				set_country_flag = ned_unlock_dutch_urbanization_flag
+				hidden_effect = {
+					every_owned_province = {
+						limit = {
+							region = low_countries_region
+							development = 25
+							num_of_buildings_in_province = 4
+						}
+						add_province_modifier = {
+							name = ned_dutch_urbanization
+							duration = -1
+						}
+					}
+				}
+			}
+			else = {
+				custom_tooltip = NED_DUTCH_URBANIZATION_TOOLTIP
+				tooltip = {
+					add_province_modifier = {
+						name = ned_flemish_urbanization
+						duration = -1
+					}
+				}
+				set_country_flag = ned_unlock_flemish_urbanization_flag
+				hidden_effect = {
+					every_owned_province = {
+						limit = {
+							region = low_countries_region
+							development = 25
+							num_of_buildings_in_province = 4
+						}
+						add_province_modifier = {
+							name = ned_flemish_urbanization
+							duration = -1
+						}
+					}
+				}
+			}
+		} 
+	}
 }
 
 woc_dom_ned_economy_2_group = {
@@ -913,57 +1071,84 @@ woc_dom_ned_economy_2_group = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_dutch_polder = {
-		icon = mission_advance_to_the_dnieper
-		required_missions = { dom_ned_economy_start_mission }
+	NED_dutch_canal_works = {
+		icon = ned_dykes
 		position = 6
-		#completed_by
+		required_missions = { NED_cloth_trading }
 		
 		provinces_to_highlight = {
-			OR = {
-				province_id = 97
-				is_capital_of = ROOT
-			}
-		}
-		
-		trigger = {
-			if = { 
+			if = {
 				limit = { has_dlc = "Leviathan" }
 				OR = {
-					97 = { 
-						owned_by = ROOT 
-						has_great_project = {
-							type = dutch_polders
-							tier = 2
+					AND = {
+						province_id = 97
+						NOT = {
+							has_great_project = {
+								type = dutch_polders
+								tier = 3
+							}
 						}
 					}
-					#custom_trigger_tooltip = {
-					any_owned_province = {
-						has_terrain = marsh
+					AND = {
 						region = low_countries_region
-						num_of_times_improved = 5
+						OR = {
+							NOT = { country_or_non_sovereign_subject_holds = root }
+							NOT = { num_of_times_improved = 3 }
+						}
 					}
-					#capital = {
-					#	num_of_times_improved = 5
-					#}
 				}
 			}
 			else = {
-				#capital = {
-				#	num_of_times_improved = 5
-				#}
-				any_owned_province = {
-					has_terrain = marsh
-					region = low_countries_region
-					num_of_times_improved = 5
+				region = low_countries_region
+				OR = {
+					NOT = { country_or_non_sovereign_subject_holds = root }
+					NOT = { num_of_times_improved = 3 }
 				}
 			}
 		}
-		effect = {
-			unlock_estate_privilege = {
-				estate_privilege = estate_burghers_dutch_polders
+	
+		trigger = {  
+			if = {
+				limit = {
+					has_dlc = "Leviathan"
+				}
+				97 = {
+					has_great_project = {
+						type = dutch_polders
+						tier = 3
+					}
+				}
 			}
-		}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				num_of_times_improved = 3
+				value = 6
+			}
+			#Replace with Expand Infrastructure ? or Coastal Defense Building - coastal defense now gives dev cost reduction and less chance of floods? Add Flood Events?
+		} 
+	
+		effect = {
+			add_dip_power = 100
+			
+			custom_tooltip = SEPERATOR_TOOLTIP
+			
+			add_prestige_or_monarch_power = { amount = 10 }
+			
+			custom_tooltip = SEPERATOR_TOOLTIP
+			
+			if = {
+				limit = {
+					has_dlc = "Leviathan"
+				}
+				set_country_flag = ned_buff_dutch_polders_great_project_flag
+				custom_tooltip = NED_MODIFY_DUTCH_POLDERS_MONUMENT
+			}
+			else = {
+				add_country_modifier = {
+					name = ned_dutch_polders_modifier
+					duration = -1
+				}
+			}
+		} 
 	}
 }
 
@@ -1526,6 +1711,65 @@ woc_dom_ned_naval_1_branch = {
 	}
 	has_country_shield = yes
 	
+	NED_fluyts = {
+		icon = indonesian_trade
+		position = 8
+		required_missions = { NED_rise_of_dutch_navy } 
+
+		trigger = {  
+			num_of_light_ship = 50
+			dip_tech = 7
+			if = {
+				limit = {
+					has_dlc = "Rights of Man"
+				}
+				num_of_admirals_with_traits = 1
+			}
+			else = {
+				num_of_admirals = 3
+			}
+		} 
+
+		effect = {  
+			set_country_flag = ned_unlocks_fluyts_privileges_flag
+			custom_tooltip = NED_UNLOCK_MAXIMIZE_CARGO_SPACE_PRIVILEGE
+			custom_tooltip = " "
+			custom_tooltip = NED_UNLOCK_DIVERSIFY_FLUYTS_PRIVILEGE
+		} 
+	}
+
+	NED_sea_beggars = {
+		icon = mission_sponsor_piracy
+		position = 9
+
+		trigger = {  
+			if = {
+				limit = {
+					OR = {
+						has_dlc = "Wealth of Nations"
+						has_dlc = "El Dorado"
+						has_dlc = "Mare Nostrum"
+						has_dlc = "Golden Century"
+						has_dlc = "Lions of the North"
+					}
+				}
+				num_ships_privateering = 40
+			}
+			else = {
+				capital_scope = {
+					trade_node_value = 40
+				}
+			}
+			navy_size = 100
+		} 
+
+		effect = {  
+			add_country_modifier = {
+				name = ned_letter_of_marques
+				duration = -1
+			}
+		} 
+	}
 	
 	dom_ned_fluyt = { #
 		icon = mission_entrepot_of_india
@@ -1940,7 +2184,7 @@ woc_dom_ned_exceptionalism_3_group = {
 	
 	dom_ned_dutch_university = { #leiden university
 		icon = leiden_university
-		required_missions = { dom_ned_economy_start_mission }
+		required_missions = { }
 		position = 12
 		completed_by = 1575.1.1
 		#provinces_to_highlight = {
@@ -2059,8 +2303,8 @@ woc_dom_ned_exceptionalism_3_group = {
 	
 	dom_dutch_mission_unknown6 = {
 		icon = mission_unknown_mission  
-		required_missions = { dom_dutch_mission_unknown5 } 
-		position = 14
+		required_missions = { } 
+		position = 13
 		trigger = {
 			custom_trigger_tooltip = {
 				tooltip = selectable_mission_trigger_tt

@@ -180,8 +180,8 @@
  #Republic Missions
  dom_ned_control_of_the_state_title: "Control of the State"
  dom_ned_control_of_the_state_desc: "It is time we expanded our reach over the state, we must stop our political rivals and improve our efficiency." #add admin bonuses, gov cap?
- dom_ned_dutch_polder_title: "Create Dutch Polders"
- dom_ned_dutch_polder_desc: "If we are to finish the Polders in Holland it will improve our knowledge of land reclamation. With plenty of lakes in our nation, we can drain them with sophisticated windmills, the land that is left can then be turned into new farmland. These so called Polders will greatly improve our production."
+ dom_ned_dutch_polder_title: "Land Reclamation"
+ dom_ned_dutch_polder_desc: "Despite the sea providing for us through trade and coin, it has become apparent that to ensure more living space for our people, we must reclaim it from the sea."
  unlock_privilege_estate_burghers_dutch_polders_tt: "Grants access to the Estate Privilege: §YDutch Polders§! for the §Y[Root.GetBurghersOrFallbackName]§! Estate."
  #"Grants access to the Estate Privilege: §YGather Upstalbeam§! for the §YPeasants§! Estate."
  ned_polder_bonus_tt: "\nThe §YMagnificent§! level of the §YDutch Polders§! will gain a complimentary modifier"

@@ -2,11 +2,11 @@ dom_ned_united_republic_slot_3a_branch = {
 	slot = 3
 	generic = no
 	ai = yes
-	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
-	}
+	#potential_on_load = {
+	#	NOT = { has_dlc = "Winds of Change" }
+	#}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		#NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			dutch_minor_tags = yes
 			tag = NED
@@ -41,11 +41,11 @@ dom_ned_united_republic_slot_1_branch = {
 	slot = 1
 	generic = no
 	ai = yes
-	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
-	}
+	#potential_on_load = {
+	#	NOT = { has_dlc = "Winds of Change" }
+	#}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		#NOT = { has_dlc = "Winds of Change" }
 		tag = NED
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -231,11 +231,11 @@ dom_ned_united_republic_slot_2_branch = {
 	slot = 2
 	generic = no
 	ai = yes
-	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
-	}
+	#potential_on_load = {
+	#	NOT = { has_dlc = "Winds of Change" }
+	#}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		#NOT = { has_dlc = "Winds of Change" }
 		tag = NED
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -322,11 +322,11 @@ dom_ned_statists_branch_slot_3_branch = {
 	slot = 2
 	generic = no
 	ai = yes
-	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
-	}
+	#potential_on_load = {
+	#	NOT = { has_dlc = "Winds of Change" }
+	#}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		#NOT = { has_dlc = "Winds of Change" }
 		tag = NED
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -411,11 +411,11 @@ dom_ned_statists-orangist_branch_slot_2_branch = {
 	slot = 1
 	generic = no
 	ai = yes
-	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
-	}
+	#potential_on_load = {
+	#	NOT = { has_dlc = "Winds of Change" }
+	#}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		#NOT = { has_dlc = "Winds of Change" }
 		tag = NED
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -461,11 +461,11 @@ dom_ned_statists-orangist_branch_slot_3_branch = {
 	slot = 2
 	generic = no
 	ai = yes
-	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
-	}
+	#potential_on_load = {
+	#	NOT = { has_dlc = "Winds of Change" }
+	#}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		#NOT = { has_dlc = "Winds of Change" }
 		tag = NED
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -511,11 +511,11 @@ dom_ned_statists_branch_slot_2_branch = {
 	slot = 1
 	generic = no
 	ai = yes
-	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
-	}
+	#potential_on_load = {
+	#	NOT = { has_dlc = "Winds of Change" }
+	#}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		#NOT = { has_dlc = "Winds of Change" }
 		tag = NED
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -591,11 +591,11 @@ dom_ned_orangist_branch_slot_2_branch = {
 	slot = 1
 	generic = no
 	ai = yes
-	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
-	}
+	#potential_on_load = {
+	#	NOT = { has_dlc = "Winds of Change" }
+	#}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		#NOT = { has_dlc = "Winds of Change" }
 		tag = NED
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -681,11 +681,11 @@ dom_ned_united_republic_slot_3_branch = {
 	slot = 3
 	generic = no
 	ai = yes
-	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
-	}
+	#potential_on_load = {
+	#	NOT = { has_dlc = "Winds of Change" }
+	#}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		#NOT = { has_dlc = "Winds of Change" }
 		tag = NED
 		#is_part_of_hre = no
 		has_country_flag = dom_ned_modded_missions
@@ -1062,11 +1062,11 @@ dom_ned_united_republic_slot_4_branch = {
 	slot = 4
 	generic = no
 	ai = yes
-	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
-	}
+	#potential_on_load = {
+	#	NOT = { has_dlc = "Winds of Change" }
+	#}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		#NOT = { has_dlc = "Winds of Change" }
 		tag = NED
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1355,11 +1355,11 @@ dom_ned_republic_5_group = {
 	slot = 5
 	generic = no
 	ai = yes
-	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
-	}
+	#potential_on_load = {
+	#	NOT = { has_dlc = "Winds of Change" }
+	#}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		#NOT = { has_dlc = "Winds of Change" }
 		tag = NED
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = dom_ned_modded_missions
@@ -1785,11 +1785,11 @@ dom_ned_orangist_branch_slot_3_branch = {
 	slot = 2
 	generic = no
 	ai = yes
-	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
-	}
+	#potential_on_load = {
+	#	NOT = { has_dlc = "Winds of Change" }
+	#}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		#NOT = { has_dlc = "Winds of Change" }
 		tag = NED
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1875,11 +1875,11 @@ dom_ned_republic_5b_group = {
 	slot = 5
 	generic = no
 	ai = yes
-	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
-	}
+	#potential_on_load = {
+	#	NOT = { has_dlc = "Winds of Change" }
+	#}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		#NOT = { has_dlc = "Winds of Change" }
 		tag = NED
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = dom_ned_modded_missions
@@ -1996,11 +1996,11 @@ dom_ned_flanders_republic_group = {
 	slot = 5
 	generic = no
 	ai = yes
-	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
-	}
+	#potential_on_load = {
+	#	NOT = { has_dlc = "Winds of Change" }
+	#}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		#NOT = { has_dlc = "Winds of Change" }
 		tag = NED
 		NOT = { map_setup = map_setup_random }
 		has_country_flag = dom_ned_modded_missions
