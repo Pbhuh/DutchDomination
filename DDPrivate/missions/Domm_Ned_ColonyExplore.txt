@@ -2,7 +2,11 @@ dom_ned_exploration_start_1_group = {
 	slot = 1
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			dutch_minor_tags = yes
 			tag = NED
@@ -551,10 +555,11 @@ dom_ned_exploration_start_1_branch_group = {
 	slot = 1
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
-		#NOT = {
-		#	has_dlc = "Winds of Change"
-		#}
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			dutch_minor_tags = yes
 			tag = NED
@@ -608,10 +613,11 @@ dom_ned_exploration_start_1_usa_group = {
 	slot = 1
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
-		#NOT = {
-		#	has_dlc = "Winds of Change"
-		#}
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			dutch_minor_tags = yes
 			tag = NED
@@ -700,10 +706,11 @@ dom_ned_exploration_start_1_surinam_group = {
 	slot = 1
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
-		#NOT = {
-		#	has_dlc = "Winds of Change"
-		#}
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			dutch_minor_tags = yes
 			tag = NED
@@ -834,10 +841,11 @@ dom_ned_exploration_start_1_usa_surinam_group = {
 	slot = 1
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
-		#NOT = {
-		#	has_dlc = "Winds of Change"
-		#}
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			dutch_minor_tags = yes
 			tag = NED
@@ -940,10 +948,11 @@ dom_ned_exploration_start_2_group = {
 	slot = 2
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
-		#NOT = {
-		#	has_dlc = "Winds of Change"
-		#}
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			dutch_minor_tags = yes
 			tag = NED
@@ -1564,10 +1573,11 @@ dom_ned_exploration_start_3_group = {
 	slot = 3
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
-		#NOT = {
-		#	has_dlc = "Winds of Change"
-		#}
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			dutch_minor_tags = yes
 			tag = NED
@@ -2051,10 +2061,11 @@ dom_ned_exploration_start_4_group = {
 	slot = 4
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
-		#NOT = {
-		#	has_dlc = "Winds of Change"
-		#}
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			dutch_minor_tags = yes
 			tag = NED
@@ -2297,10 +2308,11 @@ dom_ned_exploration_start_5_group = {
 	slot = 5
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
-		#NOT = {
-		#	has_dlc = "Winds of Change"
-		#}
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			dutch_minor_tags = yes
 			tag = NED

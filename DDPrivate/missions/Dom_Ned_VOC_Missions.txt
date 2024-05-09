@@ -2,7 +2,11 @@ dom_ned_voc_1_group = {
 	slot = 1
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		tag = VOC
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -327,7 +331,11 @@ dom_ned_voc_2_group = {
 	slot = 2
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		tag = VOC
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -512,7 +520,11 @@ dom_ned_voc_3_group = {
 	slot = 3
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		tag = VOC
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -635,7 +647,11 @@ dom_ned_voc_4_group = {
 	slot = 4
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		tag = VOC
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -824,7 +840,11 @@ dom_ned_voc_5_group = {
 	slot = 5
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		tag = VOC
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
