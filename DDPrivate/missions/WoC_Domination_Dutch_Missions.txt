@@ -41,6 +41,9 @@ woc_dom_ned_reconquest_group = {
 			}
 		}
 		effect = {
+			custom_tooltip = every_neighbour_province_claimed
+			every_neighbor_province = { limit = { NOT = { owned_by = ROOT } region = low_countries_region } add_claim = ROOT }
+			custom_tooltip = SEPERATOR_TOOLTIP
 			complex_dynamic_effect = {
 				first_custom_tooltip = NED_IF_SUBJECT
 				first_limit = "
@@ -58,8 +61,6 @@ woc_dom_ned_reconquest_group = {
 					create_general_with_pips = { tradition = 40 add_shock = 1 }
 				"
 			}
-			custom_tooltip = every_neighbour_province_claimed
-			every_neighbor_province = { limit = { NOT = { owned_by = ROOT } region = low_countries_region } add_claim = ROOT }
 		}
 		ai_weight = {
 			factor = 500	#Historical mission
@@ -905,7 +906,7 @@ woc_dom_ned_economy_1_group = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_dutch_polder = {
+	dom_ned_land_reclamation = {
 		icon = mission_colonial
 		position = 6
 		provinces_to_highlight = {  
@@ -976,8 +977,8 @@ woc_dom_ned_economy_1_group = {
 		icon = mission_hanseatic_city
 		position = 7
 		required_missions = {
-			NED_dutch_polders
-			NED_dutch_canal_works
+			dom_ned_land_reclamation
+			dom_ned_dyke_works
 		}
 		provinces_to_highlight = {  
 			region = low_countries_region
@@ -1071,10 +1072,10 @@ woc_dom_ned_economy_2_group = {
 	}
 	has_country_shield = yes
 	
-	NED_dutch_canal_works = {
+	dom_ned_dyke_works = {
 		icon = ned_dykes
 		position = 6
-		required_missions = { NED_cloth_trading }
+		required_missions = { dom_ned_local_production }
 		
 		provinces_to_highlight = {
 			if = {
@@ -1170,92 +1171,106 @@ woc_dom_ned_economy_3_group = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_economy_start_mission = {
-		icon = mission_entrepot_of_india
+	dom_ned_local_production = {
+		icon = ned_cloth_trading
 		required_missions = { }
 		position = 5
 		completed_by = 1500.1.1 #DEFAULT DATE
 
 		provinces_to_highlight = {
-			if = { 
-				limit = {
-					ROOT = {
-						flemish_tags = yes
-					}
-				}
+			OR = {
 				trade_goods = cloth
-				has_discovered = ROOT
-			}
-			if = {
-				limit = {
-					ROOT = {
-						OR = {
-							netherlands_tags = yes
-							tag = NED
-						}
-						NOT = {
-							was_tag = FLA was_tag = BRB was_tag = LOO was_tag = ANW
-						}
-					}
-				}
 				trade_goods = livestock
-				has_discovered = ROOT
 			}
+			has_discovered = ROOT
 		}
 
 		trigger = {
-			if = { 
-				limit = {
-					flemish_tags = yes
+			OR = {
+				trade_goods_produced_amount = {
+					trade_goods = cloth
+					amount = 25
 				}
-				cloth = 2 marketplace = 2
-			}
-			if = {
-				limit = {
-					OR = {
-						netherlands_tags = yes
-						tag = NED
-					}
-					NOT = {
-						was_tag = FLA was_tag = BRB was_tag = LOO was_tag = ANW
-					}
+				trade_goods_produced_amount = {
+					trade_goods = livestock
+					amount = 25
 				}
-				livestock = 1 marketplace = 2
 			}
 		}
 
-		effect = { 
-			if = { 
-				limit = {
-					flemish_tags = yes
-				}
-				add_mercantilism = 2
-				1269 = {
-					add_trade_modifier = {
-						who = ROOT
-						duration = 9125
-						power = 25
-						key = STRONG_MERCHANTS
+		effect = {
+			custom_tooltip = local_production_cloth_tt
+			if = {
+				limit = {					
+					trade_goods_produced_amount = {
+						trade_goods = cloth
+						amount = 25
 					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			custom_tooltip = NED_ALL_FLEMISH_PROVINCES_GAIN_FOLLOWING
+			tooltip = {
+				add_province_modifier = {
+					name = ned_flemish_cloth_trading
+					duration = 5475
 				}
 			}
+			custom_tooltip = alternatively_tt
 			if = {
-				limit = {
-					OR = {
-						netherlands_tags = yes
-						tag = NED
-					}
-					NOT = {
-						was_tag = FLA was_tag = BRB was_tag = LOO was_tag = ANW
+				limit = {					
+					trade_goods_produced_amount = {
+						trade_goods = livestock
+						amount = 25
 					}
 				}
-				add_mercantilism = 2
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
 				45 = {
 					add_trade_modifier = {
 						who = ROOT
 						duration = 9125
 						power = 25
 						key = STRONG_MERCHANTS
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {					
+						trade_goods_produced_amount = {
+							trade_goods = cloth
+							amount = 25
+						}
+					}
+					every_owned_province = {
+						limit = {
+							region = low_countries_region
+							trade_goods = cloth
+						}
+						add_province_modifier = {
+							name = ned_flemish_cloth_trading
+							duration = 5475
+						}
+					}
+				}
+				else_if = {
+					limit = {					
+						trade_goods_produced_amount = {
+							trade_goods = livestock
+							amount = 25
+						}
+					}
+					45 = {
+						add_trade_modifier = {
+							who = ROOT
+							duration = 9125
+							power = 25
+							key = STRONG_MERCHANTS
+						}
 					}
 				}
 			}
@@ -1283,7 +1298,7 @@ woc_dom_ned_economy_4_group = {
 	
 	dom_ned_hanseatic_relations = { #Replace with Vanilla mission probably
 		icon = mission_rb_hanseatic_east
-		required_missions = { dom_ned_economy_start_mission }
+		required_missions = { dom_ned_local_production }
 		position = 6
 		completed_by = 1500.1.1 #Decline of some Dutch Hanseatic Cities and Rise of Hollander Trade
 		
@@ -1562,23 +1577,46 @@ woc_dom_ned_economy_4_group = {
 		required_missions = { dom_ned_hanseatic_relations }
 		position = 7
 		completed_by = 1550.1.1
-		
-		provinces_to_highlight = {
+		provinces_to_highlight = {  
 			province_id = 45
-		}
-		trigger = {
+			NOT = {
+				trade_share = {
+					country = ROOT
+					share = 15
+				}
+			}
+		} 
+
+		trigger = {  
+			num_of_light_ship = 30
 			45 = {
 				trade_share = {
 					country = ROOT
 					share = 15
 				}
 			}
-			trading_part = {
-				trade_goods = grain
-				value = 0.025
-			}
-		}
+		} 
+
 		effect = {
+			capital_scope = {
+				add_trade_node_income = 3
+			}
+			
+			custom_tooltip = SEPERATOR_TOOLTIP
+			
+			custom_tooltip = NED_GRANT_CLAIMS_ON_ALL_BATLIC_COT_PROVINCES
+			hidden_effect = {
+				1926 = {
+					every_trade_node_member_province = { 
+						limit = {
+							province_has_center_of_trade_of_level = 1
+							NOT = { is_core = ROOT }
+							NOT = { is_permanent_claim = ROOT }
+						}
+						add_permanent_claim = ROOT
+					}
+				}
+			}
 			#add_power_projection = 10
 			if = {
 				limit = { 
@@ -1643,6 +1681,174 @@ woc_dom_ned_economy_4_group = {
 			}
 		}
 	}
+	
+	NED_securing_baltic_grain = {
+		icon = mission_pol_breadbasket_europe
+		position = 9
+		required_missions = { dom_ned_moedernegotie }
+
+		trigger = { 
+			trading_bonus = {
+				trade_goods = grain
+				value = yes
+			}
+			1 = {
+				trade_share = {
+					country = ROOT
+					share = 30
+				}
+				is_strongest_trade_power = ROOT
+			}
+		} 
+
+		effect = {  
+			distribute_development = {
+				type = production
+				amount = 5
+			}
+			custom_tooltip = NED_GRANT_BONUS_ON_ALL_LOW_COUNTRIES_FARMLANDS_PROVINCES
+			tooltip = {
+				add_province_modifier = {
+					name = ned_baltic_grain_supply
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						region = low_countries_region
+						has_terrain = farmlands
+					}
+					add_province_modifier = {
+						name = ned_baltic_grain_supply
+						duration = -1
+					}
+				}
+			}
+		} 
+	}
+	
+	dom_ned_masters_of_trade = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { NED_free_trade NED_securing_baltic_grain dom_ned_nordic_lumber }
+		position = 10
+		
+		trigger = {
+			calc_true_if = {
+				all_trade_node = {
+					custom_trigger_tooltip = {
+						tooltip = strongest_trade_power_tt
+						is_strongest_trade_power = ROOT
+					}
+				}
+				amount = 5
+			}
+			custom_trigger_tooltip = {
+				tooltip = trade_income_tt
+				OR = {
+					check_variable = {
+						which = TradeIncomeVar
+						value = 100
+					}
+					AND = {
+						monthly_income = 500
+						trade_income_percentage = 0.20
+					}
+					AND = {
+						monthly_income = 250
+						trade_income_percentage = 0.40
+					}
+				}
+			}
+			#custom_trigger_tooltip = debug_variables_info_tt
+			#gold_income = 5
+		}
+		effect = {
+			add_prestige = 10
+			custom_tooltip = masters_of_trade_effect_tt
+			if = {
+				limit = {
+					calc_true_if = {
+						all_trade_node = {
+							custom_trigger_tooltip = {
+								tooltip = strongest_trade_power_tt
+								is_strongest_trade_power = ROOT
+							}
+						}
+						amount = 5
+					}
+				}
+				random_trade_node = {
+					limit = {
+						is_strongest_trade_power = ROOT
+					}
+					#	trade_node_value = 50
+					add_trade_modifier = {
+						who = ROOT
+						duration = -1
+						power = 10
+						key = DUTCH_MASTERY
+					}
+				}
+				random_trade_node = {
+					limit = {
+						is_strongest_trade_power = ROOT
+					}
+					add_trade_modifier = {
+						who = ROOT
+						duration = -1
+						power = 10
+						key = DUTCH_MASTERY
+					}
+				}
+				random_trade_node = {
+					limit = {
+						is_strongest_trade_power = ROOT
+					}
+					add_trade_modifier = {
+						who = ROOT
+						duration = -1
+						power = 10
+						key = DUTCH_MASTERY
+					}
+				}
+				random_trade_node = {
+					limit = {
+						is_strongest_trade_power = ROOT
+					}
+					add_trade_modifier = {
+						who = ROOT
+						duration = -1
+						power = 10
+						key = DUTCH_MASTERY
+					}
+				}
+				random_trade_node = {
+					limit = {
+						is_strongest_trade_power = ROOT
+					}
+					add_trade_modifier = {
+						who = ROOT
+						duration = -1
+						power = 10
+						key = DUTCH_MASTERY
+					}
+				}
+			}
+			else = {			
+				tooltip = {
+					1269 = {
+						add_trade_modifier = {
+							who = ROOT
+							duration = -1
+							power = 10
+							key = DUTCH_MASTERY
+						}
+					}
+				}
+			}			
+		}
+	}
 }
 
 woc_dom_ned_economy_5_group = {
@@ -1663,10 +1869,146 @@ woc_dom_ned_economy_5_group = {
 	}
 	has_country_shield = yes
 	
+	
+	NED_end_sound_toll = {
+		icon = mission_end_the_sound_toll
+		position = 7
+		required_missions = { dom_ned_hanseatic_relations } 
+		provinces_to_highlight = {  
+			province_id = 12
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		} 
+
+		trigger = {  
+			12 = {
+				OR = {
+					country_or_non_sovereign_subject_holds = ROOT
+					AND = {
+						NOT = { country_or_non_sovereign_subject_holds = ROOT }
+						owner = {
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+						}
+					}
+				}
+			}
+		} 
+
+		effect = {
+			complex_dynamic_effect = {
+				first_custom_tooltip = NED_IF_COMPLETED_THROUGH_DIPLOMACY
+				first_limit = "
+					12 = {
+						NOT = { country_or_non_sovereign_subject_holds = ROOT }
+						owner = {
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+						}
+					}
+				"
+				first_effect = "
+					12 = {
+						add_province_triggered_modifier = ned_sound_toll_ties
+						
+						custom_tooltip = NED_PROVINCE_TRIGGERED_MODIFIER_GRANTS_TRADE_POWER
+					}
+				"
+				second_custom_tooltip = NED_IF_COMPLETED_THROUGH_HOSTILITY
+				second_limit = "
+					12 = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				"
+				second_effect = "
+					country_event_with_option_insight = {
+						id = dutch_mission_events.4
+						option_1 = \"
+							12 = {
+								add_or_upgrade_trade_building = yes
+							}
+							custom_tooltip = NED_LOSE_RELATIONS_WITH_LUBECK_COUNTRIES
+						\"
+						option_2 = \"
+							12 = {
+								remove_province_modifier = sound_toll
+								add_or_upgrade_production_building = yes
+							}
+							add_dip_power = 75
+							custom_tooltip = NED_GAIN_RELATIONS_WITH_LUBECK_COUNTRIES
+						\"
+					}
+				"
+			}
+		} 
+	}
+
+	NED_baltic_supremacy = {
+		icon = mission_rb_control_the_hansa
+		position = 8
+		required_missions = { dom_ned_moedernegotie } 
+		provinces_to_highlight = {  
+			province_id = 45
+			NOT = {
+				trade_share = {
+					country = ROOT
+					share = 25
+				}
+			}
+		} 
+
+		trigger = {  
+			45 = {
+				is_strongest_trade_power = ROOT
+				trade_share = {
+					country = ROOT
+					share = 25
+				}
+			}
+		} 
+
+		effect = {  
+			add_estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 10
+			}
+			
+			custom_tooltip = SEPERATOR_TOOLTIP
+			
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+			
+			custom_tooltip = SEPERATOR_TOOLTIP
+			
+			complex_dynamic_effect = {
+				first_custom_tooltip = NED_IF_NO_LUBECK
+				first_limit = "
+					OR = {
+						NOT = {
+							exists = HSA
+						}
+						is_trade_league_leader = no
+					}
+				"
+				first_effect = "
+					add_country_modifier_for_age = {
+						name = ned_connection_to_the_baltic
+						age = age_of_reformation
+					}
+				"
+			}
+		} 
+	}
+	
 	dom_ned_nordic_lumber = {
 		icon = mission_conquer_norway
-		required_missions = { dom_ned_hanseatic_relations }
-		position = 7
+		required_missions = { NED_baltic_supremacy }
+		position = 9
 		completed_by = 1550.1.1
 		
 		#provinces_to_highlight = {
@@ -1711,98 +2053,63 @@ woc_dom_ned_naval_1_branch = {
 	}
 	has_country_shield = yes
 	
-	NED_fluyts = {
-		icon = indonesian_trade
+	
+	dom_ned_korps_mariniers = {
+		icon = mission_marines
 		position = 8
-		required_missions = { NED_rise_of_dutch_navy } 
-
+		required_missions = { NED_rise_of_dutch_navy }
+		
+		provinces_to_highlight = {
+			region = low_countries_region
+			country_or_non_sovereign_subject_holds = ROOT
+			OR = {
+				NOT = { development = 25 }
+				NOT = { has_dock_building_trigger = yes }
+			}
+		}
+	
 		trigger = {  
-			num_of_light_ship = 50
-			dip_tech = 7
-			if = {
-				limit = {
-					has_dlc = "Rights of Man"
+			OR = {
+				num_of_marines = 20
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = low_countries_region
+					development = 20
+					has_dock_building_trigger = yes
+					value = 5
 				}
-				num_of_admirals_with_traits = 1
-			}
-			else = {
-				num_of_admirals = 3
 			}
 		} 
-
+	
 		effect = {  
-			set_country_flag = ned_unlocks_fluyts_privileges_flag
-			custom_tooltip = NED_UNLOCK_MAXIMIZE_CARGO_SPACE_PRIVILEGE
-			custom_tooltip = " "
-			custom_tooltip = NED_UNLOCK_DIVERSIFY_FLUYTS_PRIVILEGE
-		} 
-	}
-
-	NED_sea_beggars = {
-		icon = mission_sponsor_piracy
-		position = 9
-
-		trigger = {  
 			if = {
 				limit = {
 					OR = {
-						has_dlc = "Wealth of Nations"
-						has_dlc = "El Dorado"
-						has_dlc = "Mare Nostrum"
+						has_dlc = "Rule Britannia"
 						has_dlc = "Golden Century"
 						has_dlc = "Lions of the North"
+						has_dlc = "Domination"
 					}
 				}
-				num_ships_privateering = 40
+				add_country_modifier = {
+					name = ned_elite_naval_infantry
+					duration = -1
+				}
+				custom_tooltip = NED_UNLOCK_BLACK_DEVILS_PRIVILEGE_FOR_BURGHERS
+				set_country_flag = ned_unlock_black_devils_privilege_flag
 			}
 			else = {
 				capital_scope = {
-					trade_node_value = 40
+					add_or_upgrade_shipyard_building = yes
+					add_or_upgrade_dock_building = yes
+					add_base_production = 3
 				}
 			}
-			navy_size = 100
-		} 
-
-		effect = {  
-			add_country_modifier = {
-				name = ned_letter_of_marques
-				duration = -1
-			}
-		} 
-	}
-	
-	dom_ned_fluyt = { #
-		icon = mission_entrepot_of_india
-		required_missions = { dom_ned_build_up_navy }
-		position = 8
-	
-		#flavor_hol.9
-	
-		trigger = {
-			num_of_light_ship = 16
-			shipyard = 2
-		}
-		effect = {
-			#add decision to remove cannons from light ships for extra tradepower but no more combat power?
-			custom_tooltip = ned_fluyt_option_tt
-			#hidden_effect = {
-				set_country_flag = ned_fluyt_tradeship_true
-			#FILLER
-			add_country_modifier = {
-				name = "ned_sea_beggar_activity"
-				duration = 5475
-			}
-			
-			
-				# The Fluyte
-				#country_event = {
-					#id = flavor_hol.9
 		}
 	}
 	
 	dom_ned_sea_beggars = {
-		icon = mission_pirate_fleet
-		required_missions = { dom_ned_fluyt }
+		icon = mission_sponsor_piracy
+		required_missions = { }
 		position = 9
 		completed_by = 1566.1.1
 		
@@ -1872,8 +2179,41 @@ woc_dom_ned_naval_1_branch = {
 				#	light_ship = ROOT
 				#}
 			}
+			add_country_modifier = {
+				name = ned_letter_of_marques
+				duration = -1
+			}
 		}
 	}
+	
+	#dom_ned_fluyt = { #
+	#	icon = mission_entrepot_of_india
+	#	required_missions = { dom_ned_build_up_navy }
+	#	position = 8
+	#
+	#	#flavor_hol.9
+	#
+	#	trigger = {
+	#		num_of_light_ship = 16
+	#		shipyard = 2
+	#	}
+	#	effect = {
+	#		#add decision to remove cannons from light ships for extra tradepower but no more combat power?
+	#		custom_tooltip = ned_fluyt_option_tt
+	#		#hidden_effect = {
+	#			set_country_flag = ned_fluyt_tradeship_true
+	#		#FILLER
+	#		add_country_modifier = {
+	#			name = "ned_sea_beggar_activity"
+	#			duration = 5475
+	#		}
+	#		
+	#		
+	#			# The Fluyte
+	#			#country_event = {
+	#				#id = flavor_hol.9
+	#	}
+	#}
 }
 
 woc_dom_ned_naval_2_branch = {
@@ -1894,50 +2234,72 @@ woc_dom_ned_naval_2_branch = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_build_up_navy = { #replace with starter mission vanilla
-		icon = mission_rb_scottish_north_sea_trade
-		required_missions = { }
-		position = 7
-		completed_by = 1480.1.1 #random date
-		
-		trigger = {
-			navy_size_percentage = 0.9
-			navy_size = 12
-		}
-		effect = {
-			add_sailors = 2000
-			add_navy_tradition = 10
-			define_admiral = {
-				shock = 4
-				fire = 4
-				manuever = 3
-				siege = 3
-			}
-		}
-	}
-	
-	dom_ned_five_admiralities = {
+	NED_rise_of_dutch_navy = {
 		icon = imperial_navy
-		required_missions = { dom_ned_build_up_navy }
+		position = 7
+
+		trigger = {  
+			OR = {
+				AND = {
+					navy_size_percentage = 1
+					naval_forcelimit = 20
+				}
+				navy_size = 40
+			}
+		} 
+
+		effect = {  
+			add_navy_tradition = 10
+			add_country_modifier = {
+				name = ned_staatse_vloot
+				duration = 7300
+			}
+		} 
+	}
+
+	#NED_dutch_admiralities = {
+	dom_ned_five_admiralities = {
+		#icon = imperial_navy
+		icon = mission_establish_high_seas_navy
 		position = 8
+		required_missions = { NED_rise_of_dutch_navy }
 		
 		provinces_to_highlight = {
 			OR = {
-				NOT = { has_building = shipyard }
-				NOT = { has_building = dock }
-				trade_goods = naval_supplies
-				trade_goods = fish
-				trade_goods = salt
+				province_id = 97
+				province_id = 100
+				province_id = 4383
+				province_id = 96
 			}
-			owned_by = ROOT
+			OR = {
+				NOT = {
+					development = 20
+				}
+				NOT = {
+					has_shipyard_building_trigger = yes
+				}
+			}
 		}
-		
+	
 		trigger = {
-			num_of_owned_provinces_with = {
-				value = 10
-				has_building = shipyard
-				has_building = dock
+			num_of_admirals = 5
+			97 = {
+				has_shipyard_building_trigger = yes
+				development = 20
 			}
+			100 = {
+				has_shipyard_building_trigger = yes
+				development = 20
+			}
+			4383 = {
+				has_shipyard_building_trigger = yes
+				development = 20
+			}
+			96 = {
+				has_shipyard_building_trigger = yes
+				development = 20
+			}
+			
 			OR = {
 				num_of_owned_provinces_with = {
 					value = 1
@@ -1952,7 +2314,16 @@ woc_dom_ned_naval_2_branch = {
 			}
 			navy_tradition = 50
 		}
-		effect = {
+
+		effect = {  
+			define_admiral = {
+				name = "Michiel de Ruyter"
+				fire = 5
+				shock = 5
+				manuever = 6
+				siege = 0
+				trait = bestevaer_personality
+			}
 			add_country_modifier = {
 				name = ned_5_admiralities
 				duration = -1
@@ -1964,66 +2335,246 @@ woc_dom_ned_naval_2_branch = {
 					type = heavy_ship
 				}
 			}
-		}
+			country_event_with_option_insight = {
+				id = dutch_mission_events.6
+				option_1 = "
+					custom_tooltip = NED_MODIFY_BURGHERS_IN_THE_ADMIRALITY_TOOLTIP
+				"
+				option_2 = "
+					custom_tooltip = NED_GRANT_DUTCH_ADMIRALITY_CONDITIONAL_MODIFIERS
+				"
+			}
+		} 
 	}
-	
-	dom_ned_zeemacht = {
-		icon = challenge_spanish_power
-		required_missions = { dom_ned_sea_beggars }
-		position = 10
-		
-		trigger = {
+
+	NED_amsterdam_stock_exchange = {
+		icon = mission_ned_amsterdam_bourse
+		position = 9
+		required_missions = { dom_ned_fluyt } 
+		provinces_to_highlight = {  
+			province_id = 97
 			OR = {
-			any_rival_country = {
-				is_great_power = yes
-				naval_forcelimit = 75
-				NOT = { navy_size = ROOT }
-			}
-			is_hegemon_of_type = naval_hegemon
-			}
-		}
-		effect = {
-			add_navy_tradition = 15
-			tooltip = {
-			add_country_modifier = {
-				name = ned_security_on_and_from_the_sea
-				duration = 5475
-			}
-			}
-			custom_tooltip = ned_naval_hegemon_tt
-			if = {
-				limit = {
-					is_hegemon_of_type = naval_hegemon
+				NOT = {
+					development = 30
 				}
-				custom_tooltip = BONUS_REWARD_YES
-			}
-			else = { custom_tooltip = BONUS_REWARD_NO }
-			tooltip = {
-				add_country_modifier = {
-					name = ned_security_on_and_from_the_sea
-					duration = -1
-				}
-				#add_power_projection = 
-			}
-			hidden_effect = {
 				if = {
 					limit = {
-						is_hegemon_of_type = naval_hegemon
+						has_dlc = "Leviathan"
 					}
-					add_country_modifier = {
-						name = ned_security_on_and_from_the_sea
-						duration = -1
-					}
-				}
-				else = {
-					add_country_modifier = {
-						name = ned_security_on_and_from_the_sea
-						duration = 5475
+					NOT = {
+						has_great_project = {
+							type = amsterdam_bourse
+							tier = 2
+						}
 					}
 				}
 			}
 		}
+	
+		trigger = {  
+			97 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				development = 30
+				has_great_project = {
+					type = amsterdam_bourse
+					tier = 2
+				}
+			}
+		} 
+
+		effect = {  
+            if = {
+                limit = {
+                    has_dlc = "Leviathan"
+                }
+                97 = {
+                    add_great_project_tier = {
+                        type = amsterdam_bourse
+                        tier = 1
+                    }
+                }
+                custom_tooltip = NED_UNLOCK_BOURSE_CONDITIONAL_MODIFIER
+                set_country_flag = ned_bourse_conditional_modifier_flag
+            }
+            else = {
+                distribute_development = {
+                    type = production
+                    amount = 10
+                }
+                
+                add_mercantilism_or_monarch_power = { amount = 3 }
+            }
+        } 
+    }
+
+	NED_dutch_naval_supremacy = {
+		icon = mission_naval_dominance
+		position = 10
+		required_missions = {
+			NED_free_trade
+			NED_amsterdam_stock_exchange
+			dom_ned_sea_beggars
+		}
+
+		trigger = {  
+			NOT = { any_known_country = { navy_size = ROOT } }
+			navy_size = 250
+			navy_tradition = 75
+			monthly_income = 300
+		} 
+
+		effect = {  
+			if = {
+				limit = { has_dlc = "Emperor" }
+				custom_tooltip = NED_HALVE_THE_NAVAL_HEGEMONY_REQUIREMENTS
+				set_country_flag = jap_halve_naval_hegemony_requirements
+			}
+			else = {
+				add_prestige_or_monarch_power = { amount = 25 }
+				
+				custom_tooltip = SEPERATOR_TOOLTIP
+				
+				add_dip_power = 100
+			}
+			
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = ned_one_world
+				duration = -1
+			}
+		} 
 	}
+
+	#dom_ned_build_up_navy = { #replace with starter mission vanilla
+	#	icon = mission_rb_scottish_north_sea_trade
+	#	required_missions = { }
+	#	position = 7
+	#	completed_by = 1480.1.1 #random date
+	#	
+	#	trigger = {
+	#		navy_size_percentage = 0.9
+	#		navy_size = 12
+	#	}
+	#	effect = {
+	#		add_sailors = 2000
+	#		add_navy_tradition = 10
+	#		define_admiral = {
+	#			shock = 4
+	#			fire = 4
+	#			manuever = 3
+	#			siege = 3
+	#		}
+	#	}
+	#}
+	
+	#dom_ned_five_admiralities = {
+	#	icon = imperial_navy
+	#	required_missions = { dom_ned_build_up_navy }
+	#	position = 8
+	#	
+	#	provinces_to_highlight = {
+	#		OR = {
+	#			NOT = { has_building = shipyard }
+	#			NOT = { has_building = dock }
+	#			trade_goods = naval_supplies
+	#			trade_goods = fish
+	#			trade_goods = salt
+	#		}
+	#		owned_by = ROOT
+	#	}
+	#	
+	#	trigger = {
+	#		num_of_owned_provinces_with = {
+	#			value = 10
+	#			has_building = shipyard
+	#			has_building = dock
+	#		}
+	#		OR = {
+	#			num_of_owned_provinces_with = {
+	#				value = 1
+	#				has_manufactory_trigger = yes
+	#				OR = {
+	#					trade_goods = naval_supplies
+	#					trade_goods = fish
+	#					trade_goods = salt
+	#				}
+	#			}
+	#			impressment_offices = 1
+	#		}
+	#		navy_tradition = 50
+	#	}
+	#	effect = {
+	#		add_country_modifier = {
+	#			name = ned_5_admiralities
+	#			duration = -1
+	#		}
+	#		random_owned_province = {
+	#			limit = { has_port = yes }
+	#			create_flagship = {    
+	#				name = "De Zeven Provinciën"
+	#				type = heavy_ship
+	#			}
+	#		}
+	#	}
+	#}
+	
+	#dom_ned_zeemacht = {
+	#	icon = challenge_spanish_power
+	#	required_missions = { dom_ned_sea_beggars }
+	#	position = 10
+	#	
+	#	trigger = {
+	#		OR = {
+	#		any_rival_country = {
+	#			is_great_power = yes
+	#			naval_forcelimit = 75
+	#			NOT = { navy_size = ROOT }
+	#		}
+	#		is_hegemon_of_type = naval_hegemon
+	#		}
+	#	}
+	#	effect = {
+	#		add_navy_tradition = 15
+	#		tooltip = {
+	#		add_country_modifier = {
+	#			name = ned_security_on_and_from_the_sea
+	#			duration = 5475
+	#		}
+	#		}
+	#		custom_tooltip = ned_naval_hegemon_tt
+	#		if = {
+	#			limit = {
+	#				is_hegemon_of_type = naval_hegemon
+	#			}
+	#			custom_tooltip = BONUS_REWARD_YES
+	#		}
+	#		else = { custom_tooltip = BONUS_REWARD_NO }
+	#		tooltip = {
+	#			add_country_modifier = {
+	#				name = ned_security_on_and_from_the_sea
+	#				duration = -1
+	#			}
+	#			#add_power_projection = 
+	#		}
+	#		hidden_effect = {
+	#			if = {
+	#				limit = {
+	#					is_hegemon_of_type = naval_hegemon
+	#				}
+	#				add_country_modifier = {
+	#					name = ned_security_on_and_from_the_sea
+	#					duration = -1
+	#				}
+	#			}
+	#			else = {
+	#				add_country_modifier = {
+	#					name = ned_security_on_and_from_the_sea
+	#					duration = 5475
+	#				}
+	#			}
+	#		}
+	#	}
+	#}
 }
 	
 woc_dom_ned_naval_3_branch = {
@@ -2044,6 +2595,62 @@ woc_dom_ned_naval_3_branch = {
 	}
 	has_country_shield = yes
 
+	dom_ned_fluyt = {
+		icon = indonesian_trade
+		position = 8
+		required_missions = { NED_rise_of_dutch_navy } 
+
+		trigger = {  
+			num_of_light_ship = 50
+			dip_tech = 7
+			if = {
+				limit = {
+					has_dlc = "Rights of Man"
+				}
+				num_of_admirals_with_traits = 1
+			}
+			else = {
+				num_of_admirals = 3
+			}
+		} 
+
+		effect = {  
+			set_country_flag = ned_unlocks_fluyts_privileges_flag
+			custom_tooltip = NED_UNLOCK_MAXIMIZE_CARGO_SPACE_PRIVILEGE
+			custom_tooltip = " "
+			custom_tooltip = NED_UNLOCK_DIVERSIFY_FLUYTS_PRIVILEGE
+		} 
+	}
+
+	NED_free_trade = {
+		icon = mission_dominate_home_trade_node
+		position = 9
+		required_missions = { dom_ned_fluyt }
+
+		trigger = {  
+			capital_scope = {
+				trade_node_value = 75
+			}
+			OR = {
+				AND = {
+					trade_income_percentage = 0.3
+					monthly_income = 200
+				}
+				AND = {
+					trader = 3
+					monthly_dip = 10
+				}
+			}
+		} 
+
+		effect = {  
+			custom_tooltip = NED_MODIFY_FREE_ENTERPRISES_PRIVILEGE
+			set_country_flag = ned_buffed_free_enterprises
+			custom_tooltip = " "
+			add_dip_power = 100
+		} 
+	}
+
 }
 
 woc_dom_ned_exceptionalism_1_group = {
@@ -2063,6 +2670,116 @@ woc_dom_ned_exceptionalism_1_group = {
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
+	
+	NED_organizing_the_church = {
+		icon = control_the_church
+		position = 11
+
+		trigger = {  
+			if = {
+				limit = {
+					has_estate = estate_church
+				}
+				estate_loyalty = {
+					estate = estate_church
+					loyalty = 60
+				}
+				OR = {
+					NOT = {
+						estate_influence = {
+							estate = estate_church
+							influence = 50
+						}
+					}
+					num_of_estate_privileges = {
+						estate = estate_church
+						value = 4
+					}
+				}
+			}
+			else = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					has_tax_building_trigger = yes
+					value = 5
+				}
+			}
+		} 
+
+		effect = {  
+			simple_dynamic_effect_without_alternative = {
+				first_custom_tooltip = NED_IF_INFLUENCE
+				first_limit = "
+					OR = {
+						NOT = {
+							estate_influence = {
+								estate = estate_church
+								influence = 50
+							}
+						}
+						NOT = { has_estate = estate_church }
+					}
+				"
+				first_effect = "
+					change_estate_land_share = { estate = estate_church share = -5 }
+					add_years_of_income = 0.5
+				"
+				second_custom_tooltip = NED_IF_PRIVILEGES
+				second_limit = "
+					num_of_estate_privileges = {
+						estate = estate_church
+						value = 4
+					}
+				"
+				second_effect = "
+					add_adm_power = 100
+					add_estate_loyalty = {
+						estate = estate_church
+						loyalty = 10
+					}
+				"
+			}
+		} 
+	}
+
+	NED_religious_immigrants = {
+		icon = mission_cope_with_refugees
+		position = 13
+		required_missions = { NED_humanism } 
+		
+		provinces_to_highlight = {
+			region = low_countries_region
+			owned_by = ROOT
+			NOT = {
+				development = 35
+			}
+		}
+	
+		trigger = {  
+			OR = {
+				full_idea_group = humanist_ideas
+				theologian = 3
+			}
+			any_owned_province = {
+				region = low_countries_region
+				development = 35
+			}
+		} 
+	
+		effect = {  
+			distribute_development = {
+				type = production
+				amount = 5
+			}
+			distribute_development = {
+				type = tax
+				amount = 5
+			}
+			add_innovativeness_small_effect = yes
+			custom_tooltip = " "
+			custom_tooltip = NED_NO_INTERFAITH_DIALOG_CLERGY_MALUS
+			set_country_flag = ned_buff_interfaith_dialog_clergy_loyalty_flag
+		} 
+	}
 }
 
 woc_dom_ned_exceptionalism_2_group = {
@@ -2081,89 +2798,165 @@ woc_dom_ned_exceptionalism_2_group = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_erasmus_starter = {
-		icon = mission_luther_theses
-		required_missions = { }
+	
+	NED_humanism = {
+		icon = mission_european_church
 		position = 12
-		#completed_by = 1500.1.1
-		
-		trigger = {
-			reform_desire = 0.9
+		required_missions = {
+			NED_universities
+			NED_organizing_the_church
 		}
-		
-		effect = {		
-			enable_branching_mission_review_dom_ned = {
-				key = NED_REL
-				ai_event_id = dutch_domination.2
+
+		trigger = {  
+			OR = {
+				full_idea_group = humanist_ideas
+				ruler_has_personality = tolerant_personality
+				theologian = 3
 			}
+			monthly_adm = 8
+		} 
+
+		effect = {  
+			add_country_modifier = {
+				name = ned_land_of_many_values
+				duration = 5475
+			}
+			add_innovativeness_small_effect = yes
+		} 
+	}
+
+	NED_erasmus = {
+		icon = ned_erasmus
+		position = 14
+		required_missions = {
+			NED_unified_confession
+			NED_religious_immigrants
+		}
+
+		trigger = {  
+			religious_unity = 1
+			theologian = 3
+			OR = {
+				full_idea_group = humanist_ideas
+				monthly_adm = 11
+			}
+			stability = 3
 			if = {
 				limit = {
-					NOT = { advisor_exists = 225 }
+					uses_fervor = yes
 				}
-				define_advisor = {
-					type = philosopher
-					name = "Erasmus"
-					culture = dutch
-					religion = catholic
-					discount = yes
-					skill = 3
-				}
+				fervor = 100
 			}
-		}
+		} 
+
+		effect = {  
+			complex_dynamic_effect = {
+				first_custom_tooltip = NED_IF_REFORMED
+				first_limit = "
+					religion = reformed
+				"
+				first_effect = "
+					hidden_effect = {
+						set_country_flag = ned_buff_fervor_actions
+						update_fervor_effects = yes
+					}
+					custom_tooltip = NED_BUFF_FERVOR_ACTIONS_BY_50
+				"
+				second_custom_tooltip = NED_IF_NOT_REFORMED
+				second_limit = "
+					NOT = { religion = reformed }
+				"
+				second_effect = "
+					set_country_flag = ned_buff_clerical_studies
+					custom_tooltip = NED_BUFF_CLERICAL_STUDIES_PRIVILEGE
+				"
+			}
+		} 
 	}
+
+	#dom_ned_erasmus_starter = {
+	#	icon = mission_luther_theses
+	#	required_missions = { }
+	#	position = 12
+	#	#completed_by = 1500.1.1
+	#	
+	#	trigger = {
+	#		reform_desire = 0.9
+	#	}
+	#	
+	#	effect = {		
+	#		enable_branching_mission_review_dom_ned = {
+	#			key = NED_REL
+	#			ai_event_id = dutch_domination.2
+	#		}
+	#		if = {
+	#			limit = {
+	#				NOT = { advisor_exists = 225 }
+	#			}
+	#			define_advisor = {
+	#				type = philosopher
+	#				name = "Erasmus"
+	#				culture = dutch
+	#				religion = catholic
+	#				discount = yes
+	#				skill = 3
+	#			}
+	#		}
+	#	}
+	#}
 }
 
-woc_dom_ned_exceptionalism_slot_2_branch_unknown = {
-	slot = 2
-	generic = no
-	ai = yes
-	potential_on_load = {
-		has_dlc = "Winds of Change"
-	}
-	potential = { 
-		has_dlc = "Winds of Change"
-		all_low_countries_tags = yes
-		NOT = { tag = LIE tag = BUR tag = VOC }
-		has_country_flag = dom_ned_modded_missions
-		NOT = { map_setup = map_setup_random }
-		NOT = { has_country_flag = ned_chose_catholic }
-		NOT = { has_country_flag = ned_chose_protestant }
-		NOT = { has_country_flag = ned_chose_doopgsgezind }
-	}
-	has_country_shield = yes
-	
-	
-	dom_dutch_mission_unknown4 = {
-		icon = mission_unknown_mission  
-		required_missions = { dom_ned_erasmus_starter } 
-		position = 13
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = selectable_mission_trigger_tt
-				always = no
-			}
-		}
-		effect = { 
-			custom_tooltip = ned_if_choose_religion_tt
-		}
-	}
-	
-	dom_dutch_mission_unknown5 = {
-		icon = mission_unknown_mission  
-		required_missions = { dom_dutch_mission_unknown4 } 
-		position = 14
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = selectable_mission_trigger_tt
-				always = no
-			}
-		}
-		effect = { 
-			custom_tooltip = ned_if_choose_religion_tt		
-		}
-	}
-}
-
+#woc_dom_ned_exceptionalism_slot_2_branch_unknown = {
+#	slot = 2
+#	generic = no
+#	ai = yes
+#	potential_on_load = {
+#		has_dlc = "Winds of Change"
+#	}
+#	potential = { 
+#		has_dlc = "Winds of Change"
+#		all_low_countries_tags = yes
+#		NOT = { tag = LIE tag = BUR tag = VOC }
+#		has_country_flag = dom_ned_modded_missions
+#		NOT = { map_setup = map_setup_random }
+#		NOT = { has_country_flag = ned_chose_catholic }
+#		NOT = { has_country_flag = ned_chose_protestant }
+#		NOT = { has_country_flag = ned_chose_doopgsgezind }
+#	}
+#	has_country_shield = yes
+#	
+#	
+#	dom_dutch_mission_unknown4 = {
+#		icon = mission_unknown_mission  
+#		required_missions = { dom_ned_erasmus_starter } 
+#		position = 13
+#		trigger = {
+#			custom_trigger_tooltip = {
+#				tooltip = selectable_mission_trigger_tt
+#				always = no
+#			}
+#		}
+#		effect = { 
+#			custom_tooltip = ned_if_choose_religion_tt
+#		}
+#	}
+#	
+#	dom_dutch_mission_unknown5 = {
+#		icon = mission_unknown_mission  
+#		required_missions = { dom_dutch_mission_unknown4 } 
+#		position = 14
+#		trigger = {
+#			custom_trigger_tooltip = {
+#				tooltip = selectable_mission_trigger_tt
+#				always = no
+#			}
+#		}
+#		effect = { 
+#			custom_tooltip = ned_if_choose_religion_tt		
+#		}
+#	}
+#}
+#
 woc_dom_ned_exceptionalism_3_group = {
 	slot = 3
 	generic = no
@@ -2182,9 +2975,62 @@ woc_dom_ned_exceptionalism_3_group = {
 	}
 	has_country_shield = yes
 	
+	NED_universities = {
+		icon = mission_early_modern_university
+		position = 11
+		provinces_to_highlight = { 
+			region = low_countries_region
+			OR = {
+				NOT = { development = 20 }
+				NOT = { num_of_buildings_in_province = 3 }
+			}
+		} 
+	
+		trigger = {  
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = low_countries_region
+				development = 20
+				num_of_buildings_in_province = 3
+				value = 3
+			}
+			if = {
+				limit = {
+					has_dlc = "Rule Britannia"
+				}
+				innovativeness = 15
+			}
+		} 
+	
+		effect = {  
+			add_dip_power = 50
+			add_mil_power = 50
+			add_adm_power = 50
+			custom_tooltip = NED_GRANT_UNIVERSITY_IN_MOST_DEVELOPED_PROVINCE
+			hidden_effect = {
+				pick_best_provinces = {
+					scope = every_owned_province
+					scale = higher_development_than
+					1 = yes
+					event_target_name = "low_countries_university_target"
+					global_trigger = "
+						region = low_countries_region
+					"
+				}
+				if = {
+					limit = {
+						has_saved_event_target = low_countries_university_target_1
+					}
+					event_target:low_countries_university_target_1 = {
+						add_or_upgrade_university_building = yes
+					}
+				}
+			}
+		}
+	}
+	
 	dom_ned_dutch_university = { #leiden university
 		icon = leiden_university
-		required_missions = { }
+		required_missions = { NED_universities }
 		position = 12
 		completed_by = 1575.1.1
 		#provinces_to_highlight = {
@@ -2301,19 +3147,309 @@ woc_dom_ned_exceptionalism_3_group = {
 		}
 	}
 	
-	dom_dutch_mission_unknown6 = {
-		icon = mission_unknown_mission  
-		required_missions = { } 
+	#NED_leiden_university = {
+	#	icon = leiden_university
+	#	position = 12
+	#	required_missions = { NED_universities }
+	#
+	#	trigger = {  
+	#		4383 = {
+	#			country_or_non_sovereign_subject_holds = ROOT
+	#			development = 30
+	#		}
+	#		if = {
+	#			limit = {
+	#				has_dlc = "Rule Britannia"
+	#			}
+	#			innovativeness = 50
+	#		}
+	#		else = {
+	#			has_adm_advisor_3 = yes
+	#			has_dip_advisor_3 = yes
+	#			has_mil_advisor_3 = yes
+	#		}
+	#	} 
+	#
+	#	effect = {
+	#		set_country_flag = ned_unlocks_leiden_university
+	#		country_event_with_effect_insight = {
+	#			id = flavor_hol.1
+	#			effect = "
+	#				add_years_of_income = -0.25
+	#				add_prestige = 5
+	#				4383 = {
+	#					add_or_upgrade_university_building = yes
+	#				}
+	#				add_innovativeness_small_effect = yes
+	#			"
+	#		}
+	#	} 
+	#}
+
+	NED_unified_confession = {
+		icon = religious_resolution
 		position = 13
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = selectable_mission_trigger_tt
-				always = no
+		required_missions = {
+			NED_humanism
+			NED_patronage_of_arts
+		}
+
+		trigger = {  
+			religious_unity = 0.9
+			if = {
+				limit = {
+					has_estate = estate_church
+				}
+				estate_loyalty = {
+					estate = estate_church
+					loyalty = 65
+				}
+			}
+			OR = {
+				has_estate_privilege = estate_burghers_enforced_interfaith_dialogue
+				num_of_converted_provinces = { amount = 15 }
+			}
+		} 
+
+		effect = {  
+			custom_tooltip = NED_BUFF_INTERFAITH_DIALOG
+			set_country_flag = ned_buff_interfaith_dialog_grant_tolerance_heretics_flag
+			custom_tooltip = " "
+			complex_dynamic_effect = {
+				first_custom_tooltip = NED_IF_REFORMED
+				first_limit = "
+					religion = reformed
+				"
+				first_effect = "
+					custom_tooltip = NED_ADD_100_FERVOR
+					hidden_effect = {
+						add_fervor = 100
+					}
+				"
+			}
+		} 
+	}
+	
+	#dom_dutch_mission_unknown6 = {
+	#	icon = mission_unknown_mission  
+	#	required_missions = { } 
+	#	position = 13
+	#	trigger = {
+	#		custom_trigger_tooltip = {
+	#			tooltip = selectable_mission_trigger_tt
+	#			always = no
+	#		}
+	#	}
+	#	effect = { 
+	#		custom_tooltip = ned_if_choose_religion_tt
+	#	}
+	#}
+}
+
+woc_dom_ned_exceptionalism_4_group = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Winds of Change"
+	}
+	potential = { 
+		has_dlc = "Winds of Change"
+		OR = {
+			tag = NED
+			dutch_minor_tags = yes
+		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NED_patronage_of_arts = {
+		icon = sponsor_the_arts
+		position = 12
+		required_missions = {
+			NED_northern_renaissance
+			NED_universities
+		}
+
+		trigger = {  
+			artist = 4
+			prestige = 50
+			if = {
+				limit = {
+					has_estate = estate_burghers
+				}
+				estate_loyalty = {
+					estate = estate_burghers
+					loyalty = 65
+				}
+			}
+		} 
+
+		effect = {  
+			custom_tooltip = ned_artist_option_tt
+			#hidden_effect = {
+			set_country_flag = dutch_comission_art_decision_true
+			
+			#define_advisor = {
+			#	type = artist
+			#	name = "Johannes Vermeer"
+			#	culture = dutch
+			#	discount = yes
+			#	skill = 4
+			#	#location = 92 #Brabant
+			#}
+			add_splendor = 200
+			custom_tooltip = " "
+			custom_tooltip = NED_BUFF_PATRONAGE_OF_ARTS_PRIVILEGE
+			set_country_flag = ned_patronage_buff_flag
+			custom_tooltip = " "
+			capital_scope = {
+				add_next_institution_embracement = 50
+			}
+		} 
+	}
+
+	NED_golden_age = {
+		icon = ned_golden_age
+		position = 14
+		required_missions = {
+			NED_unified_confession
+			NED_dutch_architecture
+		}
+	
+		trigger = {  
+			total_development = 700
+			prestige = 90
+			if = {
+				limit = {
+					OR = {
+						has_dlc = "Rights of Man"
+						has_dlc = "Emperor"
+					}
+				}
+				NOT = {
+					great_power_rank = 2
+				}
+				monthly_income = 400
+			}
+			else = {
+				monthly_income = 600
+			}
+			has_adm_advisor_3 = yes
+			has_dip_advisor_3 = yes
+			has_mil_advisor_3 = yes
+		} 
+	
+		effect = {  
+			add_country_modifier = {
+				name = ned_dutch_golden_age
+				duration = -1
+			}
+			if = { 
+				limit = { has_dlc = "Mandate of Heaven" }
+				custom_tooltip = pol_if_used_ge_rest_else_30_years_extension_tt 
+				if = {
+					limit = { has_had_golden_age = yes } 
+					reset_golden_age = yes 
+				}
+				else_if = {
+					limit = { in_golden_age = yes } 
+					extend_golden_age = 600
+				}
 			}
 		}
-		effect = { 
-			custom_tooltip = ned_if_choose_religion_tt
+	}
+}
+
+woc_dom_ned_exceptionalism_5_group = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Winds of Change"
+	}
+	potential = { 
+		has_dlc = "Winds of Change"
+		OR = {
+			tag = NED
+			dutch_minor_tags = yes
 		}
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	NED_northern_renaissance = {
+		icon = florentine_renaissance
+		position = 11
+
+		trigger = {  
+			has_adm_advisor = yes
+			has_dip_advisor = yes
+			has_mil_advisor = yes
+			has_institution = renaissance
+		} 
+
+		effect = {  
+			country_event_with_effect_insight = {
+				id = dutch_mission_events.8
+				effect = "
+					add_country_modifier = {
+						name = ned_seat_of_many_artists
+						duration = 7300
+					}
+					define_advisor = {
+						type = artist
+						skill = 2
+						cost_multiplier = 0.25
+						name = \"Jheronimus Bosch\"
+					}
+				"
+			}
+		} 
+	}
+
+	NED_dutch_architecture = {
+		icon = dutch_architecture
+		position = 13
+		required_missions = { NED_patronage_of_arts }
+		
+		provinces_to_highlight = {
+			region = low_countries_region
+			country_or_non_sovereign_subject_holds = ROOT
+			NOT = { num_of_buildings_in_province = 5 }
+		}
+	
+		trigger = {  
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = low_countries_region
+				num_of_buildings_in_province = 5
+				value = 10
+			}
+			development_in_provinces = {
+				value = 200
+				region = low_countries_region
+			}
+		} 
+	
+		effect = {  
+			#buff fund artists decision
+			custom_tooltip = NED_BUFF_ARTIST_ADVISOR
+			set_country_flag = ned_artist_is_architect_flag
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = dutch_mission_events.9
+				effect = "
+					define_advisor = {
+						type = artist
+						skill = 3
+						cost_multiplier = 0.25
+						name = \"Pieter Post\"
+					}
+				"
+			}
+		} 
 	}
 }
 

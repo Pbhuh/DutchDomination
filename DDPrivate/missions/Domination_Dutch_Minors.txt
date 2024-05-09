@@ -664,18 +664,10 @@ dom_ned_subject_1_group = {
 						tooltip = ned_burgundy_war_loans_tt
 						overlord = { is_at_war = yes num_of_loans = 1 }
 					}
-					AND = {
-						OR = {
-						diplomat = 2
-						statesman = 2
-						}
-						overlord = {
-							has_opinion = {
-								who = ROOT
-								value = 100
-							} 
-						}
-					}
+					#OR = {
+					diplomat = 2
+					statesman = 2
+					#}
 				}
 			}
 			else = {
@@ -850,7 +842,7 @@ dom_ned_subject_1_group = {
 					add_casus_belli = {
 						target = FLA
 						type = cb_claim_throne
-						months = -1
+						months = 999999
 					}
 				}
 				else = {
@@ -864,7 +856,7 @@ dom_ned_subject_1_group = {
 					add_casus_belli = {
 						target = BRB
 						type = cb_claim_throne
-						months = -1
+						months = 999999
 					}
 				}
 				else = {
@@ -879,7 +871,7 @@ dom_ned_subject_1_group = {
 					add_casus_belli = {
 						target = HOL
 						type = cb_claim_throne
-						months = -1
+						months = 999999
 					}
 				}
 				else = {
@@ -897,7 +889,7 @@ dom_ned_subject_1_group = {
 						add_casus_belli = {
 							target = FLA
 							type = cb_claim_throne
-							months = -1
+							months = 999999
 						}
 					}
 					else = {
@@ -911,7 +903,7 @@ dom_ned_subject_1_group = {
 						add_casus_belli = {
 							target = BRB
 							type = cb_claim_throne
-							months = -1
+							months = 999999
 						}
 					}
 					else = {
@@ -926,7 +918,7 @@ dom_ned_subject_1_group = {
 						add_casus_belli = {
 							target = HOL
 							type = cb_claim_throne
-							months = -1
+							months = 999999
 						}
 					}
 					else = {
