@@ -64,7 +64,7 @@ estate_trade_company_land_rights = {
 			OR = {
 				NOT = { crown_land_share = 25 }
 				estate_influence = {
-					estate = estate_cossacks
+					estate = estate_burghers
 					influence = 75
 				}
 			}
@@ -317,7 +317,7 @@ estate_trade_company_exploration_expedition = {
 			OR = {
 				NOT = { crown_land_share = 25 }
 				estate_influence = {
-					estate = estate_trade_company
+					estate = estate_burghers
 					influence = 75
 				}
 			}
@@ -374,7 +374,7 @@ estate_trade_company_establish_the_voc_vessels = {
 			OR = {
 				NOT = { crown_land_share = 25 }
 				estate_influence = {
-					estate = estate_trade_company
+					estate = estate_burghers
 					influence = 75
 				}
 			}
