@@ -7,5 +7,5 @@ tags={
 	"Events"
 }
 name="Dutch Domination PRIVATE"
-supported_version="1.37.*"
+supported_version="v1.37.*.*"
 remote_file_id="2967355259"
