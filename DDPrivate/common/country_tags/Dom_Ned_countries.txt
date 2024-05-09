@@ -21,6 +21,6 @@ ANW = "countries/Antwerp.txt"
 #STV = "countries/Stavelot.txt"
 
 #Colonial
-VOC = "countries/VOC.txt"
+#VOC = "countries/VOC.txt"
 CNG = "countries/Congo.txt"
 FIC = "countries/FrenchIndiaCompany.txt"
