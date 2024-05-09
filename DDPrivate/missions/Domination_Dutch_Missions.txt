@@ -2,11 +2,18 @@ dom_ned_reconquest_group = {
 	slot = 1
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
+		#NOT = {
+		#	has_dlc = "Winds of Change"
+		#}
 		has_country_flag = dom_ned_modded_missions
 		NOT = { has_country_flag = EFR_join_germany }
 		NOT = { map_setup = map_setup_random }
@@ -135,8 +142,12 @@ dom_ned_reconquest_group = {
 dom_ned_reconquest_1_branching_big = {
 	slot = 1
 	generic = no
-	ai = yes	
+	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			tag = NED
 			netherlands_tags = yes
@@ -288,8 +299,12 @@ dom_ned_reconquest_1_branching_big = {
 dom_ned_reconquest_1_branching_small = {
 	slot = 1
 	generic = no
-	ai = yes	
+	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			tag = NED
 			netherlands_tags = yes
@@ -553,8 +568,12 @@ dom_ned_reconquest_1_branching_small = {
 domination_dutch_slot_1_branching_big_small = { 
 	slot = 1
 	generic = no
-	ai = yes	
+	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			tag = NED
 			netherlands_tags = yes
@@ -573,7 +592,6 @@ domination_dutch_slot_1_branching_big_small = {
 		NOT = { has_country_flag = EFR_join_germany }
 	}
 	has_country_shield = yes
-	
 	
 	dom_ned_mission_unknown1 = {
 		icon = mission_unknown_mission 
@@ -700,7 +718,11 @@ dom_ned_fla_reconquest_group = {
 	slot = 1
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			flemish_tags = yes
 			AND = {
@@ -858,7 +880,11 @@ dom_ned_big_small_slot2_group = {
 	slot = 2
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			tag = NED
 			netherlands_tags = yes
@@ -1005,7 +1031,11 @@ dom_ned_big_slot2_group = {
 	slot = 2
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			tag = NED
 			netherlands_tags = yes
@@ -1131,7 +1161,11 @@ dom_ned_small_slot2_group = {
 	slot = 2
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			tag = NED
 			netherlands_tags = yes
@@ -1266,7 +1300,11 @@ dom_ned_brb_fla_slot2_group = {
 	slot = 2
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			flemish_tags = yes
 			AND = {
@@ -1476,11 +1514,16 @@ dom_ned_economy_1_group = {
 	slot = 1
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
+		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -1617,11 +1660,16 @@ dom_ned_economy_2_group = {
 	slot = 2
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
+		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -1915,11 +1963,16 @@ dom_ned_economy_3_group = {
 	slot = 3
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
+		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2464,11 +2517,16 @@ dom_ned_economy_4_group = {
 	slot = 4
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			tag = NED
 			netherlands_tags = yes
 		}
+		NOT = { was_tag = BUR }
 		NOT_was_flemish_tag = yes
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -2656,10 +2714,10 @@ fla_economy_4_branch = {
 	generic = no
 	ai = yes
 	potential_on_load = {
-		has_dlc = "Emperor"
+		NOT = { has_dlc = "Winds of Change" }
 	}
 	potential = {
-		has_dlc = "Emperor"
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			flemish_tags = yes
 			AND = {
@@ -2795,11 +2853,16 @@ dom_ned_naval_4_branch = {
 	slot = 4
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
+		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
@@ -2861,11 +2924,16 @@ dom_ned_naval_5_branch = {
 	slot = 5
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		OR = {
 			tag = NED
 			dutch_minor_tags = yes
 		}
+		NOT = { was_tag = BUR }
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
 	}
