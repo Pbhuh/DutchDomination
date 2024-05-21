@@ -68,6 +68,7 @@ select_current_missions_NED_REL = {
 		hidden_effect = {
 			clr_country_flag = ned_chose_protestant
 			clr_country_flag = ned_chose_doopgsgezind 
+			clr_country_flag = ned_chose_humanist
 		}
 		add_country_modifier = {
 			name = "ned_erasmus_catholic"
@@ -79,6 +80,7 @@ select_current_missions_NED_REL = {
 		hidden_effect = {
 			clr_country_flag = ned_chose_catholic
 			clr_country_flag = ned_chose_doopgsgezind
+			clr_country_flag = ned_chose_humanist
 		}
 		add_country_modifier = {
 			name = "ned_erasmus_protestant"
@@ -90,6 +92,7 @@ select_current_missions_NED_REL = {
 		hidden_effect = {
 			clr_country_flag = ned_chose_catholic
 			clr_country_flag = ned_chose_protestant
+			clr_country_flag = ned_chose_humanist
 		}
 		custom_tooltip = pol_impact_future_missions_tt
 		set_country_flag = ned_chose_doopgsgezind
@@ -104,6 +107,68 @@ select_current_missions_NED_REL = {
 	}
 }
 
+select_current_missions_WOC_NED_REL = {
+	if = {
+		limit = { has_country_flag = ned_chose_catholic }
+		hidden_effect = {
+			clr_country_flag = ned_chose_protestant
+			clr_country_flag = ned_chose_doopgsgezind 
+			clr_country_flag = ned_chose_humanist
+		}
+		add_country_modifier = {
+			name = "ned_erasmus_catholic"
+			duration = 18250
+		}
+	}
+	if = {
+		limit = { has_country_flag = ned_chose_protestant }
+		hidden_effect = {
+			clr_country_flag = ned_chose_catholic
+			clr_country_flag = ned_chose_doopgsgezind
+			clr_country_flag = ned_chose_humanist
+		}
+		add_country_modifier = {
+			name = "ned_erasmus_protestant"
+			duration = 18250
+		}
+	}
+	if = {
+		limit = { has_country_flag = ned_chose_doopgsgezind }
+		hidden_effect = {
+			clr_country_flag = ned_chose_catholic
+			clr_country_flag = ned_chose_protestant
+			clr_country_flag = ned_chose_humanist
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_doopgsgezind
+		add_country_modifier = {
+			name = "ned_doopsgezind"
+			duration = 18250
+		}
+		change_religion = anabaptist
+		capital_scope = {
+			change_religion = anabaptist
+		}
+	}
+	if = {
+		limit = { has_country_flag = ned_chose_humanist }
+		hidden_effect = {
+			clr_country_flag = ned_chose_catholic
+			clr_country_flag = ned_chose_protestant
+			clr_country_flag = ned_chose_doopgsgezind
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_humanist
+		#add_country_modifier = {
+		#	name = "ned_doopsgezind"
+		#	duration = 18250
+		#}
+		#change_religion = anabaptist
+		#capital_scope = {
+		#	change_religion = anabaptist
+		#}
+	}
+}
 select_current_missions_NED_COL = {
 	if = {
 		limit = { has_country_flag = mission_branch_america_usa }
@@ -177,6 +242,7 @@ select_current_branch = {
 	#Dutch Domination
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = NED batch = $batch$ } } select_current_missions = { key = NED } }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = NED_REL batch = $batch$ } } select_current_missions = { key = NED_REL } }
+	if = { limit = { can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ } } select_current_missions = { key = WOC_NED_REL } }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = NED_COL batch = $batch$ } } select_current_missions = { key = NED_COL } }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = BUR_LOT batch = $batch$ } } select_current_missions = { key = BUR_LOT } }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = BUR_COL batch = $batch$ } } select_current_missions = { key = BUR_COL } }
@@ -211,6 +277,7 @@ select_dutch_branch = {
 	hidden_effect = { clr_country_flag = has_batch_$batch$_active }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = NED batch = $batch$ } } select_current_missions = { key = NED } }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = NED_REL batch = $batch$ } } select_current_missions = { key = NED_REL } }
+	if = { limit = { can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ } } select_current_missions = { key = WOC_NED_REL } }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = NED_COL batch = $batch$ } } select_current_missions = { key = NED_COL } }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = BUR_LOT batch = $batch$ } } select_current_missions = { key = BUR_LOT } }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = BUR_COL batch = $batch$ } } select_current_missions = { key = BUR_COL } }
@@ -230,6 +297,14 @@ clear_all_branching_flags = {
 		clr_country_flag = ned_chose_catholic
 		clr_country_flag = ned_chose_protestant
 		clr_country_flag = ned_chose_doopgsgezind
+	}
+	#NED_REL
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ } }
+		clr_country_flag = ned_chose_catholic
+		clr_country_flag = ned_chose_protestant
+		clr_country_flag = ned_chose_doopgsgezind
+		clr_country_flag = ned_chose_humanist
 	}
 	#NED_COL
 	if = {
@@ -399,6 +474,12 @@ preview_mission_branch_1 = {
 		set_country_flag = ned_chose_catholic
 		custom_tooltip = ned_preview_catholic_missions
 	}
+	#WOC_NED_REL
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ } }
+		set_country_flag = ned_chose_humanist
+		custom_tooltip = ned_preview_humanist_missions
+	}
 	#NED_COL
 	if = {
 		limit = { can_preview_mission_of_key_and_batch = { key = NED_COL batch = $batch$ } }
@@ -556,6 +637,12 @@ preview_mission_branch_2 = {
 		limit = { can_preview_mission_of_key_and_batch = { key = NED_REL batch = $batch$ } }
 		set_country_flag = ned_chose_protestant
 		custom_tooltip = ned_preview_protestant_missions
+	}
+	#WOC_NED_REL
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ } }
+		set_country_flag = ned_chose_humanist
+		custom_tooltip = ned_preview_humanist_missions
 	}
 	#NED_COL
 	if = {
@@ -715,6 +802,12 @@ preview_mission_branch_3 = {
 		set_country_flag = ned_chose_doopgsgezind
 		custom_tooltip = ned_preview_anabaptist_missions
 	}
+	#WOC_NED_REL
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ } }
+		set_country_flag = ned_chose_humanist
+		custom_tooltip = ned_preview_humanist_missions
+	}
 	#NED_COL
 	if = {
 		limit = { can_preview_mission_of_key_and_batch = { key = NED_COL batch = $batch$ } }
@@ -763,8 +856,44 @@ preview_mission_branch_3 = {
 		custom_tooltip = per_preview_zoroastrian_missions
 	}
 }
-#preview_mission_branch_4 = {
-#}
+preview_mission_branch_4 = {
+	#WOC_NED_REL
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ } }
+		set_country_flag = ned_chose_humanist
+		custom_tooltip = ned_preview_humanist_missions
+	}
+	#Origins
+	# none
+	#Lions of the North
+	#SWE
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = SWE batch = $batch$ } }
+		set_preview_loc_branch = { key = SWE batch = $batch$ branch = 4 }
+		set_country_flag = sca_unlock_norse_missions
+		custom_tooltip = SCA_preview_norse
+	}
+	#DAN
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = DAN batch = $batch$ } }
+		set_preview_loc_branch = { key = DAN batch = $batch$ branch = 4 }
+		set_country_flag = sca_unlock_norse_missions
+		custom_tooltip = SCA_preview_norse
+	}
+	#NOR
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = NOR batch = $batch$ } }
+		set_preview_loc_branch = { key = NOR batch = $batch$ branch = 4 }
+		set_country_flag = sca_unlock_norse_missions
+		custom_tooltip = SCA_preview_norse
+	}
+	#Domination
+	# none
+	#King of Kings
+	# none
+	#Winds of Change
+	# none
+}
 #preview_mission_branch_5 = {
 #}
 preview_dutch_branch = {

@@ -4742,58 +4742,15 @@ dom_bur_dutch_colonial_1_group = {
 		completed_by = 1652.1.1
 		
 		provinces_to_highlight = {
-			OR = {
-				province_id = 833
-				province_id = 1177
-				province_id = 1179
-			}
-			NOT = { owned_by = ROOT }
-			has_discovered = ROOT
+			dom_ned_kaapstad_provinces = yes
 		}
 				
 		trigger = {
-			not_in_mission_preview_mode = { key = BUR_COL }
-			if = {
-				limit = { NOT = { 1177 = { is_city = yes } } }
-				1177 = { owned_by = ROOT is_city = yes }
-			}
-			else = {
-				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-					value = 2
-					trade_company_region = trade_company_south_africa
-					is_city = yes
-				}
-			}
+			dom_ned_kaapstad_triggers = yes			
 		}
 		
 		effect = {
-			add_country_modifier = {
-				duration = 7300
-				name = ned_kaapstad
-			}
-			tooltip = {
-				1177 = { add_base_production = 2 add_base_manpower = 2 }
-			}
-			hidden_effect = {
-			if = {
-				limit = {
-					1177 = { country_or_non_sovereign_subject_holds = ROOT }
-				}
-				1177 = { add_base_production = 2 add_base_manpower = 2 }
-			}
-			else_if = {				
-				limit = {
-					1179 = { country_or_non_sovereign_subject_holds = ROOT }
-				}
-				1179 = { add_base_production = 1 add_base_manpower = 1 }
-			}
-			else_if = {				
-				limit = {
-					833 = { country_or_non_sovereign_subject_holds = ROOT }
-				}
-				833 = { add_base_production = 1 add_base_manpower = 1 }
-			}
-			}
+			dom_ned_kaapstad_effects = yes
 		}
 	}
 	

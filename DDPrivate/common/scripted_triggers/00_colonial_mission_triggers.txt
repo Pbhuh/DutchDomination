@@ -1,0 +1,13 @@
+dom_ned_kaapstad_triggers = { 
+	if = {
+		limit = { NOT = { 1177 = { is_city = yes } } }
+		1177 = { owned_by = ROOT is_city = yes }
+	}
+	else = {
+		num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+			value = 2
+			trade_company_region = trade_company_south_africa
+			is_city = yes
+		}
+	}
+}

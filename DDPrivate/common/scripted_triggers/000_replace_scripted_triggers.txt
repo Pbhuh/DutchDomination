@@ -109,6 +109,9 @@ can_preview_mission_of_key = {
 		can_preview_mission_of_key_and_batch = { key = BUR_COL batch = 2 }
 		can_preview_mission_of_key_and_batch = { key = NED_REL batch = 3 } 
 		can_preview_mission_of_key_and_batch = { key = BUR_COL batch = 3 }
+		can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = 1 } 
+		can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = 2 } 
+		can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = 3 } 
 	}
 	]
 	[[third]
@@ -129,6 +132,8 @@ has_branching_missions = {
 		#Dutch Domination MOD
 		has_mission = dom_ned_lowlands_one
 		has_mission = dom_ned_erasmus_starter
+		has_mission = woc_dom_ned_lowlands_one
+		has_mission = woc_dom_ned_erasmus_starter
 		has_mission = dom_ned_anabaptists
 		#has_mission = dom_ned_the_burgundians
 		has_mission = dom_ned_beaver_fur_trade
@@ -169,6 +174,7 @@ can_preview_missions = {
 			#Dutch Domination
 			can_preview_mission_of_key = { key = NED }
 			can_preview_mission_of_key = { key = NED_REL }
+			can_preview_mission_of_key = { key = WOC_NED_REL }
 			can_preview_mission_of_key = { key = NED_COL }
 			can_preview_mission_of_key = { key = BUR_LOT }
 			can_preview_mission_of_key = { key = BUR_COL }
@@ -227,12 +233,23 @@ has_selected_a_dutch_branch = {
 				can_preview_mission_of_key_and_batch = { key = NED batch = $batch$ }
 			}
 			AND = {
+				NOT = { has_dlc = "Winds of Change" }
 				OR = {
 					has_country_flag = ned_chose_catholic
 					has_country_flag = ned_chose_protestant
 					has_country_flag = ned_chose_doopgsgezind
 				}
 				can_preview_mission_of_key_and_batch = { key = NED_REL batch = $batch$ }
+			}
+			AND = {
+				has_dlc = "Winds of Change"
+				OR = {
+					has_country_flag = ned_chose_catholic
+					has_country_flag = ned_chose_protestant
+					has_country_flag = ned_chose_protestant
+					has_country_flag = ned_chose_humanist
+				}
+				can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ }
 			}
 			AND = {
 				OR = {
@@ -271,6 +288,13 @@ currently_selected_branch_1 = {
 		#NED_REL
 		AND = {
 			can_preview_mission_of_key_and_batch = { key = NED_REL batch = $batch$ }
+			has_country_flag = ned_chose_catholic
+			NOT = { has_dlc = "Winds of Change" }
+		}
+		#NED_REL
+		AND = {
+			can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ }
+			has_dlc = "Winds of Change"
 			has_country_flag = ned_chose_catholic
 		}
 		#NED_COL
@@ -407,6 +431,13 @@ currently_selected_branch_2 = {
 		AND = {
 			can_preview_mission_of_key_and_batch = { key = NED_REL batch = $batch$ }
 			has_country_flag = ned_chose_protestant
+			NOT = { has_dlc = "Winds of Change" }
+		}
+		#NED_REL
+		AND = {
+			can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ }
+			has_dlc = "Winds of Change"
+			has_country_flag = ned_chose_catholic
 		}
 		#NED_COL
 		AND = {
@@ -537,6 +568,13 @@ currently_selected_branch_3 = {
 		AND = {
 			can_preview_mission_of_key_and_batch = { key = NED_REL batch = $batch$ }
 			has_country_flag = ned_chose_doopgsgezind
+			NOT = { has_dlc = "Winds of Change" }
+		}
+		#NED_REL
+		AND = {
+			can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ }
+			has_dlc = "Winds of Change"
+			has_country_flag = ned_chose_catholic
 		}
 		#NED_COL
 		AND = {
@@ -585,7 +623,13 @@ num_of_mission_branches_3 = {
 	OR = {
 		AND = {
 			can_preview_mission_of_key_and_batch = { key = NED_REL batch = $batch$ }
-			has_country_flag = anabaptists_have_appeared			
+			has_country_flag = anabaptists_have_appeared
+			NOT = { has_dlc = "Winds of Change" }
+		}
+		AND = {
+			can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ }
+			has_country_flag = anabaptists_have_appeared
+			has_dlc = "Winds of Change"
 		}
 		can_preview_mission_of_key_and_batch = { key = NED_COL batch = $batch$ }
 		#Origins

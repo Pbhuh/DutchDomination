@@ -1,0 +1,29 @@
+dom_ned_kaapstad_effects = {	
+	add_country_modifier = {
+		duration = 7300
+		name = ned_kaapstad
+	}
+	tooltip = {
+		1177 = { add_base_production = 2 add_base_manpower = 2 }
+	}
+	hidden_effect = {
+	if = {
+		limit = {
+			1177 = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		1177 = { add_base_production = 2 add_base_manpower = 2 }
+	}
+	else_if = {				
+		limit = {
+			1179 = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		1179 = { add_base_production = 1 add_base_manpower = 1 }
+	}
+	else_if = {				
+		limit = {
+			833 = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		833 = { add_base_production = 1 add_base_manpower = 1 }
+	}
+	}
+}

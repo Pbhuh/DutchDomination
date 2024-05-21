@@ -1,0 +1,9 @@
+dom_ned_kaapstad_provinces = {
+	OR = {
+		province_id = 833
+		province_id = 1177
+		province_id = 1179
+	}
+	NOT = { owned_by = ROOT }
+	has_discovered = ROOT
+}

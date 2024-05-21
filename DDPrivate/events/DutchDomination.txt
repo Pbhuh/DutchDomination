@@ -321,6 +321,119 @@ country_event = { #fix religion missions
 	}
 }
 
+#Religious Selection Duplication 2 - Winds of Change
+country_event = { #religion missions selection
+	id = dutch_domination.202
+	title = "dutch_domination.EVTNAME2"
+	desc = "dutch_domination.EVTDESC2"
+	picture = ADVISOR_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		
+	}
+	
+	option = {
+		name = "dutch_domination.EVTOPTA2" #Erasmus doesn't go far enough - Protestant choices
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 25
+				OR = {
+					tag = GEL
+					tag = HOL
+					tag = FLA
+					tag = BRB
+					tag = FRI
+					tag = EFR
+				}
+			}
+		}
+		set_country_flag = ned_chose_protestant
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes 
+		add_country_modifier = {
+			name = "ned_erasmus_protestant"
+			duration = 18250
+		}
+		#add_country_modifier 
+	}
+	option = {
+		name = "dutch_domination.EVTOPTB2" #We should adhere to erasmus his words and reform catholicism
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 25
+				OR = {
+					tag = HOL
+					tag = FLA
+					tag = BRB
+					tag = GRN #catholic town
+					tag = UTR #bishopric should be catholic
+				}
+			}
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_humanist
+		swap_non_generic_missions = yes
+		add_country_modifier = {
+			name = "ned_erasmus_middle"
+			duration = 18250
+		}
+		#add_country_modifier 
+	}
+	option = {
+		name = "dutch_domination.EVTOPTC2" #Heretics are wrong
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 25
+				tag = UTR #bishopric should be catholic
+			}
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_catholic
+		swap_non_generic_missions = yes
+		add_country_modifier = {
+			name = "ned_erasmus_catholic"
+			duration = 18250
+		}
+		#add_country_modifier 
+	}
+	option = {
+		name = "dutch_domination.EVTOPTD2"
+		ai_chance = { 
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = {
+					OR = {
+					#Menno Simons was a frisian, Emden was home to anabaptists, everyone else should really avoid this.
+					tag = EFR
+					tag = FRI
+					}
+				}
+			}
+		}
+		trigger = {
+			has_country_flag = anabaptists_have_appeared
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_doopgsgezind
+		swap_non_generic_missions = yes
+		add_country_modifier = {
+			name = "ned_doopsgezind"
+			duration = 18250
+		}
+		change_religion = anabaptist
+		capital_scope = {
+			change_religion = anabaptist
+		}
+		#add_country_modifier 
+	}
+}
+
 #mission_selector
 country_event = { #religious
 	id = dutch_domination.3
