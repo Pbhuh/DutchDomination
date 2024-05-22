@@ -3171,6 +3171,7 @@ woc_dom_ned_exceptionalism_1_humanism_group = {
 		}
 	
 		trigger = {  
+			not_in_mission_preview_mode = { key = WOC_NED_REL }
 			OR = {
 				full_idea_group = humanist_ideas
 				theologian = 3
@@ -3224,6 +3225,7 @@ woc_dom_ned_exceptionalism_2_humanism_group = {
 		}
 
 		trigger = {  
+			not_in_mission_preview_mode = { key = WOC_NED_REL }
 			OR = {
 				full_idea_group = humanist_ideas
 				ruler_has_personality = tolerant_personality
@@ -3250,6 +3252,7 @@ woc_dom_ned_exceptionalism_2_humanism_group = {
 		}
 
 		trigger = {  
+			not_in_mission_preview_mode = { key = WOC_NED_REL }
 			religious_unity = 1
 			theologian = 3
 			OR = {
@@ -3313,10 +3316,11 @@ woc_dom_ned_exceptionalism_3_humanism_group = {
 		position = 13
 		required_missions = {
 			woc_NED_humanism
-			woc_NED_patronage_of_arts
+			#woc_NED_patronage_of_arts
 		}
 
 		trigger = {  
+			not_in_mission_preview_mode = { key = WOC_NED_REL }
 			religious_unity = 0.9
 			if = {
 				limit = {
@@ -3331,6 +3335,542 @@ woc_dom_ned_exceptionalism_3_humanism_group = {
 				has_estate_privilege = estate_burghers_enforced_interfaith_dialogue
 				num_of_converted_provinces = { amount = 15 }
 			}
+		} 
+
+		effect = {  
+			custom_tooltip = NED_BUFF_INTERFAITH_DIALOG
+			set_country_flag = ned_buff_interfaith_dialog_grant_tolerance_heretics_flag
+			custom_tooltip = " "
+			complex_dynamic_effect = {
+				first_custom_tooltip = NED_IF_REFORMED
+				first_limit = "
+					religion = reformed
+				"
+				first_effect = "
+					custom_tooltip = NED_ADD_100_FERVOR
+					hidden_effect = {
+						add_fervor = 100
+					}
+				"
+			}
+		} 
+	}
+}
+
+woc_dom_ned_exceptionalism_1_catholic_group = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Winds of Change"
+	}
+	potential = { 
+		has_dlc = "Winds of Change"
+		all_low_countries_tags = yes
+		NOT = { tag = LIE tag = BUR tag = VOC }
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = ned_chose_catholic
+	}
+	has_country_shield = yes
+	
+	dom_ned_dutch_mission = {
+		icon = mission_cope_with_refugees
+		position = 13
+		required_missions = { dom_ned_catholic_stronghold } 
+		
+		provinces_to_highlight = {
+			region = low_countries_region
+			owned_by = ROOT
+			NOT = {
+				development = 35
+			}
+		}
+	
+		trigger = {  
+			not_in_mission_preview_mode = { key = WOC_NED_REL }
+			OR = {
+				full_idea_group = religious_ideas
+				theologian = 3
+			}
+			any_owned_province = {
+				region = low_countries_region
+				development = 35
+			}
+		} 
+	
+		effect = {  
+			custom_tooltip = tooltip_wip
+			distribute_development = {
+				type = production
+				amount = 5
+			}
+			distribute_development = {
+				type = tax
+				amount = 5
+			}
+			add_innovativeness_small_effect = yes
+			custom_tooltip = " "
+			custom_tooltip = NED_NO_INTERFAITH_DIALOG_CLERGY_MALUS
+			set_country_flag = ned_buff_interfaith_dialog_clergy_loyalty_flag
+		} 
+	}
+}
+
+woc_dom_ned_exceptionalism_2_catholic_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Winds of Change"
+	}
+	potential = { 
+		has_dlc = "Winds of Change"
+		all_low_countries_tags = yes
+		NOT = { tag = LIE tag = BUR tag = VOC }
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = ned_chose_catholic
+	}
+	has_country_shield = yes
+	
+	dom_ned_catholic_stronghold = {
+		icon = mission_european_church
+		position = 12
+		required_missions = {
+			woc_dom_ned_erasmus_starter
+			woc_NED_organizing_the_church
+		}
+
+		trigger = {  
+			not_in_mission_preview_mode = { key = WOC_NED_REL }
+			OR = {
+				full_idea_group = religious_ideas
+				ruler_has_personality = zealot_personality
+				theologian = 3
+			}
+			monthly_adm = 8
+		} 
+
+		effect = {  
+			custom_tooltip = tooltip_wip
+			add_country_modifier = {
+				name = ned_land_of_many_values
+				duration = 5475
+			}
+			add_innovativeness_small_effect = yes
+		} 
+	}
+
+	dom_ned_hadrianus = {
+		icon = ned_erasmus
+		position = 14
+		required_missions = {
+			woc_dom_ned_council_of_trent
+			dom_ned_dutch_mission
+		}
+
+		trigger = {  
+			not_in_mission_preview_mode = { key = WOC_NED_REL }
+			religious_unity = 1
+			theologian = 3
+			OR = {
+				full_idea_group = religious_ideas
+				monthly_adm = 11
+			}
+			stability = 3
+			#if = {
+			#	limit = {
+			#		uses_fervor = yes
+			#	}
+			#	fervor = 100
+			#}
+		} 
+
+		effect = {  
+			custom_tooltip = tooltip_wip
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = ned_chose_tolerance
+						has_country_flag = ned_chose_persecution
+					}
+				}
+				custom_tooltip = ned_catholic_concil_stance_tt
+				tooltip = {
+					add_stability = 1
+					add_country_modifier = {
+						name = conciliatory_trent_mod
+						duration = -1
+					}
+				}
+				custom_tooltip = ned_catholic_harsh_stance_tt
+				tooltip = {				
+					add_adm_power = 100
+					add_country_modifier = {
+						name = harsh_trent_mod
+						duration = -1
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						has_country_flag = ned_chose_tolerance
+					}
+					add_stability = 1
+					add_country_modifier = {
+						name = conciliatory_trent_mod
+						duration = -1
+					}
+				}
+				if = {
+					limit = {
+						has_country_flag = ned_chose_persecution
+					}
+					add_adm_power = 100
+					add_country_modifier = {
+						name = harsh_trent_mod
+						duration = -1
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_country_flag = ned_chose_tolerance }
+					add_adm_power = 100
+					add_country_modifier = {
+						name = conciliatory_trent_mod
+						duration = 3650
+					}
+				}
+				if = {
+					limit = { has_country_flag = ned_chose_persecution }
+					add_stability = 1
+					add_country_modifier = {
+						name = ned_religious_tolerance
+						duration = 7300
+					}
+				}
+			}
+			#complex_dynamic_effect = {
+			#	first_custom_tooltip = NED_IF_REFORMED
+			#	first_limit = "
+			#		religion = reformed
+			#	"
+			#	first_effect = "
+			#		hidden_effect = {
+			#			set_country_flag = ned_buff_fervor_actions
+			#			update_fervor_effects = yes
+			#		}
+			#		custom_tooltip = NED_BUFF_FERVOR_ACTIONS_BY_50
+			#	"
+			#	second_custom_tooltip = NED_IF_NOT_REFORMED
+			#	second_limit = "
+			#		NOT = { religion = reformed }
+			#	"
+			#	second_effect = "
+			#		set_country_flag = ned_buff_clerical_studies
+			#		custom_tooltip = NED_BUFF_CLERICAL_STUDIES_PRIVILEGE
+			#	"
+			#}
+		} 
+	}
+}
+
+woc_dom_ned_exceptionalism_3_catholic_group = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Winds of Change"
+	}
+	potential = { 
+		has_dlc = "Winds of Change"
+		all_low_countries_tags = yes
+		NOT = { tag = LIE tag = BUR tag = VOC }
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = ned_chose_catholic
+	}
+	has_country_shield = yes
+	
+	
+	woc_dom_ned_council_of_trent = {
+		icon = mission_religious
+		required_missions = { dom_ned_catholic_stronghold }
+		position = 13
+		
+		trigger = {
+			not_in_mission_preview_mode = { key = WOC_NED_REL }
+			OR = {
+				 council_position = concilatory
+				 council_position = harsh
+			}
+			religious_unity = 0.9
+			if = {
+				limit = {
+					has_estate = estate_church
+				}
+				estate_loyalty = {
+					estate = estate_church
+					loyalty = 65
+				}
+			}
+			OR = {
+				has_estate_privilege = estate_burghers_enforced_interfaith_dialogue
+				num_of_converted_provinces = { amount = 15 }
+			}
+		}
+		
+		effect = {
+			#friendship
+			custom_tooltip = ned_cat_branch_conciliatory_tt
+			if = {
+				limit = {
+					council_position = concilatory
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			tooltip = {
+				add_country_modifier = {
+					name = conciliatory_trent_mod
+					duration = 3650
+				}
+			}
+			custom_tooltip = ned_cat_branch_conciliatory_effect_tt
+			#enemies
+			custom_tooltip = ned_cat_branch_harsh_tt
+			if = {
+				limit = {
+					council_position = harsh
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}			
+			else = { custom_tooltip = BONUS_REWARD_NO }
+			custom_tooltip = ned_cat_branch_harsh_effect_tt
+			tooltip = {
+				add_country_modifier = {
+					name = harsh_trent_mod
+					duration = 3650
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						council_position = concilatory
+					}
+					add_country_modifier = {
+						name = conciliatory_trent_mod
+						duration = 3650
+					}
+				}
+				if = {
+					limit = {
+						council_position = harsh
+					}
+					add_country_modifier = {
+						name = harsh_trent_mod
+						duration = 3650
+					}
+				}
+			}
+			custom_tooltip = NED_BUFF_INTERFAITH_DIALOG
+			set_country_flag = ned_buff_interfaith_dialog_grant_tolerance_heretics_flag
+		}
+	}
+}
+
+woc_dom_ned_exceptionalism_1_reformed_group = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Winds of Change"
+	}
+	potential = { 
+		has_dlc = "Winds of Change"
+		all_low_countries_tags = yes
+		NOT = { tag = LIE tag = BUR tag = VOC }
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = ned_chose_protestant
+	}
+	has_country_shield = yes
+	
+	dom_ned_huguenot_immigrants = {
+		icon = mission_cope_with_refugees
+		position = 13
+		required_missions = { dom_ned_dutch_reformation } 
+		
+		provinces_to_highlight = {
+			region = low_countries_region
+			owned_by = ROOT
+			NOT = {
+				development = 35
+			}
+		}
+	
+		trigger = {  
+			OR = {
+				full_idea_group = humanist_ideas
+				theologian = 3
+			}
+			any_owned_province = {
+				region = low_countries_region
+				development = 35
+			}
+		} 
+	
+		effect = {  
+			distribute_development = {
+				type = production
+				amount = 5
+			}
+			distribute_development = {
+				type = tax
+				amount = 5
+			}
+			add_innovativeness_small_effect = yes
+			custom_tooltip = " "
+			custom_tooltip = NED_NO_INTERFAITH_DIALOG_CLERGY_MALUS
+			set_country_flag = ned_buff_interfaith_dialog_clergy_loyalty_flag
+		} 
+	}
+}
+
+woc_dom_ned_exceptionalism_2_reformed_group = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Winds of Change"
+	}
+	potential = { 
+		has_dlc = "Winds of Change"
+		all_low_countries_tags = yes
+		NOT = { tag = LIE tag = BUR tag = VOC }
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = ned_chose_protestant
+	}
+	has_country_shield = yes
+	
+	dom_ned_dutch_reformation = {
+		icon = mission_european_church
+		position = 12
+		required_missions = {
+			woc_dom_ned_erasmus_starter
+			woc_NED_organizing_the_church
+		}
+
+		trigger = {  
+			OR = {
+				full_idea_group = religious_ideas
+				ruler_has_personality = zealot_personality
+				theologian = 3
+			}
+			monthly_adm = 8
+		} 
+
+		effect = {  
+			custom_tooltip = tooltip_wip
+			add_country_modifier = {
+				name = ned_land_of_many_values
+				duration = 5475
+			}
+			add_innovativeness_small_effect = yes
+		} 
+	}
+
+	dom_ned_gomarus = {
+		icon = ned_erasmus
+		position = 14
+		required_missions = {
+			woc_dom_ned_beeldenstorm
+			dom_ned_huguenot_immigrants
+		}
+
+		trigger = {  
+			religious_unity = 1
+			theologian = 3
+			OR = {
+				full_idea_group = religious_ideas
+				monthly_adm = 11
+			}
+			stability = 3
+			if = {
+				limit = {
+					uses_fervor = yes
+				}
+				fervor = 100
+			}
+		} 
+
+		effect = {  
+			complex_dynamic_effect = {
+				first_custom_tooltip = NED_IF_REFORMED
+				first_limit = "
+					religion = reformed
+				"
+				first_effect = "
+					hidden_effect = {
+						set_country_flag = ned_buff_fervor_actions
+						update_fervor_effects = yes
+					}
+					custom_tooltip = NED_BUFF_FERVOR_ACTIONS_BY_50
+				"
+				second_custom_tooltip = NED_IF_NOT_REFORMED
+				second_limit = "
+					NOT = { religion = reformed }
+				"
+				second_effect = "
+					set_country_flag = ned_buff_clerical_studies
+					custom_tooltip = NED_BUFF_CLERICAL_STUDIES_PRIVILEGE
+				"
+			}
+		} 
+	}
+}
+
+woc_dom_ned_exceptionalism_3_reformed_group = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Winds of Change"
+	}
+	potential = { 
+		has_dlc = "Winds of Change"
+		all_low_countries_tags = yes
+		NOT = { tag = LIE tag = BUR tag = VOC }
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = ned_chose_protestant
+	}
+	has_country_shield = yes
+
+	woc_dom_ned_beeldenstorm = {
+		icon = mission_rb_control_state_religion
+		position = 13
+		required_missions = {
+			dom_ned_dutch_reformation
+			#woc_NED_patronage_of_arts
+		}
+
+		trigger = {  
+			religious_unity = 0.9
+			if = {
+				limit = {
+					has_estate = estate_church
+				}
+				estate_loyalty = {
+					estate = estate_church
+					loyalty = 65
+				}
+			}
+			num_of_converted_provinces = { amount = 15 }
 		} 
 
 		effect = {  
@@ -3566,6 +4106,10 @@ woc_dom_ned_exceptionalism_5_group = {
 	}
 }
 
+#####################
+# Colonialism Paths #
+#####################
+
 woc_dom_ned_exploration_start_1_group = {
 	slot = 1
 	generic = no
@@ -3677,18 +4221,11 @@ woc_dom_ned_exploration_start_1_group = {
 		position = 16
 		
 		provinces_to_highlight = {
-			trade_company_region = trade_company_south_africa
-			NOT = { owned_by = ROOT }
-			has_discovered = ROOT
+			colonize_cape_provinces = yes
 		}
 				
 		trigger = {
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 6
-				trade_company_region = trade_company_south_africa
-				is_city = yes
-			}
-			#num of times improved
+			colonize_cape_triggers = yes
 		}
 		
 		effect = {
@@ -3729,43 +4266,10 @@ woc_dom_ned_exploration_start_1_group = {
 		position = 17
 		
 		provinces_to_highlight = {
-			province_id = 4182
-			NOT = { owned_by = ROOT }
-			has_discovered = ROOT
+			secure_dejima_provinces = yes
 		}
 		trigger = {
-			OR = {
-				4182 = {
-					owned_by = ROOT
-				}
-				#AND = {
-				if = {
-					limit = { JAP = { exists = yes } }
-					has_opinion = {
-						who = ROOT
-						value = 100
-					}
-				}
-				else = {
-					custom_trigger_tooltip = {
-						tooltip = ned_shogun_tt
-						any_country = {
-							has_reform = shogunate
-							#ROOT = { 
-							#	owes_favors = { 
-							#	who = PREV
-							#	value = 75
-							#	}
-							#}
-							has_opinion = {
-								who = ROOT
-								value = 100
-							}
-						}
-					}
-				}
-			#}
-			}
+			secure_dejima_triggers = yes
 		}
 		effect = {
 			if = {
@@ -3793,62 +4297,11 @@ woc_dom_ned_exploration_start_1_group = {
 		#position = 10
 		
 		provinces_to_highlight = {
-			if = {
-				limit = { JAP = { exists = yes } }
-				owned_by = JAP
-			}
-			else_if = {
-				limit = {					
-					any_country = {
-						has_reform = shogunate
-					}
-				}
-				owner = {
-					has_reform = shogunate
-				}
-			}
-			else = {
-				region = japan_region
-			}
-			has_discovered = ROOT
+			japanese_friendship_provinces = yes
 		}
 		
 		trigger = {
-			if = {
-				limit = { JAP = { exists = yes } }
-				JAP = {
-					has_opinion = {
-						who = ROOT
-						value = 100
-					}
-					alliance_with = ROOT
-					trust = { 
-						who = ROOT 
-						value = 100 
-					} 
-				}
-			}
-			else_if = {
-				limit = {
-					any_country = {
-						has_reform = shogunate
-					}
-				}
-				any_country = {
-					has_reform = shogunate
-					alliance_with = ROOT
-					trust = { 
-						who = ROOT 
-						value = 100 
-					} 
-				}
-			}
-			else = {
-				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-					region = japan_region
-					value = 25
-				}
-			}
+			japanese_friendship_triggers = yes
 		}
 		
 		effect = {
@@ -3896,70 +4349,11 @@ woc_dom_ned_exploration_start_1_group = {
 		completed_by = 1640.1.1
 		
 		provinces_to_highlight = {
-			if = { 
-				limit = { 
-				965 = { 
-					NOT = { is_city = yes }
-				}
-				}
-				province_id = 965
-			}
-			else = {
-				colonial_region = colonial_eastern_america
-			}
-			has_discovered = ROOT
-			NOT = { owned_by = ROOT }
+		new_amsterdam_provinces = yes
 		}
 		
 		trigger = {
-			if = {
-				limit = {
-					is_random_new_world = yes
-				}
-				custom_trigger_tooltip = {
-					tooltip = cas_carib_rnw
-					any_owned_province = {
-						continent = new_world
-					}
-				}
-			}
-			else_if = {
-				limit = {
-					965 = {
-						owner = { OR = { 
-							culture_group = eastern_algonquian 
-							culture_group = iroquoian 
-							culture_group = muskogean 
-							culture_group = central_algonquian 
-						} }
-						is_city = yes
-					}
-					NOT = { ai = yes }
-				}
-				OR = {
-					965 = {
-						owner = { 
-							owes_favors = {
-								who = ROOT
-								value = 50
-							}
-						}
-					}
-					treasury = 500
-					965 = { country_or_non_sovereign_subject_holds = ROOT is_city = yes }
-				}
-			}
-			else_if = {
-				limit = { OR = { NOT = { 965 = { is_city = yes } } 965 = { country_or_non_sovereign_subject_holds = ROOT } } }
-				965 = { country_or_non_sovereign_subject_holds = ROOT }
-			}
-			else = {
-				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-					value = 5
-					colonial_region = colonial_eastern_america
-					is_city = yes
-				}
-			}
+		new_amsterdam_triggers = yes
 		}
 		
 		effect = {
@@ -4021,27 +4415,7 @@ woc_dom_ned_exploration_start_1_group = {
 		completed_by = 1667.1.1
 		
 		trigger = {
-			#any_ally = { 
-				# OR = {
-			#	culture_group = iroquoian
-			#	has_divert_trade = yes #???
-				# }
-			#}
-			OR = {
-				calc_true_if = {
-					any_owned_province = { colonial_region = colonial_eastern_america trade_goods = fur }
-					
-					amount = 3
-					
-				}
-				any_ally = { 
-					culture_group = iroquoian
-					calc_true_if = {
-						any_owned_province = { trade_goods = fur }
-						amount = 3
-					}
-				}
-			}
+		beaver_fur_triggers = yes
 		}
 		
 		effect = {
@@ -4475,9 +4849,7 @@ woc_dom_ned_exploration_start_2_group = {
 		completed_by = 1660.1.1
 		
 		trigger = {
-			colonial_australia = {
-				has_discovered = ROOT
-			}
+		new_holland_triggers
 		}
 		
 		effect = {
@@ -4499,36 +4871,6 @@ woc_dom_ned_exploration_start_2_group = {
 		completed_by = 1660.1.1
 		
 		trigger = {
-			tasmania_area = { 
-				type = all
-				has_discovered = ROOT
-			}
-			te_waipounamu_area = { 
-				type = all
-				has_discovered = ROOT
-			}
-			te_ika_a_maui_waho_area = { 
-				type = all
-				has_discovered = ROOT
-			}
-			te_ika_a_maui_hauauru_area = { 
-				type = all
-				has_discovered = ROOT
-			}
-			#
-			OR = {
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				colonial_region = colonial_australia
-				value = 5
-				is_city = yes
-			}
-			any_ally = {
-				primary_culture = maori
-			}
-			any_subject_country = { 
-				primary_culture = maori
-			}
-			}
 		}
 		
 		effect = {
@@ -4646,18 +4988,11 @@ woc_dom_ned_exploration_start_2_group = {
 		#completed_by = around 1500-1600, with Mercator, Genna Frisius, Ortellius
 		
 		provinces_to_highlight = {
-			province_id = 1371
+			delfts_blauw_provinces = yes
 		}
 		
 		trigger = {
-			#trade power in chinese node
-			1371 = {
-				trade_share = {
-					country = ROOT
-					share = 25
-				}
-			}
-			#some secondary?
+			delfts_blauw_triggers = yes
 		}
 		effect = {
 			#event option:
@@ -4698,23 +5033,11 @@ woc_dom_ned_exploration_start_2_group = {
 		completed_by = 1640.1.1
 		
 		provinces_to_highlight = {
-			area = new_york_area
-			#has_discovered = ROOT
-			NOT = { owned_by = ROOT }
+			hudson_bay_provinces = yes
 		}
 		
 		trigger = {
-			if = {
-				limit = {
-					is_random_new_world = yes
-				}
-			}
-			else = {
-				new_york_area = {
-					type = all
-					has_discovered = ROOT
-				}
-			}
+		hudson_bay_triggers = yes
 		}
 		
 		effect = {
@@ -4759,26 +5082,11 @@ woc_dom_ned_exploration_start_2_group = {
 		completed_by = 1550.1.1
 		
 		provinces_to_highlight = {
-			colonial_region = colonial_the_carribean
+		explore_caribbean_provinces = yes
 		}
 		
 		trigger = {
-			if = {
-				limit = {
-					is_random_new_world = yes
-				}
-				custom_trigger_tooltip = {
-					tooltip = ned_discovered_new_world
-					new_world = {
-						owned_by = ROOT is_city = yes
-					}
-				}
-			}
-			else = {
-				colonial_the_carribean = {
-					owned_by = ROOT is_city = yes
-				}
-			}
+		explore_caribbean_triggers = yes
 		}
 		
 		effect = {
@@ -4797,37 +5105,11 @@ woc_dom_ned_exploration_start_2_group = {
 		completed_by = 1660.1.1
 		
 		provinces_to_highlight = {
-			OR = {
-				area = suriname_area
-				area = guyana_area
-			}
-			NOT = { country_or_non_sovereign_subject_holds = ROOT }
-			has_discovered = ROOT
-			
+			settle_suriname_provinces = yes
 		}
 		
 		trigger = {
-			if = {
-				limit = {
-					is_random_new_world = yes
-				}
-				custom_trigger_tooltip = {
-					tooltip = ned_discovered_new_world
-					new_world = {
-						has_discovered = ROOT
-					}
-				}
-			}
-			else = {
-				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-					value = 3
-					OR = {
-						area = suriname_area
-						area = guyana_area
-					}
-					is_city = yes
-				}
-			}
+		settle_suriname_triggers = yes
 		}
 		
 		effect = {

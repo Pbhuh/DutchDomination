@@ -1,4 +1,4 @@
-dom_ned_kaapstad_effects = {	
+dom_ned_kaapstad_effects = {
 	add_country_modifier = {
 		duration = 7300
 		name = ned_kaapstad
@@ -26,4 +26,61 @@ dom_ned_kaapstad_effects = {
 		833 = { add_base_production = 1 add_base_manpower = 1 }
 	}
 	}
+}
+
+secure_dejima_effects = {
+}
+japanese_friendship_effects = {
+}
+new_amsterdam_effects = {
+}
+beaver_fur_effects = {
+}
+new_holland_effects = {
+}
+oceania_exploration_effects = {
+}
+delfts_blauw_effects = {
+}
+hudson_bay_effects = {
+}
+explore_caribbean_effects = {
+}
+settle_suriname_effects = {
+}
+brazilian_exp_effects = {
+}
+dutch_south_america_effects = {
+}
+start_exploration_effects = {
+}
+charter_voc_effects = {
+}
+dutch_formosa_effects = {
+}
+clove_monopoly_effects = {
+}
+charter_wic_effects = {
+}
+groot_desseyn_effects = {
+}
+siege_luanda_effects = {
+}
+found_batavia_effects = {
+}
+conquer_malacca_effects = {
+}
+indonesia_cot_effects = {
+}
+dutch_east_indies_effects = {
+}
+zilvervloot_effects = {
+}
+gold_coast_effects = {
+}
+calicut_effects = {
+}
+seize_ceylon_effects = {
+}
+control_coromandel_effects = {
 }

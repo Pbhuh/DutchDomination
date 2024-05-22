@@ -350,7 +350,7 @@ dom_ned_lux_1_group = {
 }
 
 dom_ned_slot2_group = {
-	slot = 5
+	slot = 4
 	generic = no
 	ai = yes
 	potential = {
@@ -609,7 +609,7 @@ dom_ned_slot2_group = {
 }
 
 dom_ned_subject_1_group = {
-	slot = 5
+	slot = 4
 	generic = no
 	ai = yes
 	potential = {
@@ -937,7 +937,7 @@ dom_ned_subject_1_group = {
 }
 
 domination_dutch_slot_3_branching_unknown = { 
-	slot = 4
+	slot = 3
 	generic = no
 	ai = yes	
 	potential = {
@@ -969,7 +969,7 @@ domination_dutch_slot_3_branching_unknown = {
 }
 
 domination_dutch_slot_3_branching_reject_bur = { 
-	slot = 4
+	slot = 3
 	generic = no
 	ai = yes	
 	potential = {
@@ -1065,7 +1065,7 @@ domination_dutch_slot_3_branching_reject_bur = {
 }
 
 domination_dutch_slot_3_branching_chose_bur = { 
-	slot = 4
+	slot = 3
 	generic = no
 	ai = yes	
 	potential = {

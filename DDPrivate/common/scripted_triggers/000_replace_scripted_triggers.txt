@@ -246,7 +246,7 @@ has_selected_a_dutch_branch = {
 				OR = {
 					has_country_flag = ned_chose_catholic
 					has_country_flag = ned_chose_protestant
-					has_country_flag = ned_chose_protestant
+					has_country_flag = ned_chose_doopgsgezind
 					has_country_flag = ned_chose_humanist
 				}
 				can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ }
@@ -289,12 +289,12 @@ currently_selected_branch_1 = {
 		AND = {
 			can_preview_mission_of_key_and_batch = { key = NED_REL batch = $batch$ }
 			has_country_flag = ned_chose_catholic
-			NOT = { has_dlc = "Winds of Change" }
+			#NOT = { has_dlc = "Winds of Change" }
 		}
 		#NED_REL
 		AND = {
 			can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ }
-			has_dlc = "Winds of Change"
+			#has_dlc = "Winds of Change"
 			has_country_flag = ned_chose_catholic
 		}
 		#NED_COL
@@ -431,13 +431,13 @@ currently_selected_branch_2 = {
 		AND = {
 			can_preview_mission_of_key_and_batch = { key = NED_REL batch = $batch$ }
 			has_country_flag = ned_chose_protestant
-			NOT = { has_dlc = "Winds of Change" }
+			#NOT = { has_dlc = "Winds of Change" }
 		}
-		#NED_REL
+		#WOC_NED_REL
 		AND = {
 			can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ }
-			has_dlc = "Winds of Change"
-			has_country_flag = ned_chose_catholic
+			#has_dlc = "Winds of Change"
+			has_country_flag = ned_chose_protestant
 		}
 		#NED_COL
 		AND = {
@@ -568,13 +568,13 @@ currently_selected_branch_3 = {
 		AND = {
 			can_preview_mission_of_key_and_batch = { key = NED_REL batch = $batch$ }
 			has_country_flag = ned_chose_doopgsgezind
-			NOT = { has_dlc = "Winds of Change" }
+			#NOT = { has_dlc = "Winds of Change" }
 		}
-		#NED_REL
+		#WOC_NED_REL
 		AND = {
 			can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ }
-			has_dlc = "Winds of Change"
-			has_country_flag = ned_chose_catholic
+			#has_dlc = "Winds of Change"
+			has_country_flag = ned_chose_humanist
 		}
 		#NED_COL
 		AND = {
@@ -619,18 +619,54 @@ currently_selected_branch_3 = {
 	}
 }
 
+currently_selected_branch_4 = {
+	OR = {
+		#Origins
+		# none
+		#Lions of the North
+		#SWE
+		#WOC_NED_REL
+		AND = {
+			can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ }
+			#has_dlc = "Winds of Change"
+			has_country_flag = ned_chose_doopgsgezind
+		}
+		AND = {
+			can_preview_mission_of_key_and_batch = { key = SWE batch = $batch$ }
+			has_country_flag = sca_unlock_norse_missions
+		}
+		#DAN
+		AND = {
+			can_preview_mission_of_key_and_batch = { key = DAN batch = $batch$ }
+			has_country_flag = sca_unlock_norse_missions
+		}
+		#NOR
+		AND = {
+			can_preview_mission_of_key_and_batch = { key = NOR batch = $batch$ }
+			has_country_flag = sca_unlock_norse_missions
+		}
+		#Domination
+		# none
+		#King of Kings
+		# none
+		#Winds of Change
+		# none
+	}
+}
+
+currently_selected_branch_5 = {
+	always = no
+	has_country_flag = has_$batch$_batch	#dummy
+}
+
 num_of_mission_branches_3 = {
 	OR = {
 		AND = {
 			can_preview_mission_of_key_and_batch = { key = NED_REL batch = $batch$ }
 			has_country_flag = anabaptists_have_appeared
-			NOT = { has_dlc = "Winds of Change" }
+			#NOT = { has_dlc = "Winds of Change" }
 		}
-		AND = {
-			can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ }
-			has_country_flag = anabaptists_have_appeared
-			has_dlc = "Winds of Change"
-		}
+		can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ }
 		can_preview_mission_of_key_and_batch = { key = NED_COL batch = $batch$ }
 		#Origins
 		# none
@@ -643,5 +679,27 @@ num_of_mission_branches_3 = {
 		can_preview_mission_of_key_and_batch = { key = TUR batch = $batch$ }
 		#King of Kings
 		can_preview_mission_of_key_and_batch = { key = PER batch = $batch$ }
+	}
+}
+
+num_of_mission_branches_4 = {
+	OR = {
+		AND = {
+			has_country_flag = anabaptists_have_appeared
+			#has_dlc = "Winds of Change"
+			can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ }
+		}
+		#Origins
+		# none
+		#Lions of the North
+		can_preview_mission_of_key_and_batch = { key = SWE batch = $batch$ }
+		can_preview_mission_of_key_and_batch = { key = DAN batch = $batch$ }
+		can_preview_mission_of_key_and_batch = { key = NOR batch = $batch$ }
+		#Domination
+		# none
+		#King of Kings
+		# none
+		#Winds of Change
+		# none
 	}
 }

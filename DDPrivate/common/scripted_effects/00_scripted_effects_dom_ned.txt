@@ -64,11 +64,10 @@ enable_branching_mission_review_dom_ned = {
 
 select_current_missions_NED_REL = {
 	if = {
-		limit = { has_country_flag = ned_chose_catholic }
+		limit = { NOT = { has_dlc = "Winds of Change" } has_country_flag = ned_chose_catholic }
 		hidden_effect = {
 			clr_country_flag = ned_chose_protestant
 			clr_country_flag = ned_chose_doopgsgezind 
-			clr_country_flag = ned_chose_humanist
 		}
 		add_country_modifier = {
 			name = "ned_erasmus_catholic"
@@ -76,11 +75,10 @@ select_current_missions_NED_REL = {
 		}
 	}
 	if = {
-		limit = { has_country_flag = ned_chose_protestant }
+		limit = { NOT = { has_dlc = "Winds of Change" } has_country_flag = ned_chose_protestant }
 		hidden_effect = {
 			clr_country_flag = ned_chose_catholic
 			clr_country_flag = ned_chose_doopgsgezind
-			clr_country_flag = ned_chose_humanist
 		}
 		add_country_modifier = {
 			name = "ned_erasmus_protestant"
@@ -88,11 +86,10 @@ select_current_missions_NED_REL = {
 		}
 	}
 	if = {
-		limit = { has_country_flag = ned_chose_doopgsgezind }
+		limit = { NOT = { has_dlc = "Winds of Change" } has_country_flag = ned_chose_doopgsgezind }
 		hidden_effect = {
 			clr_country_flag = ned_chose_catholic
 			clr_country_flag = ned_chose_protestant
-			clr_country_flag = ned_chose_humanist
 		}
 		custom_tooltip = pol_impact_future_missions_tt
 		set_country_flag = ned_chose_doopgsgezind
@@ -109,7 +106,7 @@ select_current_missions_NED_REL = {
 
 select_current_missions_WOC_NED_REL = {
 	if = {
-		limit = { has_country_flag = ned_chose_catholic }
+		limit = { has_dlc = "Winds of Change" has_country_flag = ned_chose_catholic }
 		hidden_effect = {
 			clr_country_flag = ned_chose_protestant
 			clr_country_flag = ned_chose_doopgsgezind 
@@ -121,7 +118,7 @@ select_current_missions_WOC_NED_REL = {
 		}
 	}
 	if = {
-		limit = { has_country_flag = ned_chose_protestant }
+		limit = { has_dlc = "Winds of Change"  has_country_flag = ned_chose_protestant }
 		hidden_effect = {
 			clr_country_flag = ned_chose_catholic
 			clr_country_flag = ned_chose_doopgsgezind
@@ -133,7 +130,7 @@ select_current_missions_WOC_NED_REL = {
 		}
 	}
 	if = {
-		limit = { has_country_flag = ned_chose_doopgsgezind }
+		limit = { has_dlc = "Winds of Change"  has_country_flag = ned_chose_doopgsgezind }
 		hidden_effect = {
 			clr_country_flag = ned_chose_catholic
 			clr_country_flag = ned_chose_protestant
@@ -151,7 +148,7 @@ select_current_missions_WOC_NED_REL = {
 		}
 	}
 	if = {
-		limit = { has_country_flag = ned_chose_humanist }
+		limit = { has_dlc = "Winds of Change"  has_country_flag = ned_chose_humanist }
 		hidden_effect = {
 			clr_country_flag = ned_chose_catholic
 			clr_country_flag = ned_chose_protestant
@@ -298,7 +295,7 @@ clear_all_branching_flags = {
 		clr_country_flag = ned_chose_protestant
 		clr_country_flag = ned_chose_doopgsgezind
 	}
-	#NED_REL
+	#WOC_NED_REL
 	if = {
 		limit = { can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ } }
 		clr_country_flag = ned_chose_catholic
@@ -477,8 +474,8 @@ preview_mission_branch_1 = {
 	#WOC_NED_REL
 	if = {
 		limit = { can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ } }
-		set_country_flag = ned_chose_humanist
-		custom_tooltip = ned_preview_humanist_missions
+		set_country_flag = ned_chose_catholic
+		custom_tooltip = ned_preview_catholic_missions
 	}
 	#NED_COL
 	if = {
@@ -641,8 +638,8 @@ preview_mission_branch_2 = {
 	#WOC_NED_REL
 	if = {
 		limit = { can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ } }
-		set_country_flag = ned_chose_humanist
-		custom_tooltip = ned_preview_humanist_missions
+		set_country_flag = ned_chose_protestant
+		custom_tooltip = ned_preview_protestant_missions
 	}
 	#NED_COL
 	if = {
@@ -801,7 +798,7 @@ preview_mission_branch_3 = {
 		limit = { can_preview_mission_of_key_and_batch = { key = NED_REL batch = $batch$ } }
 		set_country_flag = ned_chose_doopgsgezind
 		custom_tooltip = ned_preview_anabaptist_missions
-	}
+	}	
 	#WOC_NED_REL
 	if = {
 		limit = { can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ } }
@@ -860,8 +857,8 @@ preview_mission_branch_4 = {
 	#WOC_NED_REL
 	if = {
 		limit = { can_preview_mission_of_key_and_batch = { key = WOC_NED_REL batch = $batch$ } }
-		set_country_flag = ned_chose_humanist
-		custom_tooltip = ned_preview_humanist_missions
+		set_country_flag = ned_chose_doopgsgezind
+		custom_tooltip = ned_preview_anabaptist_missions
 	}
 	#Origins
 	# none

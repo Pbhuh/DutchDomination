@@ -11,3 +11,295 @@ dom_ned_kaapstad_triggers = {
 		}
 	}
 }
+
+colonize_cape_triggers = { 
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 6
+				trade_company_region = trade_company_south_africa
+				is_city = yes
+			}
+			#num of times improved
+}
+secure_dejima_triggers = { 
+			OR = {
+				4182 = {
+					owned_by = ROOT
+				}
+				#AND = {
+				if = {
+					limit = { JAP = { exists = yes } }
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+				}
+				else = {
+					custom_trigger_tooltip = {
+						tooltip = ned_shogun_tt
+						any_country = {
+							has_reform = shogunate
+							#ROOT = { 
+							#	owes_favors = { 
+							#	who = PREV
+							#	value = 75
+							#	}
+							#}
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+						}
+					}
+				}
+			#}
+			}
+}
+japanese_friendship_triggers = { 
+	if = {
+				limit = { JAP = { exists = yes } }
+				JAP = {
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+					alliance_with = ROOT
+					trust = { 
+						who = ROOT 
+						value = 100 
+					} 
+				}
+			}
+			else_if = {
+				limit = {
+					any_country = {
+						has_reform = shogunate
+					}
+				}
+				any_country = {
+					has_reform = shogunate
+					alliance_with = ROOT
+					trust = { 
+						who = ROOT 
+						value = 100 
+					} 
+				}
+			}
+			else = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = japan_region
+					value = 25
+				}
+			}
+}
+new_amsterdam_triggers = { 
+			if = {
+				limit = {
+					is_random_new_world = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = cas_carib_rnw
+					any_owned_province = {
+						continent = new_world
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					965 = {
+						owner = { OR = { 
+							culture_group = eastern_algonquian 
+							culture_group = iroquoian 
+							culture_group = muskogean 
+							culture_group = central_algonquian 
+						} }
+						is_city = yes
+					}
+					NOT = { ai = yes }
+				}
+				OR = {
+					965 = {
+						owner = { 
+							owes_favors = {
+								who = ROOT
+								value = 50
+							}
+						}
+					}
+					treasury = 500
+					965 = { country_or_non_sovereign_subject_holds = ROOT is_city = yes }
+				}
+			}
+			else_if = {
+				limit = { OR = { NOT = { 965 = { is_city = yes } } 965 = { country_or_non_sovereign_subject_holds = ROOT } } }
+				965 = { country_or_non_sovereign_subject_holds = ROOT }
+			}
+			else = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 5
+					colonial_region = colonial_eastern_america
+					is_city = yes
+				}
+			}
+}
+beaver_fur_triggers = { 
+			#any_ally = { 
+				# OR = {
+			#	culture_group = iroquoian
+			#	has_divert_trade = yes #???
+				# }
+			#}
+			OR = {
+				calc_true_if = {
+					any_owned_province = { colonial_region = colonial_eastern_america trade_goods = fur }
+					
+					amount = 3
+					
+				}
+				any_ally = { 
+					culture_group = iroquoian
+					calc_true_if = {
+						any_owned_province = { trade_goods = fur }
+						amount = 3
+					}
+				}
+			}
+}
+new_holland_triggers = { 
+
+			colonial_australia = {
+				has_discovered = ROOT
+			}
+}
+oceania_exploration_triggers = { 
+
+			tasmania_area = { 
+				type = all
+				has_discovered = ROOT
+			}
+			te_waipounamu_area = { 
+				type = all
+				has_discovered = ROOT
+			}
+			te_ika_a_maui_waho_area = { 
+				type = all
+				has_discovered = ROOT
+			}
+			te_ika_a_maui_hauauru_area = { 
+				type = all
+				has_discovered = ROOT
+			}
+			#
+			OR = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				colonial_region = colonial_australia
+				value = 5
+				is_city = yes
+			}
+			any_ally = {
+				primary_culture = maori
+			}
+			any_subject_country = { 
+				primary_culture = maori
+			}
+			}
+}
+delfts_blauw_triggers = { 
+			#trade power in chinese node
+			1371 = {
+				trade_share = {
+					country = ROOT
+					share = 25
+				}
+			}
+			#some secondary?
+}
+hudson_bay_triggers = { 
+			if = {
+				limit = {
+					is_random_new_world = yes
+				}
+			}
+			else = {
+				new_york_area = {
+					type = all
+					has_discovered = ROOT
+				}
+			}
+}
+explore_caribbean_triggers = { 
+			if = {
+				limit = {
+					is_random_new_world = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = ned_discovered_new_world
+					new_world = {
+						owned_by = ROOT is_city = yes
+					}
+				}
+			}
+			else = {
+				colonial_the_carribean = {
+					owned_by = ROOT is_city = yes
+				}
+			}
+}
+settle_suriname_triggers = { 
+			if = {
+				limit = {
+					is_random_new_world = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = ned_discovered_new_world
+					new_world = {
+						has_discovered = ROOT
+					}
+				}
+			}
+			else = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 3
+					OR = {
+						area = suriname_area
+						area = guyana_area
+					}
+					is_city = yes
+				}
+			}
+}
+brazilian_exp_triggers = { 
+}
+dutch_south_america_triggers = { 
+}
+start_exploration_triggers = { 
+}
+charter_voc_triggers = { 
+}
+dutch_formosa_triggers = { 
+}
+clove_monopoly_triggers = { 
+}
+charter_wic_triggers = { 
+}
+groot_desseyn_triggers = { 
+}
+siege_luanda_triggers = { 
+}
+found_batavia_triggers = { 
+}
+conquer_malacca_triggers = { 
+}
+indonesia_cot_triggers = { 
+}
+dutch_east_indies_triggers = { 
+}
+zilvervloot_triggers = { 
+}
+gold_coast_triggers = { 
+}
+calicut_triggers = { 
+}
+seize_ceylon_triggers = { 
+}
+control_coromandel_triggers = { 
+}
