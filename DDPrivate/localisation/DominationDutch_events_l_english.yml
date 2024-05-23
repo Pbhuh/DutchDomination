@@ -4,7 +4,7 @@
  #Events
  
  dutch_domination.20.t: "Dutch Domination"
- dutch_domination.20.d: "Welcome to the §GDutch Domination§! Mod \n\nThis mod attempts to add tons of flavor to Low Countries, in a similar fashion as recent DLC did for other Majors. You can reach me on steam or on discord, if you have any feedback. For 1.37, this mod will be reworked to focus more on regional flavor and minor tags, which are not planned in the new DLC.\nIf you are having troubles with the §RMission Preview Branching System§! from Vanilla, which can be caused by using any Mod that changes the Mission UI. You need to select the second event option."
+ dutch_domination.20.d: "Welcome to the §GDutch Domination§! Mod \n\nIf you are having troubles with the §RMission Preview Branching System§! from Vanilla, which can be caused by using any Mod that changes the Mission UI. You need to select the second event option."
  dutch_domination.20.a: "Use Dutch Domination Missions"
  dutch_domination.20.c: "Use Dutch Domination Missions, but I am running other Mods."
  dutch_domination.20.b: "Use Other Missions"

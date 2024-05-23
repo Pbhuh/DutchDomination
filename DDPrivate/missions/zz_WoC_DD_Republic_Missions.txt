@@ -20,7 +20,7 @@ dom_ned_united_republic_slot_3a_branch = {
 	dom_ned_form_dutch_republic = {
 		icon = strengthen_the_vroedschappen
 		required_missions = { }
-		position = 16
+		position = 22
 		completed_by = 1581.7.26 #plakaat van verlatinghe
 		
 		trigger = {
@@ -37,7 +37,7 @@ dom_ned_united_republic_slot_3a_branch = {
 	}
 }
 
-dom_ned_united_republic_slot_1_branch = {
+dom_ned_united_republic_1_group = {
 	slot = 1
 	generic = no
 	ai = yes
@@ -56,7 +56,7 @@ dom_ned_united_republic_slot_1_branch = {
 	dom_ned_ties_in_germany = {
 		icon = interfere_in_germany
 		required_missions = { dom_ned_form_dutch_republic }
-		position = 17
+		position = 23
 		#completed_by
 		
 		trigger = {
@@ -297,7 +297,7 @@ dom_ned_united_republic_slot_1_branch = {
 	
 }
 
-dom_ned_united_republic_slot_2_branch = {
+dom_ned_united_republic_2_group = {
 	slot = 2
 	generic = no
 	ai = yes
@@ -312,9 +312,9 @@ dom_ned_united_republic_slot_2_branch = {
 	}
 	has_country_shield = yes
 	
-	
 	dom_ned_statists_and_orangists = {
 		icon = mission_alliances
+		required_missions = { dom_ned_form_dutch_republic }
 		position = 23
 
 		trigger = {  
@@ -494,8 +494,8 @@ dom_ned_united_republic_slot_2_branch = {
 	}
 }
 
-dom_ned_statists_branch_slot_3_branch = {
-	slot = 2
+dom_ned_united_republic_3_group = {
+	slot = 3
 	generic = no
 	ai = yes
 	potential_on_load = {
@@ -506,84 +506,144 @@ dom_ned_statists_branch_slot_3_branch = {
 		tag = NED
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
-		NOT = { has_country_flag = mission_branch_republic_orangist }
-		has_country_flag = mission_branch_republic_statist
 	}
 	has_country_shield = yes
 	
-	dom_ned_further_urbanization = {
-		icon = mission_early_game_buildings
-		required_missions = { dom_ned_control_of_the_state }
-		position = 19
-		
-		provinces_to_highlight = {
-			owned_by = ROOT
-			region = low_countries_region
-			NOT = { development = 15 }
-		}
-		
-		trigger = {
-			NOT = {
-				any_owned_province = {
-					region = low_countries_region
-					NOT = { development = 15 }
-				}
-			}
-		}
-		effect = {
-			add_country_modifier = {
-				name = fla_prosperous_burghers
-				duration = 7300
-			}
-		}
-		ai_weight = {
-			factor = 500	#Tall
-		}
-	}
-	
-	dom_ned_commercial_infrastructure = {
-		icon = mission_hanseatic_city
-		required_missions = { dom_ned_further_urbanization }
-		position = 20
-		
-		provinces_to_highlight = {
-			owned_by = ROOT
-			region = low_countries_region
+	NED_military_reforms = {
+		icon = army_reforms
+		required_missions = { dom_ned_form_dutch_republic }
+		position = 23
+
+		trigger = {  
+			army_size = 30
 			OR = {
-				has_trade_building_trigger = no
-				has_production_building_trigger = no
-				has_tax_building_trigger = no
+				army_tradition = 25
+				army_professionalism = 0.1
 			}
-		}
-		
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = fla_commercial_infrastructure_tt
-				NOT = {
-					any_owned_province = {
-						region = low_countries_region
-						OR = {
-							has_trade_building_trigger = no
-							has_production_building_trigger = no
-							has_tax_building_trigger = no
+		} 
+
+		effect = {  
+			add_country_modifier = {
+				name = ned_found_dutch_states_army
+				duration = 9125
+			}
+		} 
+	}
+
+	NED_marician_reforms = {
+		icon = professional_army
+		position = 24
+		required_missions = { NED_military_reforms } 
+
+		trigger = {  
+			army_size = 75
+			if = {
+				limit = {
+					has_dlc = "Cradle of Civilization"
+				}
+				army_professionalism = 0.3
+			}
+			else = {
+				monthly_mil = 9
+			}
+			OR = {
+				army_reformer = 3
+				ruler_has_personality = martial_educator_personality
+				mil = 4
+			}
+		} 
+
+		effect = {  
+            define_general = {
+                name = "Wilhelm Ludwig von Nassau"
+                shock = 3
+                fire = 4
+                manuever = 6
+                siege = 1
+                trait = us_heit_personality
+            }
+            if = {
+                limit = {
+                    NOT = { has_country_flag = ned_unlocked_military_reforms_flag }
+                }
+                set_country_flag = ned_unlocked_military_reforms_flag
+                country_event_with_option_insight = {
+                    id = flavor_hol.3507
+                    option_1 = "
+                        add_dip_power = 100
+                        add_mil_power = 100
+                        add_navy_tradition = 10
+                        add_army_tradition = 10
+                    "
+                    option_2 = "
+                        add_mil_power = 200
+                        add_army_tradition = 20
+                    "
+                    option_3 = "
+                        add_dip_power = 200
+                        add_navy_tradition = 20
+                    "
+                }
+            }
+        }   
+	}
+
+	NED_army_of_the_state = {
+		icon = establish_a_standing_army
+		position = 25
+		required_missions = {
+			NED_marician_reforms
+			NED_garrision_system
+		} 
+	
+		trigger = {  
+			army_size = 200
+			num_of_battles = { amount = 200 }
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = low_countries_region
+				has_manpower_building_trigger = yes
+				base_manpower = 6
+				value = 5
+			}
+		} 
+	
+		effect = {  
+			distribute_development = {
+				type = manpower
+				amount = 15
+				limit = "
+					region = low_countries_region
+					has_manpower_building_trigger = yes
+				"
+			}
+			if = {
+				limit = {
+					has_dlc = "Domination"
+				}
+				custom_tooltip = NED_MODIFY_STAATSE_LEGER_REFORM
+				set_country_flag = ned_staatse_leger_buff_flag
+				hidden_effect = {
+					if = {
+						limit = {
+							has_reform = staatse_leger_reform
+						}
+						add_country_modifier = {
+							name = ned_empowered_staatse_leger
+							duration = -1
+							hidden = yes
 						}
 					}
 				}
 			}
-		}
-		effect = {
-			custom_tooltip = tooltip_wip
-			add_dip_power = 100
-			add_adm_power = 100
-		}
-		ai_weight = {
-			factor = 500	#Tall
-		}
-	}
-		
+			else = {
+				change_mil = 2
+				add_mil_power = 100
+			}
+		} 
+	}	
 }
 
-dom_ned_united_republic_slot_4_branch = {
+dom_ned_united_republic_4_group = {
 	slot = 4
 	generic = no
 	ai = yes
@@ -598,189 +658,368 @@ dom_ned_united_republic_slot_4_branch = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_raid_medway = {
-		icon = mission_pirate_fleet
+	NED_english_relations = {
+		icon = english_alliance
+		position = 23
 		required_missions = { dom_ned_form_dutch_republic }
-		position = 17
-		completed_by = 1667.6.1
-		
-		trigger = { #check for war or something
-			235 = {
-				num_of_units_in_province = {
-					who = ROOT
-					type = marine_infantry
-					amount = 1
-				}
-			}
-			num_of_captured_ships_with_boarding_doctrine = 5
-			#any_war_enemy_country = {
-			#	any_owned_province = {
-			#		has_port = yes
-			#		is_controlled_by = ROOT
-			#	}
-			#}
-		}
-		effect = {			
+		provinces_to_highlight = {  } 
+	
+		trigger = {  
 			if = {
 				limit = {
 					exists = ENG
-					NOT = { exists = GBR }
-					OR = {
-						ENG = { 
-							valid_for_personal_unions_trigger = yes
-						}
-						has_reform = dutch_republic
+					NOT = {
+						exists = GBR
 					}
-					religion_group = christian
-					OR = {
-						AND = {
-							has_dlc = "Res Publica"
-							has_states_general_mechanic = yes
-							is_orangists_in_power = yes
-						}
-						government = monarchy
+				}
+				naval_strength = {
+					who = ENG
+					value = 1.1
+				}
+				has_spy_network_in = {
+					who = ENG
+					value = 30
+				}
+				total_development = ENG
+			}
+			else_if = {
+				limit = {
+					exists = GBR
+				}
+				naval_strength = {
+					who = GBR
+					value = 1.1
+				}
+				has_spy_network_in = {
+					who = GBR
+					value = 30
+				}
+				total_development = GBR
+			}
+			else = {
+				num_of_heavy_ship = 20
+			}
+		} 
+	
+		effect = {  
+			if = {
+				limit = {
+					valid_for_personal_unions_trigger = yes
+					exists = ENG
+					ENG = {
+						valid_for_personal_unions_trigger = yes
+					}
+					NOT = {
+						exists = GBR
 					}
 				}
 				add_casus_belli = {
 					type = cb_restore_personal_union
-					months = 300
 					target = ENG
+					months = 240
+				}
+				
+				custom_tooltip = SEPERATOR_TOOLTIP
+				
+				add_country_modifier = {
+					name = ned_devise_glorious_crossing
+					duration = 7300
+				}
+			}
+			else_if = {
+				limit = {
+					valid_for_personal_unions_trigger = yes
+					exists = GBR
+					GBR = {
+						valid_for_personal_unions_trigger = yes
+					}
+				}
+				add_casus_belli = {
+					type = cb_restore_personal_union
+					target = GBR
+					months = 240
+				}
+				
+				custom_tooltip = SEPERATOR_TOOLTIP
+				
+				add_country_modifier = {
+					name = ned_devise_glorious_crossing
+					duration = 7300
+				}
+			}
+			else = {
+				give_claims = { area = home_counties_area }
+				give_claims = { area = east_anglia_area }
+				give_claims = { area = wessex_area }
+				give_claims = { area = west_midlands_area }
+				give_claims = { area = east_midlands_area }
+				give_claims = { area = wales_area }
+				give_claims = { area = yorkshire_area }
+				give_claims = { area = scottish_marches_area }
+				
+				custom_tooltip = SEPERATOR_TOOLTIP
+				
+				add_country_modifier = {
+					name = ned_preparation_of_british_conquest
+					duration = 7300
+				}
+			}
+		} 
+	}
+	
+	NED_garrision_system = {
+		icon = fixed_garrison_system
+		position = 24
+		required_missions = { NED_military_reforms }
+
+		trigger = {  
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = low_countries_region
+				province_has_current_tech_fort_trigger = yes
+				has_fort_building_trigger = yes
+				value = 7
+			}
+			fortification_expert = 2
+		} 
+
+		effect = {  
+			custom_tooltip = NED_FORTS_GRANT_BONUSES_IN_LOW_COUNTRIES
+			set_country_flag = ned_buffed_forts_flag
+			hidden_effect = {
+				if = {
+					limit = {
+						full_idea_group = defensive_ideas
+					}
+					every_owned_province = {
+						limit = {
+							region = low_countries_region
+							has_fort_building_trigger = yes
+						}
+						add_province_modifier = {
+							name = ned_low_countries_fort_buff_buffed
+							duration = -1
+							hidden = yes
+						}
+					}
+				}
+				else = {
+					every_owned_province = {
+						limit = {
+							region = low_countries_region
+							has_fort_building_trigger = yes
+						}
+						add_province_modifier = {
+							name = ned_low_countries_fort_buff
+							duration = -1
+							hidden = yes
+						}
+					}
+				}
+			}
+		} 
+	}
+
+	NED_dutch_engineering = {
+		icon = dutch_engineering
+		position = 25
+		required_missions = { NED_garrision_system } 
+		
+		trigger = {  
+			num_of_artillery = 40
+			OR = {
+				has_global_modifier_value = {
+					which = siege_ability
+					value = 0.2
+				}
+				AND = {
+					monthly_mil = 13
+					has_leader_with = {
+						siege = 4
+					}
+				}
+			}
+		} 
+
+		effect = {  
+			country_event_with_effect_insight = {
+				id = dutch_mission_events.5
+				effect = "
+					define_advisor = {
+						type = fortification_expert
+						skill = 3
+						cost_multiplier = 0.5
+						name = \"Menno van Coehoorn\"
+					}
+					custom_tooltip = NED_MILITARY_ENGINEER_GRANTS_SIEGE_ABILITY
+				"
+			}
+		} 
+	}
+}
+
+dom_ned_united_republic_5_group = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Winds of Change"
+	}
+	potential = {
+		has_dlc = "Winds of Change"
+		tag = NED
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = dom_ned_modded_missions
+	}
+	has_country_shield = yes
+	
+	NED_english_channel_dominance = {
+		icon = mission_control_the_channel
+		position = 23
+		required_missions = { dom_ned_form_dutch_republic } 
+		provinces_to_highlight = {
+			province_id = 1269
+			NOT = {
+				trade_share = {
+					country = ROOT
+					share = 60
+				}
+			}
+		} 
+		trigger = {  
+			1269 = {
+				trade_share = {
+					country = ROOT
+					share = 60
+				}
+			}
+			num_of_light_ship = 30
+		} 
+
+		effect = {  
+			custom_tooltip = NED_GAIN_DIPLO_POWER_PER_ENGLISH_COT
+			custom_tooltip = " "
+			define_advisor = {
+				type = trader
+				skill = 2
+				cost_multiplier = 0.5
+			}
+			hidden_effect = {
+				1269 = {
+					every_trade_node_member_province = {
+						limit = {
+							province_has_center_of_trade_of_level = 1
+							owned_by = ROOT
+						}
+						owner = {
+							add_dip_power = 25
+						}
+					}
+				}
+			}
+		} 
+	}
+
+	NED_glorious_revolution = { #dom_ned_the_glorious_revolution
+		icon = the_glorious_revolution
+		position = 5
+		required_missions = {
+			NED_english_channel_dominance
+			NED_english_relations
+		}
+		provinces_to_highlight = {  
+			if = {
+				limit = {
+					exists = ENG
+					NOT = { exists = GBR }
+				}
+				owner = {
+					tag = ENG
 				}
 			}
 			else_if = {
 				limit = {
 					exists = GBR
-					OR = {
-						GBR = {
-							valid_for_personal_unions_trigger = yes
-						}
-						has_reform = dutch_republic
-					}
-					religion_group = christian
-					OR = {
-						AND = {
-							has_dlc = "Res Publica"
-							has_states_general_mechanic = yes
-							is_orangists_in_power = yes
-						}
-						government = monarchy
-					}
 				}
-				add_casus_belli = {
-					type = cb_restore_personal_union
-					months = 300
-					target = GBR
+				owner = {
+					tag = GBR
 				}
 			}
 			else = {
-				home_counties_area = {
-					limit = {
-						NOT = { is_permanent_claim = ROOT }
-						NOT = { is_core = ROOT	}
-					}
-					add_permanent_claim = ROOT
-				}
-				east_anglia_area = {
-					limit = {
-						NOT = { is_permanent_claim = ROOT }
-						NOT = { is_core = ROOT	}
-					}
-					add_permanent_claim = ROOT
-				}
-				east_midlands_area = {
-					limit = {
-						NOT = { is_permanent_claim = ROOT }
-						NOT = { is_core = ROOT	}
-					}
-					add_permanent_claim = ROOT
+				OR = {
+					area = home_counties_area
+					area = east_anglia_area
+					area = wessex_area
+					area = west_midlands_area
+					area = east_midlands_area
+					area = wales_area
+					area = yorkshire_area
+					area = scottish_marches_area
 				}
 			}
 		}
-	}
-	
-	dom_ned_the_glorious_revolution = {
-		icon = the_glorious_revolution
-		required_missions = { dom_ned_raid_medway }
-		position = 18
-		completed_by = 1689.1.1
-		
-		ai_weight = {
-			factor = 3
-			modifier = {
-				factor = 0
-				home_counties_area = {
-					owner = {
-						alliance_with = ROOT
-					}
-				}
-			}
-		}
-		
-		provinces_to_highlight = {
-			OR = {
-				area = home_counties_area
-				area = east_anglia_area
-				area = east_midlands_area
-			}
-			NOT = { country_or_non_sovereign_subject_holds = ROOT }
-		}
+
 		trigger = {
-			home_counties_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			east_anglia_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			east_midlands_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-		}
-		effect = {
-			1272 = { change_province_name = "Het Kanaal" }
-			1269 = {
-				add_trade_modifier = {
-					who = root
-					duration = 7300
-					power = 30
-					key = DUTCH_CHANNEL_SUPREMACY
-				}
-			}
-			if = {
-				limit = {
+			OR = {
+				senior_union_with = ENG
+				senior_union_with = GBR
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 10
 					OR = {
-						has_reform = dutch_republic
-						has_reform = states_general_reform
+						area = home_counties_area
+						area = east_anglia_area
+						area = wessex_area
+						area = west_midlands_area
+						area = east_midlands_area
+						area = wales_area
+						area = yorkshire_area
+						area = scottish_marches_area
 					}
 				}
-				change_statists_vs_orangists = 0.2
 			}
-			else_if = {
-				limit = {
-					government = monarchy
-					NOT = { has_reform = states_general_reform }
-				}
-				add_legitimacy = 20
-			}
-			else_if = {
-				limit = {
-					government = republic
-					NOT = { has_reform = states_general_reform }
-				}
-				add_republican_tradition = 20
-			}
-			else = {
-				add_prestige_or_monarch_power = { amount = 10 }
- 				add_adm_power = 100
+		} 
+
+		effect = {
+			complex_dynamic_effect = {
+				first_custom_tooltip = NED_IF_ENGLAND_PU
+				first_limit = "
+					OR = {
+						senior_union_with = ENG
+						senior_union_with = GBR
+					}
+				"
+				first_effect = "
+					ned_glorious_revolution_effect_opt_1 = yes
+				"
+				second_custom_tooltip = NED_IF_CONQUEST
+				second_limit = "
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						value = 10
+						OR = {
+							area = home_counties_area
+							area = east_anglia_area
+							area = wessex_area
+							area = west_midlands_area
+							area = east_midlands_area
+							area = wales_area
+							area = yorkshire_area
+							area = scottish_marches_area
+						}
+					}
+				"
+				second_effect = "
+					add_country_modifier = {
+						name = ned_conquest_of_england
+						duration = 5475
+					}
+					add_accepted_culture = english
+				"
 			}
 		}
-	}
+	}	
 	
-	dom_ned_defeat_the_jacobites = {
+	dom_ned_defeat_the_jacobites = {	
 		icon = mission_rb_rein_in_the_highland_clans
-		required_missions = { dom_ned_the_glorious_revolution }
+		required_missions = { NED_glorious_revolution }
 		position = 19
 		completed_by = 1689.1.1
 				
@@ -874,434 +1113,4 @@ dom_ned_united_republic_slot_4_branch = {
 		}
 	}
 	
-}
-
-dom_ned_united_republic_5_group = {
-	slot = 5
-	generic = no
-	ai = yes
-	potential_on_load = {
-		has_dlc = "Winds of Change"
-	}
-	potential = {
-		has_dlc = "Winds of Change"
-		tag = NED
-		NOT = { map_setup = map_setup_random }
-		has_country_flag = dom_ned_modded_missions
-	}
-	has_country_shield = yes
-	
-	
-	dom_ned_the_swedes = { #https://en.wikipedia.org/wiki/Scanian_War
-		icon = mission_swedish_independence
-		required_missions = { dom_ned_form_dutch_republic }
-		position = 17
-		completed_by = 1660.1.1 #Dano-Swedish War
-		
-		provinces_to_highlight = {
-			is_capital_of = SWE 
-		}
-		trigger = {
-			if = { limit = { SWE = { exists = YES } }
-				OR = {
-					AND = {
-						alliance_with = SWE				
-						4163 = {
-							owned_by = SWE
-						}
-					}
-					AND = {
-						is_rival = SWE
-						SWE = { 
-							great_power_rank = 7
-						}
-						DAN = {
-							guaranteed_by = NED
-						}
-					}
-				}
-			}
-			else = {
-				any_country = {
-					culture_group = scandinavian
-					great_power_rank = 7
-				}
-			}
-		}
-		effect = {
-			trigger_mission_award_tooltip = {
-				tooltip = ned_swedes_tt
-				trigger = alliance_with
-				triggervalue = SWE
-			}
-			tooltip = {
-				4163 = {
-					change_province_name = "Göteborg"
-					if = { limit = { ROOT = { primary_culture = dutch } }
-					change_culture = dutch
-					}
-					if = { limit = { ROOT = {primary_culture = frisian } }
-					change_culture = frisian
-					}
-					if = { limit = { ROOT = {primary_culture = flemish } }
-					change_culture = flemish
-					}
-					add_base_production = 2
-				}
-				reverse_add_opinion = {
-					who = SWE
-					modifier = positive_swedish_relations
-				}
-			}
-			trigger_mission_award_tooltip = {
-				tooltip = ned_swedes_alt_tt
-				trigger = is_rival
-				triggervalue = SWE
-			}
-			tooltip = {
-				add_power_projection = {
-					type = mission_rewards_power_projection
-					amount = 10
-				}
-				reverse_add_opinion = {
-					who = DAN
-					modifier = guaranteed_danish_independence
-				}
-			}
-			custom_tooltip = tooltip_wip
-			hidden_effect = {
-				if = {
-					limit = {
-						alliance_with = SWE
-					}
-					4163 = {
-						change_province_name = "Göteborg"
-						if = { limit = { primary_culture = dutch } 
-						change_culture = dutch
-						}
-						if = { limit = { primary_culture = frisian } 
-						change_culture = frisian
-						}
-						if = { limit = { primary_culture = flemish } 
-						change_culture = flemish
-						}
-						add_base_production = 2
-					}
-					reverse_add_opinion = {
-						who = SWE
-						modifier = positive_swedish_relations
-					}
-				}
-				if = {
-					limit = {
-						is_rival = SWE
-					}
-					add_power_projection = {
-						type = mission_rewards_power_projection
-						amount = 25
-					}
-					add_opinion = {
-						who = DAN
-						modifier = guaranteed_danish_independence
-					}
-				}
-			}
-		}
-	}
-	
-	
-	dom_ned_league_of_augsburg = {
-		icon = balance_of_power
-		required_missions = {  }
-		position = 18
-		
-		provinces_to_highlight = {			
-			is_capital = yes
-			OWNER = {
-				total_development = 2000
-				is_great_power = yes
-			}
-			#if = {
-			#	limit = {
-			#		ROOT = {
-			#			total_development = 2000
-			#			NOT = {
-			#				any_country = {
-			#					root = { is_rival = prev }
-			#				}
-			#			}
-			#		}
-			#	}
-			#	is_capital = yes
-			#	owner = {
-			#		army_size = root
-			#	}
-			#}
-			#else = {
-			#	OR = {
-			#		AND = {
-			#			owned_by = root
-			#			root = { is_great_power = no }
-			#		}
-			#		AND = {
-			#			NOT = { owned_by = root }
-			#			owner = {
-			#				is_great_power = yes
-			#				NOT = { alliance_with = root }
-			#				NOT = { is_rival = root }
-			#			}
-			#			root = {
-			#				OR = {
-			#					NOT = {
-			#						any_rival_country = {
-			#							is_great_power = yes
-			#						}
-			#					}
-			#					NOT = {
-			#						any_ally = {
-			#							is_great_power = yes
-			#						}
-			#					}
-			#				}
-			#			}
-			#		}
-			#	}
-			#}
-		}
-		
-		trigger = {
-			#NOT = {
-				any_country = {
-					capital_scope = {
-						continent = europe
-					}
-					technology_group = western
-					total_development = 2000
-				}
-				
-				custom_trigger_tooltip = {
-					tooltip = rival_of_or_a_threat_root						
-					any_country = {
-						capital_scope = {
-							continent = europe
-						}
-						technology_group = western
-						total_development = 2000
-						OR = { 
-							is_rival = ROOT
-							ROOT = { is_threat = PREV }
-						}
-					}
-				}
-				#any_country = {
-				#		is_rival = ROOT
-				#}
-				#any_country = {
-				#		ROOT = { is_threat = PREV }
-				#	
-				#}
-			#}
-		}
-		
-		effect = { #flavor_hol.18
-			if = {
-				limit = {
-					any_country = {
-						capital_scope = {
-							continent = europe
-						}
-						technology_group = western
-						total_development = 2000
-						#OR = { 
-						#	is_rival = ROOT
-						#	is_threat = ROOT
-						#}
-					}
-				}
-				random_country = {
-					limit = {
-						capital_scope = {
-							continent = europe
-						}
-						technology_group = western
-						total_development = 2000
-						#OR = { 
-						#	is_rival = ROOT
-						#	is_threat = ROOT
-						#}
-					}
-
-					custom_tooltip = 30_ae_tt
-					every_country = {
-						limit = {
-							is_great_power = yes
-							is_rival = PREV
-							NOT = { tag = PREV }
-						}
-						add_opinion = {
-							who = PREV
-							modifier = aggressive_expansion
-							multiplier = 30
-						}
-						add_opinion = {
-							who = ROOT
-							modifier = league_of_augsburg
-						}
-						add_trust = {
-							who = ROOT
-							value = 10
-							mutual = yes
-						}
-					}
-				}
-			}
-			else = {
-				FRA = {
-					custom_tooltip = 30_ae_tt
-					every_country = {
-						limit = {
-							capital_scope = {
-								continent = europe
-							}
-							is_great_power = yes
-							is_rival = root
-							NOT = { tag = PREV }
-						}
-						add_opinion = {
-							who = PREV
-							modifier = aggressive_expansion
-							multiplier = 30
-						}
-						add_opinion = {
-							who = ROOT
-							modifier = league_of_augsburg
-						}
-						add_trust = {
-							who = ROOT
-							value = 10
-							mutual = yes
-						}
-					}
-				}
-			}
-		}
-	}
-	
-	dom_ned_concert_of_europe = {
-		icon = balance_of_power
-		required_missions = { dom_ned_league_of_augsburg }
-		position = 19
-		provinces_to_highlight = {
-			is_capital = yes
-			if = {
-				limit = {
-					ROOT = {
-						total_development = 2000
-						NOT = {
-							any_country = {
-								root = { is_rival = prev }
-							}
-						}
-					}
-				}
-				is_capital = yes
-				owner = {
-					army_size = root
-				}
-			}
-			else = {
-				OR = {
-					AND = {
-						owned_by = root
-						root = { is_great_power = no }
-					}
-					AND = {
-						NOT = { owned_by = root }
-						owner = {
-							is_great_power = yes
-							NOT = { alliance_with = root }
-							NOT = { is_rival = root }
-						}
-						root = {
-							OR = {
-								NOT = {
-									any_rival_country = {
-										is_great_power = yes
-									}
-								}
-								NOT = {
-									any_ally = {
-										is_great_power = yes
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-		trigger = {
-			if = {
-				limit = {
-					total_development = 1000
-					NOT = {
-						any_country = {
-							root = { is_rival = prev }
-						}
-					}
-				}
-				all_country = {
-					NOT = {
-						army_size = root
-					}
-				}
-			}
-			else = {
-				is_great_power = yes
-				any_rival_country = {
-					is_great_power = yes
-				}
-				any_ally = {
-					is_great_power = yes
-				}
-			}
-		}
-		effect = {
-			custom_tooltip = tooltip_wip
-		}
-	}
-	
-	#fla_flemish_cloth = {
-	#	icon = mission_have_manufactories
-	#	required_missions = { fla_commercial_infrastructure }
-	#	position = 4
-	#	
-	#	provinces_to_highlight = {
-	#		owned_by = ROOT
-	#		region = low_countries_region
-	#		has_manufactory_trigger = no
-	#	}
-	#	
-	#	trigger = {
-	#		custom_trigger_tooltip = {
-	#			tooltip = fla_flemish_cloth_trigger_tooltip
-	#			NOT = {
-	#				any_owned_province = {
-	#					region = low_countries_region
-	#					has_manufactory_trigger = no
-	#				}
-	#			}
-	#		}
-	#	}
-	#	effect = {
-	#		add_country_modifier = {
-	#			name = "proto_industrialization"
-	#			duration = 9125
-	#		}
-	#		add_years_of_income = 1.5
-	#	}
-	#	ai_weight = {
-	#		factor = 500	#Tall
-	#	}
-	#}
 }

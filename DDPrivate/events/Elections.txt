@@ -1112,7 +1112,7 @@ country_event = {
 				}
 			}
 			define_ruler = {
-				"von Nassau" #van oranje changed
+				dynasty = "von Nassau" #van oranje changed
 			}
 		}
 		else = {
@@ -1120,7 +1120,7 @@ country_event = {
 				change_adm = 1
 				change_dip = 1
 				change_mil = 1
-				"von Nassau" #van oranje changed
+				dynasty = "von Nassau" #van oranje changed
 			}
 		}
 		change_statists_vs_orangists = 0.33
