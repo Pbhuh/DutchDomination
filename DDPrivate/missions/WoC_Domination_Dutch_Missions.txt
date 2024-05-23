@@ -86,8 +86,22 @@ woc_dom_ned_reconquest_group = {
 			}
 		}
 		
-		effect = {
-			add_treasury = 100
+		effect = {			
+			custom_tooltip = NED_LOSE_10_AE_WITH_HRE
+			
+			custom_tooltip = SEPERATOR_TOOLTIP
+			
+			hidden_effect = {
+				every_known_country = {
+					limit = {
+						is_part_of_hre = yes
+					}
+					add_aggressive_expansion = {
+						who = ROOT
+						value = -10
+					}
+				}
+			} 
 			if = {
 				limit = {
 					OR = { tag = FLA tag = BRB }
@@ -207,9 +221,30 @@ woc_dom_ned_reconquest_1_branching_big = {
 		}
 		
 		effect = {
-			add_country_modifier = {
-				name = "ned_lowlands_victory"
-				duration = 5475
+			#add_country_modifier = {
+			#	name = "ned_lowlands_victory"
+			#	duration = 5475
+			#}
+		
+			custom_tooltip = " "
+			custom_tooltip = NED_ALLOW_FASTER_NETHERLANDS_FORMATION
+			set_country_flag = ned_ignore_tech_requirement_netherlands
+			if = {
+				limit = {
+					tag = NED
+				}
+				add_country_modifier = {
+					name = ned_je_maintiedrai
+					duration = 14600
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = ned_je_maintiedrai
+					duration = 10950
+				}
+				custom_tooltip = " "
+				custom_tooltip = NED_IF_NETHERLANDS_EXTEND_ABOVE_MODIFIER
 			}
 		}
 		ai_weight = {
@@ -365,9 +400,29 @@ woc_dom_ned_reconquest_1_branching_small = {
 			}
 		}
 		effect = {
-			add_country_modifier = {
-				name = "ned_lowlands_victory"
-				duration = 5475
+			#add_country_modifier = {
+			#	name = "ned_lowlands_victory"
+			#	duration = 5475
+			#}
+			custom_tooltip = " "
+			custom_tooltip = NED_ALLOW_FASTER_NETHERLANDS_FORMATION
+			set_country_flag = ned_ignore_tech_requirement_netherlands
+			if = {
+				limit = {
+					tag = NED
+				}
+				add_country_modifier = {
+					name = ned_je_maintiedrai
+					duration = 14600
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = ned_je_maintiedrai
+					duration = 10950
+				}
+				custom_tooltip = " "
+				custom_tooltip = NED_IF_NETHERLANDS_EXTEND_ABOVE_MODIFIER
 			}
 			custom_tooltip = dom_fri_conquer_provinces_tt
 			trigger_mission_award_tooltip = {
@@ -445,7 +500,9 @@ woc_dom_ned_reconquest_1_branching_small = {
 				name = prevented_rampjaar_mod
 				duration = 7300
 			}
-			custom_tooltip = prevent_1.37_eating_pm_event
+			#custom_tooltip = prevent_1.37_eating_pm_event
+			custom_tooltip = flavor_hol.211_disabled_tt
+			set_country_flag = disabled_lynching_pensionary
 		}
 		ai_weight = {
 			factor = 300 #heavy priority for Border Gore purposes
@@ -1680,10 +1737,69 @@ woc_dom_ned_economy_4_group = {
 		}
 	}
 	
+	woc_NED_baltic_supremacy = {
+		icon = mission_rb_control_the_hansa
+		position = 8
+		required_missions = { woc_dom_ned_moedernegotie } 
+		provinces_to_highlight = {  
+			province_id = 45
+			NOT = {
+				trade_share = {
+					country = ROOT
+					share = 25
+				}
+			}
+		} 
+
+		trigger = {  
+			45 = {
+				is_strongest_trade_power = ROOT
+				trade_share = {
+					country = ROOT
+					share = 25
+				}
+			}
+		} 
+
+		effect = {  
+			add_estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 10
+			}
+			
+			custom_tooltip = SEPERATOR_TOOLTIP
+			
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+			
+			custom_tooltip = SEPERATOR_TOOLTIP
+			
+			complex_dynamic_effect = {
+				first_custom_tooltip = NED_IF_NO_LUBECK
+				first_limit = "
+					OR = {
+						NOT = {
+							exists = HSA
+						}
+						is_trade_league_leader = no
+					}
+				"
+				first_effect = "
+					add_country_modifier_for_age = {
+						name = ned_connection_to_the_baltic
+						age = age_of_reformation
+					}
+				"
+			}
+		} 
+	}
+	
 	woc_NED_securing_baltic_grain = {
 		icon = mission_pol_breadbasket_europe
 		position = 9
-		required_missions = { woc_dom_ned_moedernegotie }
+		required_missions = { woc_NED_baltic_supremacy }
 
 		trigger = { 
 			trading_bonus = {
@@ -1944,65 +2060,6 @@ woc_dom_ned_economy_5_group = {
 		} 
 	}
 
-	woc_NED_baltic_supremacy = {
-		icon = mission_rb_control_the_hansa
-		position = 8
-		required_missions = { woc_dom_ned_moedernegotie } 
-		provinces_to_highlight = {  
-			province_id = 45
-			NOT = {
-				trade_share = {
-					country = ROOT
-					share = 25
-				}
-			}
-		} 
-
-		trigger = {  
-			45 = {
-				is_strongest_trade_power = ROOT
-				trade_share = {
-					country = ROOT
-					share = 25
-				}
-			}
-		} 
-
-		effect = {  
-			add_estate_loyalty = {
-				estate = estate_burghers
-				loyalty = 10
-			}
-			
-			custom_tooltip = SEPERATOR_TOOLTIP
-			
-			change_ruler_stat = {
-				type = dip
-				amount = 1
-			}
-			
-			custom_tooltip = SEPERATOR_TOOLTIP
-			
-			complex_dynamic_effect = {
-				first_custom_tooltip = NED_IF_NO_LUBECK
-				first_limit = "
-					OR = {
-						NOT = {
-							exists = HSA
-						}
-						is_trade_league_leader = no
-					}
-				"
-				first_effect = "
-					add_country_modifier_for_age = {
-						name = ned_connection_to_the_baltic
-						age = age_of_reformation
-					}
-				"
-			}
-		} 
-	}
-	
 	woc_dom_ned_nordic_lumber = {
 		icon = mission_conquer_norway
 		required_missions = { woc_NED_baltic_supremacy }
@@ -4849,7 +4906,7 @@ woc_dom_ned_exploration_start_2_group = {
 		completed_by = 1660.1.1
 		
 		trigger = {
-		new_holland_triggers
+			new_holland_triggers = yes
 		}
 		
 		effect = {
@@ -5847,7 +5904,16 @@ woc_dom_ned_exploration_start_3_group = {
 		#position = 20
 		#completed_by = 1623.6.3
 		
+		
 		#flavor_hol.8
+		# Groot Desseyn, The Grand Design
+		#country_event = {
+		#id = flavor_hol.8
+		#title = flavor_hol.8.t
+		#desc = flavor_hol.8.d
+		#picture = EXPLORERS_eventPicture
+	
+		
 		
 		provinces_to_highlight = {
 			OR = {
@@ -6136,8 +6202,11 @@ woc_dom_ned_exploration_start_4_group = {
 		}
 		
 		effect = {
-			add_treasury = 5000
+			#add_treasury = 5000
 			#add_country_modifier pirate efficiency
+			1516 = {
+				add_trade_node_income = 100
+			}
 		}
 	}
 	

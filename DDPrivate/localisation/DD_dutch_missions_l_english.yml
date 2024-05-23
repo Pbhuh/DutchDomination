@@ -661,7 +661,15 @@
  woc_NED_religious_immigrants_desc: "The reformation has caused many religious societies to leave their homes in search of a new land. We will be the beacon of freedom, so that everyone who was forced away from their homes may find a better life in our lands."
  woc_NED_unified_confession_title: "[Root.GetPreviewColorBranch2]A Unified Confession[Root.GetPreviewColorBranch2_end]"
  woc_NED_unified_confession_desc: "The Reformation in Europe has split the Western church in half. As a result, many countries are facing religious turmoil. Instead of fighting each other for petty reasons like these, let us set aside our differences."
- 
+ dom_ned_statists_and_oragnists_title: "Statists and Orangists"
+ dom_ned_statists_and_oragnists_desc: "The dispute between those who support the state, the 'Statists', and those who support the monarchy, the 'Orangists', has been plaguing our nation since its foundation. We must pick a side in this conflict if we are to end it once and for all."
+ dom_ned_managing_stadholders_title: "Handling the Stadtholders"
+ dom_ned_managing_stadholders_desc: "Every province has the right to appoint its own stadtholder, who acts as both a political leader and a military leader. As our country grows larger and the provinces continue to unite, however, a multitude of stadtholders pose certain problems, particularly for the army. We need a single commander in charge of the overall military effort, and the simplest way to achieve that is to appoint a single man to the stadtholderate of multiple provinces at the same time."
+ dom_ned_question_of_the_confederation_title: "Fate of the Confederation"
+ dom_ned_question_of_the_confederation_desc: "The Confederation that has founded our Republic is now completed. The Orangist and Statist dispute is now settled, with one side emerging victorious. It is time we now shape the Confederation to how our rulers imagined it from the start."
+ dom_ned_organizing_the_seven_provinces_title: "Lands of the Generality"
+ dom_ned_organizing_the_seven_provinces_desc: "It is important to administer our country soundly, given the fact that our country is home to many regional differences. To that end, the central government sometimes needs to directly administer lands to prevent one regional faction from gaining too much influence in national affairs."
+
  woc_dom_ned_fluyt_title: "Fluyt Cargo Vessels"
  woc_dom_ned_fluyt_desc: "This Dutch sailing vessel from Hoorn is a dedicated cargo vessel. It is not built for conversion in wartime to a warship, but carries twice the cargo. This should give us a strong advantage against our enemies."
  woc_dom_ned_five_admiralities_title: "Five Admiralities"
@@ -696,4 +704,8 @@
  dom_ned_gomarus_desc: "Fransiscus Gomarus' theological teachings became entrenched into the Republic after he became the leader of the contra-remonstrants and opposed the ideas of Arminius. He was a leading figure in the Synod of Dort."
  woc_dom_ned_beeldenstorm_title: "[Root.GetPreviewColorBranch2]Beeldenstorm[Root.GetPreviewColorBranch2_end]"
  woc_dom_ned_beeldenstorm_desc: "It is time to undo ourselves of the lavish iconography of the catholics. We must burn and destroy these to be true believers."
+ 
+ flavor_hol.211_disabled_tt: "The §YEating of The Grand Pensionary§! Event will no longer affect our us negatively." 
+ flavor_hol.211.e: "War and poverty have taken our people apart as the war against our rivals bodes badly. Misery and misfortune have a tight grip upon our people as angry mobs roam the street demanding retribution for the incompetence of [Root.Monarch.GetName]. Despite our best efforts and the security of the Palatial Complex, the angry peasants broke into the gardens, and shortly after our dear ruler to gave one final speech about unity, love and the military success of his policies, while lambasting the Orangists for riling up the populous. \n\nThe unruly mob turned quiet. Standing still and reflecting on their actions, their rage subsiding after the empassioned speech. Such are the emotions of a nation in turmoil during times of war..."
+ flavor_hol.211.b: "We will learn from this day and defend the republic till death!"
  
