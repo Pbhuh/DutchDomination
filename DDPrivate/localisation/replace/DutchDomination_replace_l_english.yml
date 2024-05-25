@@ -41,3 +41,5 @@
  bur_diplo_mod: "Legacy of Lothair"
  bur_subjects.tooltip: "All subjects have less than §Y1.00%§! Liberty Desire. Ignores §YLuxembourg§!'s Liberty Desire."
  #CHURCH_OF: "[Root.GetChurchOrBaptistName] of $COUNTRY$"
+  
+ flavor_hol.EVTNAME1: "[Root.GetUniNameNetherlands] University"

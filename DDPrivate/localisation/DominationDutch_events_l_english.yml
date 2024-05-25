@@ -199,6 +199,14 @@
  dutch_domination.42.b: "We can administrate the East Indies ourselves"
  dutch_domination.42.c: "We will see how this company will fare..."
  
+ dutch_domination.43.t: "State Sponsored University"
+ dutch_domination.43.d: "With the rise in higher learning across Europe, we cannot be left behind. With our own state sponsored University we can exert our influence over the teachings and attract intellectuals from across the continent."
+ dutch_domination.43.a: "We shall pick the most developed province."
+ dutch_domination.43.b: "We prefer to reward our most loyal province."
+ dutch_domination.43.c: "We prefer to reward our most loyal province."
+ dutch_domination.43.d: "We prefer to reward our most loyal province."
+ dutch_domination.43.e: "We prefer to reward our most loyal province."
+ 
  dom_frisian.EVTNAME1: "Skieringers en Fetkeapers"
  dom_frisian.EVTDESC1: "Since the economic downturn of the 14th Century, the Frisian lands have politically fragmented, where rich landowners have attempted to establish themselves as Nobles. This ultimately led to the Great Frisian War only a few decades ago, in which East Frisia became independant from the rest of Friesland and is now ruled by a local chieftain. \nMeanwhile, the troubles haven't ended and the factions are still at eachothers throat. If we are to restore peace and stability we must act."
  dom_frisian.EVTOPTA1: "We must deal with this." 

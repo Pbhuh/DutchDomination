@@ -1,4 +1,4 @@
-dom_ned_united_republic_slot_3a_branch = {
+dom_ned_republic_slot_3a_branch = {
 	slot = 3
 	generic = no
 	ai = yes
@@ -17,7 +17,7 @@ dom_ned_united_republic_slot_3a_branch = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_form_dutch_republic = {
+	woc_dom_ned_form_dutch_republic = {
 		icon = strengthen_the_vroedschappen
 		required_missions = { }
 		position = 22
@@ -53,9 +53,9 @@ dom_ned_united_republic_1_group = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_ties_in_germany = {
+	woc_dom_ned_ties_in_germany = {
 		icon = interfere_in_germany
-		required_missions = { dom_ned_form_dutch_republic }
+		required_missions = { woc_dom_ned_form_dutch_republic }
 		position = 23
 		#completed_by
 		
@@ -135,10 +135,10 @@ dom_ned_united_republic_1_group = {
 		}
 	}
 	
-	dom_ned_eastern_business = {
+	woc_dom_ned_eastern_business = {
 		icon = mission_rb_prospect_for_coal
 		required_missions = { dom_ned_ties_in_germany }
-		position = 18
+		position = 24
 		#completed_by
 		
 		#maybe better as a branch mission
@@ -224,10 +224,10 @@ dom_ned_united_republic_1_group = {
 		}
 	}
 	
-	dom_ned_early_industrialization = {
+	woc_dom_ned_early_industrialization = {
 		icon = mission_rb_build_furnaces
 		required_missions = { dom_ned_eastern_business }
-		position = 19
+		position = 25
 		#completed_by
 		
 		#maybe better as a branch mission
@@ -314,7 +314,7 @@ dom_ned_united_republic_2_group = {
 	
 	dom_ned_statists_and_orangists = {
 		icon = mission_alliances
-		required_missions = { dom_ned_form_dutch_republic }
+		required_missions = { woc_dom_ned_form_dutch_republic }
 		position = 23
 
 		trigger = {  
@@ -413,7 +413,7 @@ dom_ned_united_republic_2_group = {
 		icon = bavarian_netherlands
 		#position = 10
 		required_missions = {
-			NED_organizing_the_seven_provinces
+			dom_ned_organizing_the_seven_provinces
 			dom_ned_managing_stadholders
 		}
 	
@@ -509,9 +509,9 @@ dom_ned_united_republic_3_group = {
 	}
 	has_country_shield = yes
 	
-	NED_military_reforms = {
+	dom_ned_military_reforms = {
 		icon = army_reforms
-		required_missions = { dom_ned_form_dutch_republic }
+		required_missions = { woc_dom_ned_form_dutch_republic }
 		position = 23
 
 		trigger = {  
@@ -530,10 +530,10 @@ dom_ned_united_republic_3_group = {
 		} 
 	}
 
-	NED_marician_reforms = {
+	dom_ned_marician_reforms = {
 		icon = professional_army
 		position = 24
-		required_missions = { NED_military_reforms } 
+		required_missions = { dom_ned_military_reforms } 
 
 		trigger = {  
 			army_size = 75
@@ -588,12 +588,12 @@ dom_ned_united_republic_3_group = {
         }   
 	}
 
-	NED_army_of_the_state = {
+	dom_ned_army_of_the_state = {
 		icon = establish_a_standing_army
 		position = 25
 		required_missions = {
-			NED_marician_reforms
-			NED_garrision_system
+			dom_ned_marician_reforms
+			dom_ned_garrision_system
 		} 
 	
 		trigger = {  
@@ -658,10 +658,10 @@ dom_ned_united_republic_4_group = {
 	}
 	has_country_shield = yes
 	
-	NED_english_relations = {
+	dom_ned_english_relations = {
 		icon = english_alliance
 		position = 23
-		required_missions = { dom_ned_form_dutch_republic }
+		required_missions = { woc_dom_ned_form_dutch_republic }
 		provinces_to_highlight = {  } 
 	
 		trigger = {  
@@ -702,6 +702,11 @@ dom_ned_united_republic_4_group = {
 		} 
 	
 		effect = {  
+			add_casus_belli = {
+				type = cb_restore_personal_union
+				months = 300
+				target = GBR
+			}
 			if = {
 				limit = {
 					valid_for_personal_unions_trigger = yes
@@ -767,10 +772,10 @@ dom_ned_united_republic_4_group = {
 		} 
 	}
 	
-	NED_garrision_system = {
+	dom_ned_garrision_system = {
 		icon = fixed_garrison_system
 		position = 24
-		required_missions = { NED_military_reforms }
+		required_missions = { dom_ned_military_reforms }
 
 		trigger = {  
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
@@ -819,10 +824,10 @@ dom_ned_united_republic_4_group = {
 		} 
 	}
 
-	NED_dutch_engineering = {
+	dom_ned_dutch_engineering = {
 		icon = dutch_engineering
 		position = 25
-		required_missions = { NED_garrision_system } 
+		required_missions = { dom_ned_garrision_system } 
 		
 		trigger = {  
 			num_of_artillery = 40
@@ -872,10 +877,10 @@ dom_ned_united_republic_5_group = {
 	}
 	has_country_shield = yes
 	
-	NED_english_channel_dominance = {
+	dom_ned_english_channel_dominance = {
 		icon = mission_control_the_channel
 		position = 23
-		required_missions = { dom_ned_form_dutch_republic } 
+		required_missions = { woc_dom_ned_form_dutch_republic } 
 		provinces_to_highlight = {
 			province_id = 1269
 			NOT = {
@@ -903,6 +908,7 @@ dom_ned_united_republic_5_group = {
 				skill = 2
 				cost_multiplier = 0.5
 			}
+			1272 = { change_province_name = "Het Kanaal" }
 			hidden_effect = {
 				1269 = {
 					every_trade_node_member_province = {
@@ -919,12 +925,12 @@ dom_ned_united_republic_5_group = {
 		} 
 	}
 
-	NED_glorious_revolution = { #dom_ned_the_glorious_revolution
+	dom_ned_glorious_revolution = { #dom_ned_the_glorious_revolution
 		icon = the_glorious_revolution
 		position = 5
 		required_missions = {
-			NED_english_channel_dominance
-			NED_english_relations
+			dom_ned_english_channel_dominance
+			dom_ned_english_relations
 		}
 		provinces_to_highlight = {  
 			if = {
@@ -1017,9 +1023,9 @@ dom_ned_united_republic_5_group = {
 		}
 	}	
 	
-	dom_ned_defeat_the_jacobites = {	
+	woc_dom_ned_defeat_the_jacobites = {	
 		icon = mission_rb_rein_in_the_highland_clans
-		required_missions = { NED_glorious_revolution }
+		required_missions = { dom_ned_glorious_revolution }
 		position = 19
 		completed_by = 1689.1.1
 				
@@ -1113,4 +1119,325 @@ dom_ned_united_republic_5_group = {
 		}
 	}
 	
+}
+
+dom_ned_united_republic_slot_1_debug = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
+	potential = {
+		NOT = { has_dlc = "Winds of Change" }
+		tag = NED
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = debug_flag
+	}
+	has_country_shield = yes
+	
+	dom_ned_strengthen_the_vroedschappen = {
+		icon = strengthen_the_vroedschappen
+		required_missions = { woc_dom_ned_form_dutch_republic }
+		position = 26
+		#completed_by
+		
+		provinces_to_highlight = {
+			region = low_countries_region
+			country_or_non_sovereign_subject_holds = ROOT
+			NOT = {
+				development = 25
+				OR = {
+					has_building = workshop
+					has_building = counting_house
+					has_building = marketplace
+					has_building = trade_depot
+					has_building = stock_exchange
+				}
+				OR = {
+					has_building = courthouse
+					has_building = town_hall
+				}
+				OR = {
+					has_building = dock
+					has_building = drydock
+					has_building = shipyard
+					has_building = grand_shipyard
+				}
+			}
+		}
+		
+		trigger = {
+			if = {
+				limit = {
+					has_estate = estate_burghers
+				}
+			
+				estate_loyalty = {
+					estate = estate_burghers
+					loyalty = 50
+				}
+			}
+			crown_land_share = 60
+			num_of_owned_provinces_with = {
+				value = 4
+				region = low_countries_region
+				development = 25
+				OR = {
+					has_building = workshop
+					has_building = counting_house
+					has_building = marketplace
+					has_building = trade_depot
+					has_building = stock_exchange
+				}
+				OR = {
+					has_building = courthouse
+					has_building = town_hall
+				}
+				OR = {
+					has_building = dock
+					has_building = drydock
+					has_building = shipyard
+					has_building = grand_shipyard
+				}
+			}
+		}
+		
+		effect = {
+			add_dip_power = 100
+			add_mercantilism = 10
+			#custom_tooltip
+			#hidden_effect
+			custom_tooltip = 25_dev_province_tt #every_province_with_25_dev_in_low_countries
+			every_owned_province = {
+				limit = {
+					region = low_countries_region
+					development = 25
+					OR = {
+						has_building = workshop
+						has_building = counting_house
+						has_building = marketplace
+						has_building = trade_depot
+						has_building = stock_exchange
+					}
+					OR = {
+						has_building = courthouse
+						has_building = town_hall
+					}
+					OR = {
+						has_building = dock
+						has_building = drydock
+						has_building = shipyard
+						has_building = grand_shipyard
+					}
+				}
+				add_province_modifier = {
+					name = ned_city_investments
+					duration = -1
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_reform = dutch_republic
+						has_reform = states_general_reform
+					}
+				}
+				change_statists_vs_orangists = -0.1
+			}
+			else_if = {
+				limit = {
+					government = republic
+					NOT = { has_reform = dutch_republic }
+				}
+				add_republican_tradition = 25
+			}
+			if = {
+				limit = { government = republic }
+				add_country_modifier = {
+					name = ned_statist_influences
+					duration = 7300
+				}				
+			}
+			else_if = {
+				limit = {
+					has_estate = estate_burghers
+				}
+				add_country_modifier = {					
+					name = ned_burgher_influences
+					duration = 7300
+				}
+			}
+		}
+	}
+	
+	dom_ned_control_of_the_state = {
+		icon = mission_war_for_the_crown
+		required_missions = { dom_ned_strengthen_the_vroedschappen dom_ned_maurician_reforms }
+		#position = 18
+		#completed_by = 1700?
+		
+		trigger = {
+			stability = 2
+			NOT = { corruption = 1 }
+			prestige = 50
+			OR = {
+				AND = {
+				is_orangists_in_power = yes 
+				legitimacy = 100
+				}
+				AND = {
+				is_statists_in_power = yes
+				republican_tradition = 100
+				}
+			}
+			OR = {
+				army_size = 75
+				1269 = { # English Channel
+					trade_share = {
+						country = ROOT
+						share = 50
+					}
+				}
+			}
+		}
+		effect = {
+			country_event_with_insight = {
+				id = dutch_domination.8
+				insight_tooltip = ned_control_state_tt
+			}
+			custom_tooltip = tooltip_wip
+		}
+	}
+	
+	dom_ned_statist_republic = {
+		icon = consolidate_the_stadholders
+		required_missions = { dom_ned_control_of_the_state }
+		position = 19
+		#completed_by = 1580.1.1
+		
+		trigger = {
+			statists_vs_orangists = -0.95
+		}
+		effect = {
+			add_government_reform = bataafs_republiek # - Stadhouderless Republic or Presidential Republic
+		}
+	}
+}
+
+dom_ned_united_republic_slot_2_debug = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
+	potential = {
+		NOT = { has_dlc = "Winds of Change" }
+		tag = NED
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = debug_flag
+	}
+	has_country_shield = yes
+	
+	dom_ned_maurician_reforms = {
+		icon = consolidate_the_stadholders
+		required_missions = { woc_dom_ned_form_dutch_republic }
+		position = 26
+		#completed_by = 1580.1.1
+		
+		provinces_to_highlight = {
+			region = low_countries_region
+			country_or_non_sovereign_subject_holds = ROOT
+			NOT = {
+				OR = {
+					has_building = barracks
+					has_building = training_fields
+				}
+				OR = {
+					has_building = regimental_camp
+					has_building = conscription_center
+				}
+				OR = {
+					has_building = temple
+					has_building = cathedral
+				}
+			}
+		}
+		
+		trigger = {
+			army_tradition = 50
+			army_professionalism = 0.30
+			army_size = 40
+			num_of_owned_provinces_with = {
+				value = 4
+				region = low_countries_region
+				OR = {
+					has_building = barracks
+					has_building = training_fields
+				}
+				OR = {
+					has_building = regimental_camp
+					has_building = conscription_center
+				}
+				OR = {
+					has_building = temple
+					has_building = cathedral
+				}
+			}
+		}
+		effect = {
+			add_mil_power = 100
+			change_ruler_stat = {
+				type = mil
+				amount = 2
+			}
+			if = {
+				limit = {
+					OR = {
+						has_reform = dutch_republic
+						has_reform = states_general_reform
+					}
+				}
+				change_statists_vs_orangists = 0.1
+			}
+			else_if = {
+				limit = {
+					government = monarchy
+					NOT = {has_reform = states_general_reform }
+				}
+				add_legitimacy = 25
+			}
+			add_country_modifier = {
+				name = ned_orangist_influences
+				duration = -1
+			}
+		}
+	}
+	
+	dom_ned_orangist_dynasty = {
+		icon = consolidate_the_stadholders
+		required_missions = { dom_ned_control_of_the_state }
+		#position = 26
+		#completed_by = 1740.1.1 #?
+		
+		trigger = {
+			statists_vs_orangists = 0.95
+		}
+		effect = {
+			if = {
+				limit = { NOT = { government = monarchy } }
+				change_government = monarchy
+			}
+			if = {
+				limit = {
+					has_reform = parliamentary_reform
+				}
+				remove_government_reform = parliamentary_reform
+			}
+			add_government_reform = erfstadhouder_monarchy_reform
+		}
+	}
 }

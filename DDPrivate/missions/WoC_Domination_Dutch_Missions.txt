@@ -2786,125 +2786,94 @@ woc_dom_ned_exceptionalism_3_group = {
 			}
 		} 
 	
-		effect = {  
-			add_dip_power = 50
-			add_mil_power = 50
-			add_adm_power = 50
-			custom_tooltip = NED_GRANT_UNIVERSITY_IN_MOST_DEVELOPED_PROVINCE
-			hidden_effect = {
-				pick_best_provinces = {
-					scope = every_owned_province
-					scale = higher_development_than
-					1 = yes
-					event_target_name = "low_countries_university_target"
-					global_trigger = "
-						region = low_countries_region
-					"
-				}
-				if = {
-					limit = {
-						has_saved_event_target = low_countries_university_target_1
-					}
-					event_target:low_countries_university_target_1 = {
-						add_or_upgrade_university_building = yes
-					}
-				}
+		effect = {
+			country_event_with_option_insight = {
+				id = dutch_domination.43
+				option_1 = "
+					custom_tooltip = NED_GRANT_UNIVERSITY_IN_MOST_DEVELOPED_PROVINCE
+				"
+				option_2 = "
+				"
 			}
-			
 			if = { limit = { primary_culture = dutch NOT = { tag = GEL } }
-			add_country_modifier = {
-				name = "ned_leiden_faculty"
-				duration = 7300
-			}
-			4383 = {
-				add_building = university
-			}
+				tooltip = {
+					4383 = {
+						add_building = university
+					}
+					add_country_modifier = {
+						name = "ned_leiden_faculty"
+						duration = 7300
+					}
+				}
 			}
 			else_if = { limit = { primary_culture = flemish }
-			add_country_modifier = {
-				name = "ned_leuven_faculty"
-				duration = 7300
-			}
-			92 = {
-				add_building = university
-			}
+				tooltip = {
+					92 = {
+						add_building = university
+					}
+					add_country_modifier = {
+						name = "ned_leuven_faculty"
+						duration = 7300
+					}
+					}
 			}
 			else_if = { limit = { primary_culture = frisian }
-			add_country_modifier = {
-				name = "ned_franeker_faculty"
-				duration = 7300
-			}
-			100 = {
-				add_building = university
-			}
+				tooltip = {
+					100 = {
+						add_building = university
+					}
+					add_country_modifier = {
+						name = "ned_franeker_faculty"
+						duration = 7300
+					}
+					}
 			}
 			else_if = { limit = { tag = GEL }
-			add_country_modifier = {
-				name = "ned_harderwijk_faculty"
-				duration = 7300
-			}
-			99 = {
-				add_building = university
-			}
+				tooltip = {
+					99 = {
+						add_building = university
+					}
+					add_country_modifier = {
+						name = "ned_harderwijk_faculty"
+						duration = 7300
+					}
+				}
 			}
 		}
 	}
 	
-	dom_ned_dutch_university2 = { #leiden university
+	dom_ned_expanded_education = {
 		icon = leiden_university
 		required_missions = { woc_dom_ned_dutch_university }
 		position = 12
 		completed_by = 1575.1.1
-		#provinces_to_highlight = {
-			#OR = {
-			#	if = {
-			#		limit = { primary_culture = dutch NOT = { tag = GEL } }
-			#		province_id = 4383
-			#	}
-			#	if = {
-			#		limit = { primary_culture = flemish }
-			#		province_id = 92
-			#	}
-			#	if = {
-			#		limit = { primary_culture = frisian}
-			#		province_id = 100
-			#	}
-			#	if = {
-			#		limit = { tag = GEL }
-			#		province_id = 99
-			#	}
-			#}
-			#OR = {
-			#	province_id = 92
-			#	province_id = 99
-			#	province_id = 100
-			#	province_id = 4383				
-			#}
-			#
-			
-			#OR = {
-			#	AND = {
-			#		owned_by = ROOT
-			#		controlled_by = REB
-			#	}
-			#	AND = {
-			#		province_id = 25
-			#		OR = {
-			#			NOT = { owned_by = ROOT }
-			#			NOT = { is_core = ROOT }
-			#		}
-			#	}
-			#}
-		#}
+		
+		provinces_to_highlight = {
+			OR = {
+				has_province_modifier = ned_leiden_faculty
+				has_province_modifier = ned_leuven_faculty
+				has_province_modifier = ned_franeker_faculty
+				has_province_modifier = ned_harderwijk_faculty
+			}
+		}
 		
 		trigger = {
+			OR = {
+				university = 5
+				any_owned_province = {
+					OR = {
+						has_province_modifier = ned_leiden_faculty
+						has_province_modifier = ned_leuven_faculty
+						has_province_modifier = ned_franeker_faculty
+						has_province_modifier = ned_harderwijk_faculty
+					}
+					country_or_non_sovereign_subject_holds = ROOT
+					development = 30
+				}
+			}
 			custom_trigger_tooltip = {
 				tooltip = university_is_upgraded?
 			}
-			#4383 = { #Upgrade University City
-			#	country_or_non_sovereign_subject_holds = ROOT
-			#	development = 30
-			#}
 			if = {
 				limit = {
 					has_dlc = "Rule Britannia"
@@ -2918,20 +2887,46 @@ woc_dom_ned_exceptionalism_3_group = {
 			}
 		}
 		
-		effect = {
-			
-			set_country_flag = ned_unlocks_leiden_university
-			country_event_with_effect_insight = {
-				id = flavor_hol.1
-				effect = "
-					add_years_of_income = -0.25
-					add_prestige = 5
-					4383 = {
-						add_or_upgrade_university_building = yes
+		effect = {		
+			complex_dynamic_effect = {
+				second_custom_tooltip = NED_UPGRADED_PROV_MOD_UNI_tt
+				second_limit = "
+					any_owned_province = {
+						OR = {
+							has_province_modifier = ned_leiden_faculty
+							has_province_modifier = ned_leuven_faculty
+							has_province_modifier = ned_franeker_faculty
+							has_province_modifier = ned_harderwijk_faculty
+						}
+						country_or_non_sovereign_subject_holds = ROOT
+						development = 30
 					}
-					add_innovativeness_small_effect = yes
+				"
+				second_effect = "
+					set_country_flag = ned_unlocks_leiden_university
+						country_event_with_effect_insight = {
+							id = flavor_hol.1
+							effect = \"
+								add_years_of_income = -0.25
+								add_prestige = 5
+								4383 = {
+									add_base_tax = 1
+									add_base_production = 1
+									add_base_manpower = 1
+								}
+								add_innovativeness_small_effect = yes
+							\"
+						}
+				"
+				first_custom_tooltip = NED_FIVE_UNIVERSITIES_tt
+				first_limit = "
+					university = 5
+				"
+				first_effect = "					
+					add_prestige_or_monarch_power = { amount = 50 }
 				"
 			}
+				#second effect = placeholder
 		}
 	}
 }
@@ -4022,13 +4017,13 @@ woc_dom_ned_exceptionalism_4_group = {
 		}
 	
 		trigger = {  
-			custom_trigger_tooltip = {
-				tooltip = has_completed_religious_mission
-				OR = {
-					mission_completed = woc_NED_unified_confession
-					mission_completed = woc_dom_dutch_mission_unknown7
-				}
-			}
+			#custom_trigger_tooltip = {
+			#	tooltip = has_completed_religious_mission
+			#	OR = {
+			#		mission_completed = woc_NED_unified_confession
+			#		mission_completed = woc_dom_dutch_mission_unknown7
+			#	}
+			#}
 			total_development = 700
 			prestige = 90
 			if = {
@@ -4131,11 +4126,30 @@ woc_dom_ned_exceptionalism_5_group = {
 			NOT = { num_of_buildings_in_province = 5 }
 		}
 	
-		trigger = {  
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				region = low_countries_region
-				num_of_buildings_in_province = 5
-				value = 10
+		trigger = { 
+			OR = {
+				#custom_trigger_tooltip = {
+				#	tooltip = even_building_number
+				all_owned_province = {
+					OR = {
+						NOT = { num_of_buildings_in_province = 1 }
+						num_of_buildings_in_province = 2
+						NOT = { num_of_buildings_in_province = 3 }
+						num_of_buildings_in_province = 4
+						NOT = { num_of_buildings_in_province = 5 }
+						num_of_buildings_in_province = 6
+						NOT = { num_of_buildings_in_province = 7 }
+						num_of_buildings_in_province = 8
+						NOT = { num_of_buildings_in_province = 9 }
+						num_of_buildings_in_province = 10
+					}
+				}
+				#}
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = low_countries_region
+					num_of_buildings_in_province = 5
+					value = 10
+				}
 			}
 			development_in_provinces = {
 				value = 200
@@ -5057,6 +5071,7 @@ woc_dom_ned_exploration_start_2_group = {
 				id = dutch_domination.25
 				insight_tooltip = event_delfts_blauw_tt
 			}
+			#replace manufactory?
 			tooltip = {
 				4383 = {
 					change_trade_goods = chinaware

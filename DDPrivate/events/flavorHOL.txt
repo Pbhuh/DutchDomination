@@ -816,6 +816,7 @@ country_event = {
 		add_prestige = 5
 		97 = {
 			change_trade_goods = paper
+			#replace manufactory?
 			add_province_modifier = {
 				name = "ned_house_of_elzevir"
 				duration = -1
