@@ -7,5 +7,5 @@ tags={
 	"Events"
 }
 name="Dutch Domination"
-supported_version="1.36.*"
+supported_version="v1.37.*.*"
 remote_file_id="2988140196"
