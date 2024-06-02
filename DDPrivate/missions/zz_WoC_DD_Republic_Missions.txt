@@ -137,7 +137,7 @@ dom_ned_united_republic_1_group = {
 	
 	woc_dom_ned_eastern_business = {
 		icon = mission_rb_prospect_for_coal
-		required_missions = { dom_ned_ties_in_germany }
+		required_missions = { woc_dom_ned_ties_in_germany }
 		position = 24
 		#completed_by
 		
@@ -226,7 +226,7 @@ dom_ned_united_republic_1_group = {
 	
 	woc_dom_ned_early_industrialization = {
 		icon = mission_rb_build_furnaces
-		required_missions = { dom_ned_eastern_business }
+		required_missions = { woc_dom_ned_eastern_business }
 		position = 25
 		#completed_by
 		
@@ -432,6 +432,7 @@ dom_ned_united_republic_2_group = {
 		} 
 
 		effect = {  
+		# - Stadhouderless Republic or Presidential Republic
 			complex_dynamic_effect = {
 				first_custom_tooltip = NED_IF_STATISTS_IN_POWER
 				first_limit = "
@@ -441,7 +442,8 @@ dom_ned_united_republic_2_group = {
 					add_country_modifier = {
 						name = ned_true_freedom
 						duration = -1
-					}
+					}					
+					add_government_reform = bataafs_republiek 
 				"
 				
 				second_custom_tooltip = NED_IF_ORANGISTS_IN_POWER
@@ -453,6 +455,11 @@ dom_ned_united_republic_2_group = {
 						name = ned_orangist_triumph
 						duration = -1
 					}
+					if = {
+						limit = { NOT = { government = monarchy } }
+						change_government = monarchy
+					}
+					add_government_reform = erfstadhouder_monarchy_reform
 				"
 				
 				third_custom_tooltip = NED_IF_NO_DUTCH_GOVERNMENT
@@ -1126,10 +1133,10 @@ dom_ned_united_republic_slot_1_debug = {
 	generic = no
 	ai = yes
 	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
+		has_dlc = "Winds of Change"
 	}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		has_dlc = "Winds of Change"
 		tag = NED
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1331,10 +1338,10 @@ dom_ned_united_republic_slot_2_debug = {
 	generic = no
 	ai = yes
 	potential_on_load = {
-		NOT = { has_dlc = "Winds of Change" }
+		has_dlc = "Winds of Change"
 	}
 	potential = {
-		NOT = { has_dlc = "Winds of Change" }
+		has_dlc = "Winds of Change"
 		tag = NED
 		has_country_flag = dom_ned_modded_missions
 		NOT = { map_setup = map_setup_random }
@@ -1431,6 +1438,7 @@ dom_ned_united_republic_slot_2_debug = {
 				limit = { NOT = { government = monarchy } }
 				change_government = monarchy
 			}
+			add_government_reform = erfstadhouder_monarchy_reform
 			if = {
 				limit = {
 					has_reform = parliamentary_reform

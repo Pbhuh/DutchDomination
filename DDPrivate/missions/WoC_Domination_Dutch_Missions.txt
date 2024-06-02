@@ -1265,11 +1265,19 @@ woc_dom_ned_economy_3_group = {
 				custom_tooltip = BONUS_REWARD_YES
 			}
 			else = { custom_tooltip = BONUS_REWARD_NO }
-			custom_tooltip = NED_ALL_FLEMISH_PROVINCES_GAIN_FOLLOWING
+			custom_tooltip = ned_all_cloth_provinces_tt
 			tooltip = {
 				add_province_modifier = {
-					name = ned_flemish_cloth_trading
+					name = dom_ned_cloth_trading
 					duration = 5475
+				}
+				1269 = {
+					add_trade_modifier = {
+						who = ROOT
+						duration = 9125
+						power = 25
+						key = STRONG_MERCHANTS
+					}
 				}
 			}
 			custom_tooltip = alternatively_tt
@@ -1284,6 +1292,13 @@ woc_dom_ned_economy_3_group = {
 			}
 			else = { custom_tooltip = BONUS_REWARD_NO }
 			tooltip = {
+				custom_tooltip = ned_all_livestock_provinces_tt
+				tooltip = {
+					add_province_modifier = {
+						name = dom_ned_livestock_trading
+						duration = 5475
+					}
+				}
 				45 = {
 					add_trade_modifier = {
 						who = ROOT
@@ -1311,12 +1326,30 @@ woc_dom_ned_economy_3_group = {
 							duration = 5475
 						}
 					}
+					1269 = {
+						add_trade_modifier = {
+							who = ROOT
+							duration = 9125
+							power = 25
+							key = STRONG_MERCHANTS
+						}
+					}
 				}
 				else_if = {
 					limit = {					
 						trade_goods_produced_amount = {
 							trade_goods = livestock
 							amount = 25
+						}
+					}
+					every_owned_province = {
+						limit = {
+							region = low_countries_region
+							trade_goods = cloth
+						}
+						add_province_modifier = {
+							name = dom_ned_livestock_trading
+							duration = 5475
 						}
 					}
 					45 = {
@@ -1831,7 +1864,11 @@ woc_dom_ned_economy_4_group = {
 				every_owned_province = {
 					limit = {
 						region = low_countries_region
+						OR = {
 						has_terrain = farmlands
+						has_terrain = grasslands
+						has_terrain = marsh
+						}
 					}
 					add_province_modifier = {
 						name = ned_baltic_grain_supply
@@ -5515,20 +5552,20 @@ woc_dom_ned_exploration_start_3_group = {
 				name = ned_set_sail_to_unknown
 				duration = 3650
 			}
-			define_explorer = {
-				fire = 2
-				shock = 2
-				manuever = 6
-				siege = 0
-				name = "Abel Tasman"
-			}
-			add_prestige = 10
+			#define_explorer = {
+			#	fire = 2
+			#	shock = 2
+			#	manuever = 6
+			#	siege = 0
+			#	name = "Abel Tasman"
+			#}
 			if = {
 				limit = {
 					has_discovered = 648
 					has_discovered = 649
 					has_discovered = 650
 				}
+				add_prestige = 10
 				add_power_projection = { 
 					type = 10_permanent_power_projection
 					amount = 10 

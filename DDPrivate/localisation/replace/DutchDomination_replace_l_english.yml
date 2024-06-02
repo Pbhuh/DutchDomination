@@ -22,6 +22,8 @@
  
  emp_ned_sea_beggars_desc: "The Sea Beggars or Watergeuzen took their name from the Geuzen, a confederation of nobles who asked the lady-protector of the netherlands to grant them more religious freedoms. Instead this lead to outright conflict. The Watergeuzen operated from the Sea and privateered against the Spanish. Originally sailing from the English Harbours, they gained fame by seizing the Town of Brielle."
  ned_sea_beggar_activity: "Trading Prowess of the Fluyt"
+ NED_GRANT_BONUS_ON_ALL_LOW_COUNTRIES_FARMLANDS_PROVINCES: "Every owned §YLow Countries§! province that is §YFarmlands§!, §YGrasslands§! or §YMarsh§! will gain the following:"
+ 
  #Provinces
  PROV1263: "Murman Sea"
  PROV1263_ADJ: "Murman"
