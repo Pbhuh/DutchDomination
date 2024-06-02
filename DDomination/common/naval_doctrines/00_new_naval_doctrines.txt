@@ -1,8 +1,37 @@
+merchant_navy = {
+	can_select = {
+		is_primitive = no
+		NOT = { 
+			has_country_flag = unlock_frisian_naval_doctrine
+		}			
+	}
+
+	cost = 0.1
+	country_modifier = {
+		global_ship_trade_power = 0.33
+	}
+	effect = {
+		if = {
+			limit = {
+				has_country_flag = feo_black_seas_fleet_modifier_flag
+			}
+			clr_country_flag = feo_black_seas_fleet_modifier_flag
+			add_country_modifier = {
+				name = feo_black_seas_fleet
+				duration = 5475
+			}
+		}
+	}
+	removed_effect = {}
+	
+	button_gfx = 3
+}
+
 dutch_trade_fleet = {
 	can_select = {
 		is_primitive = no
 		NOT = { has_country_flag = unlock_norwegian_naval_doctrine } 
-		NOT = { has_country_flag = unlock_frisian_naval_doctrine } 
+		#NOT = { has_country_flag = unlock_frisian_naval_doctrine } 
 		OR = {
 			primary_culture = dutch
 			primary_culture = flemish
@@ -11,7 +40,7 @@ dutch_trade_fleet = {
 	}
 
 	country_modifier = {
-		global_ship_trade_power = 0.25
+		global_ship_trade_power = 0.33
 		range = 0.25
 	}
 	effect = {}

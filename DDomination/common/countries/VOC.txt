@@ -1,35 +1,37 @@
 #Country Name: Please see filename.
 
 graphical_culture = westerngfx
+color = { 205  125  46 }
 
-color = { 209 63 23 }
+historical_score = 3500
+revolutionary_colors = { 6  0  14 }
 
 revolutionary_colors = { 6  0  14  }
 
 historical_idea_groups = {
 	administrative_ideas
 	exploration_ideas
-	quality_ideas
+	defensive_ideas
 	maritime_ideas
-	economic_ideas
-	expansion_ideas
+	innovativeness_ideas
+	quality_ideas
 	trade_ideas
-	naval_ideas
+	economic_ideas
 }
 
 historical_units = {
 	western_medieval_infantry
-	chevauchee
-	western_longbow
-	gaelic_mercenary
-	gaelic_free_shooter
+	western_medieval_knights
+	western_men_at_arms
+	swiss_landsknechten
+	dutch_maurician
 	french_caracolle
-	irish_charge
-	anglofrench_line
+	swedish_gallop
+	austrian_tercio
+	austrian_grenzer
+	french_bluecoat
 	french_dragoon
-	british_redcoat
-	british_hussar
-	british_square
+	french_impulse
 	mixed_order_infantry
 	open_order_cavalry
 	napoleonic_square
@@ -123,7 +125,7 @@ ship_names = {
 	"Prins Friso" "Prins Hendrik Casimir" "Prins Hendrik" "Prins Maurits" "Prins te Paard" "Prins van Portugal" "Prins Willem" "Prinses Aemilia" "Prinses Albertina"
 	"Prinses Maria" "Prinses Roijael Maria" "Provincie Utrecht" "Provincie van Holland" "Raadhuis van Haarlem" "Roode Leeuw" "Salomons Oordeel" "Schager Roos"
 	"Sint Andries" "Sint Jacob" "Sint Laurens" "Sint Maria" "Sint Matheeus" "Sint Pieter" "Stad en Lande" "Stad Gouda" "Stad Haarlem" "Stad Utrecht" "Ter Goes"
-	"Ter Veere" "Verenigde Provinciën" "Vergulden Draeck" "Vliegende Vis" "Vogel Phesant" "Vogel Struis" "Wakende Boei" "Wakende Kraan" "Wapen van Edam"
+	"Ter Veere" "Verenigde Provinci�n" "Vergulden Draeck" "Vliegende Vis" "Vogel Phesant" "Vogel Struis" "Wakende Boei" "Wakende Kraan" "Wapen van Edam"
 	"Wapen van Haarlem" "Wapen van Holland" "Wapen van Leijden" "Wapen van Nassau" "Wapen van Utrecht" "Wapen van Zeeland" "Willem van Nieuhoff" "Witte Lam"
 	"Zwarte Arend" "Zwarte Bul" Aemilia Agatha Ajax Akerboom Alida Alkmaar Alliantie Alphen Amalia Amazoon Amphitrite Amsterdam Arend Argo Arnhem Assendelft Banier
 	Barbestein Batavia Batavier Beekvliet Beemster Beemsterlust Beliona Beschermer Boekenrode Boetzelaar Bommel Braave Brakel Breda Brederode Brielle Broederschap
@@ -138,6 +140,7 @@ ship_names = {
 	Westfriesland Weststellingwerft Windhond Wolf Wolfswinkel Wreker Zeelandia Zeepaard Zephier Zierikzee Zon Zuiderhuis Zuileveld Zutphen Zwaan Zwaluw Zwanenburg
 	Zwieten
 }
+
 
 army_names = {
 	"Koloniaal Leger" "Indisch Leger" "Leger van $PROVINCE$" 

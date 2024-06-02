@@ -330,3 +330,11 @@ coutilier_mod = {
 bur_centralizing_control_mod = {
 	diplomats = 1
 }
+
+dom_ned_cloth_trading = {
+	trade_value_modifier = 0.25
+}
+
+dom_ned_livestock_trading = {
+	trade_value_modifier = 0.25
+}

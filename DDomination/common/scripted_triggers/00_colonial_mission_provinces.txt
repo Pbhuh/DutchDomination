@@ -1,0 +1,113 @@
+dom_ned_kaapstad_provinces = {
+	OR = {
+		province_id = 833
+		province_id = 1177
+		province_id = 1179
+	}
+	NOT = { owned_by = ROOT }
+	has_discovered = ROOT
+}
+
+colonize_cape_provinces = {
+			trade_company_region = trade_company_south_africa
+			NOT = { owned_by = ROOT }
+			has_discovered = ROOT
+}
+secure_dejima_provinces = {
+			province_id = 4182
+			NOT = { owned_by = ROOT }
+			has_discovered = ROOT
+	
+}
+japanese_friendship_provinces = {
+if = {
+				limit = { JAP = { exists = yes } }
+				owned_by = JAP
+			}
+			else_if = {
+				limit = {					
+					any_country = {
+						has_reform = shogunate
+					}
+				}
+				owner = {
+					has_reform = shogunate
+				}
+			}
+			else = {
+				region = japan_region
+			}
+			has_discovered = ROOT
+}
+new_amsterdam_provinces = {
+			if = { 
+				limit = { 
+				965 = { 
+					NOT = { is_city = yes }
+				}
+				}
+				province_id = 965
+			}
+			else = {
+				colonial_region = colonial_eastern_america
+			}
+			has_discovered = ROOT
+			NOT = { owned_by = ROOT }
+}
+oceania_exploration_provinces = {
+}
+delfts_blauw_provinces = {
+			province_id = 1371
+}
+hudson_bay_provinces = {
+			area = new_york_area
+			#has_discovered = ROOT
+			NOT = { owned_by = ROOT }
+}
+explore_caribbean_provinces = {
+			colonial_region = colonial_the_carribean
+}
+settle_suriname_provinces = {
+			OR = {
+				area = suriname_area
+				area = guyana_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+			has_discovered = ROOT
+}
+brazilian_exp_provinces = {
+}
+dutch_south_america_provinces = {
+}
+start_exploration_provinces = {
+}
+charter_voc_provinces = {
+}
+dutch_formosa_provinces = {
+}
+clove_monopoly_provinces = {
+}
+charter_wic_provinces = {
+}
+groot_desseyn_provinces = {
+}
+siege_luanda_provinces = {
+}
+found_batavia_provinces = {
+}
+conquer_malacca_provinces = {
+}
+indonesia_cot_provinces = {
+}
+dutch_east_indies_provinces = {
+}
+zilvervloot_provinces = {
+}
+gold_coast_provinces = {
+}
+calicut_provinces = {
+}
+seize_ceylon_provinces = {
+}
+control_coromandel_provinces = {
+}

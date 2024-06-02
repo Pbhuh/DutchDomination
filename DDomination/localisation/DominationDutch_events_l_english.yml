@@ -4,7 +4,7 @@
  #Events
  
  dutch_domination.20.t: "Dutch Domination"
- dutch_domination.20.d: "Welcome to the §GDutch Domination§! Mod \n\nThis mod attempts to add tons of flavor to Low Countries, in a similar fashion as recent DLC did for other Majors. You can reach me on steam or on discord, if you have any feedback. For 1.37, this mod will be reworked to focus more on regional flavor and minor tags, which are not planned in the new DLC.\nIf you are having troubles with the §RMission Preview Branching System§! from Vanilla, which can be caused by using any Mod that changes the Mission UI. You need to select the second event option."
+ dutch_domination.20.d: "Welcome to the §GDutch Domination§! Mod \n\nIf you are having troubles with the §RMission Preview Branching System§! from Vanilla, which can be caused by using any Mod that changes the Mission UI. You need to select the second event option."
  dutch_domination.20.a: "Use Dutch Domination Missions"
  dutch_domination.20.c: "Use Dutch Domination Missions, but I am running other Mods."
  dutch_domination.20.b: "Use Other Missions"
@@ -198,6 +198,14 @@
  dutch_domination.42.a: "Establish the French East India Company"
  dutch_domination.42.b: "We can administrate the East Indies ourselves"
  dutch_domination.42.c: "We will see how this company will fare..."
+ 
+ dutch_domination.43.t: "State Sponsored University"
+ dutch_domination.43.d: "With the rise in higher learning across Europe, we cannot be left behind. With our own state sponsored University we can exert our influence over the teachings and attract intellectuals from across the continent."
+ dutch_domination.43.a: "We shall pick the most developed province."
+ dutch_domination.43.b: "We prefer to reward our most loyal province."
+ dutch_domination.43.c: "We prefer to reward our most loyal province."
+ dutch_domination.43.d: "We prefer to reward our most loyal province."
+ dutch_domination.43.e: "We prefer to reward our most loyal province."
  
  dom_frisian.EVTNAME1: "Skieringers en Fetkeapers"
  dom_frisian.EVTDESC1: "Since the economic downturn of the 14th Century, the Frisian lands have politically fragmented, where rich landowners have attempted to establish themselves as Nobles. This ultimately led to the Great Frisian War only a few decades ago, in which East Frisia became independant from the rest of Friesland and is now ruled by a local chieftain. \nMeanwhile, the troubles haven't ended and the factions are still at eachothers throat. If we are to restore peace and stability we must act."

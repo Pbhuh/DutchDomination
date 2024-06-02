@@ -321,6 +321,119 @@ country_event = { #fix religion missions
 	}
 }
 
+#Religious Selection Duplication 2 - Winds of Change
+country_event = { #religion missions selection
+	id = dutch_domination.202
+	title = "dutch_domination.EVTNAME2"
+	desc = "dutch_domination.EVTDESC2"
+	picture = ADVISOR_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		
+	}
+	
+	option = {
+		name = "dutch_domination.EVTOPTA2" #Erasmus doesn't go far enough - Protestant choices
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 25
+				OR = {
+					tag = GEL
+					tag = HOL
+					tag = FLA
+					tag = BRB
+					tag = FRI
+					tag = EFR
+				}
+			}
+		}
+		set_country_flag = ned_chose_protestant
+		custom_tooltip = pol_impact_future_missions_tt 
+		swap_non_generic_missions = yes 
+		add_country_modifier = {
+			name = "ned_erasmus_protestant"
+			duration = 18250
+		}
+		#add_country_modifier 
+	}
+	option = {
+		name = "dutch_domination.EVTOPTB2" #We should adhere to erasmus his words and reform catholicism
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 25
+				OR = {
+					tag = HOL
+					tag = FLA
+					tag = BRB
+					tag = GRN #catholic town
+					tag = UTR #bishopric should be catholic
+				}
+			}
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_humanist
+		swap_non_generic_missions = yes
+		add_country_modifier = {
+			name = "ned_erasmus_middle"
+			duration = 18250
+		}
+		#add_country_modifier 
+	}
+	option = {
+		name = "dutch_domination.EVTOPTC2" #Heretics are wrong
+		ai_chance = { 
+			factor = 1
+			modifier = {
+				factor = 25
+				tag = UTR #bishopric should be catholic
+			}
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_catholic
+		swap_non_generic_missions = yes
+		add_country_modifier = {
+			name = "ned_erasmus_catholic"
+			duration = 18250
+		}
+		#add_country_modifier 
+	}
+	option = {
+		name = "dutch_domination.EVTOPTD2"
+		ai_chance = { 
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = {
+					OR = {
+					#Menno Simons was a frisian, Emden was home to anabaptists, everyone else should really avoid this.
+					tag = EFR
+					tag = FRI
+					}
+				}
+			}
+		}
+		trigger = {
+			has_country_flag = anabaptists_have_appeared
+		}
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = ned_chose_doopgsgezind
+		swap_non_generic_missions = yes
+		add_country_modifier = {
+			name = "ned_doopsgezind"
+			duration = 18250
+		}
+		change_religion = anabaptist
+		capital_scope = {
+			change_religion = anabaptist
+		}
+		#add_country_modifier 
+	}
+}
+
 #mission_selector
 country_event = { #religious
 	id = dutch_domination.3
@@ -3175,6 +3288,137 @@ country_event = {
 	}
 }
 
+country_event = {
+	id = dutch_domination.43
+	title = "dutch_domination.43.t"
+	desc = "dutch_domination.43.desc"
+	picture =  COURT_eventPicture
+	#goto = 1263
+	
+	trigger = {
+		OR = {
+			dutch_minor_tags = yes
+			tag = LOT tag = BUR
+		}
+		1263 = {
+			OR = {
+				 light_ships_in_province = ROOT
+				 heavy_ships_in_province = ROOT
+				 galleys_in_province = ROOT
+				 transports_in_province = ROOT
+			}
+		}
+		NOT = {
+			has_country_flag = flag_passed_nova_zembla
+		}
+	}
+	
+	option = { #close
+		name = "dutch_domination.43.a"
+		ai_chance = { 
+			factor = 0
+		}
+		custom_tooltip = NED_GRANT_UNIVERSITY_IN_MOST_DEVELOPED_PROVINCE
+		hidden_effect = {
+			pick_best_provinces = {
+				scope = every_owned_province
+				scale = higher_development_than
+				1 = yes
+				event_target_name = "low_countries_university_target"
+				global_trigger = "
+					region = low_countries_region
+				"
+			}
+			if = {
+				limit = {
+					has_saved_event_target = low_countries_university_target_1
+				}
+				event_target:low_countries_university_target_1 = {
+					add_or_upgrade_university_building = yes
+				}
+			}
+		}
+		goto = event_target:low_countries_university_target_1		
+	}
+	option = { #franeker
+		name = "dutch_domination.43.b"
+		trigger = {
+			primary_culture = frisian			
+		}
+		goto = 100
+		ai_chance = { 
+			factor = 1
+		}
+		add_country_modifier = {
+			name = "ned_franeker_faculty"
+			duration = 7300
+		}
+		100 = {
+			add_building = university
+		}
+		add_unrest = -1
+	}
+	option = { #harderwijk
+		name = "dutch_domination.43.c"
+		trigger = {
+			tag = GEL 
+		}
+		goto = 99
+		ai_chance = { 
+			factor = 1
+		}
+		add_country_modifier = {
+			name = "ned_harderwijk_faculty"
+			duration = 7300
+		}
+		99 = {
+			add_building = university
+		}
+		add_unrest = -1
+	}
+	option = { #leiden
+		name = "dutch_domination.43.d"
+		goto = 100
+		ai_chance = { 
+			factor = 1
+		}
+		trigger = {
+			primary_culture = dutch 
+			NOT = { tag = GEL }		
+		}
+		add_country_modifier = {
+			name = "ned_leiden_faculty"
+			duration = 7300
+		}
+		4383 = {
+			add_building = university
+		}
+		add_unrest = -1
+	}
+	option = { #leuven
+		name = "dutch_domination.43.e"
+		goto = 100
+		ai_chance = { 
+			factor = 1
+		}
+		trigger = {
+			#OR = {
+			primary_culture = flemish			
+			#primary_culture = wallonian
+			#primary_culture = limburgish
+			#}
+		}
+		add_country_modifier = {
+			name = "ned_leuven_faculty"
+			duration = 7300
+		}
+		92 = {
+			add_building = university
+		}
+		add_unrest = -1
+	}
+}
+
 #province_event = { #
 #	id = dutch_domination.26
 #	title = "dutch_domination.25.t"
@@ -3737,5 +3981,28 @@ country_event = {
 	option = {
 		name = "dutch_domination.99.a"
 		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = dutch_domination.989
+	title = "dutch_domination.989.t"
+	desc = "dutch_domination.989.desc"
+	picture = COURT_eventPicture
+	
+	is_triggered_only = yes
+
+	trigger = {
+	}
+	
+	immediate = {
+	}
+	
+	option = {
+		name = "dutch_domination.99.a"
+		ai_chance = { factor = 1 }
+		set_country_flag = debug_flag
+		custom_tooltip = pol_impact_future_missions_tt
+		swap_non_generic_missions = yes
 	}
 }

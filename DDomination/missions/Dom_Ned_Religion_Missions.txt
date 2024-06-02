@@ -9,10 +9,11 @@ dom_ned_religious_slot_5 = {
 	slot = 5
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
-		#NOT = {
-		#	has_dlc = "Winds of Change"
-		#}
+		NOT = { has_dlc = "Winds of Change" }
 		all_low_countries_tags = yes
 		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
@@ -57,7 +58,11 @@ dom_ned_religious_slot_5_branch_unknown = {
 	slot = 5
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		all_low_countries_tags = yes
 		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
@@ -119,7 +124,11 @@ dom_ned_religious_slot_5_branch_protestant = {
 	slot = 5
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		all_low_countries_tags = yes
 		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
@@ -326,7 +335,11 @@ dom_ned_religious_slot_5_branch_catholic = {
 	slot = 5
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		all_low_countries_tags = yes
 		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
@@ -520,7 +533,11 @@ dom_ned_religious_slot_5_branch_doopsgezinden = {
 	slot = 5
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		all_low_countries_tags = yes
 		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
@@ -553,7 +570,11 @@ dom_ned_religious_slot_5_branch_doopsgezinden_unknown = {
 	slot = 5
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		all_low_countries_tags = yes
 		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
@@ -601,7 +622,11 @@ dom_ned_religious_slot_5_branch_doopsgezinden_conquer = {
 	slot = 5
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		all_low_countries_tags = yes
 		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
@@ -671,7 +696,11 @@ dom_ned_religious_slot_5_branch_doopsgezinden_pacifist = {
 	slot = 5
 	generic = no
 	ai = yes
+	potential_on_load = {
+		NOT = { has_dlc = "Winds of Change" }
+	}
 	potential = {
+		NOT = { has_dlc = "Winds of Change" }
 		all_low_countries_tags = yes
 		NOT = { tag = LIE tag = BUR was_tag = BUR tag = VOC }
 		has_country_flag = dom_ned_modded_missions
