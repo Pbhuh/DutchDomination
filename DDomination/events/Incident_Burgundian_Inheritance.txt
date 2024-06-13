@@ -493,10 +493,10 @@ country_event = {
 			}
 			modifier = { #lowering the chance when the "strongest ally" isn't strong -Pete Fix
 				factor = 0.2
+				NOT = { government = monarchy }
 				army_strength = {
 					who = event_target:bur_strongest_ally
 					value = 2
-					NOT = { government = monarchy }
 				}
 			}
 		}
