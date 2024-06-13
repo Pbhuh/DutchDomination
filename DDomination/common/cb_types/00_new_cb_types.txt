@@ -1,0 +1,40 @@
+# INSTRUCTIONS:
+# -------------
+# is_triggered_only - Triggered from within the code or by event effects. DO NOT REMOVE THE STOCK ONES.
+# months - The number of months this CB will be valid. Only works for triggered CBs.
+# prerequisites - A condition that automatically activates a CB. Does not work for triggered CBs.
+# no_opinion_hit - If yes you get no negative opinion from this
+#
+# ROOT = attacker
+# FROM = target
+#
+# NOTE: The order in which the peace options are listed is the order in which the AI will normally prioritize them in peace treaties
+#
+# TRIGGERED - Triggered from within the code or by event effects
+# --------------------------------------------------------------
+
+cb_end_anabaptist_fanaticism = {
+	valid_for_subject = no
+	#holy_war = yes
+	
+	prerequisites_self = {
+		OR = {
+			religion = catholic
+			religion = protestant
+			religion = reformed
+			religion = anglican
+		}
+	}
+
+	prerequisites = {
+		FROM = {
+			any_owned_province = {
+				is_reformation_center = yes
+				religion = anabaptist
+			}
+		}
+	}
+		
+	#war_goal = superiority_heretic
+	war_goal = take_capital_anabaptist
+}

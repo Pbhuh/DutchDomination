@@ -616,4 +616,37 @@ country_decisions = {
 		}
 		ai_importance = 400
 	}
+	
+	sale_of_friesland = {
+		potential = {
+			senior_union_with = FRI
+		}
+		provinces_to_highlight = {
+			province_id = 100
+		}
+		allow = {
+			any_known_country = {
+				num_of_owned_provinces_with = {
+					value = 10
+					region = low_countries_region
+				}
+			}
+		}
+	 	effect = {
+			random_known_country = {
+				limit = {
+					num_of_owned_provinces_with = {
+						value = 10
+						region = low_countries_region
+					}
+				}
+				create_union = FRI
+			}
+			add_treasury = 250
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
 }

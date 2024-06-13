@@ -393,7 +393,6 @@ country_event = {
 				} 
 			}
 		}
-		#CHANGE LATER - TODO
 		every_subject_country = {
 			limit = {
 				ai = yes
@@ -410,7 +409,6 @@ country_event = {
 			}
 			BUR = { inherit = PREV }
 		}
-		#
 		hidden_effect = {
 			if = {
 				limit = {
@@ -447,6 +445,7 @@ country_event = {
 	option = { #strong ally
 		name = "incidents_bur_inheritance.1.d"
 		trigger = {
+			has_saved_event_target = bur_strongest_ally
 			any_country = {
 				is_free_or_tributary_trigger = yes
 				government = monarchy
@@ -497,6 +496,7 @@ country_event = {
 				army_strength = {
 					who = event_target:bur_strongest_ally
 					value = 2
+					NOT = { government = monarchy }
 				}
 			}
 		}
@@ -516,7 +516,6 @@ country_event = {
 				} 
 			}
 		}
-		#CHANGE LATER - TODO
 		every_subject_country = {
 			limit = {
 				ai = yes
@@ -533,7 +532,6 @@ country_event = {
 			}
 			BUR = { inherit = PREV }
 		}
-		#
 		event_target:bur_strongest_ally = {
 			create_union = ROOT
 		}
@@ -622,7 +620,6 @@ country_event = {
 		}
 		custom_tooltip = marry_french_tt
 		#Absorb subjects
-		#CHANGE LATER - TODO
 		every_subject_country = {
 			limit = {
 				ai = yes
@@ -639,7 +636,6 @@ country_event = {
 			}
 			BUR = { inherit = PREV }
 		}
-		#
 		FRA = {
 			create_union = ROOT
 			hidden_effect = {

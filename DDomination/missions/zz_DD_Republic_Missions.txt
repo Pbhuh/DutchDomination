@@ -983,7 +983,7 @@ dom_ned_united_republic_slot_4_branch = {
 						ENG = { 
 							valid_for_personal_unions_trigger = yes
 						}
-						has_reform = dutch_republic
+						has_government_attribute = has_dutch_election
 					}
 					religion_group = christian
 					OR = {
@@ -1008,7 +1008,7 @@ dom_ned_united_republic_slot_4_branch = {
 						GBR = {
 							valid_for_personal_unions_trigger = yes
 						}
-						has_reform = dutch_republic
+						has_government_attribute = has_dutch_election
 					}
 					religion_group = christian
 					OR = {

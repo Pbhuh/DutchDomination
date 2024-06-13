@@ -1493,6 +1493,7 @@ country_event = {
 	}
 	
 	trigger = {
+		has_saved_global_event_target = DutchRevoltState
 		ai = yes
 		was_player = no
 		NOT = { tag = NED }
@@ -1514,14 +1515,9 @@ country_event = {
 				is_subject = no
 			}
 		}
-		if = {
-			limit = { 
-				has_saved_global_event_target = DutchRevoltState
-			}
-			event_target:DutchRevoltState = {
-				NOT = { truce_with = ROOT }
-				is_subject = no					
-			}
+		event_target:DutchRevoltState = {
+			NOT = { truce_with = ROOT }
+			is_subject = no					
 		}
 		is_free_or_tributary_trigger = yes
 		NOT = { num_of_cities = 5 }
@@ -1588,13 +1584,8 @@ country_event = {
 				country_event = { id = flavor_bur.17 days = 1 }
 			}
 		}
-		if = {
-			limit = { 
-				has_saved_global_event_target = DutchRevoltState
-			}
-			event_target:DutchRevoltState = {
-				country_event = { id = flavor_bur.17 days = 1 }
-			}
+		event_target:DutchRevoltState = {
+			country_event = { id = flavor_bur.17 days = 1 }
 		}
 		set_country_flag = state_joined_netherlands
 	}
@@ -2522,10 +2513,6 @@ country_event = { #subject demands provinces - reunify with hainaut
 		}
 	}
 	
-	trigger = {
-		
-	}
-	
 	option = {
 		name = "dutch_domination.27.a" # Enact
 		ai_chance = { factor = 1 }
@@ -2588,10 +2575,6 @@ country_event = { #conquest flanders missions selection
 	picture = COURT_eventPicture
 	
 	is_triggered_only = yes
-	
-	trigger = {
-		
-	}
 	
 	option = {
 		name = "dutch_domination.28.a" # Enact
@@ -2691,10 +2674,6 @@ country_event = { #
 	
 	is_triggered_only = yes
 	
-	trigger = {
-	
-	}
-		
 	option = {
 		name = "dutch_domination.32.a" #
 		trigger = {
@@ -2760,10 +2739,6 @@ country_event = { #colonial missions selection
 	
 	is_triggered_only = yes
 	
-	trigger = {
-		
-	}
-	
 	option = {
 		name = "dutch_domination.40.a" # french
 		ai_chance = { factor = 1 }
@@ -2805,10 +2780,6 @@ country_event = { #future burgundy path
 	picture = COURT_eventPicture
 	
 	is_triggered_only = yes
-	
-	trigger = {
-		
-	}
 	
 	option = {
 		name = "dutch_domination.41.a" #Lotharingia
@@ -3295,23 +3266,7 @@ country_event = {
 	picture =  COURT_eventPicture
 	#goto = 1263
 	
-	trigger = {
-		OR = {
-			dutch_minor_tags = yes
-			tag = LOT tag = BUR
-		}
-		1263 = {
-			OR = {
-				 light_ships_in_province = ROOT
-				 heavy_ships_in_province = ROOT
-				 galleys_in_province = ROOT
-				 transports_in_province = ROOT
-			}
-		}
-		NOT = {
-			has_country_flag = flag_passed_nova_zembla
-		}
-	}
+	is_triggered_only = yes
 	
 	option = { #close
 		name = "dutch_domination.43.a"
@@ -3717,90 +3672,90 @@ country_event = {
 #	}
 #}
 
-country_event = {
-	id = dutch_domination.70
-	title = "dutch_domination.70.t"
-	desc = {
-		desc = dutch_domination.EVTDESC1
-		trigger = {
-			has_country_flag = choose_branch_conquest
-		}	
-	}
-	desc = {
-		desc = dutch_domination.EVTDESC8
-		trigger = {
-			has_country_flag = choose_branch_republic
-		}		
-	}
-	picture = COURT_eventPicture
-	
-	is_triggered_only = yes
-	
-	trigger = {
-		OR = {
-			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX
-			tag = BUR
-		}
-	}
-		
-	option = { #north
-		ai_chance = { 
-			factor = 100
-		}
-		trigger = {
-			has_country_flag = choose_branch_conquest
-		}
-		name = "dutch_domination.EVTOPTA1" #
-		switch_missions_with = {
-			flag = conquest
-			option = small
-		}
-		clr_country_flag = choose_branch_conquest
-	}
-	option = { #united
-		ai_chance = { 
-			factor = 0
-		}
-		trigger = {
-			has_country_flag = choose_branch_conquest		
-		}
-		name = "dutch_domination.EVTOPTB1" #
-		switch_missions_with = {
-			flag = conquest
-			option = large
-		}
-		clr_country_flag = choose_branch_conquest
-	}
-	
-	option = { #orangist
-		ai_chance = { 
-			factor = 100
-		}
-		trigger = {
-			has_country_flag = choose_branch_republic
-		}
-		name = "dutch_domination.EVTOPTA8" #
-		switch_missions_with = {
-			flag = republic
-			option = orangist
-		}
-		clr_country_flag = choose_branch_republic
-	}
-	option = { #statist
-		ai_chance = { 
-			factor = 0
-		}
-		trigger = {
-			has_country_flag = choose_branch_republic		
-		}
-		name = "dutch_domination.EVTOPTB8" #
-		switch_missions_with = {
-			flag = republic
-			option = statist
-		}
-		clr_country_flag = choose_branch_republic
-	}
-}
+#country_event = {
+#	id = dutch_domination.70
+#	title = "dutch_domination.70.t"
+#	desc = {
+#		desc = dutch_domination.EVTDESC1
+#		trigger = {
+#			has_country_flag = choose_branch_conquest
+#		}	
+#	}
+#	desc = {
+#		desc = dutch_domination.EVTDESC8
+#		trigger = {
+#			has_country_flag = choose_branch_republic
+#		}		
+#	}
+#	picture = COURT_eventPicture
+#	
+#	is_triggered_only = yes
+#	
+#	trigger = {
+#		OR = {
+#			tag = NED tag = HOL tag = UTR tag = GEL tag = FRI tag = EFR tag = GRN tag = FLA tag = BRB tag = IJS tag = HAI tag = LUX
+#			tag = BUR
+#		}
+#	}
+#		
+#	option = { #north
+#		ai_chance = { 
+#			factor = 100
+#		}
+#		trigger = {
+#			has_country_flag = choose_branch_conquest
+#		}
+#		name = "dutch_domination.EVTOPTA1" #
+#		switch_missions_with = {
+#			flag = conquest
+#			option = small
+#		}
+#		clr_country_flag = choose_branch_conquest
+#	}
+#	option = { #united
+#		ai_chance = { 
+#			factor = 0
+#		}
+#		trigger = {
+#			has_country_flag = choose_branch_conquest		
+#		}
+#		name = "dutch_domination.EVTOPTB1" #
+#		switch_missions_with = {
+#			flag = conquest
+#			option = large
+#		}
+#		clr_country_flag = choose_branch_conquest
+#	}
+#	
+#	option = { #orangist
+#		ai_chance = { 
+#			factor = 100
+#		}
+#		trigger = {
+#			has_country_flag = choose_branch_republic
+#		}
+#		name = "dutch_domination.EVTOPTA8" #
+#		switch_missions_with = {
+#			flag = republic
+#			option = orangist
+#		}
+#		clr_country_flag = choose_branch_republic
+#	}
+#	option = { #statist
+#		ai_chance = { 
+#			factor = 0
+#		}
+#		trigger = {
+#			has_country_flag = choose_branch_republic		
+#		}
+#		name = "dutch_domination.EVTOPTB8" #
+#		switch_missions_with = {
+#			flag = republic
+#			option = statist
+#		}
+#		clr_country_flag = choose_branch_republic
+#	}
+#}
 
 #country_event = { #typical AI cheating and bypassing rules...
 #	id = dutch_domination.97
@@ -3865,36 +3820,36 @@ country_event = {
 	}
 }
 
-country_event = {
-	id = dutch_domination.99
-	title = "dutch_domination.99.t"
-	desc = "dutch_domination.99.d"
-	picture = COURT_eventPicture
-	
-	is_triggered_only = yes
-	
-	trigger = {
-		always = no
-	}
-	option = {
-		name = "dutch_domination.99.a"
-		ai_chance = { factor = 1 }
-		BUR = {
-			country_event = { 
-				id = dutch_domination.12
-			}
-		}
-	}
-	option = {
-		name = "dutch_domination.99.b"
-		ai_chance = { factor = 1 }
-		BUR = {
-			country_event = { 
-				id = dutch_domination.14
-			}
-		}
-	}
-}
+#country_event = {
+#	id = dutch_domination.99
+#	title = "dutch_domination.99.t"
+#	desc = "dutch_domination.99.d"
+#	picture = COURT_eventPicture
+#	
+#	is_triggered_only = yes
+#	
+#	trigger = {
+#		always = no
+#	}
+#	option = {
+#		name = "dutch_domination.99.a"
+#		ai_chance = { factor = 1 }
+#		BUR = {
+#			country_event = { 
+#				id = dutch_domination.12
+#			}
+#		}
+#	}
+#	option = {
+#		name = "dutch_domination.99.b"
+#		ai_chance = { factor = 1 }
+#		BUR = {
+#			country_event = { 
+#				id = dutch_domination.14
+#			}
+#		}
+#	}
+#}
 
 country_event = {
 	id = dutch_domination.998
@@ -3919,70 +3874,70 @@ country_event = {
 	}
 }
 
-country_event = {
-	id = dutch_domination.999
-	title = "dutch_domination.999.t"
-	desc = "dutch_domination.999.desc"
-	picture = COURT_eventPicture
-	
-	hidden = yes
-	#major = yes
-
-	trigger = {
-		is_month = 11
-		NOT = { has_country_flag = checked_trade_income_start }
-		all_low_countries_tags = yes
-	}
-	
-	mean_time_to_happen = {
-		days = 1
-	}
-	
-	immediate = {
-		country_event = {
-			id = dutch_domination.9999
-			days = 30
-		}
-		set_trade_income = yes
-		set_country_flag = checked_trade_income_start
-	}
-	
-	option = {
-		name = "dutch_domination.99.a"
-		ai_chance = { factor = 1 }
-	}
-}
-
-country_event = {
-	id = dutch_domination.9999
-	title = "dutch_domination.999.t"
-	desc = "dutch_domination.999.desc"
-	picture = COURT_eventPicture
-	
-	is_triggered_only = yes
-	hidden = yes
-
-	trigger = {
-		all_low_countries_tags = yes
-	}
-	
-	mean_time_to_happen = {
-		days = 0
-	}
-	
-	immediate = {
-		country_event = {
-			id = dutch_domination.9999
-			days = 30
-		}
-		set_trade_income = yes
-	}
-	
-	option = {
-		name = "dutch_domination.99.a"
-		ai_chance = { factor = 1 }
-	}
-}
+#country_event = {
+#	id = dutch_domination.999
+#	title = "dutch_domination.999.t"
+#	desc = "dutch_domination.999.desc"
+#	picture = COURT_eventPicture
+#	
+#	hidden = yes
+#	#major = yes
+#
+#	trigger = {
+#		is_month = 11
+#		NOT = { has_country_flag = checked_trade_income_start }
+#		all_low_countries_tags = yes
+#	}
+#	
+#	mean_time_to_happen = {
+#		days = 1
+#	}
+#	
+#	immediate = {
+#		country_event = {
+#			id = dutch_domination.9999
+#			days = 30
+#		}
+#		set_trade_income = yes
+#		set_country_flag = checked_trade_income_start
+#	}
+#	
+#	option = {
+#		name = "dutch_domination.99.a"
+#		ai_chance = { factor = 1 }
+#	}
+#}
+#
+#country_event = {
+#	id = dutch_domination.9999
+#	title = "dutch_domination.999.t"
+#	desc = "dutch_domination.999.desc"
+#	picture = COURT_eventPicture
+#	
+#	is_triggered_only = yes
+#	hidden = yes
+#
+#	trigger = {
+#		all_low_countries_tags = yes
+#	}
+#	
+#	mean_time_to_happen = {
+#		days = 0
+#	}
+#	
+#	immediate = {
+#		country_event = {
+#			id = dutch_domination.9999
+#			days = 30
+#		}
+#		set_trade_income = yes
+#	}
+#	
+#	option = {
+#		name = "dutch_domination.99.a"
+#		ai_chance = { factor = 1 }
+#	}
+#}
 
 country_event = {
 	id = dutch_domination.989

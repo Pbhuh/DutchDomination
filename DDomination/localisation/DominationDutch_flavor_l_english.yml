@@ -63,6 +63,8 @@
  remove_luxemburg_claim_pol_desc: "By paying off the Polish, they will back off on their claim of Luxemburg"
  solve_branching_missions_title: "Disable Mission Branching Effect"
  solve_branching_missions_desc: "If you are having trouble activating mission branches through the vanilla method, you can enable this decision which will bypass it instead."
+ sale_of_friesland_title: "Sale of [FRI.GetName]"
+ sale_of_friesland_desc: "The territory of Friesland is impractical for us to maintain. It might be best if we pawn it off to a nearby empire."
  
  LOW_COUNTRIES_COT: "No More Than 5 Centers of Trades in the Low Countries Region."
  

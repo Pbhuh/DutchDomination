@@ -44,7 +44,7 @@
  dom_ned_secure_art_supplies_title: "Secure Art Supplies"
  dom_ned_secure_art_supplies_desc: "Secure Art Supplies"
  dom_ned_masters_of_trade_title: "Masters of Trade"
- dom_ned_masters_of_trade_desc: "It is time for our nation to become the quintessential masters of all trade. \n\n§RDEBUG INFORMATION§!: \n§YTrade Income Variable: [Root.TradeIncomeVar.GetValue]§! \n§YTrade Income Percent Variable: [Root.TradePercVar.GetValue]§! \n§YMonthly Income Variable: [Root.MonthlyIncomeToVar.GetValue]§!"
+ dom_ned_masters_of_trade_desc: "It is time for our nation to become the quintessential masters of all trade. \n\n§RDEBUG INFORMATION§!: \nCURRENTLY DISABLED DUE TO A BUG \n§YTrade Income Variable: [Root.TradeIncomeVar.GetValue]§! \n§YTrade Income Percent Variable: [Root.TradePercVar.GetValue]§! \n§YMonthly Income Variable: [Root.MonthlyIncomeToVar.GetValue]§!"
  dom_ned_trade_competition_title: "Trade Competition"
  dom_ned_trade_competition_desc: "The Dutch are not here to compete, we are here to crush the Competition. We will dominate all the trade."
  
@@ -587,7 +587,7 @@
  woc_dom_ned_nordic_lumber_title: "Nordic Lumber"
  woc_dom_ned_nordic_lumber_desc: "The Lumber in Norway and in the rest of Scandinavia is vital to our ability to construct new ships. We must secure this supply if we are to become a naval empire."
  woc_dom_ned_masters_of_trade_title: "Masters of Trade"
- woc_dom_ned_masters_of_trade_desc: "It is time for our nation to become the quintessential masters of all trade. \n\n§RDEBUG INFORMATION§!: \n§YTrade Income Variable: [Root.TradeIncomeVar.GetValue]§! \n§YTrade Income Percent Variable: [Root.TradePercVar.GetValue]§! \n§YMonthly Income Variable: [Root.MonthlyIncomeToVar.GetValue]§!"
+ woc_dom_ned_masters_of_trade_desc: "It is time for our nation to become the quintessential masters of all trade. \n\n§RDEBUG INFORMATION§!: \nCURRENTLY DISABLED DUE TO A BUG \n§YTrade Income Variable: [Root.TradeIncomeVar.GetValue]§! \n§YTrade Income Percent Variable: [Root.TradePercVar.GetValue]§! \n§YMonthly Income Variable: [Root.MonthlyIncomeToVar.GetValue]§!"
  
  woc_dom_ned_mission_unknown1_title: "Branching Mission"
  woc_dom_ned_mission_unknown1_desc: "Branching"

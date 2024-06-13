@@ -1144,7 +1144,7 @@ dom_ned_united_republic_slot_1_debug = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_strengthen_the_vroedschappen = {
+	dom_ned_strengthen_the_vroedschappen2 = {
 		icon = strengthen_the_vroedschappen
 		required_missions = { woc_dom_ned_form_dutch_republic }
 		position = 26
@@ -1279,7 +1279,7 @@ dom_ned_united_republic_slot_1_debug = {
 		}
 	}
 	
-	dom_ned_control_of_the_state = {
+	dom_ned_control_of_the_state2 = {
 		icon = mission_war_for_the_crown
 		required_missions = { dom_ned_strengthen_the_vroedschappen dom_ned_maurician_reforms }
 		#position = 18
@@ -1318,7 +1318,7 @@ dom_ned_united_republic_slot_1_debug = {
 		}
 	}
 	
-	dom_ned_statist_republic = {
+	dom_ned_statist_republic2 = {
 		icon = consolidate_the_stadholders
 		required_missions = { dom_ned_control_of_the_state }
 		position = 19
@@ -1349,7 +1349,7 @@ dom_ned_united_republic_slot_2_debug = {
 	}
 	has_country_shield = yes
 	
-	dom_ned_maurician_reforms = {
+	dom_ned_maurician_reforms2 = {
 		icon = consolidate_the_stadholders
 		required_missions = { woc_dom_ned_form_dutch_republic }
 		position = 26
@@ -1424,7 +1424,7 @@ dom_ned_united_republic_slot_2_debug = {
 		}
 	}
 	
-	dom_ned_orangist_dynasty = {
+	dom_ned_orangist_dynasty2 = {
 		icon = consolidate_the_stadholders
 		required_missions = { dom_ned_control_of_the_state }
 		#position = 26
