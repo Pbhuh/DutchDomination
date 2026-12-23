@@ -243,7 +243,11 @@ erfstadhouder_monarchy_reform = {
 	}
 	trigger = {
 		is_lesser_in_union = no
-		mission_completed = dom_ned_orangist_dynasty
+		OR = {
+			mission_completed = dom_ned_orangist_dynasty
+			mission_completed = dom_ned_question_of_the_confederation
+			has_country_modifier = ned_orangist_triumph
+		}
 	}
 	valid_for_nation_designer = yes
 	nation_designer_cost = 40
@@ -317,7 +321,11 @@ bataafs_republiek = {
 	royal_marriage = no
 	uses_revolutionary_zeal = yes
 	trigger = {
-		mission_completed = dom_ned_statist_republic
+		OR = {
+			mission_completed = dom_ned_statist_republic
+			mission_completed = dom_ned_question_of_the_confederation
+			has_country_modifier = ned_true_freedom
+		}
 	}
 	#revolutionary = yes
 
