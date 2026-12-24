@@ -48,3 +48,76 @@ country_event = {
 		} }
 	}
 }
+
+country_event = { #Cologne is asked to accept protection; FROM = Nassau
+	id = nsa_dd.3
+	title = nsa_dd.3.t
+	desc = nsa_dd.3.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = nsa_dd.3.a
+		ai_chance = { factor = 60 modifier = { factor = 0.2 is_emperor = yes } }
+		trigger = { is_subject = no }
+		FROM = { create_subject = { subject_type = vassal who = ROOT } }
+	}
+	option = {
+		name = nsa_dd.3.b
+		ai_chance = { factor = 40 }
+		FROM = { add_casus_belli = { target = ROOT type = cb_vassalize_mission months = 120 } }
+		add_opinion = { who = FROM modifier = nsa_refused_protection }
+	}
+}
+
+country_event = { #The overlord of the Low Countries responds; FROM = Nassau
+	id = nsa_dd.4
+	title = nsa_dd.4.t
+	desc = nsa_dd.4.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	option = { #Concessions: calm now, but costly
+		name = nsa_dd.4.a
+		ai_chance = { factor = 35 }
+		add_prestige = -15
+		add_years_of_income = -0.5
+		every_subject_country = { limit = { capital_scope = { region = low_countries_region } } add_liberty_desire = 10 }
+		FROM = { add_prestige = 15 add_country_modifier = { name = nsa_pamphlets duration = 3650 } }
+	}
+	option = { #Crackdown: the revolt ignites
+		name = nsa_dd.4.b
+		ai_chance = { factor = 65 }
+		every_subject_country = {
+			limit = { capital_scope = { region = low_countries_region } }
+			add_liberty_desire = 40
+			add_opinion = { who = FROM modifier = nsa_revolt_friend }
+		}
+		random_province = {
+			limit = { region = low_countries_region owner = { OR = { tag = PREV is_subject_of = PREV } } }
+			spawn_rebels = { type = nationalist_rebels size = 2 }
+		}
+	}
+}
+
+country_event = { #The inheritance of Orange
+	id = nsa_dd.5
+	title = nsa_dd.5.t
+	desc = nsa_dd.5.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = nsa_dd.5.a
+		ai_chance = { factor = 80 }
+		add_country_modifier = { name = nsa_prince_of_orange duration = -1 }
+		if = {
+			limit = { has_heir = no }
+			define_heir = { dynasty = "von Nassau" age = 15 claim = 90 adm = 4 dip = 4 mil = 3 }
+		}
+		else = { add_legitimacy = 20 }
+	}
+	option = {
+		name = nsa_dd.5.b
+		ai_chance = { factor = 20 }
+		add_stability = 1
+		add_country_modifier = { name = nsa_german_mercenaries duration = 7300 }
+	}
+}
