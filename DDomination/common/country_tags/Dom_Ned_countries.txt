@@ -5,6 +5,7 @@ SBV = "countries/Straubing.txt"
 JUL = "countries/Julich.txt"
 TEC = "countries/Tecklenburg.txt"
 ZCH = "countries/Zurich.txt"
+RLD = "countries/Rhineland.txt"
 #BSL = "countries/Basel.txt"
 
 #Low Countries

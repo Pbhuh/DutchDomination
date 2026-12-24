@@ -93,3 +93,6 @@ brittany_league_weal = {
 	yearly_decay = 1
 	
 }
+
+#Nassau
+nsa_revolt_friend = { opinion = 50 yearly_decay = 2 }

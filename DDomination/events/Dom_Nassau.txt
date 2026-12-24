@@ -1,0 +1,23 @@
+namespace = nsa_dd
+
+country_event = {
+	id = nsa_dd.1
+	title = nsa_dd.1.t
+	desc = nsa_dd.1.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = nsa_dd.1.a
+		ai_chance = { factor = 1 }
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = mission_branch_nsa_rhine
+		swap_non_generic_missions = yes
+	}
+	option = {
+		name = nsa_dd.1.b
+		ai_chance = { factor = 1 }
+		custom_tooltip = pol_impact_future_missions_tt
+		set_country_flag = mission_branch_nsa_revolt
+		swap_non_generic_missions = yes
+	}
+}

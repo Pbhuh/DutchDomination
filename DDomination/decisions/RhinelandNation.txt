@@ -1,0 +1,16 @@
+country_decisions = {
+	nsa_form_rhineland = {
+		major = yes
+		potential = { tag = NSA has_country_flag = nsa_can_form_rhineland NOT = { exists = RLD } }
+		allow = { is_at_war = no is_free_or_tributary_trigger = yes owns = 85 }
+		effect = {
+			change_tag = RLD
+			on_change_tag_effect = yes
+			if = { limit = { NOT = { government_rank = 2 } } set_government_rank = 2 }
+			add_prestige = 25
+			hesse_area = { add_permanent_claim = RLD }
+			north_westphalia_area = { add_permanent_claim = RLD }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
