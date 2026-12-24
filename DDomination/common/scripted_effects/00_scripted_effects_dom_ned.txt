@@ -234,6 +234,7 @@ select_current_missions = {
 }
 
 select_current_branch = {
+	if = { limit = { can_preview_mission_of_key_and_batch = { key = NSA batch = $batch$ } } select_current_missions = { key = NSA } }
 	custom_tooltip = BYZ_end_preview
 	hidden_effect = { clr_country_flag = has_batch_$batch$_active }
 	#Dutch Domination
@@ -270,6 +271,7 @@ select_current_branch = {
 }
 
 select_dutch_branch = {
+	if = { limit = { can_preview_mission_of_key_and_batch = { key = NSA batch = $batch$ } } select_current_missions = { key = NSA } }
 	custom_tooltip = BYZ_end_preview
 	hidden_effect = { clr_country_flag = has_batch_$batch$_active }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = NED batch = $batch$ } } select_current_missions = { key = NED } }
@@ -281,6 +283,7 @@ select_dutch_branch = {
 }
 
 clear_all_branching_flags = {
+	if = { limit = { can_preview_mission_of_key_and_batch = { key = NSA batch = $batch$ } } clr_country_flag = mission_branch_nsa_rhine clr_country_flag = mission_branch_nsa_revolt }
 	#Dutch Domination
 	#NED
 	if = {
@@ -458,6 +461,7 @@ clear_all_branching_flags = {
 }
 
 preview_mission_branch_1 = {
+	if = { limit = { can_preview_mission_of_key_and_batch = { key = NSA batch = $batch$ } } set_country_flag = mission_branch_nsa_rhine custom_tooltip = nsa_preview_rhine }
 	#Dutch Domination
 	#NED
 	if = {
@@ -622,6 +626,7 @@ preview_mission_branch_1 = {
 }
 
 preview_mission_branch_2 = {
+	if = { limit = { can_preview_mission_of_key_and_batch = { key = NSA batch = $batch$ } } set_country_flag = mission_branch_nsa_revolt custom_tooltip = nsa_preview_revolt }
 	#Dutch Domination
 	#NED
 	if = {
@@ -990,4 +995,9 @@ trigger_mission_award_tooltip = {
 	else = {
 		custom_tooltip = BONUS_REWARD_NO
 	}
+}
+
+select_current_missions_NSA = {
+	if = { limit = { has_country_flag = mission_branch_nsa_rhine } hidden_effect = { clr_country_flag = mission_branch_nsa_revolt } }
+	if = { limit = { has_country_flag = mission_branch_nsa_revolt } hidden_effect = { clr_country_flag = mission_branch_nsa_rhine } }
 }

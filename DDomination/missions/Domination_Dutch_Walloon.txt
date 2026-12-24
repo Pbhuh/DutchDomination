@@ -538,7 +538,7 @@ dom_liege_slot4_end_group = {
 	dom_lie_electoral_alliance = { #
 		icon = regal_splendour
 		required_missions = { dom_lie_seize_control }
-		position = 2
+		position = 3
 			
 		provinces_to_highlight = {
 			is_capital = yes

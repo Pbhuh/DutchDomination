@@ -4226,6 +4226,7 @@ woc_dom_ned_exploration_start_1_group = {
 		has_dlc = "Winds of Change"
 	}
 	potential = { 
+		NOT = { AND = { OR = { tag = BUR tag = LOT was_tag = BUR } OR = { has_country_flag = mission_branch_colonial_dutch has_country_flag = mission_branch_colonial_french } } }
 		has_dlc = "Winds of Change"
 		OR = {
 			dutch_minor_tags = yes
@@ -4940,6 +4941,7 @@ woc_dom_ned_exploration_start_2_group = {
 		has_dlc = "Winds of Change"
 	}
 	potential = { 
+		NOT = { AND = { OR = { tag = BUR tag = LOT was_tag = BUR } OR = { has_country_flag = mission_branch_colonial_dutch has_country_flag = mission_branch_colonial_french } } }
 		has_dlc = "Winds of Change"
 		OR = {
 			dutch_minor_tags = yes
@@ -5471,6 +5473,7 @@ woc_dom_ned_exploration_start_3_group = {
 		has_dlc = "Winds of Change"
 	}
 	potential = { 
+		NOT = { AND = { OR = { tag = BUR tag = LOT was_tag = BUR } OR = { has_country_flag = mission_branch_colonial_dutch has_country_flag = mission_branch_colonial_french } } }
 		has_dlc = "Winds of Change"
 		OR = {
 			dutch_minor_tags = yes
@@ -6075,6 +6078,7 @@ woc_dom_ned_exploration_start_4_group = {
 		has_dlc = "Winds of Change"
 	}
 	potential = { 
+		NOT = { AND = { OR = { tag = BUR tag = LOT was_tag = BUR } OR = { has_country_flag = mission_branch_colonial_dutch has_country_flag = mission_branch_colonial_french } } }
 		has_dlc = "Winds of Change"
 		OR = {
 			dutch_minor_tags = yes
@@ -6322,6 +6326,7 @@ woc_dom_ned_exploration_start_5_group = {
 		has_dlc = "Winds of Change"
 	}
 	potential = { 
+		NOT = { AND = { OR = { tag = BUR tag = LOT was_tag = BUR } OR = { has_country_flag = mission_branch_colonial_dutch has_country_flag = mission_branch_colonial_french } } }
 		has_dlc = "Winds of Change"
 		OR = {
 			dutch_minor_tags = yes

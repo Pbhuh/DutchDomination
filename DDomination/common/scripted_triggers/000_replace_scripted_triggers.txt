@@ -130,6 +130,7 @@ can_preview_mission_of_key_and_batch = {
 has_branching_missions = {
 	OR = {
 		#Dutch Domination MOD
+		has_mission = nsa_house
 		has_mission = dom_ned_lowlands_one
 		has_mission = dom_ned_erasmus_starter
 		has_mission = woc_dom_ned_lowlands_one
@@ -172,6 +173,7 @@ can_preview_missions = {
 		tooltip = preview_missions_decision_ct
 		OR = {
 			#Dutch Domination
+			can_preview_mission_of_key = { key = NSA }
 			can_preview_mission_of_key = { key = NED }
 			can_preview_mission_of_key = { key = NED_REL }
 			can_preview_mission_of_key = { key = WOC_NED_REL }
@@ -224,6 +226,7 @@ has_selected_a_dutch_branch = {
 	custom_trigger_tooltip = {
 		tooltip = has_selected_a_branch_tt
 		OR = {
+			AND = { OR = { has_country_flag = mission_branch_nsa_rhine has_country_flag = mission_branch_nsa_revolt } can_preview_mission_of_key_and_batch = { key = NSA batch = $batch$ } }
 			#Dutch Domination
 			AND = {
 				OR = {
@@ -279,6 +282,7 @@ has_selected_a_dutch_branch = {
 
 currently_selected_branch_1 = {
 	OR = {
+		AND = { can_preview_mission_of_key_and_batch = { key = NSA batch = $batch$ } has_country_flag = mission_branch_nsa_rhine }
 		#Dutch Domination
 		#NED
 		AND = {
@@ -421,6 +425,7 @@ currently_selected_branch_1 = {
 
 currently_selected_branch_2 = {
 	OR = {
+		AND = { can_preview_mission_of_key_and_batch = { key = NSA batch = $batch$ } has_country_flag = mission_branch_nsa_revolt }
 		#Dutch Domination
 		#NED
 		AND = {

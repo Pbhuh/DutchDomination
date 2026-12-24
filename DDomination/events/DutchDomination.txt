@@ -3518,7 +3518,7 @@ country_event = {
 	desc = {
 		desc = dutch_domination.20.desc
 		trigger = { 
-			all_low_countries_tags = yes
+			OR = { all_low_countries_tags = yes tag = NSA }
 			NOT = {				
 				tag = BUR
 			}
@@ -3535,7 +3535,7 @@ country_event = {
 	is_triggered_only = yes
 	
 	trigger = {
-		all_low_countries_tags = yes
+		OR = { all_low_countries_tags = yes tag = NSA }
 	}
 		
 	option = { #accept
@@ -3543,7 +3543,7 @@ country_event = {
 			factor = 100
 		}
 		trigger = {
-			all_low_countries_tags = yes
+			OR = { all_low_countries_tags = yes tag = NSA }
 			NOT = {				
 				tag = BUR
 			}
@@ -3559,7 +3559,7 @@ country_event = {
 			factor = 100
 		}
 		trigger = {
-			all_low_countries_tags = yes
+			OR = { all_low_countries_tags = yes tag = NSA }
 			NOT = {				
 				tag = BUR
 			}
@@ -3576,7 +3576,7 @@ country_event = {
 			factor = 0
 		}
 		trigger = { 
-			all_low_countries_tags = yes
+			OR = { all_low_countries_tags = yes tag = NSA }
 			NOT = {				
 				tag = BUR
 			}

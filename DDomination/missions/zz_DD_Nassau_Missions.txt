@@ -12,10 +12,10 @@ nsa_trunk_slot_1 = {
 	has_country_shield = yes
 
 	nsa_house = {
-		icon = mission_monarch_in_throne_room
+		icon = mission_alliances
 		position = 1
 		required_missions = {  }
-		trigger = { stability = 1 NOT = { num_of_royal_marriages = 0 } prestige = 10 }
+		trigger = { OR = { num_of_royal_marriages = 2 calc_true_if = { all_country = { NOT = { tag = ROOT } dynasty = ROOT } amount = 1 } } }
 		effect = { add_prestige = 10 add_country_modifier = { name = nsa_house_unity duration = 7300 } }
 	}
 
@@ -39,20 +39,20 @@ nsa_trunk_slot_2 = {
 	}
 	has_country_shield = yes
 
-	nsa_mercs = {
-		icon = mission_landsknecht_soldier
+	nsa_castle = {
+		icon = mission_unite_home_region
 		position = 1
 		required_missions = {  }
-		trigger = { army_size_percentage = 1 }
-		effect = { add_army_tradition = 15 add_country_modifier = { name = nsa_german_mercenaries duration = 7300 } }
+		trigger = { capital_scope = { development = 15 OR = { has_building = marketplace has_building = temple has_building = workshop } } }
+		effect = { add_army_tradition = 10 add_country_modifier = { name = nsa_castle_on_the_lahn duration = 7300 } }
 	}
 
 	nsa_crossroads = {
 		icon = mission_alliances
 		position = 3
-		required_missions = { nsa_breda nsa_mercs }
+		required_missions = { nsa_breda nsa_castle }
 		trigger = { adm_power = 50 total_development = 25 }
-		effect = { country_event = { id = nsa_dd.1 } }
+		effect = { enable_branching_mission_review_dom_ned = { key = NSA ai_event_id = nsa_dd.1 } }
 	}
 }
 
@@ -71,7 +71,7 @@ nsa_rhine_slot_1 = {
 		icon = mission_alliances
 		position = 4
 		required_missions = { nsa_crossroads }
-		trigger = { num_of_allies = 2 }
+		trigger = { not_in_mission_preview_mode = { key = NSA } num_of_allies = 2 }
 		effect = { add_country_modifier = { name = nsa_rhine_league duration = 7300 } }
 	}
 
@@ -79,7 +79,7 @@ nsa_rhine_slot_1 = {
 		icon = mission_high_income
 		position = 5
 		required_missions = { nsa_r_allies }
-		trigger = { trade_income_percentage = 0.25 num_of_merchants = 3 }
+		trigger = { not_in_mission_preview_mode = { key = NSA } trade_income_percentage = 0.25 num_of_merchants = 3 }
 		effect = { add_mercantilism = 3 add_country_modifier = { name = nsa_rhine_tolls duration = 7300 } }
 	}
 
@@ -87,7 +87,7 @@ nsa_rhine_slot_1 = {
 		icon = mission_monarch_in_throne_room
 		position = 6
 		required_missions = { nsa_r_trade nsa_r_cologne }
-		trigger = { calc_true_if = { all_country = { is_elector = yes has_opinion = { who = ROOT value = 100 } } amount = 3 } }
+		trigger = { not_in_mission_preview_mode = { key = NSA } calc_true_if = { all_country = { is_elector = yes has_opinion = { who = ROOT value = 100 } } amount = 3 } }
 		effect = { add_dip_power = 100 add_country_modifier = { name = nsa_elector_favour duration = 7300 } }
 	}
 
@@ -95,7 +95,7 @@ nsa_rhine_slot_1 = {
 		icon = mission_empire
 		position = 7
 		required_missions = { nsa_r_electors nsa_r_south }
-		trigger = { num_of_owned_provinces_with = { value = 8 OR = { area = north_rhine_area area = lower_rhineland_area area = hesse_area area = palatinate_area area = north_westphalia_area } } }
+		trigger = { not_in_mission_preview_mode = { key = NSA } num_of_owned_provinces_with = { value = 8 OR = { area = north_rhine_area area = lower_rhineland_area area = hesse_area area = palatinate_area area = north_westphalia_area } } }
 		effect = { set_country_flag = nsa_can_form_rhineland add_prestige = 20 custom_tooltip = nsa_rhineland_unlocked_tt }
 	}
 }
@@ -115,7 +115,7 @@ nsa_rhine_slot_2 = {
 		icon = mission_cannons_firing
 		position = 4
 		required_missions = { nsa_crossroads }
-		trigger = { owns_or_non_sovereign_subject_of = 83 owns_or_non_sovereign_subject_of = 84 }
+		trigger = { not_in_mission_preview_mode = { key = NSA } owns_or_non_sovereign_subject_of = 83 owns_or_non_sovereign_subject_of = 84 }
 		effect = { north_rhine_area = { limit = { NOT = { owned_by = ROOT } } add_permanent_claim = ROOT } lower_rhineland_area = { limit = { NOT = { owned_by = ROOT } } add_permanent_claim = ROOT } }
 	}
 
@@ -123,7 +123,7 @@ nsa_rhine_slot_2 = {
 		icon = mission_hanseatic_city
 		position = 5
 		required_missions = { nsa_r_allies nsa_r_north }
-		trigger = { owns_or_non_sovereign_subject_of = 85 }
+		trigger = { not_in_mission_preview_mode = { key = NSA } owns_or_non_sovereign_subject_of = 85 }
 		effect = { add_prestige = 15 85 = { add_base_tax = 2 add_base_production = 2 } north_westphalia_area = { limit = { NOT = { owned_by = ROOT } } add_permanent_claim = ROOT } }
 	}
 
@@ -131,7 +131,7 @@ nsa_rhine_slot_2 = {
 		icon = mission_unite_home_region
 		position = 6
 		required_missions = { nsa_r_cologne }
-		trigger = { owns_or_non_sovereign_subject_of = 1876 owns_or_non_sovereign_subject_of = 77 }
+		trigger = { not_in_mission_preview_mode = { key = NSA } owns_or_non_sovereign_subject_of = 1876 owns_or_non_sovereign_subject_of = 77 }
 		effect = { hesse_area = { limit = { NOT = { owned_by = ROOT } } add_permanent_claim = ROOT } palatinate_area = { limit = { NOT = { owned_by = ROOT } } add_permanent_claim = ROOT } }
 	}
 
@@ -139,7 +139,7 @@ nsa_rhine_slot_2 = {
 		icon = mission_assemble_an_army
 		position = 7
 		required_missions = { nsa_r_electors nsa_r_south }
-		trigger = { army_professionalism = 0.3 army_tradition = 40 }
+		trigger = { not_in_mission_preview_mode = { key = NSA } army_professionalism = 0.3 army_tradition = 40 }
 		effect = { define_general = { shock = 3 fire = 3 manuever = 3 siege = 1 } add_country_modifier = { name = nsa_watch_on_rhine duration = -1 } }
 	}
 }
@@ -159,7 +159,7 @@ nsa_revolt_slot_1 = {
 		icon = mission_noble_council
 		position = 4
 		required_missions = { nsa_crossroads }
-		trigger = { calc_true_if = { all_country = { capital_scope = { region = low_countries_region } marriage_with = ROOT } amount = 2 } }
+		trigger = { not_in_mission_preview_mode = { key = NSA } calc_true_if = { all_country = { capital_scope = { region = low_countries_region } marriage_with = ROOT } amount = 2 } }
 		effect = { add_dip_power = 50 add_country_modifier = { name = nsa_low_country_ties duration = 7300 } }
 	}
 
@@ -167,7 +167,7 @@ nsa_revolt_slot_1 = {
 		icon = strengthen_the_vroedschappen
 		position = 5
 		required_missions = { nsa_o_marriage }
-		trigger = { calc_true_if = { all_country = { capital_scope = { region = low_countries_region } has_opinion = { who = ROOT value = 100 } } amount = 3 } }
+		trigger = { not_in_mission_preview_mode = { key = NSA } calc_true_if = { all_country = { capital_scope = { region = low_countries_region } has_opinion = { who = ROOT value = 100 } } amount = 3 } }
 		effect = { add_dip_power = 50 add_country_modifier = { name = nsa_pamphlets duration = 7300 } }
 	}
 
@@ -175,7 +175,7 @@ nsa_revolt_slot_1 = {
 		icon = mission_cannons_firing
 		position = 6
 		required_missions = { nsa_o_pamphlets nsa_o_geuzen }
-		trigger = { treasury = 300 }
+		trigger = { not_in_mission_preview_mode = { key = NSA } treasury = 300 }
 		effect = { add_treasury = -200
 			every_country = { limit = { capital_scope = { region = low_countries_region } is_subject = yes NOT = { is_subject_of = ROOT } } add_liberty_desire = 40 add_opinion = { who = ROOT modifier = nsa_revolt_friend } }
 			random_province = { limit = { region = low_countries_region NOT = { owned_by = ROOT } } spawn_rebels = { type = nationalist_rebels size = 2 } }
@@ -186,7 +186,7 @@ nsa_revolt_slot_1 = {
 		icon = mission_alliances
 		position = 7
 		required_missions = { nsa_o_revolt }
-		trigger = { calc_true_if = { all_country = { capital_scope = { region = low_countries_region } OR = { alliance_with = ROOT is_subject_of = ROOT } } amount = 3 } }
+		trigger = { not_in_mission_preview_mode = { key = NSA } calc_true_if = { all_country = { capital_scope = { region = low_countries_region } OR = { alliance_with = ROOT is_subject_of = ROOT } } amount = 3 } }
 		effect = { flanders_area = { limit = { NOT = { owned_by = ROOT } } add_permanent_claim = ROOT } wallonia_area = { limit = { NOT = { owned_by = ROOT } } add_permanent_claim = ROOT } frisia_area = { limit = { NOT = { owned_by = ROOT } } add_permanent_claim = ROOT } add_prestige = 20 }
 	}
 }
@@ -206,7 +206,7 @@ nsa_revolt_slot_2 = {
 		icon = mission_unite_home_region
 		position = 4
 		required_missions = { nsa_crossroads }
-		trigger = { num_of_owned_provinces_with = { value = 1 region = low_countries_region } }
+		trigger = { not_in_mission_preview_mode = { key = NSA } num_of_owned_provinces_with = { value = 1 region = low_countries_region } }
 		effect = { add_prestige = 10 holland_area = { limit = { NOT = { owned_by = ROOT } } add_permanent_claim = ROOT } }
 	}
 
@@ -214,7 +214,7 @@ nsa_revolt_slot_2 = {
 		icon = mission_pirate_fleet
 		position = 5
 		required_missions = { nsa_o_foothold }
-		trigger = { navy_size = 10 }
+		trigger = { not_in_mission_preview_mode = { key = NSA } navy_size = 10 }
 		effect = { add_country_modifier = { name = ned_seabeggars duration = 7300 } add_navy_tradition = 15 }
 	}
 
@@ -222,7 +222,7 @@ nsa_revolt_slot_2 = {
 		icon = mission_monarch_in_throne_room
 		position = 6
 		required_missions = { nsa_o_geuzen }
-		trigger = { prestige = 40 }
+		trigger = { not_in_mission_preview_mode = { key = NSA } prestige = 40 }
 		effect = { if = { limit = { has_heir = no } define_heir = { dynasty = "von Nassau" age = 15 claim = 90 adm = 4 dip = 4 mil = 3 } } else = { add_legitimacy = 20 } add_country_modifier = { name = nsa_prince_of_orange duration = -1 } }
 	}
 
@@ -230,7 +230,99 @@ nsa_revolt_slot_2 = {
 		icon = consolidate_the_stadholders
 		position = 7
 		required_missions = { nsa_o_revolt nsa_o_orange }
-		trigger = { num_of_owned_provinces_with = { value = 5 region = low_countries_region } }
+		trigger = { not_in_mission_preview_mode = { key = NSA } num_of_owned_provinces_with = { value = 5 region = low_countries_region } }
 		effect = { add_country_modifier = { name = nsa_father_of_fatherland duration = -1 } add_stability = 1 }
+	}
+}
+
+nsa_unknown_slot_1 = {
+	slot = 1
+	generic = no
+	ai = no
+	potential = {
+		tag = NSA
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		NOT = { has_country_flag = mission_branch_nsa_rhine }
+		NOT = { has_country_flag = mission_branch_nsa_revolt }
+	}
+	has_country_shield = yes
+
+	nsa_unknown_1_4 = {
+		icon = mission_unknown_mission
+		position = 4
+		required_missions = { nsa_crossroads }
+		trigger = { custom_trigger_tooltip = { tooltip = selectable_mission_trigger_tt always = no } }
+		effect = { custom_tooltip = nsa_choose_path_tt }
+	}
+
+	nsa_unknown_1_5 = {
+		icon = mission_unknown_mission
+		position = 5
+		required_missions = { nsa_unknown_1_4 }
+		trigger = { custom_trigger_tooltip = { tooltip = selectable_mission_trigger_tt always = no } }
+		effect = { custom_tooltip = nsa_choose_path_tt }
+	}
+
+	nsa_unknown_1_6 = {
+		icon = mission_unknown_mission
+		position = 6
+		required_missions = { nsa_unknown_1_5 }
+		trigger = { custom_trigger_tooltip = { tooltip = selectable_mission_trigger_tt always = no } }
+		effect = { custom_tooltip = nsa_choose_path_tt }
+	}
+
+	nsa_unknown_1_7 = {
+		icon = mission_unknown_mission
+		position = 7
+		required_missions = { nsa_unknown_1_6 }
+		trigger = { custom_trigger_tooltip = { tooltip = selectable_mission_trigger_tt always = no } }
+		effect = { custom_tooltip = nsa_choose_path_tt }
+	}
+}
+
+nsa_unknown_slot_2 = {
+	slot = 2
+	generic = no
+	ai = no
+	potential = {
+		tag = NSA
+		has_country_flag = dom_ned_modded_missions
+		NOT = { map_setup = map_setup_random }
+		NOT = { has_country_flag = mission_branch_nsa_rhine }
+		NOT = { has_country_flag = mission_branch_nsa_revolt }
+	}
+	has_country_shield = yes
+
+	nsa_unknown_2_4 = {
+		icon = mission_unknown_mission
+		position = 4
+		required_missions = { nsa_crossroads }
+		trigger = { custom_trigger_tooltip = { tooltip = selectable_mission_trigger_tt always = no } }
+		effect = { custom_tooltip = nsa_choose_path_tt }
+	}
+
+	nsa_unknown_2_5 = {
+		icon = mission_unknown_mission
+		position = 5
+		required_missions = { nsa_unknown_2_4 }
+		trigger = { custom_trigger_tooltip = { tooltip = selectable_mission_trigger_tt always = no } }
+		effect = { custom_tooltip = nsa_choose_path_tt }
+	}
+
+	nsa_unknown_2_6 = {
+		icon = mission_unknown_mission
+		position = 6
+		required_missions = { nsa_unknown_2_5 }
+		trigger = { custom_trigger_tooltip = { tooltip = selectable_mission_trigger_tt always = no } }
+		effect = { custom_tooltip = nsa_choose_path_tt }
+	}
+
+	nsa_unknown_2_7 = {
+		icon = mission_unknown_mission
+		position = 7
+		required_missions = { nsa_unknown_2_6 }
+		trigger = { custom_trigger_tooltip = { tooltip = selectable_mission_trigger_tt always = no } }
+		effect = { custom_tooltip = nsa_choose_path_tt }
 	}
 }
