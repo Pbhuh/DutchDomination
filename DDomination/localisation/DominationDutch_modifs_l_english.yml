@@ -138,3 +138,9 @@
  #Opinion Modifiers
  
  positive_swedish_relations: "Positive Swedish Relations"
+ 
+ #
+ nsa_lahn_trade_hub: "Lahn River Market"
+ nsa_lahn_parish: "Patronage of the Lahn Church"
+ nsa_lahn_artisans: "Guilds of the Lahn"
+ nsa_pious_count_opinion: "Pious Patronage"

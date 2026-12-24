@@ -353,3 +353,8 @@ nsa_father_of_fatherland = { stability_cost_modifier = -0.10 global_unrest = -1 
 nsa_castle_on_the_lahn = { defensiveness = 0.10 global_tax_modifier = 0.05 }
 nsa_landsknecht_drill = { infantry_cost = -0.10 land_morale = 0.05 }
 lordship_of_breda = { local_tax_modifier = -0.10 }
+nsa_castle_on_the_lahn = { 	defensiveness = 0.10 build_cost = -0.10 }
+nsa_lahn_trade_hub = { province_trade_power_value = 3 local_development_cost = -0.10 } 
+nsa_lahn_parish = { local_tax_modifier = 0.15 	local_unrest = -1 }
+nsa_lahn_artisans = { local_production_efficiency = 0.15 local_build_cost = -0.10 }
+

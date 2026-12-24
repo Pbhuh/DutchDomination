@@ -50,7 +50,8 @@ country_event = {
 			add_province_modifier = {
 				name = suppress_minority
 				duration = 3650
-			}
+			}			
+			add_permanent_claim = FROM
 		}
 	}
 }

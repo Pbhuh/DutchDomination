@@ -29,6 +29,17 @@ nsa_trunk_slot_1 = {
 		icon = mission_noble_council
 		position = 2
 		required_missions = { nsa_house }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 95
+				AND = {
+					is_capital = yes
+					owner = {
+						owns = 95
+					}
+				}
+			}
+		}
 		trigger = { diplomatic_reputation = 1 treasury = 100 }
 		effect = { 
 			add_dip_power = 50 			
@@ -51,6 +62,7 @@ nsa_trunk_slot_1 = {
 						name = suppress_minority
 						duration = 3650
 					}
+					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -116,9 +128,12 @@ nsa_trunk_slot_2 = {
 	}
 	
 	nsa_castle = {
-		icon = mission_european_fort
+		icon = mission_early_game_buildings
 		position = 2
 		required_missions = { nsa_mercs }
+		provinces_to_highlight = {
+			is_capital_of = ROOT
+		}
 		trigger = { capital_scope = { development = 15 OR = { has_building = marketplace has_building = temple has_building = workshop } } }
 		effect = { 
 			#more complex effect: 
