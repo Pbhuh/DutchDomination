@@ -39,7 +39,7 @@ country_event = {
 	option = {
 		name = nsa_dd.2.a
 		ai_chance = { factor = 50 modifier = { factor = 0.2 treasury = 1000 } }		
-		95 = { cede_province = FROM }
+		95 = { cede_province = FROM remove_province_modifier = lordship_of_breda }
 		FROM = { add_treasury = -100 }
 		add_treasury = 100
 	}

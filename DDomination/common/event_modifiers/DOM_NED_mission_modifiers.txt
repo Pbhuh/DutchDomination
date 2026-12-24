@@ -341,7 +341,7 @@ dom_ned_livestock_trading = {
 
 #Nassau
 nsa_house_unity = { diplomatic_reputation = 1 }
-nsa_german_mercenaries = { mercenary_cost = -0.15 }
+nsa_german_mercenaries = { mercenary_cost = -0.15 merc_maintenance_modifier = -0.10 }
 nsa_rhine_league = { improve_relation_modifier = 0.25 diplomatic_upkeep = 1 }
 nsa_rhine_tolls = { trade_efficiency = 0.10 }
 nsa_elector_favour = { diplomatic_reputation = 1 prestige = 0.5 }
@@ -351,3 +351,5 @@ nsa_pamphlets = { spy_offence = 0.25 }
 nsa_prince_of_orange = { legitimacy = 0.5 diplomats = 1 }
 nsa_father_of_fatherland = { stability_cost_modifier = -0.10 global_unrest = -1 }
 nsa_castle_on_the_lahn = { defensiveness = 0.10 global_tax_modifier = 0.05 }
+nsa_landsknecht_drill = { infantry_cost = -0.10 land_morale = 0.05 }
+lordship_of_breda = { local_tax_modifier = -0.10 }

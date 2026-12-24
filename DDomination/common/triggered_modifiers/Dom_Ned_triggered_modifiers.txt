@@ -488,3 +488,12 @@ exploration_modifier_2 = {
 	global_colonial_growth = -5
 	range = 0.25 #base needs more
 }
+
+nsa_breda_revenues = {
+	potential = { OR = { tag = NSA was_tag = NSA } 95 = { has_province_modifier = lordship_of_breda } }
+	trigger = { 
+		95 = { NOT = { controlled_by = REB } is_looted = no }
+		95 = { NOT = { owned_by = ROOT } } 
+	}
+	global_tax_income = 4
+}

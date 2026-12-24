@@ -15,7 +15,13 @@ nsa_trunk_slot_1 = {
 		icon = mission_alliances
 		position = 1
 		required_missions = {  }
-		trigger = { OR = { num_of_royal_marriages = 2 calc_true_if = { all_country = { NOT = { tag = ROOT } dynasty = ROOT } amount = 1 } } }
+		trigger = {
+			num_of_royal_marriages = 3
+			OR = {
+				calc_true_if = { all_country = { NOT = { tag = ROOT } dynasty = ROOT } amount = 1 }
+				calc_true_if = { all_country = { marriage_with = ROOT has_opinion = { who = ROOT value = 150 } } amount = 2 }
+			}
+		}
 		effect = { add_prestige = 10 add_country_modifier = { name = nsa_house_unity duration = 7300 } }
 	}
 
@@ -66,16 +72,63 @@ nsa_trunk_slot_2 = {
 		icon = mission_landsknecht_soldier
 		position = 1
 		required_missions = {  }
-		trigger = { army_size_percentage = 1 }
-		effect = { add_army_tradition = 15 add_country_modifier = { name = nsa_german_mercenaries duration = 7300 } }
+		trigger = {
+			OR = {
+				AND = {
+					army_size_percentage = 1
+					NOT = { num_of_mercenaries = 1 }
+				}
+				AND = {
+					num_of_mercenaries = 10
+					any_hired_mercenary_company = { home_province = { OR = { region = north_german_region region = south_german_region } } }
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = nsa_mercs_own_tt
+			tooltip = {
+				define_general = { shock = 2 fire = 2 manuever = 2 siege = 1 }
+				add_army_tradition = 15
+				add_country_modifier = { name = nsa_landsknecht_drill duration = 3650 }
+			}
+			custom_tooltip = nsa_mercs_hired_tt
+			tooltip = {
+				add_country_modifier = { name = nsa_german_mercenaries duration = 7300 }
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						army_size_percentage = 1
+					NOT = { num_of_mercenaries = 1 }
+					}
+					define_general = { shock = 2 fire = 2 manuever = 2 siege = 1 }
+				add_army_tradition = 5
+				add_country_modifier = { name = nsa_landsknecht_drill duration = 3650 }
+				}
+				if = {
+					limit = {
+						num_of_mercenaries = 10
+					}
+					add_country_modifier = { name = nsa_german_mercenaries duration = 7300 }
+				}
+			}
+		}
 	}
 	
 	nsa_castle = {
-		icon = mission_unite_home_region
+		icon = mission_european_fort
 		position = 2
 		required_missions = { nsa_mercs }
 		trigger = { capital_scope = { development = 15 OR = { has_building = marketplace has_building = temple has_building = workshop } } }
-		effect = { add_army_tradition = 10 add_country_modifier = { name = nsa_castle_on_the_lahn duration = 7300 } }
+		effect = { 
+			#more complex effect: 
+			#for having one of each get extra bonus
+			#if has marketplace + local trade modifier
+			#if has church + same religion + papal opinion modifier
+			#if has workshop + local production modifier
+			#nerf castle on the lahn when done
+			add_country_modifier = { name = nsa_castle_on_the_lahn duration = 7300 } 
+		}
 	}
 
 	nsa_crossroads = {
@@ -102,7 +155,34 @@ nsa_rhine_slot_1 = {
 		icon = mission_alliances
 		position = 4
 		required_missions = { nsa_crossroads }
-		trigger = { not_in_mission_preview_mode = { key = NSA } num_of_allies = 2 }
+		provinces_to_highlight = {
+			OR = { area = north_rhine_area area = lower_rhineland_area }
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		trigger = { not_in_mission_preview_mode = { key = NSA } 
+			#num_of_allies = 2 
+			OR = {
+				calc_true_if = { 
+					all_ally = { 				
+						capital_scope = { 
+							OR = { area = north_rhine_area area = lower_rhineland_area } 
+						}
+						has_opinion = { who = ROOT value = 100 } 
+					}
+					amount = 2 
+				}
+				AND = {
+					north_rhine_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					lower_rhineland_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+			}
+		}
 		effect = { add_country_modifier = { name = nsa_rhine_league duration = 7300 } }
 	}
 
@@ -125,7 +205,11 @@ nsa_rhine_slot_1 = {
 	nsa_r_proclaim = {
 		icon = mission_empire
 		position = 7
-		required_missions = { nsa_r_electors nsa_r_south }
+		required_missions = { nsa_r_electors nsa_r_south }	
+		provinces_to_highlight = {
+			OR = { area = north_rhine_area area = lower_rhineland_area area = hesse_area area = palatinate_area area = north_westphalia_area }
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
 		trigger = { not_in_mission_preview_mode = { key = NSA } num_of_owned_provinces_with = { value = 8 OR = { area = north_rhine_area area = lower_rhineland_area area = hesse_area area = palatinate_area area = north_westphalia_area } } }
 		effect = { set_country_flag = nsa_can_form_rhineland add_prestige = 20 custom_tooltip = nsa_rhineland_unlocked_tt }
 	}
@@ -145,7 +229,11 @@ nsa_rhine_slot_2 = {
 	nsa_r_north = {
 		icon = mission_cannons_firing
 		position = 4
-		required_missions = { nsa_crossroads }
+		required_missions = { nsa_crossroads }		
+		provinces_to_highlight = {
+			OR = { province_id = 83 province_id = 84 }
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
 		trigger = { not_in_mission_preview_mode = { key = NSA } owns_or_non_sovereign_subject_of = 83 owns_or_non_sovereign_subject_of = 84 }
 		effect = { north_rhine_area = { limit = { NOT = { owned_by = ROOT } } add_permanent_claim = ROOT } lower_rhineland_area = { limit = { NOT = { owned_by = ROOT } } add_permanent_claim = ROOT } }
 	}

@@ -2,6 +2,10 @@
 
 # country
 on_startup = {
+	if = { #Nassau holds the lordship of Breda under Brabant
+		limit = { tag = NSA NOT = { is_year = 1445 } 95 = { NOT = { owned_by = NSA } } }
+		95 = { add_permanent_province_modifier = { name = lordship_of_breda duration = -1 } }
+	}
 	if = {
 		limit = { 
 			NOT = { is_year = 1445 }
