@@ -514,3 +514,8 @@
  desc_lordship_of_breda: "The house of Nassau holds the lordship here, and takes its share of the revenues."
  nsa_breda_revenues: "Revenues of Breda"
  desc_nsa_breda_revenues: "Our lordship in Breda pays us every year."
+
+ nsa_castle_marketplace_tt: "If §Y[Root.Capital.GetName]§! has a §YMarketplace§!:"
+ nsa_castle_temple_tt: "If §Y[Root.Capital.GetName]§! has a §YTemple§!:"
+ nsa_castle_workshop_tt: "If §Y[Root.Capital.GetName]§! has a §YWorkshop§!:"
+ nsa_castle_all_three_tt: "If §Y[Root.Capital.GetName]§! has a §YMarketplace§!, §YTemple§!, and §YWorkshop§!:"

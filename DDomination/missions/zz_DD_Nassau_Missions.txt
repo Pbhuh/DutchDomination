@@ -134,15 +134,177 @@ nsa_trunk_slot_2 = {
 		provinces_to_highlight = {
 			is_capital_of = ROOT
 		}
-		trigger = { capital_scope = { development = 15 OR = { has_building = marketplace has_building = temple has_building = workshop } } }
-		effect = { 
-			#more complex effect: 
-			#for having one of each get extra bonus
-			#if has marketplace + local trade modifier
-			#if has church + same religion + papal opinion modifier
-			#if has workshop + local production modifier
-			#nerf castle on the lahn when done
-			add_country_modifier = { name = nsa_castle_on_the_lahn duration = 7300 } 
+		trigger = {
+			capital_scope = {
+				development = 15
+				OR = {
+					has_building = marketplace
+					has_building = temple
+					has_building = workshop
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = nsa_castle_on_the_lahn
+				duration = 7300
+			}
+
+			# --- 1. MARKETPLACE BONUS ---
+			custom_tooltip = nsa_castle_marketplace_tt
+			if = {
+				limit = { capital_scope = { has_building = marketplace } }
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = {
+				custom_tooltip = BONUS_REWARD_NO
+			}
+			tooltip = {
+				capital_scope = {
+					add_province_modifier = {
+						name = nsa_lahn_trade_hub
+						duration = 7300
+					}
+				}
+			}
+
+			# --- 2. TEMPLE BONUS ---
+			custom_tooltip = nsa_castle_temple_tt
+			if = {
+				limit = { capital_scope = { has_building = temple } }
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = {
+				custom_tooltip = BONUS_REWARD_NO
+			}
+			tooltip = {
+				capital_scope = {
+					add_province_modifier = {
+						name = nsa_lahn_parish
+						duration = 7300
+					}
+				}
+				if = {
+					limit = {
+						religion = catholic
+						exists = PAP
+					}
+					add_papal_influence = 15
+					add_opinion = {
+						who = PAP
+						modifier = nsa_pious_count_opinion
+					}
+					PAP = {
+						add_opinion = {
+							who = ROOT
+							modifier = nsa_pious_count_opinion
+						}
+					}
+				}
+			}
+
+			# --- 3. WORKSHOP BONUS ---
+			custom_tooltip = nsa_castle_workshop_tt
+			if = {
+				limit = { capital_scope = { has_building = workshop } }
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = {
+				custom_tooltip = BONUS_REWARD_NO
+			}
+			tooltip = {
+				capital_scope = {
+					add_province_modifier = {
+						name = nsa_lahn_artisans
+						duration = 7300
+					}
+				}
+			}
+
+			# --- 4. ALL THREE BUILDINGS BONUS ---
+			custom_tooltip = nsa_castle_all_three_tt
+			if = {
+				limit = {
+					capital_scope = {
+						has_building = marketplace
+						has_building = temple
+						has_building = workshop
+					}
+				}
+				custom_tooltip = BONUS_REWARD_YES
+			}
+			else = {
+				custom_tooltip = BONUS_REWARD_NO
+			}
+			tooltip = {
+				capital_scope = {
+					add_base_tax = 1
+					add_base_production = 1
+					add_base_manpower = 1
+				}
+				add_splendor = 50
+			}
+
+			# --- ACTUAL EXECUTION ---
+			hidden_effect = {
+				capital_scope = {
+					if = {
+						limit = { has_building = marketplace }
+						add_province_modifier = {
+							name = nsa_lahn_trade_hub
+							duration = 7300
+						}
+					}
+					if = {
+						limit = { has_building = temple }
+						add_province_modifier = {
+							name = nsa_lahn_parish
+							duration = 7300
+						}
+						if = {
+							limit = {
+								ROOT = {
+									religion = catholic
+									exists = PAP
+								}
+							}
+							ROOT = {
+								add_papal_influence = 15
+								add_opinion = {
+									who = PAP
+									modifier = nsa_pious_count_opinion
+								}
+								PAP = {
+									add_opinion = {
+										who = ROOT
+										modifier = nsa_pious_count_opinion
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = { has_building = workshop }
+						add_province_modifier = {
+							name = nsa_lahn_artisans
+							duration = 7300
+						}
+					}
+					if = {
+						limit = {
+							has_building = marketplace
+							has_building = temple
+							has_building = workshop
+						}
+						add_base_tax = 1
+						add_base_production = 1
+						add_base_manpower = 1
+						ROOT = {
+							add_splendor = 50
+						}
+					}
+				}
+			}
 		}
 	}
 
