@@ -24,7 +24,30 @@ nsa_trunk_slot_1 = {
 		position = 2
 		required_missions = { nsa_house }
 		trigger = { diplomatic_reputation = 1 treasury = 100 }
-		effect = { add_dip_power = 50 brabant_area = { limit = { NOT = { owned_by = ROOT } } add_permanent_claim = ROOT } }
+		effect = { 
+			add_dip_power = 50 			
+			95 = {
+				owner = {
+					country_event_with_insight = {
+						id = nsa_dd.2
+						insight_tooltip = nsa_dd.2_breda_tt
+					}
+				}
+			}
+			tooltip = {
+				95 = { owner = { 95 = { cede_province = NSA } add_treasury = 100 } }
+				add_treasury = -100
+			}
+			custom_tooltip = alternatively_tt
+			tooltip = {
+				95 = { owner = { 95 = { 
+					add_province_modifier = {
+						name = suppress_minority
+						duration = 3650
+					}
+				} } }
+			}
+		}
 	}
 }
 
@@ -39,10 +62,18 @@ nsa_trunk_slot_2 = {
 	}
 	has_country_shield = yes
 
-	nsa_castle = {
-		icon = mission_unite_home_region
+	nsa_mercs = {
+		icon = mission_landsknecht_soldier
 		position = 1
 		required_missions = {  }
+		trigger = { army_size_percentage = 1 }
+		effect = { add_army_tradition = 15 add_country_modifier = { name = nsa_german_mercenaries duration = 7300 } }
+	}
+	
+	nsa_castle = {
+		icon = mission_unite_home_region
+		position = 2
+		required_missions = { nsa_mercs }
 		trigger = { capital_scope = { development = 15 OR = { has_building = marketplace has_building = temple has_building = workshop } } }
 		effect = { add_army_tradition = 10 add_country_modifier = { name = nsa_castle_on_the_lahn duration = 7300 } }
 	}

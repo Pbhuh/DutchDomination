@@ -350,3 +350,4 @@ nsa_low_country_ties = { improve_relation_modifier = 0.20 }
 nsa_pamphlets = { spy_offence = 0.25 }
 nsa_prince_of_orange = { legitimacy = 0.5 diplomats = 1 }
 nsa_father_of_fatherland = { stability_cost_modifier = -0.10 global_unrest = -1 }
+nsa_castle_on_the_lahn = { defensiveness = 0.10 global_tax_modifier = 0.05 }

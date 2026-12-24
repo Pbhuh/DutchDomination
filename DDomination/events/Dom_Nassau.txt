@@ -21,3 +21,30 @@ country_event = {
 		swap_non_generic_missions = yes
 	}
 }
+
+country_event = {
+	id = nsa_dd.2
+	title = nsa_dd.2.t
+	desc = nsa_dd.2.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = nsa_dd.2.a
+		ai_chance = { factor = 1 }		
+		95 = { cede_province = NSA }
+		NSA = { add_treasury = -100 } #replace with SCOPE?
+		add_treasury = 100
+	}
+	option = {
+		name = nsa_dd.2.b
+		ai_chance = { factor = 1 }
+		95 = { owner = { 
+			95 = { 
+					add_province_modifier = {
+						name = suppress_minority
+						duration = 3650
+					}
+				}
+		} }
+	}
+}
