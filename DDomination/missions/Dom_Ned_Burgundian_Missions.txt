@@ -1528,7 +1528,7 @@ dom_ned_emp_burgundy_3 = {
 		}
 		
 		effect = {
-			custom_tooltip = tooltip_wip
+			add_country_modifier = { name = dd_rw_across_the_channel duration = -1 }
 			add_prestige_or_monarch_power = {
 				amount = 25
 			}
@@ -2225,7 +2225,7 @@ dom_ned_burgundy_5 = {
 		}
 		
 		effect = {
-			custom_tooltip = tooltip_wip
+			94 = { add_base_tax = 2 add_base_production = 1 } add_prestige = 10
 			if = {
 				limit = {
 					overlord_of = LUX
@@ -3250,7 +3250,7 @@ dom_bur_internal_2 = {
 			stability = 1 
 		}
 		effect = {
-			custom_tooltip = tooltip_wip
+			add_country_modifier = { name = dd_rw_northern_renaissance duration = 7300 }
 			define_advisor = { 
 				name = "Jean Clouet"
 				type = artist 
@@ -3757,7 +3757,7 @@ dom_bur_internal_3 = {
 			}
 		}
 		effect = { #fix later
-			custom_tooltip = tooltip_wip
+			add_country_modifier = { name = dd_rw_dutch_fortifications duration = 7300 }
 			custom_tooltip = fra_every_coastal_with_dock_shipyard_gets_tt
 			tooltip = {
 				add_base_production = 1 

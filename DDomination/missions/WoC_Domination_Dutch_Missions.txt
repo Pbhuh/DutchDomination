@@ -3489,7 +3489,7 @@ woc_dom_ned_exceptionalism_1_catholic_group = {
 		} 
 	
 		effect = {  
-			custom_tooltip = tooltip_wip
+			add_country_modifier = { name = dd_rw_dutch_mission duration = 5475 }
 			distribute_development = {
 				type = production
 				amount = 5
@@ -3542,7 +3542,7 @@ woc_dom_ned_exceptionalism_2_catholic_group = {
 		} 
 
 		effect = {  
-			custom_tooltip = tooltip_wip
+			add_country_modifier = { name = dd_rw_catholic_stronghold duration = 7300 }
 			add_country_modifier = {
 				name = ned_land_of_many_values
 				duration = 5475
@@ -3577,7 +3577,7 @@ woc_dom_ned_exceptionalism_2_catholic_group = {
 		} 
 
 		effect = {  
-			custom_tooltip = tooltip_wip
+			add_country_modifier = { name = dd_rw_hadrianus duration = -1 }
 			if = {
 				limit = {
 					NOT = {
@@ -3864,7 +3864,7 @@ woc_dom_ned_exceptionalism_2_reformed_group = {
 		} 
 
 		effect = {  
-			custom_tooltip = tooltip_wip
+			add_country_modifier = { name = dd_rw_dutch_reformation duration = 7300 }
 			add_country_modifier = {
 				name = ned_land_of_many_values
 				duration = 5475

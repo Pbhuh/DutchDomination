@@ -79,3 +79,34 @@ diplo_rep_pos_2 = {
 diplo_rep_pos_3 = {
 	diplomatic_reputation = 3
 }
+
+
+dd_rw_across_the_channel = { naval_forcelimit_modifier = 0.15 trade_efficiency = 0.05 }
+dd_rw_northern_renaissance = { idea_cost = -0.05 prestige = 0.5 }
+dd_rw_dutch_fortifications = { fort_maintenance_modifier = -0.20 defensiveness = 0.10 }
+dd_rw_golden_inlet = { global_trade_power = 0.05 }
+dd_rw_port_of_antwerp = { trade_efficiency = 0.05 }
+dd_rw_gel_nijmegen = { defensiveness = 0.05 }
+dd_rw_gulden_sporen = { infantry_power = 0.05 land_morale = 0.05 }
+dd_rw_county_of_burgundy = { diplomatic_annexation_cost = -0.10 }
+dd_rw_march_to_the_seine = { core_creation = -0.10 }
+dd_rw_kingdom_of_france = { diplomatic_reputation = 1 max_absolutism = 5 global_manpower_modifier = 0.10 }
+dd_rw_lux_bohemian_kingdom = { diplomatic_reputation = 1 legitimacy = 0.5 }
+dd_rw_holy_roman_empire = { diplomatic_upkeep = 2 prestige = 1 }
+dd_rw_port_of_vlissingen = { light_ship_cost = -0.10 naval_maintenance_modifier = -0.05 }
+dd_rw_colonial_ambitions = { global_colonial_growth = 15 }
+dd_rw_nieuw_zeeland = { global_colonial_growth = 10 }
+dd_rw_zeelandic_slavetrade = { trade_efficiency = 0.05 }
+dd_rw_develop_liege = { tolerance_own = 1 }
+dd_rw_electoral_alliance = { improve_relation_modifier = 0.20 }
+dd_rw_seize_control = { stability_cost_modifier = -0.10 global_autonomy = -0.05 }
+dd_rw_dutch_mission = { missionaries = 1 }
+dd_rw_catholic_stronghold = { tolerance_own = 1 missionary_strength = 0.01 }
+dd_rw_hadrianus = { papal_influence = 1 prestige = 0.5 }
+dd_rw_dutch_reformation = { global_missionary_strength = 0.01 }
+dd_rw_control_of_the_state = { global_unrest = -1 }
+dd_rw_control_of_the_state2 = { global_unrest = -1 }
+dd_rw_commercial_infrastructure = { build_cost = -0.10 production_efficiency = 0.05 }
+dd_rw_eastern_business = { global_trade_power = 0.10 }
+dd_rw_early_industrialization = { global_trade_goods_size_modifier = 0.05 }
+dd_rw_the_swedes = { naval_forcelimit_modifier = 0.10 global_ship_cost = -0.10 }

@@ -222,7 +222,8 @@ dom_ned_united_republic_slot_1_branch = {
 				id = dutch_domination.8
 				insight_tooltip = ned_control_state_tt
 			}
-			custom_tooltip = tooltip_wip
+			add_stability = 1
+			add_country_modifier = { name = dd_rw_control_of_the_state duration = 7300 }
 		}
 	}
 }
@@ -396,7 +397,7 @@ dom_ned_statists_branch_slot_3_branch = {
 			}
 		}
 		effect = {
-			custom_tooltip = tooltip_wip
+			add_country_modifier = { name = dd_rw_commercial_infrastructure duration = 7300 }
 			add_dip_power = 100
 			add_adm_power = 100
 		}
@@ -823,7 +824,7 @@ dom_ned_united_republic_slot_3_branch = {
 		}
 		effect = {
 			#diplomatic relations
-			custom_tooltip = tooltip_wip			
+			add_country_modifier = { name = dd_rw_eastern_business duration = 7300 }			
 			custom_tooltip = eastern_business_military_tt
 			if = {
 				limit = {
@@ -925,7 +926,7 @@ dom_ned_united_republic_slot_3_branch = {
 				custom_tooltip = earlier_coal_available_tt
 			}
 			set_country_flag = earlier_coal_available
-			custom_tooltip = tooltip_wip
+			add_country_modifier = { name = dd_rw_early_industrialization duration = -1 }
 			every_owned_province = {
 				limit = {
 					has_latent_trade_goods = coal 
@@ -1322,7 +1323,7 @@ dom_ned_republic_5_group = {
 					modifier = guaranteed_danish_independence
 				}
 			}
-			custom_tooltip = tooltip_wip
+			add_country_modifier = { name = dd_rw_the_swedes duration = 7300 }
 			hidden_effect = {
 				if = {
 					limit = {

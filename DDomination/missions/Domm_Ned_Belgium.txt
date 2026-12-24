@@ -22,7 +22,7 @@ dom_bel_slot3a = {
 		}
 		
 		effect = {
-			custom_tooltip = tooltip_wip
+			add_stability = 1 add_legitimacy = 20
 			change_government = monarchy
 			custom_tooltip = add_gov_reform_parliamentary_monarchy
 			add_government_reform = autocracy_reform #autocracy_reform

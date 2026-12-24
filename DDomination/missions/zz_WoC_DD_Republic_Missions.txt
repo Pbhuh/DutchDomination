@@ -183,7 +183,7 @@ dom_ned_united_republic_1_group = {
 		}
 		effect = {
 			#diplomatic relations
-			custom_tooltip = tooltip_wip			
+			add_country_modifier = { name = dd_rw_eastern_business duration = 7300 }			
 			custom_tooltip = eastern_business_military_tt
 			if = {
 				limit = {
@@ -285,7 +285,7 @@ dom_ned_united_republic_1_group = {
 				custom_tooltip = earlier_coal_available_tt
 			}
 			set_country_flag = earlier_coal_available
-			custom_tooltip = tooltip_wip
+			add_country_modifier = { name = dd_rw_early_industrialization duration = -1 }
 			every_owned_province = {
 				limit = {
 					has_latent_trade_goods = coal 
@@ -1314,7 +1314,8 @@ dom_ned_united_republic_slot_1_debug = {
 				id = dutch_domination.8
 				insight_tooltip = ned_control_state_tt
 			}
-			custom_tooltip = tooltip_wip
+			add_stability = 1
+			add_country_modifier = { name = dd_rw_control_of_the_state2 duration = 7300 }
 		}
 	}
 	

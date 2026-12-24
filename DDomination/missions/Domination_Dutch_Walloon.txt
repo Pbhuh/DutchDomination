@@ -102,7 +102,7 @@ dom_liege_3_group = {
 			}
 		}
 		effect = {
-			custom_tooltip = tooltip_wip
+			add_country_modifier = { name = dd_rw_develop_liege duration = 7300 }
 			93 = {
 				add_building = cathedral
 			}
@@ -564,7 +564,7 @@ dom_liege_slot4_end_group = {
 			}
 		}
 		effect = {
-			custom_tooltip = tooltip_wip
+			add_country_modifier = { name = dd_rw_electoral_alliance duration = 5475 }
 			add_prestige_or_monarch_power = { amount = 10 }
 			custom_tooltip = event_to_enact_secundogeniture
 		}
@@ -657,7 +657,7 @@ dom_liege_2_group = {
 			crown_land_share = 75
 		}
 		effect = {
-			custom_tooltip = tooltip_wip
+			add_country_modifier = { name = dd_rw_seize_control duration = 3650 }
 			add_prestige_or_monarch_power = { amount = 10 }
 			change_ruler_stat = {
 				type = adm
@@ -876,7 +876,7 @@ dom_walloon_conquest_group = {
 		}
 		
 		effect = {
-			custom_tooltip = tooltip_wip
+			add_army_tradition = 15
 			add_country_modifier = {
 				name = "ned_lowlands_victory"
 				duration = 5475
