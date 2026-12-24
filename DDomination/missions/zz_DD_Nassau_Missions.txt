@@ -40,12 +40,12 @@ nsa_trunk_slot_1 = {
 			}
 			custom_tooltip = alternatively_tt
 			tooltip = {
-				95 = { owner = { 95 = { 
+				95 = { 
 					add_province_modifier = {
 						name = suppress_minority
 						duration = 3650
 					}
-				} } }
+				}
 			}
 		}
 	}
