@@ -1,0 +1,76 @@
+# Based on Chocolate_war.1 and .2, written by Pieter
+namespace = cf_swiss
+
+country_event = { #Old Zurich War
+	id = cf_swiss.1
+	title = cf_swiss.1.t
+	desc = cf_swiss.1.d
+	picture = LAND_MILITARY_eventPicture
+	fire_only_once = yes
+
+	trigger = {
+		tag = SWI
+		NOT = { is_year = 1450 }
+		NOT = { exists = ZCH }
+		owns = 1869
+		is_at_war = no
+		num_of_cities = 2
+	}
+
+	mean_time_to_happen = { months = 1 }
+
+	option = { #Force Zurich to submit
+		name = cf_swiss.1.a
+		ai_chance = { factor = 4 }
+		set_country_flag = cf_old_zurich_war
+		1869 = {
+			add_core = ZCH
+			cede_province = ZCH
+		}
+		if = {
+			limit = { HAB = { exists = yes is_at_war = no } }
+			ZCH = { create_alliance = HAB }
+		}
+		declare_war_with_cb = { who = ZCH casus_belli = cb_core }
+	}
+
+	option = { #We cannot afford this war
+		name = cf_swiss.1.b
+		ai_chance = { factor = 1 }
+		add_prestige = -5
+	}
+}
+
+country_event = { #End of the war
+	id = cf_swiss.2
+	title = cf_swiss.2.t
+	desc = cf_swiss.2.d
+	picture = WOUNDED_SOLDIERS_eventPicture
+
+	trigger = {
+		tag = SWI
+		war_with = ZCH
+		has_country_flag = cf_old_zurich_war
+		OR = {
+			AND = { 1869 = { controlled_by = SWI } war_exhaustion = 5 }
+			AND = { war_exhaustion = 10 ZCH = { war_exhaustion = 10 } }
+		}
+	}
+
+	mean_time_to_happen = { months = 2 }
+
+	option = { #Find a treaty
+		name = cf_swiss.2.a
+		ai_chance = { factor = 4 }
+		clr_country_flag = cf_old_zurich_war
+		white_peace = ZCH
+		vassalize = ZCH
+		add_prestige = -10
+	}
+
+	option = { #Continue
+		name = cf_swiss.2.b
+		ai_chance = { factor = 1 }
+		add_war_exhaustion = 4
+	}
+}

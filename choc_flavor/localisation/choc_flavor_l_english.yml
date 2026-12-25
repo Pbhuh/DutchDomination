@@ -1,0 +1,11 @@
+﻿l_english:
+ cf_swiss.1.t: "Old Zürich War"
+ cf_swiss.1.d: "The Old Zürich War was a war fought over the inheritance of the Counts of Toggenburg. The conflict has been raging since 1440 and it is time to finish the matter once and for all."
+ cf_swiss.1.a: "Force Zürich to submit."
+ cf_swiss.1.b: "We cannot afford to continue this war."
+ cf_swiss.2.t: "The end of the Old Zürich War"
+ cf_swiss.2.d: "Conflict has been raging since 1440 and both sides are exhausted. It is time to put this matter to an end."
+ cf_swiss.2.a: "Find a suitable treaty."
+ cf_swiss.2.b: "Continue this war."
+ ZCH: "Zürich"
+ ZCH_ADJ: "Züricher"
